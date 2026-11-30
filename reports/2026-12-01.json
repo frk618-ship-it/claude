@@ -2,19 +2,21 @@
   "generated": "2026-12-01T07:28:16.716053+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 21 則,其中新聞與公司公告 10 則;報導最多的是 JX金屬(3 則)、美光(1 則)、華邦電(1 則)、SK海力士(1 則)。依主題:產業動態 5 則、擴產與投資 3 則、原物料與價格 1 則、營收與財報 1 則。",
+    "overview": "本期焦點是記憶體與封裝擴產持續加碼:華邦電砸下近 1,500 億元擴產並推動併購,SK海力士擬借英特爾俄亥俄園區興建美國首座韓資 DRAM 晶圓廠,美光也憑創紀錄現金流與多年期客戶合約支撐擴產。封裝方面,日月光投控第二季獲利年增 180% 創新高,全年資本支出上調至 105 億美元,先進封裝 PVD 材料需求可望延續。台積電美國廠擴建題材也帶動矽晶圓族群大漲,環球晶亮燈漲停。JX金屬方面,2026 年度鈦銅產量增加 33%,AI 伺服器需求維持高檔。貴金屬漲跌互見,美元測試年度高點、聯準會升息押注升溫使金價小漲 0.53% 至 3,659 美元,鉑金則下跌 1.45%。",
     "key_trends": [
-      "產業動態(5 則):JX金屬／26年度チタン銅生産量33％増／AIサーバー向け高水準",
-      "擴產與投資(3 則):Micron Technology: Record Cash Flow and Multiyear Customer Contracts Support Capacity Expansion Pershing Square Inc",
-      "原物料與價格(1 則):借英特爾俄亥俄園區落地，SK海力士(SKHY.US)擬建設美國首座韓資DRAM晶圓廠作者智通財經 - Investing.com 香港 - 股市報價& 財經新聞",
-      "營收與財報(1 則):討論牆 | 日月光投控Q2獲利激增180%創史高！ 全年資本支出上調至105億美元"
+      "華邦電、SK海力士、美光持續擴大記憶體產能",
+      "日月光資本支出上調至 105 億美元,先進封裝擴產加速",
+      "美國晶圓與記憶體產能在地化帶動供應鏈布局",
+      "JX金屬鈦銅受 AI 伺服器需求帶動增產",
+      "美元走強壓抑貴金屬反彈"
     ],
     "watch_points": [
-      "Micron Technology: Record Cash Flow and Multiyear Customer Contracts Support Capacity Expansion Pershing Square Inc(kalkine.co.uk)",
-      "華邦電砸下近 1500 億元擴產又併購(CMoney)",
-      "借英特爾俄亥俄園區落地，SK海力士(SKHY.US)擬建設美國首座韓資DRAM晶圓廠作者智通財經 - Investing.com 香港 - 股市報價& 財經新聞(Investing.com 香港 - 股市報價& 財經新聞)"
+      "SK海力士俄亥俄 DRAM 廠的投資規模與時程",
+      "華邦電擴產與併購案進度",
+      "12/4 台積電亞利桑那廠擴建典禮",
+      "美國就業數據與美元走勢對金價的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -34,10 +36,10 @@
         "客戶與供應鏈"
       ],
       "score": 6.24,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析指美光現金流創新高,多年期客戶合約支撐其產能擴張,記憶體擴產將帶動靶材需求。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美光:創紀錄現金流與多年期客戶合約支撐擴產",
       "snippet_zh": ""
     },
     {
@@ -56,9 +58,9 @@
         "併購與合作"
       ],
       "score": 5.93,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "華邦電砸下近 1,500 億元擴產並同步推動併購,記憶體產能擴充將增加靶材採購。",
+      "importance": 4,
+      "reason": "靶材需求:華邦電近 1,500 億元擴產",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -75,13 +77,14 @@
         "英特爾 (Intel)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格",
         "客戶與供應鏈"
       ],
       "score": 5.74,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "SK海力士擬借英特爾俄亥俄園區落地,興建美國首座韓資 DRAM 晶圓廠,美國記憶體產能擴充將帶動當地靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:SK海力士美國首座 DRAM 廠",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -101,10 +104,10 @@
         "客戶與供應鏈"
       ],
       "score": 4.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "韓國牙山市表示三星電子擴產將為地方建設業帶來工作與就業機會,顯示三星擴產持續推進。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "牙山市:「三星電子擴產將連結地方建設業工作與就業機會」",
       "snippet_zh": ""
     },
     {
@@ -119,11 +122,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "營收與財報",
         "客戶與供應鏈"
       ],
       "score": 3.89,
-      "summary": "",
-      "importance": 0,
+      "summary": "矽晶圓族群搭上台積電美國廠擴建題材,嘉晶、昇陽半導體大漲約 8%,環球晶亦漲停。",
+      "importance": 2,
       "reason": "",
       "title_zh": "矽晶圓狂歡！「這檔」搭上臺積電美廠擴建順風車攻漲停嘉晶、昇陽半導體齊漲8%、環球晶也亮燈",
       "snippet_zh": ""
@@ -140,12 +144,13 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "擴產與投資",
         "營收與財報"
       ],
       "score": 3.8,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "日月光投控第二季獲利年增 180% 創新高,全年資本支出上調至 105 億美元,先進封裝擴產將帶動 PVD 材料需求。",
+      "importance": 4,
+      "reason": "靶材需求:日月光資本支出上調至 105 億美元",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -161,11 +166,12 @@
         "聯電 (UMC)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資"
       ],
       "score": 3.8,
-      "summary": "",
-      "importance": 0,
+      "summary": "網路論壇投資人看好聯電新廠產能即將開出,屬個股討論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -185,10 +191,10 @@
         "營收與財報"
       ],
       "score": 3.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "金礦商 Patagonia Gold 公布第三季財報,與靶材關聯有限。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Patagonia Gold 2026 年第三季財報",
       "snippet_zh": ""
     },
     {
@@ -206,10 +212,10 @@
         "原物料與價格"
       ],
       "score": 3.3,
-      "summary": "",
-      "importance": 0,
+      "summary": "越南媒體報導 12/1 早盤金價持續震盪,屬每日報價。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "12 月 1 日早盤金價更新:持續震盪",
       "snippet_zh": ""
     },
     {
@@ -224,13 +230,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "原物料與價格"
       ],
       "score": 3.28,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 股價與新聞彙整頁,不含新事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion(MTRN)股價、新聞與分析",
       "snippet_zh": ""
     },
     {
@@ -248,8 +255,8 @@
         "原物料與價格"
       ],
       "score": 3.26,
-      "summary": "",
-      "importance": 0,
+      "summary": "白銀走勢高點不斷下移、低點持續走低,空頭格局延續。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -266,13 +273,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.98,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬 2026 年度鈦銅產量增加 33%,AI 伺服器用連接器材料需求維持高檔,反映 AI 帶動其機能材料事業成長。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬:2026 年度鈦銅產量增加 33%,AI 伺服器需求維持高檔",
       "snippet_zh": ""
     },
     {
@@ -287,13 +295,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬分享導入滲透測試與 MDR(託管偵測與回應)的資安防護經驗,與靶材業務無直接關聯。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬談資安防護內幕:滲透測試與 MDR 導入實務",
       "snippet_zh": ""
     },
     {
@@ -308,11 +317,12 @@
         "光洋科 (Solar Applied Materials)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "光洋科名列當日上櫃外資買超第七名,屬籌碼面資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -329,13 +339,14 @@
         "古屋金屬 (Furuya Metal)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.89,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析指古屋金屬現金流穩定,但股價可能已充分反映其價值。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "古屋金屬(TSE:7826)現金流穩定,股價可能已充分反映",
       "snippet_zh": ""
     },
     {
@@ -350,13 +361,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.88,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬等 6 家公司以人才數據運用獲「科學人事」大獎,屬企業管理新聞。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "將人才數據用於經營策略的「科學人事」:東京瓦斯、JX金屬等 6 家公司獲大獎",
       "snippet_zh": ""
     },
     {
@@ -371,13 +383,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.51,
-      "summary": "",
-      "importance": 0,
+      "summary": "Singulus 股價季節性報酬資料頁,不含新事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Singulus Technologies(SNG.F)季節性報酬圖表",
       "snippet_zh": ""
     },
     {
@@ -392,13 +405,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "美元走強與市場押注聯準會升息,使金價跌破 3,650 美元。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美元走強、聯準會升息押注升溫,金價跌破 3,650 美元",
       "snippet_zh": ""
     },
     {
@@ -413,13 +427,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "美元測試年度高點,金價回落,報導並提供銀、鉑走勢預測。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金、白銀、鉑金預測:美元測試年度高點,金價回落",
       "snippet_zh": ""
     },
     {
@@ -434,11 +449,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.38,
-      "summary": "",
-      "importance": 0,
+      "summary": "期貨商分析金價可能在聖誕節前出現緩解性反彈。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -455,11 +471,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析指賣壓逐漸耗盡,加上季節性利多,推動金價反彈。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
