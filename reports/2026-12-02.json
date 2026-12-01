@@ -2,19 +2,21 @@
   "generated": "2026-12-02T07:28:44.297018+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 22 則,其中新聞與公司公告 14 則;報導最多的是 台積電(3 則)、SK海力士(3 則)、阿石創(2 則)、美光(1 則)。依主題:產業動態 5 則、擴產與投資 4 則、客戶與供應鏈 3 則、原物料與價格 1 則、技術與新產品 1 則。",
+    "overview": "本期焦點是台灣靶材廠擴產與美國記憶體布局:光洋科以 33 億元向美喆購入工廠,取得新廠房可望擴充靶材產能,是近期台灣靶材廠最明確的擴產動作。SK海力士爭取年底前動工興建俄亥俄州 DRAM 晶圓廠,美光也受美國擴產題材帶動股價大漲,台積電則擬斥資 216.55 億美元在德州建廠。供應鏈方面,富士軟片新竹新廠竣工,台積電以「板前料理」比喻材料商與晶圓廠的緊密共同研發,材料在地化要求持續提高;日月光也以 CPO 與先進封裝因應 AI 對頻寬與散熱的需求。貴金屬漲跌互見,殖利率上升使金價跌 0.97% 至 3,630 美元,白銀與鈀金分別上漲 1.0% 與 1.91%。",
     "key_trends": [
-      "產業動態(5 則):GlobalFoundries at UBS tech conference: growth, margins and capex",
-      "擴產與投資(4 則):【02:50 即時新聞】Micron Technology(MU) 暴漲逾5%／記憶體族群續強＋美國擴產投資激勵",
-      "客戶與供應鏈(3 則):國際產經：擴大美國製造佈局，SK海力士爭取年底前動工興建俄亥俄州DRAM晶圓廠",
-      "原物料與價格(1 則):ETF異動 | 南方東英SK海力士每日槓桿最多(2x)產品(07709)漲超10% SK海力士擬建設美國首座韓資DRAM晶圓廠 - Investing.com 香港 - 股市報價& 財經新聞"
+      "光洋科 33 億元購廠,台灣靶材廠擴產",
+      "SK海力士俄亥俄 DRAM 廠爭取年底動工",
+      "晶圓廠要求材料商在地共同研發(富士軟片新竹廠)",
+      "日月光以 CPO 與先進封裝因應 AI 需求",
+      "殖利率上升壓抑金價"
     ],
     "watch_points": [
-      "【02:50 即時新聞】Micron Technology(MU) 暴漲逾5%／記憶體族群續強＋美國擴產投資激勵(CMoney投資網誌)",
-      "富士軟片新竹新廠竣工 臺積電章勳明以「板前料理」妙喻加速共同研發(自由財經)",
-      "美股異動丨臺積電盤中升4.5%，擬斥資216.55億美元在德州建廠(TradingView)"
+      "光洋科新廠房的產能規劃與投產時程",
+      "SK海力士美國 DRAM 廠動工與材料採購",
+      "12/4 台積電亞利桑那廠擴建典禮",
+      "美國殖利率與 12 月聯準會會議對金價的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -29,13 +31,14 @@
         "美光 (Micron)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資",
         "技術與新產品",
         "客戶與供應鏈"
       ],
       "score": 6.27,
-      "summary": "",
-      "importance": 0,
+      "summary": "美光股價大漲逾 5%,記憶體族群走強,美國擴產投資題材帶動。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -52,13 +55,13 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資",
-        "技術與新產品",
-        "客戶與供應鏈"
+        "技術與新產品"
       ],
       "score": 6.21,
-      "summary": "",
-      "importance": 0,
+      "summary": "富士軟片新竹新廠竣工,台積電副總章勳明以「板前料理」比喻材料商與晶圓廠加速共同研發,與前日報導為同一事件。",
+      "importance": 2,
       "reason": "",
       "title_zh": "富士軟片新竹新廠竣工 臺積電章勳明以「板前料理」妙喻加速共同研發",
       "snippet_zh": ""
@@ -79,8 +82,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.31,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電 ADR 盤中上漲 4.5%,公司擬斥資 216.55 億美元在德州建廠。",
+      "importance": 2,
       "reason": "",
       "title_zh": "美股異動丨臺積電盤中升4.5%，擬斥資216.55億美元在德州建廠",
       "snippet_zh": ""
@@ -97,12 +100,13 @@
         "矽品 (SPIL)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資",
         "技術與新產品"
       ],
       "score": 5.22,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析列出欣興、京元電、矽品等輝達擴產受惠股,屬投資評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -119,12 +123,13 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "營收與財報",
         "原物料與價格",
         "客戶與供應鏈"
       ],
       "score": 4.71,
-      "summary": "",
-      "importance": 0,
+      "summary": "SK海力士槓桿 ETF 大漲逾 10%,受 SK海力士擬建美國首座韓資 DRAM 晶圓廠消息帶動。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -141,12 +146,13 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.86,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "SK海力士擴大美國製造布局,爭取年底前動工興建俄亥俄州 DRAM 晶圓廠,美國記憶體產能擴充將帶動當地靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:SK海力士俄亥俄 DRAM 廠年底動工",
       "title_zh": "國際產經：擴大美國製造佈局，SK海力士爭取年底前動工興建俄亥俄州DRAM晶圓廠",
       "snippet_zh": ""
     },
@@ -162,11 +168,12 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.77,
-      "summary": "",
-      "importance": 0,
+      "summary": "市場消息指 SK海力士尋求在 12 月啟動美國 DRAM 晶圓廠建設,與同日報導為同一事件。",
+      "importance": 2,
       "reason": "",
       "title_zh": "市場消息：SK海力士尋求在12月啟動美國DRAM晶圓廠建設。",
       "snippet_zh": ""
@@ -186,10 +193,10 @@
         "技術與新產品"
       ],
       "score": 3.73,
-      "summary": "",
-      "importance": 0,
+      "summary": "日月光以共同封裝光學(CPO)與先進封裝因應 AI 對頻寬、功耗與散熱的需求,先進封裝製程將增加 PVD 用量。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "日月光投控:以 CPO 與先進封裝因應 AI 對頻寬、功耗與散熱需求的提升",
       "snippet_zh": ""
     },
     {
@@ -207,10 +214,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價回檔測試先前突破點,技術面底部型態逐步成形。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金(XAU/USD)價格預測:回檔測試突破點,底部型態逐步成形",
       "snippet_zh": ""
     },
     {
@@ -228,10 +235,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "美國每日金價報價頁,不含新事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2026 年 12 月 1 日今日金價",
       "snippet_zh": ""
     },
     {
@@ -249,8 +256,8 @@
         "原物料與價格"
       ],
       "score": 3.2,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析金價跌勢是否止歇,討論應逢低承接或繼續觀望。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -267,11 +274,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.05,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電亞利桑那廠 12/4 舉辦擴建典禮,2 奈米廠考慮落腳德州,與先前報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "臺積電亞利桑那 12/4 辦擴建典禮，2 奈米廠考慮落腳德州",
       "snippet_zh": ""
@@ -288,13 +296,14 @@
         "格羅方德 (GlobalFoundries)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.99,
-      "summary": "",
-      "importance": 0,
+      "summary": "格羅方德在 UBS 科技論壇說明成長展望、毛利率與資本支出規劃。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "格羅方德於 UBS 科技論壇:談成長、毛利率與資本支出",
       "snippet_zh": ""
     },
     {
@@ -309,11 +318,12 @@
         "長電科技 (JCET)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.97,
-      "summary": "",
-      "importance": 0,
+      "summary": "三佳科技一字漲停、長電科技連續兩日漲停,投資評論整理先進封裝兩條投資主線。",
+      "importance": 2,
       "reason": "",
       "title_zh": "三佳科技一字封板｜長電科技二連板｜先進封裝兩條線怎麼跟",
       "snippet_zh": ""
@@ -330,12 +340,13 @@
         "光洋科 (Solar Applied Materials)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.97,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "國際石塑地板製造商美喆以 33 億元將工廠出售給光洋科,光洋科取得新廠房可望擴充產能。",
+      "importance": 4,
+      "reason": "靶材供給:光洋科 33 億元購廠擴產",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -351,11 +362,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創 12/1 主力資金淨賣出 2,372.49 萬元,屬資金流向資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "股票行情快報：阿石創（300706）12月1日主力資金淨賣出2372.49萬元",
       "snippet_zh": ""
@@ -372,11 +384,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.9,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創中誠信 ESG 評級維持 BB,在 26 家半導體材料公司中排名第 15。",
+      "importance": 2,
       "reason": "",
       "title_zh": "阿石創中誠信ESG評級維持BB，位居申萬三級半導體材料行業26家公司第15名，與恆坤新材等同級、高於先導基電、低於清溢光電等",
       "snippet_zh": ""
@@ -393,11 +406,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.77,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創 11/30 上漲 6.35%,屬行情資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11月30日阿石創漲6.35%，中銀先鋒半導體混合發起A基金重倉該股",
       "snippet_zh": ""
@@ -414,11 +428,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.77,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子 11/30 上漲 13.07%,屬行情資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11月30日江豐電子漲13.07%，半導體設備ETF國泰基金重倉該股",
       "snippet_zh": ""
@@ -435,11 +450,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.7,
-      "summary": "",
-      "importance": 0,
+      "summary": "11/30 盤前分析提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11.30盤前分析：文投控股，有研新材，華東重機",
       "snippet_zh": ""
@@ -456,13 +472,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "殖利率上升使金價回落至 3,600 美元附近,銀價則在華爾街上漲下守住漲幅。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "殖利率上升,金價回落至 3,600 美元附近;華爾街上漲,銀價守住漲幅(Kitco 盤後報告)",
       "snippet_zh": ""
     },
     {
@@ -477,13 +494,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "白銀與銅價出現波動,但仍未突破關鍵價位,銅靶原料成本維持區間。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "白銀與銅有所動作,但尚未突破",
       "snippet_zh": ""
     }
   ],
