@@ -2,19 +2,21 @@
   "generated": "2026-12-03T07:28:30.357741+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 57 則,其中新聞與公司公告 39 則;報導最多的是 江豐電子(8 則)、JX金屬(7 則)、台積電(5 則)、Materion(3 則)。依主題:產業動態 21 則、擴產與投資 12 則、客戶與供應鏈 2 則、營收與財報 2 則、原物料與價格 1 則。",
+    "overview": "本期最大焦點是中國記憶體與靶材產能同步擴張:長江存儲 NAND 產能將翻倍,2027、2028 年連續擴產、月產能目標 39 萬片,將大幅推升中國本土靶材需求。中國靶材供給也同步增加,有研新材靶材二期明年投產,先鋒芯科高端靶材生產基地開業,江豐電子則以 2.2 億元人民幣增資麗水睿昇擴充精密零組件產能。台灣方面,光洋科 10 月營收年增 52.8%,但財經評論家謝金河公開批評其做假帳、質疑獨董失職,治理疑慮值得留意;南亞科租地建廠,矽品與景碩在輝達綁定下擴產規劃延伸至 2029 年。日本方面,JX金屬高純度硫酸銅增產 50%,並完成持有 Oxide 7.11% 股權。貴金屬全面上漲,鈀金大漲 9.2% 至 964 美元,白銀漲 4.25%,金價漲 1.47% 至 3,681 美元。",
     "key_trends": [
-      "產業動態(21 則):Materion Director Toth Estate Plan Moves 28,544 Shares",
-      "擴產與投資(12 則):SCREEN 洗浄裝置の生産拠點に250億円、JX金屬 高純度硫酸銅50％増産：TSMC経済圏の重要ニュース 11月9日までの2週間：東証プライム経営者用サマリー",
-      "客戶與供應鏈(2 則):川普將親臨臺積電鳳凰城廠！魏哲家率四大將迎賓 擴建最新畫面曝",
-      "營收與財報(2 則):有研新材年內漲逾一倍，營收近百億淨利兩億多，靶材二期明年投產"
+      "長江存儲 NAND 產能翻倍,中國記憶體擴產推升本土靶材需求",
+      "中國靶材供給擴張:有研新材二期、先鋒芯科新基地、江豐增資零組件",
+      "光洋科營收大增但遭指控會計不實,治理風險浮現",
+      "矽品、景碩擴產綁定輝達至 2029 年",
+      "鈀金單日大漲逾 9%,貴金屬全面走強"
     ],
     "watch_points": [
-      "SCREEN 洗浄裝置の生産拠點に250億円、JX金屬 高純度硫酸銅50％増産：TSMC経済圏の重要ニュース 11月9日までの2週間：東証プライム経営者用サマリー(さっつーのAIエージェント)",
-      "富士軟片集團新竹新廠竣工 臺積電聯電力挺站臺(UDN)",
-      "【即時新聞】信驊結盟日月光與矽格擴產能，前十月營收大增逾八成搶攻AI商機(CMoney投資網誌)"
+      "光洋科做假帳指控的後續說明與主管機關動作",
+      "長江存儲擴產對中國靶材進口替代的影響",
+      "12/4 台積電亞利桑那廠擴建典禮",
+      "鈀金急漲對鈀靶原料成本的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -34,10 +36,10 @@
         "客戶與供應鏈"
       ],
       "score": 6.47,
-      "summary": "",
-      "importance": 0,
+      "summary": "日本整理台積電供應鏈重要新聞,包括 SCREEN 投入 250 億日圓擴建洗淨設備產能,以及 JX金屬將高純度硫酸銅(電鍍銅原料)增產 50%。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "SCREEN 投入 250 億日圓擴建洗淨設備生產據點、JX金屬高純度硫酸銅增產 50%:TSMC 經濟圈兩週重要新聞(至 11/9)",
       "snippet_zh": ""
     },
     {
@@ -56,8 +58,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.27,
-      "summary": "",
-      "importance": 0,
+      "summary": "川普 12/4 赴亞利桑那州出席台積電新廠動土典禮,傳黃仁勳與馬斯克同台,與先前報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "川普12/4 赴亞利桑那州出席臺積電新廠動土典禮，傳黃仁勳與馬斯克再同臺",
       "snippet_zh": ""
@@ -78,8 +80,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.26,
-      "summary": "",
-      "importance": 0,
+      "summary": "本週焦點為台積電亞利桑那新廠動土,德州新廠也可能釋出好消息。",
+      "importance": 2,
       "reason": "",
       "title_zh": "今周重磅》 臺積電亞利桑那新廠動土 德州也有好消息？",
       "snippet_zh": ""
@@ -100,8 +102,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.07,
-      "summary": "",
-      "importance": 0,
+      "summary": "美光勞資爭議發酵,銅鑼新廠年底產能漸釋出、桃園廠警訊浮現,與前日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -121,9 +123,9 @@
         "擴產與投資"
       ],
       "score": 4.48,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "江豐電子斥資 2.2 億元人民幣增資麗水睿昇,加碼半導體精密零組件產能,持續擴展靶材以外的第二成長曲線。",
+      "importance": 4,
+      "reason": "競爭格局:江豐電子增資擴充零組件產能",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -142,8 +144,8 @@
         "擴產與投資"
       ],
       "score": 4.47,
-      "summary": "",
-      "importance": 0,
+      "summary": "南亞科以 6.47 億元租地建廠,擴充 DRAM 相關產能。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -163,9 +165,9 @@
         "擴產與投資"
       ],
       "score": 4.38,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "長江存儲 NAND 產能將翻倍,2027、2028 年連續擴產,月產能目標 39 萬片,中國記憶體擴產將大幅推升本土靶材需求。",
+      "importance": 5,
+      "reason": "靶材需求:長江存儲 NAND 產能翻倍",
       "title_zh": "長江存儲NAND產能要翻倍！2027、2028年連續擴產：月產能劍指39萬片",
       "snippet_zh": ""
     },
@@ -181,11 +183,12 @@
         "英特爾 (Intel)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "馬斯克擬在德州興建晶圓廠 Terafab,英特爾與 imec 表態助陣,美國新晶圓產能可能再增。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -205,10 +208,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價築底進程推進,買盤在回檔時守住支撐。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金(XAU/USD)價格預測:築底進程推進,買盤守住回檔",
       "snippet_zh": ""
     },
     {
@@ -223,11 +226,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.97,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創在另一家機構的 ESG 評級維持 AAA,在 203 家半導體產品與設備公司中排名第一。",
+      "importance": 1,
       "reason": "",
       "title_zh": "阿石創有機數ESG評級維持AAA，位居GICS三級半導體產品與設備行業203家公司第1名，與粵芯半導體等同級、高於滬硅產業等",
       "snippet_zh": ""
@@ -244,11 +248,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子公告股份回購進展。",
+      "importance": 1,
       "reason": "",
       "title_zh": "江豐電子(300666):回購公司股份的進展公告",
       "snippet_zh": ""
@@ -265,11 +270,12 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.86,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬 ADR 內部人持股資料頁,不含新事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -286,11 +292,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.77,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子 12/1 下跌 5.04%,屬行情資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12月1日江豐電子跌5.04%，半導體設備ETF國泰基金重倉該股",
       "snippet_zh": ""
@@ -307,12 +314,13 @@
         "光洋科 (Solar Applied Materials)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.73,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "財經評論家謝金河批評光洋科做假帳、質疑獨立董事失職;台灣靶材同業的會計與治理疑慮,可能影響客戶與市場信任。",
+      "importance": 4,
+      "reason": "競爭格局:光洋科遭指控會計不實",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -328,13 +336,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "儘管殖利率上升與聯準會鷹派預期,金價仍上漲 54 美元、銀價大漲逾 3%。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "殖利率上升、聯準會鷹派預期下,金價仍漲 54 美元、銀價大漲逾 3%(Kitco 盤後報告)",
       "snippet_zh": ""
     },
     {
@@ -349,13 +358,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "介紹高資產投資人的分離式黃金保管服務,與靶材無關。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "高資產投資人何時需要分離式黃金保管?",
       "snippet_zh": ""
     },
     {
@@ -370,13 +380,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價測試 3,650 美元關卡,報導並提供銀、鉑走勢預測。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金、白銀、鉑金預測:金價測試 3,650 美元",
       "snippet_zh": ""
     },
     {
@@ -391,11 +402,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.45,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析指各機構對 2027 年金價走勢看法分歧。",
+      "importance": 1,
       "reason": "",
       "title_zh": "2027年黃金怎麼走，機構也吃不準",
       "snippet_zh": ""
@@ -412,13 +424,14 @@
         "設備綜合:Sputtering Equipment"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調報告預估物理氣相沉積(PVD)市場規模將達 510.6 億美元,有利濺鍍靶材長期需求。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "PVD 市場規模將達 510.6 億美元",
       "snippet_zh": ""
     },
     {
@@ -433,11 +446,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.12,
-      "summary": "",
-      "importance": 0,
+      "summary": "11/27 盤前早評提及有研新材,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11.27早評：有研新材",
       "snippet_zh": ""
@@ -455,12 +469,12 @@
         "聯電 (UMC)"
       ],
       "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
+        "客戶與供應鏈",
+        "擴產與投資"
       ],
       "score": 6.3,
-      "summary": "",
-      "importance": 0,
+      "summary": "富士軟片新竹新廠竣工,台積電與聯電站台,與先前報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "富士軟片集團新竹新廠竣工 臺積電聯電力挺站臺",
       "snippet_zh": ""
@@ -481,8 +495,8 @@
         "營收與財報"
       ],
       "score": 5.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "論壇轉述信驊結盟日月光與矽格擴產,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -503,8 +517,8 @@
         "營收與財報"
       ],
       "score": 5.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "信驊結盟日月光與矽格擴充封測產能,前十月營收大增逾八成,搶攻 AI 商機。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -521,11 +535,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資"
       ],
       "score": 4.47,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/2 A 股投資合作公告整理,包括通富微電、翱捷科技與江豐電子等。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12月2日A股公告投資合作一覽：通富微電、翱捷科技、江豐電子等-電報君",
       "snippet_zh": ""
@@ -545,8 +560,8 @@
         "擴產與投資"
       ],
       "score": 4.46,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子控股子公司擬對麗水睿昇增資 2.2 億元,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -566,9 +581,9 @@
         "擴產與投資"
       ],
       "score": 4.44,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "輝達砸錢綁定上游產能,景碩與矽品擴產規劃延伸至 2029 年,先進封裝 PVD 需求可望長期延續。",
+      "importance": 4,
+      "reason": "靶材需求:矽品擴產規劃延伸至 2029 年",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -584,11 +599,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "川普將親臨台積電鳳凰城廠,魏哲家率高層迎賓,擴建最新畫面曝光。",
+      "importance": 1,
       "reason": "",
       "title_zh": "川普將親臨臺積電鳳凰城廠！魏哲家率四大將迎賓 擴建最新畫面曝",
       "snippet_zh": ""
@@ -605,12 +621,13 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "擴產與投資",
         "營收與財報"
       ],
       "score": 3.92,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "有研新材年內股價上漲逾一倍,營收近百億元、淨利兩億多元,靶材二期項目明年投產,中國靶材產能將再擴充。",
+      "importance": 4,
+      "reason": "靶材供給:有研新材靶材二期明年投產",
       "title_zh": "有研新材年內漲逾一倍，營收近百億淨利兩億多，靶材二期明年投產",
       "snippet_zh": ""
     },
@@ -626,11 +643,12 @@
         "格羅方德 (GlobalFoundries)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格"
       ],
       "score": 3.69,
-      "summary": "",
-      "importance": 0,
+      "summary": "格羅方德在瑞銀科技大會說明成長、利潤率與資本支出計畫,與前日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -650,8 +668,8 @@
         "營收與財報"
       ],
       "score": 3.68,
-      "summary": "",
-      "importance": 0,
+      "summary": "光洋科 10 月營收 51.12 億元,年增 52.8%,1–10 月累計 507.36 億元。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -668,13 +686,14 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "擴產與投資",
         "技術與新產品"
       ],
       "score": 3.65,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析日月光 105 億美元資本支出計畫對掌握 AI 需求的意義。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "日月光 105 億美元資本支出計畫是掌握 AI 需求的關鍵嗎?",
       "snippet_zh": ""
     },
     {
@@ -692,8 +711,8 @@
         "原物料與價格"
       ],
       "score": 3.17,
-      "summary": "",
-      "importance": 0,
+      "summary": "黃金現貨報價頁,不含新事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -710,13 +729,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.99,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 董事因遺產規劃轉移 28,544 股持股,非市場交易。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 董事 Toth 因遺產規劃轉移 28,544 股",
       "snippet_zh": ""
     },
     {
@@ -731,13 +751,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.99,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 董事持股變動申報,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion Form 4 申報(11/30,申報人 Robert B. Toth)",
       "snippet_zh": ""
     },
     {
@@ -752,11 +773,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.98,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子擬增資控股孫公司麗水睿昇 2.2 億元,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "江豐電子擬對控股孫公司麗水睿昇增資2.2億元",
       "snippet_zh": ""
@@ -773,11 +795,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子擬以 2.2 億元增資麗水睿昇,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "江豐電子：擬2.2億元增資控股孫公司麗水睿昇",
       "snippet_zh": ""
@@ -794,11 +817,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子累計回購 17 萬股。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -815,13 +839,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "併購與合作",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬持有 Oxide 7.11% 股份,協議並訂有出售予競爭對手前須事先同意的條款。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬持有 Oxide 7.11% 股份,出售予競爭對手須事前同意",
       "snippet_zh": ""
     },
     {
@@ -836,13 +861,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "投資顧問分析 JX金屬股價跌至高點約三分之一、本益比約 10 倍是否值得買進。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "【JX金屬】股價僅剩高點的三分之一!本益比 10 倍值得買嗎?",
       "snippet_zh": ""
     },
     {
@@ -857,11 +883,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/2 收盤持倉紀錄提及有研新材,屬個人投資紀錄。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.2收盤持倉紀錄：有研新材，風語築，天孚通信",
       "snippet_zh": ""
@@ -878,13 +905,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬 ADR 股價圖表頁,不含新事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JXADF 互動式股價圖|JX金屬",
       "snippet_zh": ""
     },
     {
@@ -899,13 +927,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "併購與合作",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬提交 Oxide 股份大量持有報告,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬提交 Oxide(6521)股份大量持有報告書",
       "snippet_zh": ""
     },
     {
@@ -920,13 +949,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "軟銀與 JX金屬分享 AI 代理時代的資安對策,與靶材業務無直接關聯。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "【AI 代理時代的資安】新威脅與死角:軟銀與 JX金屬公開資安對策",
       "snippet_zh": ""
     },
     {
@@ -941,13 +971,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.9,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 股價上漲 6%,但估值指標顯示股價高估。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion(MTRN)股價上漲 6.0%,但 GF 價值顯示高估(GF Score:86/100)",
       "snippet_zh": ""
     },
     {
@@ -962,11 +993,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.9,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/2 盤前早評提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.02早評：永鼎股份，金安國紀，掌閱科技，有研新材，粵傳媒",
       "snippet_zh": ""
@@ -983,11 +1015,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.8,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材中誠信 ESG 評級較上年下降至 BB。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材中誠信ESG評級較上年下降至BB，位居申萬三級半導體材料行業26家公司第15名，與恆坤新材等同級、高於先導基電、低於清溢光電等",
       "snippet_zh": ""
@@ -1004,13 +1037,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.78,
-      "summary": "",
-      "importance": 0,
+      "summary": "德國股市評論指 Singulus 股價領漲,屬個股行情。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "重回賽道:Singulus 領漲、軟銀失足、Rock Tech Lithium 迎關鍵里程碑",
       "snippet_zh": ""
     },
     {
@@ -1025,13 +1059,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.66,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 董事持股變動申報,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion Form 4 申報:董事 Robert B. Toth(11/30)",
       "snippet_zh": ""
     },
     {
@@ -1046,12 +1081,13 @@
         "產業綜合:溅射靶材"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "先鋒芯科總部暨高端靶材生產基地開業,中國又一高端靶材產能投產。",
+      "importance": 4,
+      "reason": "競爭格局:中國新高端靶材基地開業",
       "title_zh": "先鋒芯科總部暨高端靶材生產基地開業",
       "snippet_zh": ""
     },
@@ -1067,13 +1103,14 @@
         "產業綜合:Sputtering Target"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.46,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調機構發布高純度銅濺鍍靶材市場報告。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "高純度銅濺鍍靶材",
       "snippet_zh": ""
     },
     {
@@ -1088,13 +1125,14 @@
         "產業綜合:スパッタリングターゲット"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調報告預估 2026 年高純度鉬酸銨市場規模約 18.55 億美元,鉬酸銨為鉬靶原料之一。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "高純度鉬酸銨產業動向:2026 年市場規模預估 18.55 億美元",
       "snippet_zh": ""
     },
     {
@@ -1109,11 +1147,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.42,
-      "summary": "",
-      "importance": 0,
+      "summary": "機構下調金價短期預期,但維持明年底 5,000 美元目標,長線看多不變。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -1130,11 +1169,12 @@
         "設備綜合:溅射设备"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "研究比較商業純鈦、Ti–5Ta–7Zr 合金以及經鉭、鋯濺鍍功能化鈦基材的腐蝕行為,屬生醫材料研究。",
+      "importance": 1,
       "reason": "",
       "title_zh": "商業純鈦、實驗Ti–5Ta–7Zr合金及經Ta與Zr濺射功能化鈦基底的腐蝕行為比較",
       "snippet_zh": ""
@@ -1154,8 +1194,8 @@
         "回收與循環"
       ],
       "score": 2.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "松田產業 FY2026 上半年營業利益大增 108.5% 至 168 億日圓,電子元件用貴金屬回收與金屬行情上漲為主要動能;顯示貴金屬回收業務獲利亮眼。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -1172,11 +1212,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.4,
-      "summary": "",
-      "importance": 0,
+      "summary": "花旗預估金價最快半年後重回 5,000 美元,並分析金市明年第二季轉勢的原因。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -1193,11 +1234,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.17,
-      "summary": "",
-      "importance": 0,
+      "summary": "11/27 盤前早評提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11.27週五早評：震盪之後蓄勢完畢，週五能不能迎來修復？東方海洋、寧波東力、有研新材、",
       "snippet_zh": ""
@@ -1214,11 +1256,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.02,
-      "summary": "",
-      "importance": 0,
+      "summary": "11/26 盤前早評提及有研新材,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11.26早評：有研新材",
       "snippet_zh": ""
