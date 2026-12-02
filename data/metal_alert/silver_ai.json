@@ -3,12 +3,12 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-01T11:01:00+00:00",
+ "generated_at": "2026-12-02T17:40:56+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 5,
-  "holdout_da_h": 41.5,
+  "holdout_da_h": 39.6,
   "holdout_n_h": 106,
   "algorithm": "TimesFM",
   "pred_target": "multi",
@@ -21,77 +21,77 @@
   "holdout_n": 111,
   "trained_at": "2026-11-26T14:41:18+00:00"
  },
- "base_date": "2026-12-01",
- "base_price": 44.28,
+ "base_date": "2026-12-02",
+ "base_price": 44.5,
  "live_quote": {
-  "price": 44.28,
-  "time": "2026-12-01T10:50:00+00:00",
+  "price": 44.5,
+  "time": "2026-12-02T17:30:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
-   "date": "2026-12-02",
-   "price": 43.8984,
-   "p_up": null
-  },
-  {
    "date": "2026-12-03",
-   "price": 46.1467,
+   "price": 45.8634,
    "p_up": null
   },
   {
    "date": "2026-12-04",
-   "price": 46.6712,
+   "price": 47.0706,
    "p_up": null
   },
   {
    "date": "2026-12-07",
-   "price": 46.7403,
+   "price": 47.6627,
    "p_up": null
   },
   {
    "date": "2026-12-08",
-   "price": 44.9436,
+   "price": 49.0849,
+   "p_up": null
+  },
+  {
+   "date": "2026-12-09",
+   "price": 47.8508,
    "p_up": null
   }
  ],
  "drivers": [
   {
-   "name": "SLV ETF 成交量",
-   "effect": 0.0874
+   "name": "白銀 RSI (12)",
+   "effect": -0.0789
   },
   {
    "name": "白銀日報酬率 (ROC)",
-   "effect": -0.0851
+   "effect": -0.0647
   },
   {
-   "name": "白銀 RSI (12)",
-   "effect": -0.0477
-  },
-  {
-   "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": 0.0395
-  },
-  {
-   "name": "MA Cross (MA5−MA20)",
-   "effect": 0.0322
-  },
-  {
-   "name": "COT 管理基金淨部位",
-   "effect": 0.0283
+   "name": "美元指數 (DXY)",
+   "effect": 0.0557
   },
   {
    "name": "金銀比",
-   "effect": 0.0264
+   "effect": 0.0448
   },
   {
-   "name": "銅期貨價格 (HG=F)",
-   "effect": 0.0254
+   "name": "SLV ETF 收盤價",
+   "effect": -0.0267
+  },
+  {
+   "name": "VIX 變動率 (ROC)",
+   "effect": 0.0248
+  },
+  {
+   "name": "實質利率 TIPS 5Y (%)",
+   "effect": -0.015
+  },
+  {
+   "name": "白銀庫存代理 (SLV oz/share×1k)",
+   "effect": -0.0141
   }
  ],
  "drivers_horizon": 5,
  "data_sources": {
-  "real": 14,
+  "real": 13,
   "total": 14
  }
 }
