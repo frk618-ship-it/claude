@@ -122,6 +122,10 @@ jobs:
         continue-on-error: true   # 還沒有商機雷達報告時略過
         run: python -m lead_radar site -o site/leads   # 主要客群在 /leads/,其他客群在 /leads/<key>/
 
+      - name: Add stock screener page
+        continue-on-error: true   # 還沒有選股報告時輸出佔位頁
+        run: python -m stock_screener site -o site/stocks
+
       - uses: actions/configure-pages@v5
 
       - name: Protect site (secret path + password)

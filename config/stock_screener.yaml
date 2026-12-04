@@ -1,0 +1,163 @@
+# 台股 / 美股績優股自動選股(python -m stock_screener run)
+# 每檔股票算兩個 0–100 分:技術面(趨勢、動能、相對強弱)與財務面(獲利、成長、財務體質、評價),
+# 先過「必要條件」,再依綜合分數排序,每個市場取前 top_n 檔。
+# 指標分數為線性映射:數值 <= bad 得 0 分,>= good 得滿分(bad > good 時方向相反,例如本益比越低越好)。
+
+top_n: 10                 # 每個市場列出幾檔精選股
+min_score: 60             # 綜合分數門檻(未達門檻的不列入精選,但仍會出現在完整排名)
+weights:                  # 綜合分數 = 技術面 × technical + 財務面 × fundamental
+  technical: 0.45
+  fundamental: 0.55
+history: 2y               # 抓多久的日 K(計算 MA240 / 52 週高低需要至少 1 年)
+fundamentals_max_age_days: 3   # 財務資料快取天數(財報一季才更新一次,不必每天抓)
+
+# 必要條件:任一項不符合即淘汰(值缺漏時不淘汰,只在報告中標示)
+filters:
+  min_avg_turnover: {tw: 50000000, us: 20000000}   # 近 20 日平均成交金額(當地幣別):台股 5,000 萬元、美股 2,000 萬美元
+  min_roe: 0.05             # ROE 至少 5%
+  require_positive_eps: true
+  max_debt_to_equity: 250   # 負債 / 股東權益(%),金融股不適用
+  above_ma: 240             # 股價須在年線(240 日均線)之上;設 0 關閉
+
+technical:                # 權重越大影響越大
+  trend:        {weight: 3}   # 均線多頭排列:股價 > MA20 > MA60 > MA120,且 MA60 上揚
+  momentum:     {weight: 2, bad: -0.10, good: 0.30}   # 6 個月報酬率
+  rel_strength: {weight: 2, bad: -0.10, good: 0.15}   # 近 3 個月相對大盤(台股 ^TWII、美股 ^GSPC)超額報酬
+  rsi:          {weight: 1}   # RSI(14) 55–70 最佳,> 80 過熱扣分,< 40 弱勢
+  macd:         {weight: 1}   # MACD 柱狀體 > 0 且翻揚
+  kd:           {weight: 1}   # KD(9,3,3) K > D,且未進入 > 85 的高檔鈍化
+  high_52w:     {weight: 1, bad: 0.30, good: 0.03}    # 距 52 週高點的跌幅(越接近高點越強)
+  volume:       {weight: 1, bad: 0.7, good: 1.5}      # 近 5 日均量 / 近 60 日均量(量增)
+
+fundamental:
+  roe:              {weight: 3, bad: 0.05, good: 0.25}
+  operating_margin: {weight: 2, bad: 0.03, good: 0.25}
+  gross_margin:     {weight: 1, bad: 0.10, good: 0.50}
+  revenue_growth:   {weight: 2, bad: -0.05, good: 0.25}   # 最近一季營收年增率
+  earnings_growth:  {weight: 2, bad: -0.10, good: 0.30}   # 最近一季盈餘年增率
+  debt_to_equity:   {weight: 1, bad: 200, good: 30}       # %
+  current_ratio:    {weight: 1, bad: 0.8, good: 2.0}
+  fcf_yield:        {weight: 1, bad: 0.0, good: 0.06}     # 自由現金流 / 市值
+  pe:               {weight: 2, bad: 45, good: 12}        # 本益比(虧損 = 0 分)
+  peg:              {weight: 1, bad: 3.0, good: 1.0}      # 本益比 / (盈餘成長率 × 100)
+  dividend_yield:   {weight: 1, bad: 0.0, good: 0.05}
+
+# 個別市場可覆寫財務指標門檻(例如台股本益比普遍較低、殖利率較高)
+market_overrides:
+  tw:
+    fundamental:
+      pe: {weight: 2, bad: 35, good: 10}
+      dividend_yield: {weight: 1, bad: 0.01, good: 0.06}
+
+# 選股範圍:台股上市用 .TW、上櫃用 .TWO;美股直接用代號(BRK-B 這類用連字號)
+markets:
+  tw:
+    name: 台股
+    benchmark: ^TWII
+    currency: TWD
+    stocks:
+      2330.TW: 台積電
+      2317.TW: 鴻海
+      2454.TW: 聯發科
+      2308.TW: 台達電
+      2382.TW: 廣達
+      2412.TW: 中華電
+      2881.TW: 富邦金
+      2882.TW: 國泰金
+      2891.TW: 中信金
+      3711.TW: 日月光投控
+      2303.TW: 聯電
+      2886.TW: 兆豐金
+      2884.TW: 玉山金
+      2357.TW: 華碩
+      3231.TW: 緯創
+      2885.TW: 元大金
+      2892.TW: 第一金
+      2345.TW: 智邦
+      3008.TW: 大立光
+      2880.TW: 華南金
+      2002.TW: 中鋼
+      1216.TW: 統一
+      2887.TW: 台新金
+      5880.TW: 合庫金
+      2890.TW: 永豐金
+      2883.TW: 凱基金
+      3034.TW: 聯詠
+      2379.TW: 瑞昱
+      2603.TW: 長榮
+      2301.TW: 光寶科
+      6669.TW: 緯穎
+      3017.TW: 奇鋐
+      2327.TW: 國巨
+      3661.TW: 世芯-KY
+      2395.TW: 研華
+      4938.TW: 和碩
+      1301.TW: 台塑
+      1303.TW: 南亞
+      2207.TW: 和泰車
+      2912.TW: 統一超
+      3045.TW: 台灣大
+      4904.TW: 遠傳
+      1101.TW: 台泥
+      2059.TW: 川湖
+      2360.TW: 致茂
+      3653.TW: 健策
+      2383.TW: 台光電
+      6505.TW: 台塑化
+      2615.TW: 萬海
+      2609.TW: 陽明
+  us:
+    name: 美股
+    benchmark: ^GSPC
+    currency: USD
+    stocks:
+      AAPL: Apple
+      MSFT: Microsoft
+      NVDA: NVIDIA
+      AMZN: Amazon
+      GOOGL: Alphabet
+      META: Meta Platforms
+      AVGO: Broadcom
+      TSLA: Tesla
+      BRK-B: Berkshire Hathaway
+      JPM: JPMorgan Chase
+      LLY: Eli Lilly
+      V: Visa
+      MA: Mastercard
+      UNH: UnitedHealth
+      XOM: Exxon Mobil
+      COST: Costco
+      HD: Home Depot
+      PG: Procter & Gamble
+      JNJ: Johnson & Johnson
+      WMT: Walmart
+      NFLX: Netflix
+      ORCL: Oracle
+      ABBV: AbbVie
+      BAC: Bank of America
+      CRM: Salesforce
+      AMD: AMD
+      KO: Coca-Cola
+      MRK: Merck
+      CVX: Chevron
+      PEP: PepsiCo
+      ADBE: Adobe
+      TMO: Thermo Fisher
+      CSCO: Cisco
+      ACN: Accenture
+      LIN: Linde
+      MCD: McDonald's
+      ABT: Abbott
+      QCOM: Qualcomm
+      TXN: Texas Instruments
+      INTU: Intuit
+      AMAT: Applied Materials
+      GE: GE Aerospace
+      IBM: IBM
+      CAT: Caterpillar
+      ISRG: Intuitive Surgical
+      NOW: ServiceNow
+      DIS: Disney
+      GS: Goldman Sachs
+      AMGN: Amgen
+      UBER: Uber
