@@ -2,18 +2,21 @@
   "generated": "2026-12-05T07:28:02.164297+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 31 則,其中新聞與公司公告 25 則;報導最多的是 Materion(8 則)、SK海力士(6 則)、台積電(3 則)、JX金屬(2 則)。依主題:產業動態 14 則、擴產與投資 10 則、客戶與供應鏈 1 則。",
+    "overview": "本期焦點是美國晶圓與記憶體投資的一進一退:台積電鳳凰城 P5 新廠正式動土,川普出席典禮,蘋果、超微、博通等大客戶齊聲要求更多產能;但 SK海力士子公司 Solidigm 撤出紐約州 450 億美元晶圓廠計畫,大連擴產許可也尚未到手,美國記憶體新產能規劃縮減。亞洲方面,世界先進新加坡廠開幕即滿單、評估興建第二座 12 吋廠,英特爾砸 27 億美元在馬來西亞擴產先進封裝,長江存儲則擴產拚翻倍。靶材廠方面,JX金屬確定 240 億日圓公司債條件、資金用於晶片材料設備,歐萊新材定增進入發行階段,Materion 則有法務長人事異動。美國就業數據疲弱推升貴金屬,金價漲 1.3% 至 3,820 美元,鈀金漲 2.54%。",
     "key_trends": [
-      "產業動態(14 則):800位開發者齊聚香港：APDC 2026聚焦先進封裝全鏈條協同，長電科技開放平臺再升級",
-      "擴產與投資(10 則):臺積電亞利桑那州新廠動土，川普對魏哲家稱讚指全球權力與資源重返美國",
-      "客戶與供應鏈(1 則):【即時新聞】SK海力士(SKHY)子公司放棄紐約450億美元半導體晶圓廠建設計畫"
+      "台積電鳳凰城 P5 新廠動土,美國先進製程擴產",
+      "Solidigm 撤回紐約 450 億美元建廠,美國記憶體擴產縮減",
+      "世界先進、英特爾在東南亞擴產",
+      "JX金屬發債、歐萊新材定增,靶材廠籌資擴產",
+      "美國就業疲弱推升貴金屬"
     ],
     "watch_points": [
-      "臺積電亞利桑那州新廠動土，川普對魏哲家稱讚指全球權力與資源重返美國(TechNews 科技新報)",
-      "臺積電鳳凰城P5新廠動土 蘋果、超微、博通大咖齊喊要更多產能(UDN)",
-      "美股異動丨SK海力士跌超7%，報道放棄紐約州450億美元建廠計劃(AAstocks)"
+      "台積電 P5 新廠的設備與材料採購時程",
+      "SK海力士/Solidigm 調整後的擴產地點",
+      "世界先進新加坡第二座 12 吋廠的決策",
+      "聯準會 12 月會議與金價能否站上 3,800 美元"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -32,8 +35,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電亞利桑那州新廠動土,川普稱讚魏哲家,並稱全球權力與資源重返美國。",
+      "importance": 3,
       "reason": "",
       "title_zh": "臺積電亞利桑那州新廠動土，川普對魏哲家稱讚指全球權力與資源重返美國",
       "snippet_zh": ""
@@ -54,9 +57,9 @@
         "客戶與供應鏈"
       ],
       "score": 5.48,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "台積電鳳凰城 P5 新廠動土,蘋果、超微、博通等大客戶齊聲要求更多產能,美國先進製程擴產將帶動當地靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:台積電鳳凰城 P5 新廠動土",
       "title_zh": "臺積電鳳凰城P5新廠動土 蘋果、超微、博通大咖齊喊要更多產能",
       "snippet_zh": ""
     },
@@ -76,8 +79,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.45,
-      "summary": "",
-      "importance": 0,
+      "summary": "報導指 SK海力士放棄紐約州 450 億美元建廠計畫,ADR 股價下跌逾 7%。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -98,8 +101,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "川普出席台積電亞利桑那新廠動土典禮,傳黃仁勳將缺席。",
+      "importance": 1,
       "reason": "",
       "title_zh": "川普參與臺積電亞利桑那新廠動土典禮 傳黃仁勳將缺席",
       "snippet_zh": ""
@@ -120,9 +123,9 @@
         "客戶與供應鏈"
       ],
       "score": 5.44,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "SK海力士子公司 Solidigm 撤出紐約 450 億美元晶圓廠計畫,當地急尋替代投資者;美國記憶體新產能規劃縮減。",
+      "importance": 4,
+      "reason": "靶材需求:Solidigm 撤回紐約 450 億美元建廠",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -142,8 +145,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "Solidigm 放棄紐約 NAND 設廠,大連擴產許可也尚未到手,與同日報導相關。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -164,8 +167,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "據悉 SK海力士放棄紐約州 450 億美元建廠計畫,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "據悉SK海力士放棄在紐約州投資450億美元建廠計劃",
       "snippet_zh": ""
@@ -186,8 +189,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "據悉 SK海力士放棄紐約州 450 億美元建廠計畫,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -208,8 +211,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.43,
-      "summary": "",
-      "importance": 0,
+      "summary": "英特爾 9 倍光罩尺寸先進封裝已投產,並砸 27 億美元在馬來西亞擴產,與前日報導相關。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -230,8 +233,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.25,
-      "summary": "",
-      "importance": 0,
+      "summary": "長江存儲擴充產能拚翻倍,挑戰三星爭奪全球 NAND 龍頭,與先前報導相關。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -248,11 +251,12 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "SK海力士子公司放棄紐約 450 億美元晶圓廠計畫,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -272,10 +276,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析認為 11 月的投降式拋售可能是金價長期上看 10,000 美元的起點,屬個人觀點。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:11 月的投降式拋售為 10,000 美元鋪路",
       "snippet_zh": ""
     },
     {
@@ -294,10 +298,10 @@
         "回收與循環"
       ],
       "score": 3.27,
-      "summary": "",
-      "importance": 0,
+      "summary": "美債殖利率回落,市場評估金價能否重回 4,000 美元。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:美債殖利率回落,金價能否重回 4,000 美元?",
       "snippet_zh": ""
     },
     {
@@ -312,11 +316,12 @@
         "長電科技 (JCET)"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.98,
-      "summary": "",
-      "importance": 0,
+      "summary": "約 800 位開發者齊聚香港先進封裝開發者大會,長電科技升級開放平台、聚焦全鏈條協同,與先前報導相關。",
+      "importance": 2,
       "reason": "",
       "title_zh": "800位開發者齊聚香港：APDC 2026聚焦先進封裝全鏈條協同，長電科技開放平臺再升級",
       "snippet_zh": ""
@@ -333,13 +338,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 宣布法務長退休並任命繼任者,屬人事異動。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 宣布法務長退休並任命繼任者",
       "snippet_zh": ""
     },
     {
@@ -354,13 +360,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 高層人事異動公告,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 宣布高層人事異動",
       "snippet_zh": ""
     },
     {
@@ -375,13 +382,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "與同日 Materion 法務長退休報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 宣布法務長退休與繼任安排",
       "snippet_zh": ""
     },
     {
@@ -396,13 +404,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 法務長 Gregory Chemnitz 退休,由 Inchan Hwang 接任,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 宣布法務長 Gregory Chemnitz 退休,由 Inchan Hwang 接任",
       "snippet_zh": ""
     },
     {
@@ -417,13 +426,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "與同日 Materion 法務長退休報導為同一事件的韓文版。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 宣布法務長退休…由 Inchan Hwang 接任",
       "snippet_zh": ""
     },
     {
@@ -438,13 +448,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 向美國證管會提交 8-K,內容為法務長人事異動。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion Corp 12 月 4 日 8-K 申報",
       "snippet_zh": ""
     },
     {
@@ -459,13 +470,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "與同日 Materion 法務長退休報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 法務長 Chemnitz 將於 12/7 退休",
       "snippet_zh": ""
     },
     {
@@ -480,13 +492,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "與同日 Materion 法務長退休報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "法務長 Gregory Chemnitz 將於 12/7 自 Materion(MTRN)退休",
       "snippet_zh": ""
     },
     {
@@ -501,11 +514,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材公布 2026 年度向特定對象發行 A 股的募集說明書註冊稿,定增進入發行階段,募資將用於靶材擴產。",
+      "importance": 3,
       "reason": "",
       "title_zh": "歐萊新材(688530):廣東歐萊高新材料股份有限公司2026年度向特定對象發行A股股票募集說明書（註冊稿）",
       "snippet_zh": ""
@@ -522,13 +536,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "JX金屬確定 240 億日圓公司債發行條件,資金將用於半導體材料相關設備投資,有助擴充其靶材等產能。",
+      "importance": 4,
+      "reason": "靶材供給:JX金屬發債投資晶片材料設備",
+      "title_zh": "JX金屬確定 240 億日圓公司債條件,資金用於晶片材料設備",
       "snippet_zh": ""
     },
     {
@@ -543,13 +558,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬首次發行公司債,5 年與 10 年期利差與同業相當,與同日報導相關。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬債:首次發行,5 年期與別子、10 年期與商船同等水準",
       "snippet_zh": ""
     },
     {
@@ -564,11 +580,12 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "日月光執行副總王頌斐說明 AI 時代的先進封裝與永續藍圖。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -585,12 +602,13 @@
         "世界先進 (VIS)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.87,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "世界先進新加坡廠才開幕就滿單,正評估在新加坡興建第二座 12 吋晶圓廠,成熟製程擴產將增加靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:世界先進評估新加坡第二座 12 吋廠",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -606,11 +624,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.86,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/4 盤前持倉分析提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.04盤前持倉分析：中京電子、天孚通信、有研新材",
       "snippet_zh": ""
@@ -627,11 +646,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/4 早盤持倉紀錄提及有研新材等個股,屬個人投資紀錄。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.4早盤持倉紀錄：有研新材，天孚通信，新易盛",
       "snippet_zh": ""
@@ -648,13 +668,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "美國就業數據疲弱推升貴金屬,金價逼近 3,800 美元,銀價上漲。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美國就業數據疲弱提振金屬價格,金價逼近 3,800 美元、銀價上漲(Kitco 盤後報告)",
       "snippet_zh": ""
     },
     {
@@ -669,13 +690,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "美國就業成長停滯,分析指通膨仍是影響金價的關鍵。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美國就業停滯:為何通膨對金價仍然重要",
       "snippet_zh": ""
     }
   ],
