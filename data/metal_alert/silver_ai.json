@@ -3,12 +3,12 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-03T21:39:27+00:00",
+ "generated_at": "2026-12-04T11:09:06+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 5,
-  "holdout_da_h": 39.6,
+  "holdout_da_h": 41.5,
   "holdout_n_h": 106,
   "algorithm": "TimesFM",
   "pred_target": "multi",
@@ -21,77 +21,77 @@
   "holdout_n": 111,
   "trained_at": "2026-11-26T14:41:18+00:00"
  },
- "base_date": "2026-12-03",
- "base_price": 46.22,
+ "base_date": "2026-12-04",
+ "base_price": 43.55,
  "live_quote": {
-  "price": 46.22,
-  "time": "2026-12-03T21:29:00+00:00",
+  "price": 43.55,
+  "time": "2026-12-04T10:58:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
-   "date": "2026-12-04",
-   "price": 47.216,
-   "p_up": null
-  },
-  {
    "date": "2026-12-07",
-   "price": 48.4646,
+   "price": 45.3238,
    "p_up": null
   },
   {
    "date": "2026-12-08",
-   "price": 49.85,
+   "price": 46.9897,
    "p_up": null
   },
   {
    "date": "2026-12-09",
-   "price": 51.2116,
+   "price": 48.6893,
    "p_up": null
   },
   {
    "date": "2026-12-10",
-   "price": 50.9139,
+   "price": 48.9625,
+   "p_up": null
+  },
+  {
+   "date": "2026-12-11",
+   "price": 47.3439,
    "p_up": null
   }
  ],
  "drivers": [
   {
+   "name": "白銀 RSI (12)",
+   "effect": 0.0569
+  },
+  {
    "name": "美元指數 (DXY)",
-   "effect": 0.097
-  },
-  {
-   "name": "MA Cross (MA5−MA20)",
-   "effect": 0.0594
-  },
-  {
-   "name": "銅期貨價格 (HG=F)",
-   "effect": 0.0508
-  },
-  {
-   "name": "VIX 變動率 (ROC)",
-   "effect": 0.0499
+   "effect": 0.0502
   },
   {
    "name": "CNN Fear & Greed",
-   "effect": 0.0498
+   "effect": 0.0334
   },
   {
-   "name": "白銀日報酬率 (ROC)",
-   "effect": -0.0487
+   "name": "銅期貨價格 (HG=F)",
+   "effect": 0.0328
   },
   {
-   "name": "金銀比",
-   "effect": 0.0293
+   "name": "MA Cross (MA5−MA20)",
+   "effect": 0.0306
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": -0.0236
+   "effect": 0.0221
+  },
+  {
+   "name": "VIX 變動率 (ROC)",
+   "effect": -0.021
+  },
+  {
+   "name": "10 年期利率 (^TNX)",
+   "effect": 0.0204
   }
  ],
  "drivers_horizon": 5,
  "data_sources": {
-  "real": 12,
+  "real": 13,
   "total": 14
  }
 }
