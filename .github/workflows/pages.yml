@@ -1,5 +1,5 @@
 name: 發布網站
-# 重新建置並發布 GitHub Pages:靶材新聞網站(/news/)、財務指標儀表板(/financials/)、貴金屬預警(/metals/)、商機雷達(/leads/)與績優選股(/stocks/),不蒐集新聞。
+# 重新建置並發布 GitHub Pages:靶材新聞網站(/news/)、財務指標儀表板(/financials/)、貴金屬預警(/metals/)與商機雷達(/leads/),不蒐集新聞。
 # 手動執行,或 main 上的儀表板 / 報告 JSON 更新時自動發布(github-actions bot 的推送不會觸發);每日的「靶材產業新聞」workflow 執行後也會發布。
 
 on:
@@ -53,10 +53,6 @@ jobs:
       - name: Add precious-metal alert page
         continue-on-error: true   # Yahoo 暫時無法連線時略過,下一次每小時排程會補上
         run: python -m metal_alert site --fetch -o site/metals
-
-      - name: Add stock screener page
-        continue-on-error: true   # 還沒有選股報告時輸出佔位頁
-        run: python -m stock_screener site -o site/stocks
 
       - name: Add lead radar page
         continue-on-error: true   # 還沒有商機雷達報告時略過
