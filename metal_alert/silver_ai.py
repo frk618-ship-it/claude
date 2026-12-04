@@ -50,8 +50,39 @@ def load(data_dir: Path, now: datetime | None = None) -> tuple[dict | None, str]
     return ai, ""
 
 
-def center_for(ai: dict, days: list[str]) -> dict[str, float] | None:
-    """AI 預測涵蓋這一週的哪幾天;涵蓋太少就不採用。"""
+MAX_LAG_DAYS = 2          # AI 預測的基準日最多落後最新日 K 幾個交易日仍採用
+
+
+def _weekdays_between(a: str, b: str) -> int:
+    """a 之後到 b(含)之間的平日數;b 不晚於 a 時為 0。"""
+    from datetime import date, timedelta
+
+    d, end, n = date.fromisoformat(a), date.fromisoformat(b), 0
+    while d < end:
+        d += timedelta(days=1)
+        n += d.weekday() < 5
+    return n
+
+
+def center_for(ai: dict, days: list[str], last_date: str | None = None, base_price: float | None = None) -> dict[str, float] | None:
+    """把 AI 預測換成本週(``days``)的中心線。
+
+    AI 預測的是「基準日收盤之後第 1…N 個交易日」;但新一個交易時段開盤後,Yahoo 的日 K 就多出
+    當天,頁面的一週會比 AI 晚一天。所以改用相對漲跌:AI 第 k 天的預測價 ÷ AI 基準價,乘上目前的
+    基準價(``base_price``,最新日 K 收盤),套到本週第 k 天。基準日落後超過 MAX_LAG_DAYS 個交易日
+    就不採用。沒有 base_price / last_date 時,只用日期完全相同的那幾天(舊行為)。
+    """
+    path = sorted(ai["_prices"].items())
+    ai_base = ai.get("base_price")
+    ai_date = ai.get("base_date")
+    if base_price and last_date and ai_base and ai_date and float(ai_base) > 0:
+        lag = _weekdays_between(ai_date, last_date)
+        if lag > MAX_LAG_DAYS:
+            return None
+        ratios = [p / float(ai_base) for _, p in path]
+        c = {d: base_price * r for d, r in zip(days, ratios)}
+        ai["_lag_days"] = lag
+        return c if len(c) >= MIN_DAYS_COVERED and days[-1] in c else None
     c = {d: ai["_prices"][d] for d in days if d in ai["_prices"]}
     return c if len(c) >= MIN_DAYS_COVERED and days[-1] in c else None
 
@@ -79,4 +110,6 @@ def model_info(ai: dict) -> dict:
         "generated_at": ai.get("generated_at"),
         "base_date": ai.get("base_date"),
         "drivers": ai.get("drivers") or [],
+        # 本週中心線以相對漲跌套用;lag_days = AI 基準日落後最新日 K 的交易日數
+        "lag_days": ai.get("_lag_days"),
     }

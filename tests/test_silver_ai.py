@@ -135,7 +135,7 @@ def test_engine_falls_back_when_ai_dates_do_not_cover_this_week(tmp_path):
     _ai_file(tmp_path, old)
     snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
     ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
-    assert ag["model"]["kind"] == "stat" and "日期" in ag["model"]["fallback_reason"]
+    assert ag["model"]["kind"] == "stat" and "基準日" in ag["model"]["fallback_reason"]
 
 
 def test_engine_shows_direct_multi_day_model(tmp_path):
@@ -150,3 +150,17 @@ def test_engine_shows_direct_multi_day_model(tmp_path):
     assert ag["model"]["method"] == "direct" and ag["model"]["horizon"] == 5
     assert ag["model"]["holdout_da_h"] == 58.1 and ag["model"]["drivers_horizon"] == 5
     assert ag["expected_pct"] == pytest.approx(3.0, abs=0.1)
+
+
+def test_center_for_rebases_when_a_new_session_has_opened():
+    # AI forecast made after the 12/03 close covers 12/04..12/10; Yahoo already has the 12/04 bar,
+    # so the page's week is 12/07..12/11. The AI's day-k move is applied to the page's day k.
+    ai = {"base_date": "2026-12-03", "base_price": 40.0,
+          "_prices": {"2026-12-04": 41.0, "2026-12-07": 42.0, "2026-12-08": 43.0, "2026-12-09": 44.0, "2026-12-10": 44.0}}
+    week = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"]
+    c = silver_ai.center_for(ai, week, "2026-12-04", 50.0)
+    assert {d: round(v, 6) for d, v in c.items()} == {"2026-12-07": 51.25, "2026-12-08": 52.5, "2026-12-09": 53.75,
+                                                      "2026-12-10": 55.0, "2026-12-11": 55.0}
+    assert ai["_lag_days"] == 1
+    # more than two trading days behind: not used
+    assert silver_ai.center_for(ai, week, "2026-12-08", 50.0) is None

@@ -589,6 +589,7 @@ function renderAiForecast(m, f, dp) {
           ${direct ? `<dt>保留集 T+${H} 方向命中率</dt><dd>${hh == null ? "—" : hh.toFixed(1) + "%"}${ai.holdout_n_h ? `(${ai.holdout_n_h} 筆)` : ""}</dd>` : ""}
           <dt>模型訓練時間</dt><dd>${fmtStamp(ai.trained_at)}</dd>
           <dt>預測產生時間</dt><dd>${fmtStamp(ai.generated_at)}</dd>
+          ${ai.base_date ? `<dt>AI 預測基準日</dt><dd>${esc(fmtDay(ai.base_date))}${ai.lag_days ? `(落後最新行情 ${ai.lag_days} 個交易日)` : ""}</dd>` : ""}
           <dt>一週預期漲跌</dt><dd>${fmtPct(f.expected_pct)}</dd>
           <dt>上漲機率</dt><dd>${f.p_up.toFixed(1)}%</dd>
           <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
@@ -596,7 +597,7 @@ function renderAiForecast(m, f, dp) {
         ${drv ? `<table style="margin-top:var(--space-sm)"><thead><tr><th>影響最大的因子</th><th>對${dh}預測(${esc(m.unit)})</th><th></th></tr></thead><tbody>${drv}</tbody></table>` : ""}
       </div>
     </div>
-    <div class="note">中心線是<a href="${esc(ai.app_url || "#")}" target="_blank" rel="noopener">白銀 AI 冠軍模型</a>的${direct ? "直接多日預測" : "逐日預測"}(每個交易日美東收盤後更新);
+    <div class="note">中心線是<a href="${esc(ai.app_url || "#")}" target="_blank" rel="noopener">白銀 AI 冠軍模型</a>的${direct ? "直接多日預測" : "逐日預測"}(每個交易日美東收盤後更新;以 AI 預測的第 1…${f.horizon_days} 天漲跌幅,套用到最新價格之後的 ${f.horizon_days} 個交易日);
       50% / 80% 價格區間的寬度沿用統計模型的波動估計,上漲機率也由此換算。${stat} ${verdict}
       預測無法預知政策、地緣政治或央行決策等突發事件;不構成投資建議。</div>`;
 }

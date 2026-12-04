@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import alerts as al
 from . import silver_ai
 from .config import Config
-from .forecast import forecast, next_weekdays
+from .forecast import NY, forecast, next_weekdays
 from .signals import analyse
 from .yahoo import Fetcher, fetch_bars, http_fetch
 
@@ -27,9 +27,11 @@ def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
     if spec.symbol == silver_ai.SYMBOL and data_dir is not None:
         ai, why = silver_ai.load(data_dir)
         if ai:
-            center = silver_ai.center_for(ai, next_weekdays(daily[-1].ts))
+            last_date = datetime.fromtimestamp(daily[-1].ts, timezone.utc).astimezone(NY).date().isoformat()
+            center = silver_ai.center_for(ai, next_weekdays(daily[-1].ts), last_date, daily[-1].close)
             if center is None:
-                why = "AI 預測的日期與本週不符(可能尚未更新)"
+                why = (f"AI 預測的基準日({ai.get('base_date')})落後最新行情超過 {silver_ai.MAX_LAG_DAYS} 個交易日"
+                       "或涵蓋天數不足,可能尚未更新")
         if center:
             model = silver_ai.model_info(ai)
         else:
