@@ -11,6 +11,8 @@ name: 白銀 AI 預測
 
 on:
   schedule:
+    # 備援用。主要由 Claude 每日任務在台北 07:27 手動觸發(workflow_dispatch 會立即開始);
+    # GitHub 排程實際常延遲數小時到將近一天。
     # 22:23 UTC(台北 06:23),週一到週五:美東 17:00 收盤之後(冬令 22:00 UTC、夏令 21:00 UTC)
     - cron: "23 22 * * 1-5"
   workflow_dispatch:
