@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T07:28:02.164297+08:00",
+  "generated": "2026-12-05T11:02:34.047922+08:00",
   "days": 7,
   "digest": {
     "overview": "本期焦點是美國晶圓與記憶體投資的一進一退:台積電鳳凰城 P5 新廠正式動土,川普出席典禮,蘋果、超微、博通等大客戶齊聲要求更多產能;但 SK海力士子公司 Solidigm 撤出紐約州 450 億美元晶圓廠計畫,大連擴產許可也尚未到手,美國記憶體新產能規劃縮減。亞洲方面,世界先進新加坡廠開幕即滿單、評估興建第二座 12 吋廠,英特爾砸 27 億美元在馬來西亞擴產先進封裝,長江存儲則擴產拚翻倍。靶材廠方面,JX金屬確定 240 億日圓公司債條件、資金用於晶片材料設備,歐萊新材定增進入發行階段,Materion 則有法務長人事異動。美國就業數據疲弱推升貴金屬,金價漲 1.3% 至 3,820 美元,鈀金漲 2.54%。",
@@ -19,6 +19,155 @@
     "source": "claude"
   },
   "items": [
+    {
+      "id": "1974cf9b1dfc586a",
+      "title": "台積電美國第五座晶圓廠動土！魏哲家：累計投資上看2650億美元",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1KLXJzb3gwbzg2RkdCTXZZLUNBT2ZidUN1MVJqQ3NoLXFuSmF6REltWW82aWtDQnFXUDhNT29NenJrSUZKYWtjTGd2RlBOODhIakY0SEszTWE5YTN5WlZB0gFkQVVfeXFMTVpCX2xrQUNQa0JVZENjaUNaQWdzbHZ4Nk4zNTUyTngyQkpfZVh0eHZINnZZVmZJY0ZIb3FRNWJzeHM4YWt1d0VUUm9ENlF1UmdaSWkyNEJsdEFHbE1IQkFBVnBmSA?oc=5",
+      "source": "自由財經",
+      "published": "2026-12-05T01:52:16+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "台積電 (TSMC)"
+      ],
+      "categories": [
+        "擴產與投資",
+        "客戶與供應鏈"
+      ],
+      "score": 5.49,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "臺積電美國第五座晶圓廠動土！魏哲家：累計投資上看2650億美元",
+      "snippet_zh": ""
+    },
+    {
+      "id": "b5e8706e4974e949",
+      "title": "美晶片設備輸中審查卡關 SK海力士放棄紐約千億建廠計畫",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5kdjY0VC11cnRZTkU4RzJzY2ZtZkxtdk1JQ3BVd0UwODhwMUtKcHBfQVE2OTBGZVFObnVacnBHMHIySnkyWUhjd0JUMk04eUtpVzRWNGgtOWtpOW1TeWRqeDNPS2ZSdw?oc=5",
+      "source": "民視財經網",
+      "published": "2026-12-04T23:27:39+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "SK海力士 (SK hynix)"
+      ],
+      "categories": [
+        "擴產與投資",
+        "客戶與供應鏈"
+      ],
+      "score": 5.48,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "fef955f076884d14",
+      "title": "12.4收盘持仓纪录：利欧股份，有研新材，天孚通信",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPZnpmcE1OeVQxNmExdnFEVUpGWjl5blpGMXZXWUdsYUJnQkRCYWZVQ25JNlZIbkNuM05pc3FKcXdzTWdOZTdwbFhvN1hlemsxRWV2NUFrN09Hakh3VzNqTVFfWFF3VWRiQ3FhZjJJYlF2MzJBXzdmaHc1dG5pRUNaYjA2ZndLbUJUeUw3VnhTLW9sQkdHOVJCbWljTU5ONl9mTFVfRS16TkRHck9ZQkxROTJzQnY2UWVrN0k1bF95TVoweVg5SWk3cTktS1RNWU80bG5qYVM5NHZGMFYweTRpU0pCSUNFMXNEYkVGRGpnQ3hpSTZ5LWhNb3ZOTEViWVp6dHc?oc=5",
+      "source": "财富号",
+      "published": "2026-12-04T22:10:00+00:00",
+      "snippet": "",
+      "edition": "zh-CN",
+      "entities": [
+        "有研新材 (GRINM)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.97,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "12.4收盤持倉紀錄：利歐股份，有研新材，天孚通信",
+      "snippet_zh": ""
+    },
+    {
+      "id": "a2a90f146f68d87b",
+      "title": "12月4日有研新材跌7.25%，稀土ETF嘉实基金重仓该股",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90UVh3aklQcWhnZWJoZGZYQ2xIYVhkdll5OFgtbHRtU0RpR2xMemg4Nkw3OGlSaFgyamV1TndTRmtxMVdfTl9kdW5oZ08?oc=5",
+      "source": "凤凰网",
+      "published": "2026-12-04T08:44:38+00:00",
+      "snippet": "",
+      "edition": "zh-CN",
+      "entities": [
+        "有研新材 (GRINM)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.89,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "12月4日有研新材跌7.25%，稀土ETF嘉實基金重倉該股",
+      "snippet_zh": ""
+    },
+    {
+      "id": "54a5a193e1570615",
+      "title": "銅建値、5万円上げ JX金属",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE15MWVDV0sxRW5QSzBDMHlZby1aVFhZbWFpRXRneDlFYlVUUGx6UTIxNUlndHJkWEMyaEluNG5rdUJTSjVOUmRnSkhUVHIyaWh6cVVsZFRFLWQ0ZDllZGVSU0YzZmFUVjNOMlBjRA?oc=5",
+      "source": "日本経済新聞",
+      "published": "2026-12-03T07:05:51+00:00",
+      "snippet": "",
+      "edition": "ja",
+      "entities": [
+        "JX金屬 (JX Advanced Metals)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.74,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "82eadf2cfa6c75dc",
+      "title": "12.02盘后持仓分析：天孚通信、中京电子、 有研新材",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAtRVN0OTBUai10MjZmOU9lMHRWbGJhcDl6TnBBaldMZEZnVGgtYmV1anlEVjU4MFB3SjBZLUtFLVZwQUQ2MEhsZF9fbUI2eDhBdXo2aUhXTGwwYktYQTc2WkZOVEVKZWNsR2tN?oc=5",
+      "source": "财富号",
+      "published": "2026-12-02T08:05:00+00:00",
+      "snippet": "",
+      "edition": "zh-CN",
+      "entities": [
+        "有研新材 (GRINM)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.6,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "12.02盤後持倉分析：天孚通信、中京電子、 有研新材",
+      "snippet_zh": ""
+    },
+    {
+      "id": "41cc3a189f1dcb7f",
+      "title": "Lahontan Gold Announces Filing of Santa Fe Preliminary Economic Assessment & Technical Report",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRXVXSmpBdF85NE5RemxUMHN3dkRRUlZnejE3am5ac3p6LURMZ3IwcXFRcXF6UjNiQllEVDBKcFZfcTlSUTlINlh6a1lmbXhJNk5ZVThBTjFJenVhaC1nQmM3MnVlTllCbFNTd3BQR082UDFrM0dyZ29TQWdlT0lkWXdsWXFYcldMdGlZQzNadWJ5UlRPNUo5MTF0WVUtM3Eyc3M0TjYxQ0NqalBPTVM5MG1Hcy1jZFM1S3c?oc=5",
+      "source": "Investing News Network",
+      "published": "2026-12-04T23:52:57+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.48,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
     {
       "id": "266806acd0f6177c",
       "title": "台積電亞利桑那州新廠動土，川普對魏哲家稱讚指全球權力與資源重返美國",
@@ -705,44 +854,42 @@
     {
       "name": "黃金",
       "code": "Au",
-      "price": 3820.1,
+      "price": 3783.3,
       "prev": 3770.9,
       "date": "2026-12-04",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 1.3
+      "change_pct": 0.33
     },
     {
       "name": "白銀",
       "code": "Ag",
-      "price": 46.5,
+      "price": 46.12,
       "prev": 45.93,
       "date": "2026-12-04",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 1.24
+      "change_pct": 0.41
     },
     {
       "name": "鉑金",
       "code": "Pt",
-      "price": 1362.5,
+      "price": 1349.6,
       "prev": 1354.8,
       "date": "2026-12-04",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 0.57
+      "change_pct": -0.38
     },
     {
       "name": "鈀金",
       "code": "Pd",
-      "price": 966.5,
+      "price": 967.0,
       "prev": 942.6,
       "date": "2026-12-04",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 2.54
+      "change_pct": 2.59
     }
-  ],
-  "papers": [],
-  "research_days": 30
+  ]
 }
