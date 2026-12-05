@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-04T23:28:24+00:00",
+ "generated_at": "2026-12-05T03:43:21+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
@@ -31,27 +31,27 @@
  "path": [
   {
    "date": "2026-12-07",
-   "price": 46.9989,
+   "price": 47.0006,
    "p_up": null
   },
   {
    "date": "2026-12-08",
-   "price": 48.8827,
+   "price": 48.8895,
    "p_up": null
   },
   {
    "date": "2026-12-09",
-   "price": 51.3165,
+   "price": 51.3207,
    "p_up": null
   },
   {
    "date": "2026-12-10",
-   "price": 51.4567,
+   "price": 51.4568,
    "p_up": null
   },
   {
    "date": "2026-12-11",
-   "price": 50.6227,
+   "price": 50.6147,
    "p_up": null
   }
  ],
@@ -62,7 +62,7 @@
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": 0.1089
+   "effect": 0.1095
   },
   {
    "name": "VIX 變動率 (ROC)",
@@ -70,23 +70,23 @@
   },
   {
    "name": "白銀日報酬率 (ROC)",
-   "effect": -0.105
+   "effect": -0.1036
   },
   {
    "name": "美元指數 (DXY)",
-   "effect": 0.1018
+   "effect": 0.1019
   },
   {
    "name": "10 年期利率 (^TNX)",
-   "effect": 0.0985
+   "effect": 0.0987
   },
   {
    "name": "SLV ETF 成交量",
-   "effect": -0.0793
+   "effect": -0.0803
   },
   {
    "name": "黃金價格 (GC=F)",
-   "effect": -0.073
+   "effect": -0.0729
   }
  ],
  "drivers_horizon": 5,
