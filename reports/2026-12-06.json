@@ -2,19 +2,21 @@
   "generated": "2026-12-06T07:28:08.098915+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 34 則,其中新聞與公司公告 20 則;報導最多的是 台積電(8 則)、日月光投控(3 則)、Materion(2 則)、江豐電子(2 則)。依主題:擴產與投資 8 則、產業動態 6 則、原物料與價格 3 則、客戶與供應鏈 2 則、營收與財報 1 則。",
+    "overview": "本期焦點是台積電美國擴產正式落地:亞利桑那 P5 新廠與南方擴建廠區動土,川普親自出席並喊話台積電在美投資將加碼到 4,000 億美元,蘋果庫克、超微蘇姿丰等大客戶也到場爭取更多產能。封裝方面,日月光在高雄再砸千億元,路竹廠一期啟用、二期動土,年營收目標 800 億元,並不排除調漲封測價格,先進封裝的 PVD 材料需求可望持續成長。記憶體端則有一退一進,SK海力士取消紐約州快閃記憶體建廠計畫,力積電新廠則獲銀行團再提供 300 億元資金。靶材廠方面,江豐電子推動董事會改選,中國靶材股本週漲多回檔。貴金屬週線上漲,金價本週大漲 3.85%,12/4 收在 3,783 美元,市場關注下週聯準會會議。",
     "key_trends": [
-      "擴產與投資(8 則):臺積電美國新廠動工 川普喊投資加碼到4,000億美元",
-      "產業動態(6 則):臺股暴跌千點反而是買點？臺光電、貿聯、光洋科、聯電…投信悄悄卡位分析師揭「保年終自救行情」啟動 - 上市櫃",
-      "原物料與價格(3 則):討論牆 | 日月光不排除漲價 資本支出上調至85億美元",
-      "客戶與供應鏈(2 則):一邊華府拷問黃仁勳、一邊川普挺臺積電！鳳凰城2,650 億美元擴建大典登場，五大看點一次掌握"
+      "台積電美國 P5 新廠動土,在美投資上看 4,000 億美元",
+      "日月光路竹先進封裝廠一期啟用、二期動土",
+      "SK海力士取消紐約建廠,美國記憶體擴產轉弱",
+      "瑞銀等機構下調短期金價預測但維持長線看多",
+      "金價週線反彈,聯準會會議成關鍵"
     ],
     "watch_points": [
-      "臺積電美國新廠動工 川普喊投資加碼到4,000億美元(經濟日報)",
-      "臺積電美國新廠動工！蘇姿豐曬魏哲家同框照 大讚合作成果(自由財經)",
-      "臺積電亞利桑納P5新廠動土庫克、蘇姿豐都想喊話更多產能| 全球財經| 全球(UDN)"
+      "台積電美國新廠的設備進駐與材料在地供應需求",
+      "日月光路竹二期與封測漲價對供應鏈的影響",
+      "力積電新廠資金到位後的擴產時程",
+      "下週聯準會利率決策對貴金屬的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -33,9 +35,9 @@
         "客戶與供應鏈"
       ],
       "score": 5.47,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "台積電美國新廠動工,川普喊話台積電在美投資將加碼到 4,000 億美元,美國晶圓產能長期擴張將帶動當地靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:台積電在美投資上看 4,000 億美元",
       "title_zh": "臺積電美國新廠動工 川普喊投資加碼到4,000億美元",
       "snippet_zh": ""
     },
@@ -51,12 +53,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
+        "客戶與供應鏈",
+        "擴產與投資"
       ],
       "score": 5.4,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電美國新廠動工,超微執行長蘇姿丰曬出與魏哲家的合照,讚揚雙方合作成果。",
+      "importance": 1,
       "reason": "",
       "title_zh": "臺積電美國新廠動工！蘇姿豐曬魏哲家同框照 大讚合作成果",
       "snippet_zh": ""
@@ -77,8 +79,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.4,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電亞利桑那 P5 新廠動土,蘋果庫克、超微蘇姿丰都喊話需要更多產能。",
+      "importance": 2,
       "reason": "",
       "title_zh": "臺積電亞利桑納P5新廠動土庫克、蘇姿豐都想喊話更多產能| 全球財經| 全球",
       "snippet_zh": ""
@@ -99,8 +101,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.39,
-      "summary": "",
-      "importance": 0,
+      "summary": "川普與魏哲家同台見證台積電美國 P5 及南方擴建廠區動土,庫克、蘇姿丰到場,黃仁勳缺席。",
+      "importance": 2,
       "reason": "",
       "title_zh": "川普與魏哲家同臺見證臺積電美P5及南方擴建廠區動土 庫克、蘇姿豐力挺！黃仁勳缺席",
       "snippet_zh": ""
@@ -121,8 +123,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.38,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電公布亞利桑那州新廠最新官方空拍,呈現目前廠區規模。",
+      "importance": 1,
       "reason": "",
       "title_zh": "影／臺積電美國亞利桑那州新廠目前規模有多大？最新官方空拍來了",
       "snippet_zh": ""
@@ -143,8 +145,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.35,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電美國廠擴建動土典禮上,科技巨頭同台向魏哲家爭取產能,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "臺積電美廠擴建動土典禮 科技巨頭同臺向魏哲家爭取產能[影]",
       "snippet_zh": ""
@@ -165,8 +167,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.3,
-      "summary": "",
-      "importance": 0,
+      "summary": "SK海力士取消紐約州快閃記憶體建廠計畫,與先前報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -186,8 +188,8 @@
         "擴產與投資"
       ],
       "score": 4.38,
-      "summary": "",
-      "importance": 0,
+      "summary": "網路論壇討論力積電新廠布局獲銀行團再提供 300 億元資金。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -204,11 +206,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電鳳凰城 2,650 億美元擴建典禮登場,報導整理五大看點。",
+      "importance": 1,
       "reason": "",
       "title_zh": "一邊華府拷問黃仁勳、一邊川普挺臺積電！鳳凰城2,650 億美元擴建大典登場，五大看點一次掌握",
       "snippet_zh": ""
@@ -225,11 +228,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.89,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電亞利桑那五期晶圓廠動土,川普親自出席,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "臺積電亞利桑納五期晶圓廠動土 美總統川普親自出席",
       "snippet_zh": ""
@@ -246,12 +250,13 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "擴產與投資",
         "營收與財報"
       ],
       "score": 3.86,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "日月光在高雄再砸千億元擴充先進封裝,路竹廠一期啟用、二期動土,年營收目標 800 億元;先進封裝產能擴張將帶動 PVD 材料需求。",
+      "importance": 4,
+      "reason": "靶材需求:日月光路竹廠一期啟用、二期動土",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -267,11 +272,12 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格"
       ],
       "score": 3.71,
-      "summary": "",
-      "importance": 0,
+      "summary": "日月光不排除調漲封測價格,資本支出上調至 85 億美元。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -288,11 +294,12 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "原物料與價格"
       ],
       "score": 3.68,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 宣布法律總顧問退休並任命繼任者,與前日報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "Materion Corp宣佈法律總顧問退休並任命繼任者 作者 Investing.com - Investing.com 香港 - 股市報價& 財經新聞",
       "snippet_zh": "Materion Corp宣佈法律總顧問退休並任命繼任者 作者 Investing.com Investing.com 香港 - 股市報價& 財經新聞"
@@ -309,11 +316,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "原物料與價格"
       ],
       "score": 3.58,
-      "summary": "",
-      "importance": 0,
+      "summary": "矽晶圓漲價背景下,分析比較華虹宏力與有研新材在高景氣下的兩種發展路線。",
+      "importance": 2,
       "reason": "",
       "title_zh": "硅片漲價！華虹宏力VS有研新材：高景氣下，兩種道路",
       "snippet_zh": ""
@@ -333,10 +341,10 @@
         "原物料與價格"
       ],
       "score": 3.25,
-      "summary": "",
-      "importance": 0,
+      "summary": "瑞銀下調短期金價預測,但維持 2027 年底 5,000 美元的目標。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "瑞銀下調短期金價預測,但維持 2027 年底 5,000 美元目標",
       "snippet_zh": ""
     },
     {
@@ -354,10 +362,10 @@
         "原物料與價格"
       ],
       "score": 3.25,
-      "summary": "",
-      "importance": 0,
+      "summary": "瑞銀將 2026 年金價目標下調至 4,250 美元,預期 2027 年底回到 5,000 美元,與同日報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "瑞銀將 2026 年金價目標下調至 4,250 美元,預期 2027 年底回升至 5,000 美元",
       "snippet_zh": ""
     },
     {
@@ -375,10 +383,10 @@
         "原物料與價格"
       ],
       "score": 3.2,
-      "summary": "",
-      "importance": 0,
+      "summary": "技術分析指金價出現多頭反轉,開啟回升走勢。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金(XAU/USD)價格預測:多頭反轉開啟回升之路",
       "snippet_zh": ""
     },
     {
@@ -393,11 +401,12 @@
         "光洋科 (Solar Applied Materials)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "台股暴跌千點後,分析師認為投信卡位台光電、貿聯、光洋科、聯電等個股,年終作帳行情可能啟動。",
+      "importance": 2,
       "reason": "",
       "title_zh": "臺股暴跌千點反而是買點？臺光電、貿聯、光洋科、聯電…投信悄悄卡位分析師揭「保年終自救行情」啟動 - 上市櫃",
       "snippet_zh": ""
@@ -417,10 +426,10 @@
         "技術與新產品"
       ],
       "score": 2.89,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調機構發表研發用真空蒸鍍與濺鍍成膜設備市場報告。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2026 年全球研發用真空蒸鍍設備市場:市場規模(真空蒸鍍設備、濺鍍成膜設備)分析報告",
       "snippet_zh": ""
     },
     {
@@ -435,13 +444,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.88,
-      "summary": "",
-      "importance": 0,
+      "summary": "與先前 Materion 法務長退休報導為同一事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 宣布法務長退休並任命繼任者",
       "snippet_zh": ""
     },
     {
@@ -456,11 +466,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.8,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創 12/4 主力資金淨賣出 1,739.96 萬元,屬資金流向資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "股票行情快報：阿石創（300706）12月4日主力資金淨賣出1739.96萬元",
       "snippet_zh": ""
@@ -477,11 +488,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.77,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創 12/4 下跌 5.15%,屬行情資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12月4日阿石創跌5.15%，中銀先鋒半導體混合發起A基金重倉該股",
       "snippet_zh": ""
@@ -498,11 +510,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.77,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/4 盤後持倉分析提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.04盤後持倉分析：利歐股份、有研新材、拓維信息",
       "snippet_zh": ""
@@ -519,11 +532,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.71,
-      "summary": "",
-      "importance": 0,
+      "summary": "投資評論整理有研新材的題材:半導體靶材、先進存儲、國產替代與稀土。",
+      "importance": 1,
       "reason": "",
       "title_zh": "有研新材（半導體靶材+先進存儲+國產替代+稀土）",
       "snippet_zh": ""
@@ -540,11 +554,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.6,
-      "summary": "",
-      "importance": 0,
+      "summary": "投資評論稱有研新材為 AI 算力國產替代代表企業之一。",
+      "importance": 1,
       "reason": "",
       "title_zh": "有研新材：Ai算力國產替代代表性企業之一",
       "snippet_zh": ""
@@ -561,11 +576,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.58,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/3 早評提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12/3 有研新材 金安國紀 早評",
       "snippet_zh": ""
@@ -582,11 +598,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.56,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/3 早盤持倉紀錄提及有研新材等個股,屬個人投資紀錄。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.3早盤持倉紀錄：有研新材，天孚通信，風語築",
       "snippet_zh": ""
@@ -603,11 +620,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.54,
-      "summary": "",
-      "importance": 0,
+      "summary": "個人實盤操作紀錄提及持有江豐電子,屬投資心得。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.3實盤操作記錄今日建倉： 華特氣體今日止盈： 江豐電子1成倉位持有，拿下16礦泉水，大口吃肉目前持有：如圖今日...",
       "snippet_zh": ""
@@ -624,11 +642,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子擬提名第五屆董事會 5 名非獨立董事候選人,屬董事會改選程序。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -645,11 +664,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/2 盤後復盤提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.2覆盤總結：有研新材，龍版傳媒，金健米業",
       "snippet_zh": ""
@@ -666,11 +686,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/3 盤前持倉分析提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.03盤前持倉分析：天孚通信、中京電子、有研新材",
       "snippet_zh": ""
@@ -687,11 +708,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.46,
-      "summary": "",
-      "importance": 0,
+      "summary": "券商文章分析黃金自高點回落約三成的原因、現況與後市展望。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -708,11 +730,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價週線大漲 3.85%,市場關注下週聯準會會議是否成為關鍵轉折。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -729,11 +752,12 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.18,
-      "summary": "",
-      "importance": 0,
+      "summary": "日月光投控公告受邀參加美銀「先進封裝藍圖:光學驅動下一波 AI」法說會。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
