@@ -3,12 +3,12 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-05T03:43:21+00:00",
+ "generated_at": "2026-12-06T23:28:37+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 5,
-  "holdout_da_h": 41.5,
+  "holdout_da_h": 42.5,
   "holdout_n_h": 106,
   "algorithm": "TimesFM",
   "pred_target": "multi",
@@ -21,72 +21,72 @@
   "holdout_n": 111,
   "trained_at": "2026-11-26T14:41:18+00:00"
  },
- "base_date": "2026-12-04",
- "base_price": 46.5,
+ "base_date": "2026-12-06",
+ "base_price": 46.895,
  "live_quote": {
-  "price": 46.5,
-  "time": "2026-12-04T21:59:00+00:00",
+  "price": 46.895,
+  "time": "2026-12-06T23:18:33+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
    "date": "2026-12-07",
-   "price": 47.0006,
+   "price": 46.8828,
    "p_up": null
   },
   {
    "date": "2026-12-08",
-   "price": 48.8895,
+   "price": 47.1699,
    "p_up": null
   },
   {
    "date": "2026-12-09",
-   "price": 51.3207,
+   "price": 49.868,
    "p_up": null
   },
   {
    "date": "2026-12-10",
-   "price": 51.4568,
+   "price": 51.63,
    "p_up": null
   },
   {
    "date": "2026-12-11",
-   "price": 50.6147,
+   "price": 50.7925,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "CNN Fear & Greed",
-   "effect": 0.1339
-  },
-  {
-   "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": 0.1095
-  },
-  {
-   "name": "VIX 變動率 (ROC)",
-   "effect": -0.107
+   "effect": 0.1093
   },
   {
    "name": "白銀日報酬率 (ROC)",
-   "effect": -0.1036
+   "effect": -0.0812
   },
   {
    "name": "美元指數 (DXY)",
-   "effect": 0.1019
+   "effect": 0.0799
   },
   {
-   "name": "10 年期利率 (^TNX)",
-   "effect": 0.0987
+   "name": "白銀庫存代理 (SLV oz/share×1k)",
+   "effect": 0.0797
+  },
+  {
+   "name": "VIX 變動率 (ROC)",
+   "effect": -0.0747
+  },
+  {
+   "name": "MA Cross (MA5−MA20)",
+   "effect": 0.0567
   },
   {
    "name": "SLV ETF 成交量",
-   "effect": -0.0803
+   "effect": -0.0552
   },
   {
    "name": "黃金價格 (GC=F)",
-   "effect": -0.0729
+   "effect": -0.0537
   }
  ],
  "drivers_horizon": 5,
