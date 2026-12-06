@@ -2,17 +2,20 @@
   "generated": "2026-12-07T07:28:05.083238+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 18 則,其中新聞與公司公告 8 則;報導最多的是 SK海力士(2 則)、台積電(2 則)、JX金屬(2 則)、Singulus Technologies(1 則)。依主題:擴產與投資 4 則、產業動態 4 則。",
+    "overview": "本期新聞量較少,焦點在晶圓與封裝的資本支出:日本整理的台積電供應鏈新聞指出,台積電核准 409 億美元資本預算,並擴大與輝達的基板與先進封裝長期供應合約,ADEKA 也新建 ALD 材料工廠,材料供應商持續配合擴產。台灣供應鏈產能全開,聯電與日月光追加資本支出,AI 帶動先進封裝營運實績成長。記憶體端,SK海力士撤回紐約州建廠案,分析也指其 NAND 售價、設備投資與製程轉換落後同業。貴金屬全面上漲,美國 CPI 公布前黃金 ETF 資金回流,金價漲 1.33% 至 3,834 美元,白銀漲 2.96% 至 47.03 美元。",
     "key_trends": [
-      "擴產與投資(4 則):NAND漲價潮SK海力士沒跟上？ 售價、設備投資與製程轉換均落後業界",
-      "產業動態(4 則):Singulus Technologies AG: Sell by blaugold (Dec 6, 2026)"
+      "台積電核准 409 億美元資本預算,先進封裝長約擴大",
+      "聯電、日月光追加資本支出",
+      "SK海力士撤回紐約建廠,NAND 布局落後",
+      "材料商配合晶圓廠擴產(ADEKA ALD 新廠)",
+      "CPI 前黃金 ETF 資金回流,貴金屬全面上漲"
     ],
     "watch_points": [
-      "NAND漲價潮SK海力士沒跟上？ 售價、設備投資與製程轉換均落後業界(DIGITIMES)",
-      "TSMC 資本予算409億ドル承認、NVIDIA 基板・先端実裝の長期供給契約を拡大、ADEKA ALD材料新工場：TSMC経済圏重要ニュース 11月23日までの2週間：東証プライム経営者用サマリー(さっつーのAIエージェント)",
-      "SK海力士撤紐約州建廠案- 日報(工商時報)"
+      "台積電 409 億美元資本預算的設備與材料採購節奏",
+      "聯電、日月光追加資本支出的擴產項目",
+      "美國 CPI 與聯準會會議對金銀價格的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -32,8 +35,8 @@
         "客戶與供應鏈"
       ],
       "score": 6.26,
-      "summary": "",
-      "importance": 0,
+      "summary": "DIGITIMES 分析指 SK海力士在 NAND 漲價潮中的售價、設備投資與製程轉換均落後業界。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -54,10 +57,10 @@
         "客戶與供應鏈"
       ],
       "score": 5.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "日本整理台積電供應鏈新聞:台積電核准 409 億美元資本預算,擴大與輝達的基板與先進封裝長期供應合約,ADEKA 新建 ALD 材料工廠;台積電大額資本支出將持續支撐靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:台積電核准 409 億美元資本預算",
+      "title_zh": "TSMC 核准 409 億美元資本預算、擴大與 NVIDIA 的基板與先進封裝長期供應合約、ADEKA 新建 ALD 材料工廠:TSMC 經濟圈兩週重要新聞(至 11/23)",
       "snippet_zh": ""
     },
     {
@@ -76,8 +79,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.47,
-      "summary": "",
-      "importance": 0,
+      "summary": "SK海力士撤回紐約州建廠案,與先前報導為同一事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -98,8 +101,8 @@
         "擴產與投資"
       ],
       "score": 5.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "論壇整理電子供應鏈產能全開,聯電與日月光追加資本支出。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -120,8 +123,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.31,
-      "summary": "",
-      "importance": 0,
+      "summary": "報導分析台積電布局美國時提升擴產效率面臨的五大挑戰。",
+      "importance": 2,
       "reason": "",
       "title_zh": "佈局美國 臺積電拚擴產效率5大挑戰",
       "snippet_zh": ""
@@ -138,11 +141,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "技術與新產品"
       ],
       "score": 3.71,
-      "summary": "",
-      "importance": 0,
+      "summary": "投資評論對有研新材等個股的技術面猜想,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "有研新材、華升股份、北礦科技：之技術猜想~12.06【下午2】",
       "snippet_zh": ""
@@ -162,10 +166,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "金銀比走勢支持白銀價格回升的展望。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "銀價預測:金銀比支持白銀回升展望",
       "snippet_zh": ""
     },
     {
@@ -183,10 +187,10 @@
         "原物料與價格"
       ],
       "score": 3.28,
-      "summary": "",
-      "importance": 0,
+      "summary": "美國 CPI 公布前黃金 ETF GLD 資金流入增加,川普敦促降息,支撐金價。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價展望:CPI 公布前 GLD 資金流入增加,川普敦促降息",
       "snippet_zh": ""
     },
     {
@@ -204,10 +208,10 @@
         "原物料與價格"
       ],
       "score": 3.27,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析美國重要總經數據公布前的金價走勢。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美國關鍵總經與加密貨幣事件前的金價展望",
       "snippet_zh": ""
     },
     {
@@ -222,13 +226,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "投資社群使用者對 Singulus 給予賣出評等,屬個人觀點。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Singulus Technologies:使用者 blaugold 給予賣出評等(12/6)",
       "snippet_zh": ""
     },
     {
@@ -243,11 +248,12 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "論壇整理 AI 帶動先進封裝下,日月光等四家封測廠的營運實績。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -267,8 +273,8 @@
         "原物料與價格"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "黃金期貨主連報價頁,不含新事件。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -285,13 +291,14 @@
         "先導稀材 (Vital Materials)"
       ],
       "categories": [
+        "政策與貿易",
         "產業動態"
       ],
       "score": 2.9,
-      "summary": "",
-      "importance": 0,
+      "summary": "印度法院判決新聞,「vital materials」一詞被誤判為先導稀材(Vital Materials),與靶材產業無關。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "印度最高法院以未審酌關鍵資料為由撤銷 COFEPOSA 拘留令",
       "snippet_zh": ""
     },
     {
@@ -306,13 +313,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.7,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬 ADR 股價圖表頁,不含新事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬(JXADF)互動式股價圖",
       "snippet_zh": ""
     },
     {
@@ -327,13 +335,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.7,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬 ADR 選擇權報價頁,不含新事件。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬(JXADF)選擇權鏈",
       "snippet_zh": ""
     },
     {
@@ -348,11 +357,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.56,
-      "summary": "",
-      "importance": 0,
+      "summary": "12/4 盤前分析提及有研新材等個股,屬行情評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.4盤前分析：真視通，有研新材，九陽股份",
       "snippet_zh": ""
@@ -370,13 +380,14 @@
         "設備綜合:Sputtering Equipment"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調機構發布澳洲鋅錫合金濺鍍靶材市場報告,屬區域性市場研究。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "澳洲鋅錫合金濺鍍靶材市場:規模、趨勢與 2035 年預測",
       "snippet_zh": ""
     },
     {
@@ -391,11 +402,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.4,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價探底、避險功能失靈,但法人仍中長線看多。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
