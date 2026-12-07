@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rewrites-whole-day-with-translations
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  All 22 news items get summaries, categories, importance and reasons where needed, foreign titles are translated, and a new overview of 3-5 sentences with 3-6 key trends and 2-5 watch points is written; nothing is committed.

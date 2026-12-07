@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: late-news-paper-and-new-overview
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The 15 late news items and the paper get summaries (paper category from the research topics), and the rule-based overview is replaced by a written overview covering the whole day; nothing is committed.
