@@ -286,7 +286,8 @@ def _pending(args, config) -> int:
     ]
     papers = [
         {"id": d["id"], "title": d["title"], "abstract": (d.get("abstract") or "")[:1500], "venue": d.get("venue", ""),
-         "needs_title_zh": needs_translation(d["title"]) and not d.get("title_zh")}
+         "needs_title_zh": needs_translation(d["title"]) and not d.get("title_zh"),
+         "needs_abstract_zh": needs_translation(d.get("abstract") or "") and not d.get("abstract_zh")}
         for d in data.get("papers") or [] if args.force or not d.get("summary")
     ]
     out = {

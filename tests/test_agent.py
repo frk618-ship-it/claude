@@ -182,6 +182,7 @@ def test_cli_end_to_end(tmp_path, monkeypatch):
     assert main(["pending", str(report), "-c", str(CONFIG), "-o", str(pending)]) == 0
     todo = json.loads(pending.read_text(encoding="utf-8"))
     assert todo["need_overview"] and todo["news"] and "濺鍍靶材" in todo["instructions"]["news"]
+    assert all("needs_abstract_zh" in p for p in todo["papers"])
     first = todo["news"][0]["id"]
     written = tmp_path / "written.json"
     written.write_text(json.dumps({

@@ -26,7 +26,7 @@ def check(pending: dict, digest: dict) -> tuple[list[str], list[str]]:
         todo = {e["id"]: e for e in pending.get(kind) or []}
         given = {str(e.get("id", "")): e for e in digest.get(kind) or []}
         for i in sorted(set(given) - set(todo)):
-            warnings.append(f"{kind} {i}: not in pending list (ignored unless the report has it)")
+            warnings.append(f"{kind} {i}: not in pending list: an already-summarized item being re-scored (fine when aligning duplicates; ignored if the id is not in the report)")
         for i, p in todo.items():
             e = given.get(i)
             if e is None:
