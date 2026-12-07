@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-06T23:28:37+00:00",
+ "generated_at": "2026-12-07T23:28:33+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
@@ -21,72 +21,72 @@
   "holdout_n": 111,
   "trained_at": "2026-11-26T14:41:18+00:00"
  },
- "base_date": "2026-12-06",
- "base_price": 46.895,
+ "base_date": "2026-12-07",
+ "base_price": 45.655,
  "live_quote": {
-  "price": 46.895,
-  "time": "2026-12-06T23:18:33+00:00",
+  "price": 45.655,
+  "time": "2026-12-07T23:17:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
-   "date": "2026-12-07",
-   "price": 46.8828,
-   "p_up": null
-  },
-  {
    "date": "2026-12-08",
-   "price": 47.1699,
+   "price": 46.0662,
    "p_up": null
   },
   {
    "date": "2026-12-09",
-   "price": 49.868,
+   "price": 46.4943,
    "p_up": null
   },
   {
    "date": "2026-12-10",
-   "price": 51.63,
+   "price": 48.998,
    "p_up": null
   },
   {
    "date": "2026-12-11",
-   "price": 50.7925,
+   "price": 50.3663,
+   "p_up": null
+  },
+  {
+   "date": "2026-12-14",
+   "price": 48.8608,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "CNN Fear & Greed",
-   "effect": 0.1093
-  },
-  {
-   "name": "白銀日報酬率 (ROC)",
-   "effect": -0.0812
+   "effect": 0.1052
   },
   {
    "name": "美元指數 (DXY)",
-   "effect": 0.0799
+   "effect": 0.0882
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": 0.0797
+   "effect": 0.0671
   },
   {
-   "name": "VIX 變動率 (ROC)",
-   "effect": -0.0747
+   "name": "銅期貨價格 (HG=F)",
+   "effect": 0.0656
+  },
+  {
+   "name": "白銀 RSI (12)",
+   "effect": 0.0547
   },
   {
    "name": "MA Cross (MA5−MA20)",
-   "effect": 0.0567
+   "effect": 0.0503
   },
   {
    "name": "SLV ETF 成交量",
-   "effect": -0.0552
+   "effect": -0.0495
   },
   {
-   "name": "黃金價格 (GC=F)",
-   "effect": -0.0537
+   "name": "VIX 變動率 (ROC)",
+   "effect": -0.0485
   }
  ],
  "drivers_horizon": 5,
