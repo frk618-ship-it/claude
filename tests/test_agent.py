@@ -86,6 +86,8 @@ def test_process_filters_matches_dedupes_and_classifies(config):
 
 def test_collect_uses_fetcher_and_survives_partial_failures(config):
     config.entities = config.entities[:2]
+    s = config.settings
+    s.bing_news = s.gdelt = s.announcements = False  # Google only: one request per entity edition
     calls = []
 
     def fetch(url):

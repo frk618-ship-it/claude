@@ -52,8 +52,11 @@ def match_entities(item: NewsItem, entities: list[Entity], context_terms: list[s
         return any(_contains(low, t) for t in (e.context_terms or context_terms))
 
     matched = []
+    # Company filings (extra_sources) belong to their company whatever words they use.
+    if item.edition == "official" and any(e.name == item.query_entity for e in entities):
+        matched.append(item.query_entity)
     for e in entities:
-        if e.is_topic:
+        if e.is_topic or e.name in matched:
             continue
         if any(_contains(low, a) for a in e.aliases) and (not e.require_context or has_ctx(e)):
             matched.append(e.name)

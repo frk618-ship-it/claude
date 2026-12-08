@@ -28,7 +28,11 @@ settings:
   default_editions: [zh-TW, en]
   sources:
     google_news: true
-    bing_news: false          # 可改 true 作為第二來源
+    bing_news: true           # 第二個新聞搜尋來源(與 Google 相同的查詢)
+    gdelt: true               # GDELT DOC 2.0 API(免金鑰):全球多語系新聞,補 Google 漏抓的地方媒體;
+                              # 以靶材廠 / 銷售商 / 設備商英文名分組查詢,加上產業主題
+    announcements: true       # 公司公告:公開資訊觀測站重大訊息(上市 / 上櫃,有台股代號的公司)與巨潮資訊(A 股);
+                              # 靶材廠保留重要公告,晶圓 / 封裝廠只保留資本支出、擴產、增資、併購相關公告
     feeds: []                 # 自訂 RSS,例如公司新聞稿 RSS:
                               #  - {name: "Materion News", url: "https://..."}
 

@@ -144,6 +144,14 @@ def collect(config: Config, fetch: Fetcher = http_fetch, *, sleep: Callable[[flo
         items.extend(got)
     if jobs and failures == len(jobs):
         raise RuntimeError("all news source requests failed; check network / proxy settings")
+    # Optional extra sources; each logs and skips its own failures.
+    from . import extra_sources as xs
+
+    if s.gdelt:
+        items.extend(xs.collect_gdelt(config, fetch, sleep))
+    if s.announcements:
+        items.extend(xs.collect_mops(config, fetch))
+        items.extend(xs.collect_cninfo(config, sleep=sleep))
     return items
 
 
