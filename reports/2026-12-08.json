@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T15:16:26.232226+08:00",
+  "generated": "2026-12-08T22:27:04.877257+08:00",
   "days": 7,
   "digest": {
     "overview": "本期焦點是封測擴產與美國記憶體投資收縮的對比:日月光與矽品在建廠房多達 15 座,矽品赴亞利桑那設廠則傳出延遲,吳田玉對台積電與 Amkor 合作樂觀其成,先進封裝的 PVD 材料需求可望持續。SK海力士放棄美國 NAND 建廠計畫,分析指美中管制與需求降溫是主因,其 NAND 售價、設備投資與製程轉換也落後同業;南亞科新廠 DRAM 產能則拚明年第四季放量。設備端,德意志銀行首評濺鍍設備商 Singulus 買進、目標價 82 歐元,看好其 SpaceX HJT 太陽能訂單,台灣凌嘉科也以濺鍍設備進軍半導體;市調預估濺鍍設備市場至 2035 年持續成長。貴金屬漲跌互見,金價漲 0.84% 至 3,815 美元,但盤中一度失守 3,800 美元,市場聚焦本週聯準會決策。",
@@ -19,6 +19,511 @@
     "source": "claude"
   },
   "items": [
+    {
+      "id": "ffb2570bbfbe7465",
+      "title": "恩智浦揭海外擴產新進度 台積電德國廠年底工程完成度達75%",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5DMlE1Q2pTLTBGUUxqV3hrYUtlY1czY3ZRdVZ5NlBZMFdPNzF0ZUh5a0hKWWpTZGQxbHdCVklvT3AxTlkzb0pwLUFKc1RlRXAx?oc=5",
+      "source": "UDN",
+      "published": "2026-12-08T09:44:01+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "台積電 (TSMC)"
+      ],
+      "categories": [
+        "擴產與投資",
+        "客戶與供應鏈"
+      ],
+      "score": 5.47,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "恩智浦揭海外擴產新進度 臺積電德國廠年底工程完成度達75%",
+      "snippet_zh": ""
+    },
+    {
+      "id": "0a745c0481f75a5d",
+      "title": "台積電鳳凰城廠擴建 帶動當地台僑社群成長",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBUenNzbkVCVmsyUzV1Nk5RdWFTRUQ1aFZqSGVPdjVGcnJhOWx6TFc1U3Rob3hoM2FHUzJ0UkVKZlZ3amx0T1QybG0wQU1JWHc?oc=5",
+      "source": "公視新聞",
+      "published": "2026-12-08T11:40:03+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "台積電 (TSMC)"
+      ],
+      "categories": [
+        "客戶與供應鏈"
+      ],
+      "score": 3.98,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "臺積電鳳凰城廠擴建 帶動當地臺僑社群成長",
+      "snippet_zh": ""
+    },
+    {
+      "id": "e0593dc8fe1f83b0",
+      "title": "Deutsche Bank Research Opens Coverage of Singulus With Buy Call, 82-Euro Target",
+      "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b18142a0d5a4f569dd695c9d74aff21&url=https%3a%2f%2fwww.ad-hoc-news.de%2fboerse%2fnews%2funternehmensnachrichten%2fdeutsche-bank-research-opens-coverage-of-singulus-with-buy-call-82-euro-target%2f70650529&c=5473996021659279447&mkt=en-us",
+      "source": "Bing News",
+      "published": "2026-12-05T22:34:00+00:00",
+      "snippet": "Deutsche Bank Research kicked off coverage of Singulus Technologies on Friday with a buy rating and a 82.00-euro price target, a move that sent the shares up 26 percent. Analyst Michael Kuhn anchored ...",
+      "edition": "en",
+      "entities": [
+        "Singulus Technologies"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.42,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "d9ada4ad0e8bf127",
+      "title": "Gold.com, Inc. (GOLD) Stock Price and Data",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zdUcwaDB0VHhOZTdzMWVOVmh2ek0zTjZVcmdWU1AySFFESlRWd0VZOVZOcWZwR3JXZ1Y4SmtMWVBYYmlqbGZFX09KaWZDb2dYc01yOHc1T0lwTUUxXzNqN0piSWNRNzc2?oc=5",
+      "source": "Business Insider",
+      "published": "2026-12-08T12:45:28+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.29,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "cf5aeac6016a6119",
+      "title": "2027年黃金還能翻身嗎？知名策略師警告：熊市恐持續數年，盯緊這一數字 作者 FX168 - Investing.com 香港 - 股市報價& 財經新聞",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMTUZkZ3NjTHQ2MkN4WElhZ2NySGQ0VDQ2bVpENGpJVXVPdUpvOGFadXdFaE9QVkpiUHZ4Ry1DdmV4RlEtdGh0YVNpZnFDUHpwRXQ4Q2RQa2k1WC1LYXptQ21PTEFrQTRreHo4ZWQ0TQ?oc=5",
+      "source": "Investing.com 香港 - 股市報價& 財經新聞",
+      "published": "2026-12-08T12:29:00+00:00",
+      "snippet": "2027年黃金還能翻身嗎？知名策略師警告：熊市恐持續數年，盯緊這一數字 作者 FX168 Investing.com 香港 - 股市報價& 財經新聞",
+      "edition": "zh-TW",
+      "entities": [
+        "行情綜合:貴金屬"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.29,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "e3db482bf516fd64",
+      "title": "今日白銀價格：12月8日上漲",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdjh2YkZCcWRGVUhueEh3YXRZWjhucHY0N1NOckl6STE3TDM0Ync3VEJHLXpmWEl2bi0yZHVtSEFDaWpOM3dYWEFVeVlBUnBmVm1zX3BSSi12SW50MkFZdjlhLVRnRzUweUZOSXZxYk9sMFp5N0dVMFNnVFZkRHJjdURQN2hPOHNJdjVwbGVqdmVDbUxva0pXdGFLcmxDTFlJaVlTM1FTSDdOX0sxd2c?oc=5",
+      "source": "FXStreet",
+      "published": "2026-12-08T09:31:10+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "行情綜合:貴金屬"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.27,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "9a80a5672060229e",
+      "title": "XAUUSD|黃金現貨|價格:3779.150|漲跌幅:-1.670",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5aT1FxSE41UDdHNzdlNGpHcG5TWkVKdTBseWMtOFA1VGtCcjNkS0NuWGpSejlmZ0c3YlV2YnpZZGZob25zVjVrOFZjSnh6ZG1kaWlBTU5JX3loeE9mMG1OYTQ0MXdMdi1YNVAw?oc=5",
+      "source": "TradingKey",
+      "published": "2026-12-08T09:04:25+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "行情綜合:貴金屬"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.27,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "81f59ad2adf35dd5",
+      "title": "Von Ardenne introduces AVIA PVD coating system",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAxVXlvMU1mM2xDSmpzcjJVRjhObUdtU3BBUnBxOTNQcFZuTXE4elptaFhRXzk1dWZ6TnlkX1AxMEJaNlU4SDJWUUFwVmpaS1U1TjdkaGJvWk9yZEE4dlhlaDlwU1RTV3RkOHpyamFheDJwa2hXZE0zZno0SQ?oc=5",
+      "source": "Aerospace Manufacturing magazine",
+      "published": "2026-12-08T14:27:27+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "VON ARDENNE"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 3.0,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "bd03d470e5b108bb",
+      "title": "股票行情快报：有研新材（600206）12月8日主力资金净买入9332.94万元_主力研究",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1iVDE2M2YtZERzNmYzUURrZ1R5OFZBSG55aHZ6cWtGU0E2aThlcmlzUFJVNUdmS3JZeGExOFNzQ1dkbDh6QWJfajFzN2xBWUE2cXZFX1E1X2x1X2swNXhjOUJn?oc=5",
+      "source": "证券之星",
+      "published": "2026-12-08T11:48:54+00:00",
+      "snippet": "",
+      "edition": "zh-CN",
+      "entities": [
+        "有研新材 (GRINM)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.98,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "股票行情快報：有研新材（600206）12月8日主力資金淨買入9332.94萬元_主力研究",
+      "snippet_zh": ""
+    },
+    {
+      "id": "3e36df02b1f4b148",
+      "title": "JX金属+4.91％高、ディスコ+5.51％高など「半導体・AI関連株7選」8日の終値・騰落まとめ（12月8日）",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4wcFhldnlTTEt5MDlaYjRCZmhiR2d4ckdzcnhOU0xrckEzN0s4cVBkRzRVYl9rSDRuYkJOcFRUaEx2QnppNXZSWmEyOGE?oc=5",
+      "source": "LIMO | くらしとお金の経済メディア",
+      "published": "2026-12-08T07:30:00+00:00",
+      "snippet": "",
+      "edition": "ja",
+      "entities": [
+        "JX金屬 (JX Advanced Metals)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.96,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "96b22da091ce7403",
+      "title": "日月光投控:代子公司矽品精密工業(股)公司公告取得廠務工程",
+      "link": "https://mopsov.twse.com.tw/mops/web/t05st01?co_id=3711&date=1151207&time=143732",
+      "source": "公開資訊觀測站",
+      "published": "2026-12-07T14:37:32+08:00",
+      "snippet": "1.契約種類:廠務工程 2.事實發生日:115/11/22~115/12/7 3.董事會通過日期: 不適用 4.其他核決日期: 核決層級:總經理核決 民國115年12月7日 5.契約相對人及其與公司之關係: 中源機電顧問股份有限公司， 與公司關係：無 6.契約主要內容（含契約總金額、預計參與投入之金額及契約起迄日期） 、限制條款及其他重要約定事項: 總金額：NTD 575,961,900； 契約起迄日期：115年11月22日至117年11月30日； 限制條款及其他重要約定事項：無 7.專業估價者事務所或公司名稱及其估價結果: 不適用 8.不動產估價師姓名: 不適用 9.不動產估價師開業證書字號",
+      "edition": "official",
+      "entities": [
+        "日月光投控 (ASE)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.81,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "5ff819973d176734",
+      "title": "China's Trade Surplus Hits Fresh Record Despite Massive Gold Imports",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTXV1Y2ZHclh5ZDZndl91OGkxbUVsU1d6TWZLYXNMZ3ZxTEZVdWlrOGw0U2hOSzdGeHZHU0plZHJ0a3BCRElHZVV6VEg5MVVDOGd6TzI2NnFKZXRna1h6SmdWOTlDNjVXNkpKemk2cldVT0Rpa2JYdTRjbmRJeG1yaVRQYnV4SXFDbVdLTW4wSUswajlfMjM2aXEzT0Zrdw?oc=5",
+      "source": "BullionVault",
+      "published": "2026-12-08T14:26:02+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.5,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "730713ae81d105f8",
+      "title": "Gold Gains About 4% in a Week as AI Stocks Face Pressure",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOTVRNeWx0TlMwMld6MVBvYUJBNzJMWFRtaDRZRVk5UVVQcVd0VkU1QjA2aUlwcUxhM1lqa0JMRW9DS0EtQmM1Y25OSWo3U1QxWURjTFBOa3pkQnExSGxJMDhwdmxFZFhtcXB4UHRCTVZBcUJfTTFxRERqanNrM1NDb2hYYWRicjFNelpaaUM5eHZzdw?oc=5",
+      "source": "GoldSilver",
+      "published": "2026-12-08T14:06:30+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.5,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "997481bb7e1226a6",
+      "title": "Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcC1JNFByOG5Wa2FCYXJEYTZkLVpIaDNIODFaVTRJMFFZYWdpal9qbmo5YW5SMFJJVzhMa3Z3LXN3Y1NLa2NOLTJjZjV0eVlwU2RwY2hKYzBjOTlTR3ZsU0k1RXJteVE1Tl9sRENLdElBanhwcFRJVmp4c1R6Ujl2cXJRcUJfYkRDV3llcUdPNjRDcEhoUjU4R3ZzeEVkVXNVMVJaMGp4bTktTGlJU3NIanE2UF9nVHZM?oc=5",
+      "source": "Kitco",
+      "published": "2026-12-08T14:03:04+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.5,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "9744b215ffb8d734",
+      "title": "專家：2027年金價可能跌到3300美元",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9BVzRmM0dyWTMyX3J0dHNraHF1VVp1dmVfZlMyOEdUSVBLOUE0N2pGOXp4SFlONDdNVkNUU1hsdFYwMjdrVW5VWmF6cDRMcnRkNUU5bHFvVG92bGtV?oc=5",
+      "source": "Moomoo",
+      "published": "2026-12-08T10:05:02+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "行情綜合:貴金屬"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.47,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "5a6d5b7cde8e66f1",
+      "title": "有研新材:有研新材料股份有限公司向三级子公司提供财务资助的公告",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225707900.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-04T16:00:00+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "有研新材 (GRINM)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.44,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "有研新材:有研新材料股份有限公司向三級子公司提供財務資助的公告",
+      "snippet_zh": ""
+    },
+    {
+      "id": "802532579a32c6c0",
+      "title": "有研新材:有研新材料股份有限公司第九届董事会第三十一次会议决议公告",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225707866.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-04T16:00:00+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "有研新材 (GRINM)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.44,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "有研新材:有研新材料股份有限公司第九屆董事會第三十一次會議決議公告",
+      "snippet_zh": ""
+    },
+    {
+      "id": "51ecbad4d5dece18",
+      "title": "隆华科技:第六届董事会第十四次会议决议公告",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225707622.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-04T16:00:00+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "隆華科技"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.44,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "隆華科技:第六屆董事會第十四次會議決議公告",
+      "snippet_zh": ""
+    },
+    {
+      "id": "8d49d53876207de0",
+      "title": "欧莱新材:广东欧莱高新材料股份有限公司2026年度向特定对象发行A股股票募集说明书（注册稿）",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-05/1225708446.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-04T16:00:00+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "歐萊新材"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.44,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "歐萊新材:廣東歐萊高新材料股份有限公司2026年度向特定對象發行A股股票募集說明書（註冊稿）",
+      "snippet_zh": ""
+    },
+    {
+      "id": "7d5667c131a134d5",
+      "title": "江丰电子:关于向控股孙公司增资的公告",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225703856.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-02T16:00:00+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "江豐電子 (KFMI)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.15,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "江豐電子:關於向控股孫公司增資的公告",
+      "snippet_zh": ""
+    },
+    {
+      "id": "cc5e88253f377259",
+      "title": "江丰电子:关于董事会换届选举的公告",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225703855.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-02T16:00:00+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "江豐電子 (KFMI)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.15,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "江豐電子:關於董事會換屆選舉的公告",
+      "snippet_zh": ""
+    },
+    {
+      "id": "70d23d7987fc9609",
+      "title": "江丰电子:关于增加2026年度日常关联交易预计的公告",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225703853.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-02T16:00:00+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "江豐電子 (KFMI)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.15,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "江豐電子:關於增加2026年度日常關聯交易預計的公告",
+      "snippet_zh": ""
+    },
+    {
+      "id": "3b1aa97c3852f067",
+      "title": "江丰电子:第四届董事会第四十四次会议决议公告",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225703851.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-02T16:00:00+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "江豐電子 (KFMI)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.15,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "江豐電子:第四屆董事會第四十四次會議決議公告",
+      "snippet_zh": ""
+    },
+    {
+      "id": "da13191aac25499c",
+      "title": "江丰电子:关于回购公司股份的进展公告",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225703848.PDF",
+      "source": "巨潮資訊",
+      "published": "2026-12-02T10:10:08+00:00",
+      "snippet": "",
+      "edition": "official",
+      "entities": [
+        "江豐電子 (KFMI)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.12,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "江豐電子:關於回購公司股份的進展公告",
+      "snippet_zh": ""
+    },
     {
       "id": "58d8351ce8b07ca2",
       "title": "长江存储加快扩产 NAND晶圆投片量有望超过SK海力士",
@@ -1089,42 +1594,44 @@
     {
       "name": "黃金",
       "code": "Au",
-      "price": 3810.5,
+      "price": 3809.0,
       "prev": 3784.8,
       "date": "2026-12-08",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 0.68
+      "change_pct": 0.64
     },
     {
       "name": "白銀",
       "code": "Ag",
-      "price": 45.99,
+      "price": 45.47,
       "prev": 44.63,
       "date": "2026-12-08",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 3.05
+      "change_pct": 1.88
     },
     {
       "name": "鉑金",
       "code": "Pt",
-      "price": 1360.7,
+      "price": 1338.4,
       "prev": 1345.0,
       "date": "2026-12-08",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 1.17
+      "change_pct": -0.49
     },
     {
       "name": "鈀金",
       "code": "Pd",
-      "price": 953.5,
+      "price": 940.0,
       "prev": 940.6,
       "date": "2026-12-08",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 1.37
+      "change_pct": -0.06
     }
-  ]
+  ],
+  "papers": [],
+  "research_days": 30
 }
