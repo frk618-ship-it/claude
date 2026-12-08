@@ -3,7 +3,7 @@
 # LINE 金鑰不要寫在這裡,用環境變數:
 #   LINE_CHANNEL_SECRET        Messaging API channel secret(驗證 webhook 簽章)
 #   LINE_CHANNEL_ACCESS_TOKEN  長期 channel access token(回覆 / 推播訊息)
-#   ANTHROPIC_API_KEY          選用:設定後用 Claude 理解客戶的自由文字需求,未設定時用規則解析
+#   ANTHROPIC_API_KEY          選用:搭配下方 use_claude: true 才會用 Claude 解析客戶訊息(預設不使用)
 
 company_name: 本公司
 timezone: Asia/Taipei
