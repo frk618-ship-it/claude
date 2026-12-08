@@ -110,3 +110,12 @@ def test_gdelt_retries_after_rate_limit():
     cfg.entities = [cfg.entities[-1]]  # one topic query
     items = xs.collect_gdelt(cfg, fetch, sleep=waits.append)
     assert len(calls) == 2 and len(items) == 1 and waits
+
+
+def test_board_minutes_and_buyback_progress_are_routine():
+    e = _cfg().entities[4]
+    for t in ("第四届董事会第四十四次会议决议公告", "有研新材料股份有限公司第九届董事会第三十一次会议决议公告",
+              "关于回购公司股份的进展公告", "关于新增回购专用证券账户的公告", "公告本公司買回股份執行情形"):
+        assert not xs._keep_filing(e, t), t
+    for t in ("关于向控股孙公司增资的公告", "关于董事会换届选举的公告", "董事會決議通過資本預算"):
+        assert xs._keep_filing(e, t), t

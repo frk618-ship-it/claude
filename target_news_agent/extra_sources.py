@@ -128,8 +128,17 @@ ROUTINE_WORDS = ("法律意见", "核查意见", "独立董事", "监事会", "�
                  "資金貸與", "背書保證", "擔保", "股東常會", "股東臨時會", "更正", "補充公告")
 
 
+# Procedural filings whose title says nothing about the business: the generic board-meeting minutes
+# ("第四届董事会第四十四次会议决议公告") and share-buyback progress / account notices.
+ROUTINE_PATTERNS = (
+    re.compile(r"董事[会會]第.{1,8}次(会议|會議)(决议|決議)"),
+    re.compile(r"回[购購].{0,12}(进展|進展|专用|專用|账户|帳戶|实施结果|實施結果)"),
+    re.compile(r"買回.{0,12}(執行情形|進度|專戶)"),
+)
+
+
 def _keep_filing(entity: Entity, title: str) -> bool:
-    if any(w in title for w in ROUTINE_WORDS):
+    if any(w in title for w in ROUTINE_WORDS) or any(p.search(title) for p in ROUTINE_PATTERNS):
         return False
     return entity.role == "producer" or any(w in title for w in CAPEX_WORDS)
 
