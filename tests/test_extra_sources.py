@@ -119,3 +119,10 @@ def test_board_minutes_and_buyback_progress_are_routine():
         assert not xs._keep_filing(e, t), t
     for t in ("关于向控股孙公司增资的公告", "关于董事会换届选举的公告", "董事會決議通過資本預算"):
         assert xs._keep_filing(e, t), t
+
+
+def test_shareholder_meeting_notices_are_routine():
+    e = _cfg().entities[0]
+    for t in ("关于召开2026年第三次临时股东大会的通知", "关于召开2026年第一次临时股东会的通知", "2026年第二次临时股东会决议公告",
+              "公告本公司董事會決議召開116年股東常會相關事宜", "公告本公司召開股東臨時會", "公告本公司股東會重要決議事項"):
+        assert not xs._keep_filing(e, t), t
