@@ -117,7 +117,7 @@ def test_board_minutes_and_buyback_progress_are_routine():
     for t in ("第四届董事会第四十四次会议决议公告", "有研新材料股份有限公司第九届董事会第三十一次会议决议公告",
               "关于回购公司股份的进展公告", "关于新增回购专用证券账户的公告", "公告本公司買回股份執行情形"):
         assert not xs._keep_filing(e, t), t
-    for t in ("关于向控股孙公司增资的公告", "关于董事会换届选举的公告", "董事會決議通過資本預算"):
+    for t in ("关于向控股孙公司增资的公告", "董事會決議通過資本預算"):
         assert xs._keep_filing(e, t), t
 
 
@@ -125,4 +125,11 @@ def test_shareholder_meeting_notices_are_routine():
     e = _cfg().entities[0]
     for t in ("关于召开2026年第三次临时股东大会的通知", "关于召开2026年第一次临时股东会的通知", "2026年第二次临时股东会决议公告",
               "公告本公司董事會決議召開116年股東常會相關事宜", "公告本公司召開股東臨時會", "公告本公司股東會重要決議事項"):
+        assert not xs._keep_filing(e, t), t
+
+
+def test_board_elections_and_related_party_deals_are_routine():
+    e = _cfg().entities[4]
+    for t in ("关于董事会换届选举的公告", "关于增加2026年度日常关联交易预计的公告", "公告本公司董事會全面改選",
+              "关于提名第五届董事会非独立董事候选人的公告", "公告本公司與關係人交易事項"):
         assert not xs._keep_filing(e, t), t
