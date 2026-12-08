@@ -1,0 +1,15 @@
+[Unit]
+Description=LINE 訂單詢價機器人:備份資料庫
+
+[Service]
+Type=oneshot
+User=lineorderbot
+Group=lineorderbot
+WorkingDirectory=/opt/line-order-bot/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/line-order-bot/venv/bin/python -m line_order_bot -c /etc/line-order-bot/config.yaml backup --dest /var/lib/line-order-bot/backups --keep 30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/line-order-bot

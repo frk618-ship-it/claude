@@ -1,0 +1,9 @@
+[Unit]
+Description=每天備份 LINE 訂單詢價機器人資料庫
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

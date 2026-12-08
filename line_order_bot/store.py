@@ -6,6 +6,7 @@ import json
 import sqlite3
 import threading
 from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
 
 from .parser import OrderFields
@@ -79,6 +80,22 @@ class Store:
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(_SCHEMA)
         self.lock = threading.RLock()
+
+    def backup(self, dest_dir: str | Path, keep: int = 30) -> tuple[Path, int]:
+        """Consistent copy via SQLite's online backup API; keeps the newest `keep` files."""
+        dest = Path(dest_dir)
+        dest.mkdir(parents=True, exist_ok=True)
+        target = dest / f"orders-{datetime.now():%Y%m%d-%H%M%S}.sqlite3"
+        out = sqlite3.connect(str(target))
+        try:
+            with self.lock:
+                self.conn.backup(out)
+        finally:
+            out.close()
+        old = sorted(dest.glob("orders-*.sqlite3"))[:-keep] if keep > 0 else []
+        for f in old:
+            f.unlink()
+        return target, len(old)
 
     # ------------------------------------------------------------ drafts
 

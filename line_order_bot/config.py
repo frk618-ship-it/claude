@@ -20,7 +20,7 @@ class Settings:
     quote_valid_days: int = 7
     remind_after_hours: float = 4.0
     min_order_kg: float = 0.0
-    use_claude: bool = True
+    use_claude: bool = False  # on-premises default: customer messages never leave the company
     channel_secret: str = ""
     channel_access_token: str = ""
 
@@ -43,7 +43,7 @@ def load_config(path: str | Path) -> Settings:
         quote_valid_days=int(raw.get("quote_valid_days", 7)),
         remind_after_hours=float(raw.get("remind_after_hours", 4)),
         min_order_kg=float(raw.get("min_order_kg", 0) or 0),
-        use_claude=bool(raw.get("use_claude", True)),
+        use_claude=bool(raw.get("use_claude", False)),
         channel_secret=os.environ.get("LINE_CHANNEL_SECRET", ""),
         channel_access_token=os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", ""),
     )

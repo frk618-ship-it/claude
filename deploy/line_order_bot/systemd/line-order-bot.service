@@ -1,0 +1,32 @@
+[Unit]
+Description=LINE 訂單詢價機器人(webhook)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lineorderbot
+Group=lineorderbot
+WorkingDirectory=/opt/line-order-bot/app
+Environment=BOT_HOST=127.0.0.1 BOT_PORT=8080 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# 金鑰、Proxy、監聽位址都在這個檔案(優先於上一行的預設值)
+EnvironmentFile=/etc/line-order-bot/env
+ExecStart=/opt/line-order-bot/venv/bin/python -m line_order_bot -c /etc/line-order-bot/config.yaml -v serve --host ${BOT_HOST} --port ${BOT_PORT}
+Restart=on-failure
+RestartSec=5
+
+# 權限最小化:只能寫資料目錄
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/line-order-bot
+
+[Install]
+WantedBy=multi-user.target

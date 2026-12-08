@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="command", required=True)
 
     s = sub.add_parser("serve", help="啟動 LINE webhook 伺服器")
-    s.add_argument("--host", default="0.0.0.0")
+    s.add_argument("--host", default="127.0.0.1", help="預設只聽本機,由前端反向代理(Nginx)轉進來")
     s.add_argument("--port", type=int, default=8080)
     s.add_argument("--path", default="/callback")
 
@@ -38,6 +38,10 @@ def main(argv: list[str] | None = None) -> int:
     ls.add_argument("--all", action="store_true", help="包含已結案")
 
     sub.add_parser("remind", help="提醒窗口逾時未報價的詢價(可排程每小時執行)")
+
+    bk = sub.add_parser("backup", help="線上備份資料庫(服務執行中也可以備份)")
+    bk.add_argument("--dest", default="backups", help="備份資料夾")
+    bk.add_argument("--keep", type=int, default=30, help="保留最近幾份備份")
 
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
@@ -50,6 +54,11 @@ def main(argv: list[str] | None = None) -> int:
         return simulate(settings, extractor)
 
     store = Store(settings.db)
+    if args.command == "backup":
+        path, removed = store.backup(args.dest, args.keep)
+        print(f"已備份到 {path}" + (f",刪除 {removed} 份舊備份" if removed else ""))
+        return 0
+
     if args.command == "list":
         rows = store.list(None if args.all else OPEN_STATUSES, limit=200)
         for r in rows:

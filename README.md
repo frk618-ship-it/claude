@@ -297,7 +297,7 @@ python -m price_compare -c examples/price_compare_demo.yaml search --no-web 鈦�
 
 # LINE 訂單詢價機器人(`line_order_bot`)
 
-客戶在 LINE 官方帳號傳訊息提出**品項規格與需求重量**,機器人整理成詢價單,推播到**內部窗口群組**;窗口在群組用指令回覆**報價與交期**,客戶按按鈕接受或婉拒,窗口再確認成交。全程記錄在 SQLite。
+**地端部署**:程式、資料庫與詢價報價資料都在公司主機上(部署說明見 [`deploy/line_order_bot/`](deploy/line_order_bot/README.md))。客戶在 LINE 官方帳號傳訊息提出**品項規格與需求重量**,機器人整理成詢價單,推播到**內部窗口群組**;窗口在群組用指令回覆**報價與交期**,客戶按按鈕接受或婉拒,窗口再確認成交。全程記錄在 SQLite。
 
 ## 流程
 
@@ -326,7 +326,7 @@ python -m price_compare -c examples/price_compare_demo.yaml search --no-web 鈦�
 - 其他:「送到 台南」「公司:光明科技」「備註 需附背板」
 - 指令:「我的詢價」查進度、「取消 Q20261026-001」取消、「取消」清除未送出的需求、「說明」
 
-尺寸(Φ300x6.35mm 等)不會被誤認成重量;品項規格沿用 `price_compare` 的材質 / 純度 / 型態解析。設定 `ANTHROPIC_API_KEY` 後改由 Claude(預設 `claude-opus-5-5`,可用 `--model` 或 `LINE_BOT_MODEL` 更換;結構化輸出、已開啟伺服器端 fallback)理解自由文字,規則解析補上 Claude 沒填的欄位;API 失敗時自動退回規則解析。
+尺寸(Φ300x6.35mm 等)不會被誤認成重量;品項規格沿用 `price_compare` 的材質 / 純度 / 型態解析。客戶訊息預設在地端以規則解析,不送到任何外部 AI 服務。若公司同意,可在設定檔設 `use_claude: true` 並提供 `ANTHROPIC_API_KEY`,改由 Claude(預設 `claude-opus-5-5`,可用 `--model` 或 `LINE_BOT_MODEL` 更換;結構化輸出、已開啟伺服器端 fallback)理解自由文字,規則解析補上 Claude 沒填的欄位;API 失敗時自動退回規則解析。
 
 ## 窗口指令(在內部群組輸入)
 
@@ -355,19 +355,21 @@ python -m line_order_bot simulate --no-claude
 # 正式上線
 export LINE_CHANNEL_SECRET=...            # LINE Developers → Messaging API channel → Basic settings
 export LINE_CHANNEL_ACCESS_TOKEN=...      # Messaging API → Channel access token (long-lived)
-export ANTHROPIC_API_KEY=...              # 選用
-python -m line_order_bot serve --port 8080   # webhook:POST /callback,健康檢查:GET /health
+python -m line_order_bot serve --port 8080   # 只聽 127.0.0.1,由反向代理轉入;webhook:POST /callback,健康檢查:GET /health
 
 python -m line_order_bot list [--all]     # 列出詢價
 python -m line_order_bot remind           # 超過 remind_after_hours 未報價就提醒群組;報價過期標為逾期(建議排程每小時)
+python -m line_order_bot backup --dest backups --keep 30   # 線上備份資料庫
 ```
 
-## 上線步驟
+## 上線步驟(地端)
 
-1. 在 [LINE Developers](https://developers.line.biz/) 建立 Messaging API channel,取得 channel secret 與 access token。
-2. 把 `serve` 部署到有 HTTPS 的主機(雲端主機 + Nginx 反向代理、Cloud Run 等;本機測試可用 ngrok),在 channel 設定 Webhook URL 為 `https://<網域>/callback`,開啟「Use webhook」,並在 LINE Official Account Manager 關閉「自動回應訊息」。
-3. 在 Messaging API 設定允許機器人加入群組,把機器人加入內部窗口群組,輸入 `/id`,把 `groupId` 填入 `config/line_order_bot.yaml` 的 `staff_group_id`(或設定環境變數 `LINE_STAFF_GROUP_ID`),重新啟動。
-4. `config/line_order_bot.yaml` 可設定公司名稱、預設幣別、報價有效天數、提醒時間、最小訂購量;資料庫預設在 `data/line_order_bot/orders.sqlite3`(已加入 `.gitignore`,請自行備份)。
+完整步驟、防火牆需求、systemd 服務、DMZ 反向代理設定、離線安裝與備份還原,見 [`deploy/line_order_bot/README.md`](deploy/line_order_bot/README.md)。摘要:
+
+1. 在 LINE Developers 建立 Messaging API channel,取得 channel secret 與 access token,關閉官方帳號的自動回應訊息。
+2. 機器人主機(內網)執行 `sudo deploy/line_order_bot/install.sh`,填寫 `/etc/line-order-bot/env` 與 `config.yaml`,`systemctl enable --now line-order-bot` 與提醒、備份兩個 timer。
+3. DMZ 的 Nginx 以公開 CA 憑證提供 `https://<網域>/callback`,只轉送到內部機器人主機;機器人對外只需連到 `api.line.me:443`(可經公司 Proxy)。
+4. 在 LINE Developers 設定 Webhook URL,把機器人加入內部窗口群組,輸入 `/id`,把群組 ID 填入 `LINE_STAFF_GROUP_ID` 後重新啟動。
 
 ## 注意事項
 

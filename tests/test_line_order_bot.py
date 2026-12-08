@@ -306,3 +306,24 @@ def test_webhook_server(env):
     finally:
         httpd.shutdown()
         jobs.put(None)
+
+
+# ---------------------------------------------------------------- on-premises operation
+
+
+def test_backup_is_consistent_and_pruned(env, tmp_path):
+    submit_order(env)
+    for name in ("orders-20250101-000000.sqlite3", "orders-20250102-000000.sqlite3"):
+        (tmp_path / name).write_bytes(b"old")
+    target, removed = env.store.backup(tmp_path, keep=2)
+    assert removed == 1
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["orders-20250102-000000.sqlite3", target.name]
+    assert Store(target).get(QID)["product"] == "鈦靶 4N5 Φ300x6.35mm"
+
+
+def test_claude_is_off_unless_enabled(tmp_path):
+    from line_order_bot.config import load_config
+
+    assert load_config(tmp_path / "missing.yaml").use_claude is False
+    (tmp_path / "c.yaml").write_text("use_claude: true\n", encoding="utf-8")
+    assert load_config(tmp_path / "c.yaml").use_claude is True

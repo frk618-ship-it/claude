@@ -1,0 +1,17 @@
+# 地端主機的機器人設定:安裝後在 /etc/line-order-bot/config.yaml
+# 欄位說明見 repo 的 config/line_order_bot.yaml
+
+company_name: 本公司
+timezone: Asia/Taipei
+db: /var/lib/line-order-bot/orders.sqlite3
+
+staff_group_id: ""      # 或在 /etc/line-order-bot/env 設 LINE_STAFF_GROUP_ID
+staff_user_ids: []
+
+default_currency: TWD
+quote_valid_days: 7
+remind_after_hours: 4
+min_order_kg: 0
+
+# 地端部署預設不使用外部 AI:客戶訊息只在公司主機上以規則解析
+use_claude: false

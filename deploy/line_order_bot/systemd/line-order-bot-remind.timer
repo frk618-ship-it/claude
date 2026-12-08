@@ -1,0 +1,10 @@
+[Unit]
+Description=上班時間每小時提醒窗口逾時未報價的詢價
+
+[Timer]
+# 週一到週六 8:00–19:00 整點;依公司上班時間調整
+OnCalendar=Mon..Sat *-*-* 08..19:00:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

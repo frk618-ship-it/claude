@@ -24,5 +24,6 @@ remind_after_hours: 4
 # 最小訂購重量(公斤),0 = 不限制;低於此重量仍會受理,但會提醒客戶與窗口
 min_order_kg: 0
 
-# 有設定 ANTHROPIC_API_KEY 時是否用 Claude 解析客戶訊息
-use_claude: true
+# 是否用 Claude 解析客戶訊息(需要 ANTHROPIC_API_KEY,並放行對外連線到 api.anthropic.com)。
+# 地端部署預設關閉:客戶訊息只在公司主機上以規則解析,不送到任何外部 AI 服務。
+use_claude: false

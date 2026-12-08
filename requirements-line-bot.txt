@@ -1,0 +1,4 @@
+# LINE 訂單詢價機器人(line_order_bot)地端主機只需要這些套件;Claude 解析為選用
+PyYAML>=6.0
+pydantic>=2.0
+# anthropic>=1.13
