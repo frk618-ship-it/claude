@@ -6,7 +6,7 @@
 
 ```
 config/watchlist.yaml ──► 產生查詢 ──► Google News RSS(中/英/日/韓版本)
-                                      Bing News RSS、GDELT DOC API(全球多語系)、自訂 RSS
+                                      Bing News RSS / GDELT(選用,目前關閉)、自訂 RSS
                                       公司公告:公開資訊觀測站重大訊息(上市 / 上櫃)、巨潮資訊(A 股)
                                          │
                                          ▼
@@ -38,7 +38,7 @@ config/watchlist.yaml ──► 產生查詢 ──► Google News RSS(中/英/�
 | 靶材回收循環 | 廢靶 / 殘靶回收、ITO 銦回收、鉭與貴金屬精煉再生、循環經濟(繁中、簡中、英文、日文主題搜尋;新聞必須同時提到回收再生字詞「和」靶材、濺鍍、ITO、銦、鉭等字詞才收錄,避免一般回收新聞混入)。網站首頁有「靶材回收循環」專區,另新增「回收與循環」新聞分類,追蹤公司的回收相關新聞也會列入 |
 | 貴金屬行情 | 金、銀、鉑、鈀、釕、銥、銠價格新聞(繁中、英文);新聞量大,每次各保留最新 4 則(`max_items`) |
 
-**新聞來源**(`settings.sources`):Google News 與 Bing News RSS(同一組查詢)、GDELT DOC 2.0 API(免金鑰,以靶材廠 / 銷售商 / 設備商英文名分組查詢加上產業主題,補 Google 漏抓的日韓與地方媒體;GDELT 限流時自動重試)、公司公告(`announcements`:公開資訊觀測站上市 / 上櫃每日重大訊息,對應 watchlist 中有台股代號的公司;巨潮資訊查 A 股公司近 `days` 天公告)。公告是第一手資料:靶材廠保留例行公告以外的所有公告,晶圓 / 封裝廠只保留資本支出、擴產、廠房、增資、併購相關公告;公告一定歸屬於該公司,不受靶材字詞過濾。程式在 `target_news_agent/extra_sources.py`。
+**新聞來源**(`settings.sources`):Google News RSS;另有 Bing News RSS 與 GDELT DOC 2.0 API 可選用(`bing_news` / `gdelt`,目前關閉:2026-12 實測 Bing 幾乎只抓到重複新聞、GDELT 在 GitHub Actions 上被限流);公司公告(`announcements`:公開資訊觀測站上市 / 上櫃每日重大訊息,對應 watchlist 中有台股代號的公司;巨潮資訊查 A 股公司近 `days` 天公告)。公告是第一手資料:靶材廠保留例行公告以外的所有公告,晶圓 / 封裝廠只保留資本支出、擴產、廠房、增資、併購相關公告;公告一定歸屬於該公司,不受靶材字詞過濾。程式在 `target_news_agent/extra_sources.py`。
 
 清單全在 `config/watchlist.yaml`,可自行增刪公司(例如你們的客戶、台灣代理商)、別名、搜尋語系與分類關鍵字。業務範圍很廣的公司(如 Solstice/Honeywell、三菱綜合材料)請設 `require_context: true`,只收錄同時提到靶材/濺鍍的新聞。設備商可另設 `context_terms`(例如濺鍍、PVD、sputtering),只收錄濺鍍相關新聞,避開蝕刻、CVD 等其他設備的消息。
 
