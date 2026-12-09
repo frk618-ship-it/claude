@@ -216,6 +216,15 @@ def test_cli_end_to_end(tmp_path, monkeypatch):
     kept = next(i for i in after["items"] if i["id"] == keep)
     assert set(dropped["entities"]) <= set(kept["entities"])
 
+    # A reprint of a story already in the previous day's report is dropped as well.
+    from datetime import datetime as _dt, timedelta as _td
+    prev = report.with_name(f"{_dt.strptime(report.stem, '%Y-%m-%d') - _td(days=1):%Y-%m-%d}.json")
+    prev.write_text(json.dumps({"items": [{"id": "yesterday-story"}]}), encoding="utf-8")
+    victim = [i["id"] for i in after["items"]][-1]
+    dup.write_text(json.dumps({"news": [{"id": victim, "duplicate_of": "yesterday-story"}]}), encoding="utf-8")
+    assert main(["apply-digest", str(dup), str(report), "-c", str(CONFIG)]) == 0
+    assert victim not in [i["id"] for i in json.loads(report.read_text(encoding="utf-8"))["items"]]
+
 
 def test_korean_category_keywords(config):
     item = NewsItem(title="JX금속, 스퍼터링 타겟 증설…3분기 매출 사상 최대", link="", source="", published=NOW)

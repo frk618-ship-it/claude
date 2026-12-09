@@ -8,7 +8,7 @@ import logging
 import os
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -306,6 +306,20 @@ def _pending(args, config) -> int:
     return 0
 
 
+def _earlier_ids(path: Path, days: int = 7) -> set[str]:
+    """News ids in the reports of the `days` days before this one (same folder)."""
+    try:
+        day = datetime.strptime(path.stem, "%Y-%m-%d")
+    except ValueError:
+        return set()
+    out: set[str] = set()
+    for k in range(1, days + 1):
+        prev = path.with_name(f"{day - timedelta(days=k):%Y-%m-%d}.json")
+        if prev.exists():
+            out |= {d.get("id", "") for d in json.loads(prev.read_text(encoding="utf-8")).get("items", [])}
+    return out
+
+
 def _apply(args, config) -> int:
     """Merge summaries written by a scheduled Claude task (JSON file) into a report, then rewrite it."""
     path = _report_path(args.report, args.reports_dir)
@@ -336,14 +350,17 @@ def _apply(args, config) -> int:
 
     # Reprints: {"id": ..., "duplicate_of": <id of the story kept>} drops the item and adds its
     # companies to the kept one. Only within this report, and never a chain back to a dropped item.
+    # The kept story may also be in one of the previous week's reports (a reprint a day or two later).
     ids = {i.id for i in items}
+    earlier = _earlier_ids(path)
     dup_of = {str(e["id"]): str(e["duplicate_of"]) for e in given.get("news") or []
-              if e.get("duplicate_of") and str(e.get("duplicate_of")) in ids and str(e.get("duplicate_of")) != str(e.get("id"))}
+              if e.get("duplicate_of") and str(e.get("duplicate_of")) != str(e.get("id"))
+              and (str(e["duplicate_of"]) in ids or str(e["duplicate_of"]) in earlier)}
     dup_of = {k: v for k, v in dup_of.items() if v not in dup_of}
     if dup_of:
         keep = {i.id: i for i in items}
         for i in items:
-            if i.id in dup_of:
+            if i.id in dup_of and dup_of[i.id] in keep:
                 target = keep[dup_of[i.id]]
                 target.entities += [e for e in i.entities if e not in target.entities]
         items = [i for i in items if i.id not in dup_of]
