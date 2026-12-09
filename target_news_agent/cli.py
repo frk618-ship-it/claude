@@ -334,7 +334,20 @@ def _apply(args, config) -> int:
                 setattr(r, cat_attr, [cat] + [c for c in getattr(r, cat_attr) if c != cat])
         return n
 
-    n_news = fill(items, given.get("news") or [], cats, "categories")
+    # Reprints: {"id": ..., "duplicate_of": <id of the story kept>} drops the item and adds its
+    # companies to the kept one. Only within this report, and never a chain back to a dropped item.
+    ids = {i.id for i in items}
+    dup_of = {str(e["id"]): str(e["duplicate_of"]) for e in given.get("news") or []
+              if e.get("duplicate_of") and str(e.get("duplicate_of")) in ids and str(e.get("duplicate_of")) != str(e.get("id"))}
+    dup_of = {k: v for k, v in dup_of.items() if v not in dup_of}
+    if dup_of:
+        keep = {i.id: i for i in items}
+        for i in items:
+            if i.id in dup_of:
+                target = keep[dup_of[i.id]]
+                target.entities += [e for e in i.entities if e not in target.entities]
+        items = [i for i in items if i.id not in dup_of]
+    n_news = fill(items, [e for e in given.get("news") or [] if str(e.get("id")) not in dup_of], cats, "categories")
     n_papers = fill(papers or [], given.get("papers") or [], topics, "topics")
     digest = Digest(**(data.get("digest") or {}))
     if (given.get("overview") or "").strip():
@@ -347,7 +360,7 @@ def _apply(args, config) -> int:
     if config.research and data.get("research_days"):
         config.research.days = data["research_days"]
     write_reports(items, config, digest, path.parent, datetime.fromisoformat(data["generated"]), papers, data.get("metals"))
-    print(f"{path}: {n_news} news, {n_papers} papers summarized; overview: {digest.source or 'none'}; "
+    print(f"{path}: {n_news} news, {n_papers} papers summarized, {len(dup_of)} reprints removed; overview: {digest.source or 'none'}; "
           f"{sum(bool(i.summary) for i in items)}/{len(items)} news now have summaries")
     return 0
 

@@ -202,6 +202,20 @@ def test_cli_end_to_end(tmp_path, monkeypatch):
     assert main(args) == 0
     assert json.loads(report.read_text(encoding="utf-8"))["digest"]["source"] == "claude"
 
+    # Reprints marked duplicate_of are removed and their companies merged into the story kept.
+    data = json.loads(report.read_text(encoding="utf-8"))
+    ids = [i["id"] for i in data["items"]]
+    assert len(ids) >= 2
+    keep, drop = ids[0], ids[1]
+    dup = tmp_path / "dup.json"
+    dup.write_text(json.dumps({"news": [{"id": drop, "duplicate_of": keep}, {"id": keep, "duplicate_of": keep}]}), encoding="utf-8")
+    dropped = next(i for i in data["items"] if i["id"] == drop)
+    assert main(["apply-digest", str(dup), str(report), "-c", str(CONFIG)]) == 0
+    after = json.loads(report.read_text(encoding="utf-8"))
+    assert [i["id"] for i in after["items"]] == [x for x in ids if x != drop]  # self-reference ignored
+    kept = next(i for i in after["items"] if i["id"] == keep)
+    assert set(dropped["entities"]) <= set(kept["entities"])
+
 
 def test_korean_category_keywords(config):
     item = NewsItem(title="JX금속, 스퍼터링 타겟 증설…3분기 매출 사상 최대", link="", source="", published=NOW)

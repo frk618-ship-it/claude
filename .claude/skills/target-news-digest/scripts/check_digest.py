@@ -32,6 +32,13 @@ def check(pending: dict, digest: dict) -> tuple[list[str], list[str]]:
             if e is None:
                 errors.append(f"{kind} {i}: missing ({p['title'][:40]})")
                 continue
+            if kind == "news" and e.get("duplicate_of"):
+                target = str(e["duplicate_of"])
+                if target == i:
+                    errors.append(f"{kind} {i}: duplicate_of points to itself")
+                elif target in todo and given.get(target, {}).get("duplicate_of"):
+                    errors.append(f"{kind} {i}: duplicate_of {target}, which is itself marked a duplicate")
+                continue  # removed by apply-digest; no summary needed
             summary = (e.get("summary") or "").strip()
             if not summary:
                 errors.append(f"{kind} {i}: empty summary")
