@@ -3,12 +3,12 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-08T23:28:34+00:00",
+ "generated_at": "2026-12-09T06:53:58+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 5,
-  "holdout_da_h": 43.4,
+  "holdout_da_h": 44.3,
   "holdout_n_h": 106,
   "algorithm": "TimesFM",
   "pred_target": "multi",
@@ -21,72 +21,72 @@
   "holdout_n": 111,
   "trained_at": "2026-11-26T14:41:18+00:00"
  },
- "base_date": "2026-12-08",
- "base_price": 45.075,
+ "base_date": "2026-12-09",
+ "base_price": 45.07,
  "live_quote": {
-  "price": 45.075,
-  "time": "2026-12-08T23:17:00+00:00",
+  "price": 45.07,
+  "time": "2026-12-09T06:43:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
-   "date": "2026-12-09",
-   "price": 46.1006,
-   "p_up": null
-  },
-  {
    "date": "2026-12-10",
-   "price": 47.4513,
+   "price": 47.2556,
    "p_up": null
   },
   {
    "date": "2026-12-11",
-   "price": 49.6118,
+   "price": 48.9828,
    "p_up": null
   },
   {
    "date": "2026-12-14",
-   "price": 49.4126,
+   "price": 49.84,
    "p_up": null
   },
   {
    "date": "2026-12-15",
-   "price": 48.1937,
+   "price": 49.432,
+   "p_up": null
+  },
+  {
+   "date": "2026-12-16",
+   "price": 47.5683,
    "p_up": null
   }
  ],
  "drivers": [
   {
-   "name": "CNN Fear & Greed",
-   "effect": 0.1346
-  },
-  {
-   "name": "白銀 RSI (12)",
-   "effect": 0.1214
-  },
-  {
-   "name": "美元指數 (DXY)",
-   "effect": 0.1137
-  },
-  {
-   "name": "銅期貨價格 (HG=F)",
-   "effect": 0.0922
+   "name": "白銀日報酬率 (ROC)",
+   "effect": -0.0986
   },
   {
    "name": "SLV ETF 成交量",
-   "effect": -0.0742
+   "effect": -0.0556
   },
   {
-   "name": "MA Cross (MA5−MA20)",
-   "effect": 0.064
+   "name": "白銀 RSI (12)",
+   "effect": -0.0543
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": 0.0556
+   "effect": 0.0515
   },
   {
-   "name": "金銀比",
-   "effect": -0.0512
+   "name": "CNN Fear & Greed",
+   "effect": 0.0478
+  },
+  {
+   "name": "美元指數 (DXY)",
+   "effect": 0.0457
+  },
+  {
+   "name": "10 年期利率 (^TNX)",
+   "effect": 0.0391
+  },
+  {
+   "name": "黃金價格 (GC=F)",
+   "effect": -0.0373
   }
  ],
  "drivers_horizon": 5,
