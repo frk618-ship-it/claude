@@ -128,7 +128,10 @@ ROUTINE_WORDS = ("法律意见", "核查意见", "独立董事", "监事会", "�
                  "資金貸與", "背書保證", "擔保", "股東會", "股東大會", "股東常會", "股東臨時會", "更正", "補充公告",
                  # board elections and related-party transactions
                  "换届", "換屆", "董事改選", "全面改選", "董事候选人", "董事候選人",
-                 "关联交易", "關聯交易", "關係人交易")
+                 "关联交易", "關聯交易", "關係人交易",
+                 # investor-conference invitations and notices
+                 "法人說明會", "法說會", "受邀參加", "投資論壇", "业绩说明会", "投资者关系活动", "投资者交流",
+                 "投资者说明会", "调研活动")
 
 
 # Procedural filings whose title says nothing about the business: the generic board-meeting minutes

@@ -133,3 +133,10 @@ def test_board_elections_and_related_party_deals_are_routine():
     for t in ("关于董事会换届选举的公告", "关于增加2026年度日常关联交易预计的公告", "公告本公司董事會全面改選",
               "关于提名第五届董事会非独立董事候选人的公告", "公告本公司與關係人交易事項"):
         assert not xs._keep_filing(e, t), t
+
+
+def test_investor_conference_notices_are_routine():
+    e = _cfg().entities[0]
+    for t in ("本公司受邀參加凱基證券投資論壇", "公告本公司將召開法人說明會", "关于召开2026年第三季度业绩说明会的公告",
+              "投资者关系活动记录表"):
+        assert not xs._keep_filing(e, t), t
