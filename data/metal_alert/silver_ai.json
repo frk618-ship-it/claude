@@ -3,12 +3,12 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-09T23:28:49+00:00",
+ "generated_at": "2026-12-10T10:34:26+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 5,
-  "holdout_da_h": 48.4,
+  "holdout_da_h": 44.5,
   "holdout_n_h": 182,
   "algorithm": "Transformer",
   "pred_target": "multi",
@@ -21,72 +21,72 @@
   "holdout_n": 186,
   "trained_at": "2026-12-09T17:48:41+00:00"
  },
- "base_date": "2026-12-09",
- "base_price": 46.9,
+ "base_date": "2026-12-10",
+ "base_price": 45.51,
  "live_quote": {
-  "price": 46.9,
-  "time": "2026-12-09T23:18:00+00:00",
+  "price": 45.51,
+  "time": "2026-12-10T10:24:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
-   "date": "2026-12-10",
-   "price": 48.8011,
-   "p_up": null
-  },
-  {
    "date": "2026-12-11",
-   "price": 50.2077,
+   "price": 46.9419,
    "p_up": null
   },
   {
    "date": "2026-12-14",
-   "price": 52.7983,
+   "price": 47.997,
    "p_up": null
   },
   {
    "date": "2026-12-15",
-   "price": 51.7505,
+   "price": 50.2559,
    "p_up": null
   },
   {
    "date": "2026-12-16",
-   "price": 54.1516,
+   "price": 49.2421,
+   "p_up": null
+  },
+  {
+   "date": "2026-12-17",
+   "price": 51.6913,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "Google Trends「silver」",
-   "effect": 0.1554
+   "effect": 0.1589
   },
   {
    "name": "白銀 RSI (5)",
-   "effect": -0.1002
-  },
-  {
-   "name": "10 年期利率 (^TNX)",
-   "effect": 0.0862
+   "effect": -0.1038
   },
   {
    "name": "COT 管理基金淨部位",
-   "effect": -0.0553
+   "effect": -0.0535
   },
   {
    "name": "金銀比",
-   "effect": 0.0464
+   "effect": 0.053
   },
   {
-   "name": "StockTwits 白銀情緒",
-   "effect": 0.0224
-  },
-  {
-   "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": -0.0187
+   "name": "10 年期利率 (^TNX)",
+   "effect": 0.0526
   },
   {
    "name": "SLV ETF 收盤價",
-   "effect": -0.0137
+   "effect": 0.01
+  },
+  {
+   "name": "白銀庫存代理 (SLV oz/share×1k)",
+   "effect": -0.0049
+  },
+  {
+   "name": "StockTwits 白銀情緒",
+   "effect": -0.0003
   }
  ],
  "drivers_horizon": 5,
