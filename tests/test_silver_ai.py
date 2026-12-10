@@ -164,3 +164,23 @@ def test_center_for_rebases_when_a_new_session_has_opened():
     assert ai["_lag_days"] == 1
     # more than two trading days behind: not used
     assert silver_ai.center_for(ai, week, "2026-12-08", 50.0) is None
+
+
+def test_load_rejects_a_champion_worse_than_a_coin_flip(tmp_path):
+    daily = _daily()
+    doc = _ai_file(tmp_path, daily, move=0.15, days=5)
+    doc["model"].update(algorithm="Transformer", method="direct", horizon=5, holdout_da=48.4, holdout_da_h=44.5)
+    (tmp_path / silver_ai.FILE).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    ai, why = silver_ai.load(tmp_path)
+    assert ai is None and "T+5 方向命中率 44.5%" in why and "Transformer" in why
+    snap = run_once(load_config(CONFIG), tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
+    ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
+    assert ag["model"]["kind"] == "stat" and "命中率" in ag["model"]["fallback_reason"]
+    assert abs(ag["expected_pct"]) < 10
+
+
+def test_hit_rate_check_uses_one_day_rate_for_recursive_models():
+    assert silver_ai.hit_rate_issue({"model": {"holdout_da": 52.3}}) == ""
+    assert "方向命中率 47.0%" in silver_ai.hit_rate_issue({"model": {"holdout_da": 47.0, "holdout_da_h": 60}})
+    assert silver_ai.hit_rate_issue({"model": {"method": "direct", "holdout_da": 40, "holdout_da_h": 55}}) == ""
+    assert silver_ai.hit_rate_issue({"model": {}}) == ""

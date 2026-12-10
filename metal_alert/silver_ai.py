@@ -21,6 +21,23 @@ FILE = "silver_ai.json"
 SYMBOL = "SI=F"
 MAX_AGE_DAYS = 4          # 週五收盤後產生的預測要撐過週末;超過就視為過期
 MIN_DAYS_COVERED = 3      # 一週 5 個交易日中,AI 預測至少要涵蓋幾天才採用
+MIN_HIT_PCT = 50.0        # 冠軍模型的方向命中率(直接多日模型看 T+H)低於這個值就不採用
+
+
+def hit_rate_issue(ai: dict) -> str:
+    """冠軍模型的保留期方向命中率不到 MIN_HIT_PCT 時回傳原因;沒有命中率資料時視為可用。"""
+    m = ai.get("model") or {}
+    direct = (m.get("method") or "recursive") == "direct" and m.get("holdout_da_h") is not None
+    da = m.get("holdout_da_h") if direct else m.get("holdout_da")
+    try:
+        da = float(da)
+    except (TypeError, ValueError):
+        return ""
+    if da >= MIN_HIT_PCT:
+        return ""
+    what = f" T+{m.get('horizon') or 5} 方向命中率" if direct else "方向命中率"
+    name = m.get("algorithm") or "冠軍模型"
+    return f"目前冠軍模型 {name} 的{what} {da:.1f}% 低於 {MIN_HIT_PCT:.0f}%,不比猜測準"
 
 
 def load(data_dir: Path, now: datetime | None = None) -> tuple[dict | None, str]:
@@ -46,6 +63,9 @@ def load(data_dir: Path, now: datetime | None = None) -> tuple[dict | None, str]
     age = ((now or datetime.now(timezone.utc)) - gen).total_seconds() / 86400
     if age > MAX_AGE_DAYS:
         return None, f"AI 預測已過期({gen.astimezone(timezone.utc):%Y-%m-%d} 產生,超過 {MAX_AGE_DAYS} 天)"
+    issue = hit_rate_issue(ai)
+    if issue:
+        return None, issue
     ai["_prices"] = prices
     return ai, ""
 

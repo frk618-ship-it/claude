@@ -54,6 +54,6 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 
 - **FinMind** 在雲端容器常回 HTTP 402(限流);大量抓取交給 GitHub Actions。**MOPS** 金額單位是千元,`fin_analyzer/mops.py` 已換算成元;快取在 `data/financials/<代號>/mops_trade.json`。
 - **貴金屬報價**:週末與美國假日沿用前一交易日;`change_pct` 可能跨兩天比較。
-- **白銀 AI 預測**是收盤日後 T+1…T+5;頁面以相對漲跌套到最新價格之後的一週(`metal_alert/silver_ai.py`),基準日落後超過 2 個交易日就改用統計模型。
+- **白銀 AI 預測**是收盤日後 T+1…T+5;頁面以相對漲跌套到最新價格之後的一週(`metal_alert/silver_ai.py`),基準日落後超過 2 個交易日,或冠軍模型方向命中率(直接多日模型看 T+5)低於 50%,就改用統計模型。
 - **Email**:寄件人必須和 SMTP 帳號同網域,否則會被 DMARC 判定冒名進垃圾信;`ALERT_EMAIL_FROM` 要填完整地址(secret 不能引用另一個 secret)。`python -m metal_alert test-email` 會印出網域一致性檢查。
 - 網站有 `SITE_PATH` / `SITE_PASSWORD` 保護;repo 是公開的,不要提交任何金鑰或個資。
