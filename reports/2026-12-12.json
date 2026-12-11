@@ -2,19 +2,20 @@
   "generated": "2026-12-12T07:28:03.636496+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 25 則,其中新聞與公司公告 15 則;報導最多的是 歐萊新材(6 則)、美光(2 則)、JX金屬(2 則)、台積電(2 則)。依主題:產業動態 9 則、擴產與投資 3 則、客戶與供應鏈 2 則、原物料與價格 1 則。",
+    "overview": "外資預估台積電 2027 年資本支出將超過 800 億美元,晶圓龍頭持續擴產是靶材需求最大支撐。記憶體端則出現降溫訊號:NAND 價格下跌,三星、SK 海力士與美光考慮削減資本支出,SK 海力士也因美國設備輸中審查放棄紐約建廠計畫,美光桃園新廠傳出停工、改在台南設廠。中國靶材廠歐萊新材推進定向增資並規劃商品期貨避險,本土供給持續擴大。貴金屬止跌整理,黃金小漲 0.2% 至 3,753.4 美元,白銀 43.88 美元大致持平,鉑金跌 0.99%、鈀金漲 1.25%。",
     "key_trends": [
-      "產業動態(9 則):歐萊新材:廣東歐萊高新材料股份有限公司關於2027年度開展商品期貨和外匯套期保值業務的可行性分析報告",
-      "擴產與投資(3 則):美光桃園新廠傳停工！臺南74億設安南廠 新案站穩3字頭",
-      "客戶與供應鏈(2 則):【即時新聞】臺積電法說會前夕外資齊聲喊讚，2027年資本支出估逾800億美元！",
-      "原物料與價格(1 則):NAND 閃存價格持續下跌，三星、SK 海力士、美光考慮削減資本支出"
+      "台積電 2027 年資本支出估逾 800 億美元",
+      "NAND 跌價,記憶體三巨頭考慮削減資本支出",
+      "SK 海力士放棄紐約建廠,美光桃園新廠傳停工",
+      "歐萊新材推進增資,中國靶材廠擴充",
+      "貴金屬重挫後止跌整理"
     ],
     "watch_points": [
-      "美光桃園新廠傳停工！臺南74億設安南廠 新案站穩3字頭(自由時報)",
-      "NAND 閃存價格持續下跌，三星、SK 海力士、美光考慮削減資本支出(新浪财经)",
-      "美晶片設備輸中審查卡關 SK海力士放棄紐約千億建廠計畫 | 民視新聞網(LINE TODAY)"
+      "台積電法說會公布的 2027 年資本支出",
+      "記憶體廠削減資本支出的幅度與時程",
+      "美光台灣新廠計畫的調整"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -33,32 +34,10 @@
         "客戶與供應鏈"
       ],
       "score": 5.44,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "美光桃園新廠傳出停工,另以 74 億元在台南安南設廠。美光在台擴產計畫出現調整,將影響在台記憶體靶材需求的時程與地點。",
+      "importance": 4,
+      "reason": "靶材需求:美光桃園新廠傳停工、台南另設廠",
       "title_zh": "美光桃園新廠傳停工！臺南74億設安南廠 新案站穩3字頭",
-      "snippet_zh": ""
-    },
-    {
-      "id": "1d357ea7dc1bc134",
-      "title": "2311 2311 - 日月光投控連五個月營收締新猷，AI 先進封測續擴產- 股市爆料同學會",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5IUHF4ZjdkQUc3amlKR2tJNmZndjZQb1Y1N3JkX0dLb0t0aDJ6Y0JHVEdXU2h6QWJPMlJrUnNTQmhFd00yZV91dDFGZ2pEUm0wN3ZZY0s2dFg?oc=5",
-      "source": "CMoney",
-      "published": "2026-12-09T03:44:49+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "營收與財報"
-      ],
-      "score": 5.1,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -73,13 +52,14 @@
         "美光 (Micron)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格",
         "客戶與供應鏈"
       ],
       "score": 4.73,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "NAND 快閃記憶體價格持續下跌,三星、SK 海力士與美光考慮削減資本支出。記憶體廠若縮減投資,將減少新產能的靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:三大記憶體廠考慮削減資本支出",
       "title_zh": "NAND 閃存價格持續下跌，三星、SK 海力士、美光考慮削減資本支出",
       "snippet_zh": ""
     },
@@ -95,34 +75,14 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "政策與貿易",
         "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 4.51,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "6ea4c0a8c1c71b8a",
-      "title": "JX金属と米投資会社、ルワンダ鉱山に共同投資 3000万ドル拠出で重要鉱物の確保へ（写真・画像 1/1）",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbEpQREljUzIzVU1sTXFTT2lqSmZuLUUwcFgwakxMN1ZQblZ5d3RoV3dzTEN0MGFsSFJKVDVtLThKRFJXZml5N0lWUkl0RzhQR1gwQkRTYzU2ZDJST1Y5azJqbjZwcVpOZ0N0XzZ1YngtQzJjcXNfb1NTMVJZTVF1bVhTWnJZRTZNeE5SZzJNU3ZDY2RvWElyZUVPTnlGTDVnOVE?oc=5",
-      "source": "産経ニュース",
-      "published": "2026-12-11T14:21:19+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.45,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "美國晶片設備輸中審查卡關,SK 海力士放棄紐約千億建廠計畫。大型記憶體新廠計畫取消,減少美國當地未來的靶材需求。",
+      "importance": 4,
+      "reason": "政策風險:SK 海力士放棄紐約建廠計畫",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -138,34 +98,14 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "台積電法說會前夕外資齊聲看好,估計 2027 年資本支出將超過 800 億美元。晶圓龍頭資本支出持續創高,是濺鍍靶材需求最主要的支撐。",
+      "importance": 5,
+      "reason": "靶材需求:台積電 2027 年資本支出估逾 800 億美元",
       "title_zh": "【即時新聞】臺積電法說會前夕外資齊聲喊讚，2027年資本支出估逾800億美元！",
-      "snippet_zh": ""
-    },
-    {
-      "id": "541d50e722493973",
-      "title": "先進半導體節點擴產帶動，物理氣相沉積鋁靶材市場2035年展望 - 新聞與統計",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQM2oySC1ULVEzZ19RZ25xMks1MGppR1JTQkoyQVpfczlTSHZyOXFZaTBZT0U4V2dtb040QUVid2YyYWw2UENTU1dwaG5qYXpnMGdMOEhkbDdKM0R2dnFydGRldUJYa1kxcnJ5ODJQdHhLWG42dlVKUHlScUhVdjJ3RjVjbXIyWm9KYXB4Z09VZUJzcHVhT3d0VmY3eVl1R0xmX2VYR0h1aWMyWjhHMlBjRmxVQkI5MmJHbFJqdnE4MEYzOEpPdVIxYWx1ckF3N3ZUTWp1RjRhdGVESzlVQnN3NTU2Vy0?oc=5",
-      "source": "IndexBox",
-      "published": "2026-12-11T10:51:10+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "產業綜合:濺鍍靶材"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 3.92,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -180,11 +120,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.3,
-      "summary": "",
-      "importance": 0,
+      "summary": "高盛最新半導體報告討論資本支出是否見頂,並列出 15 檔 ASIC、CPO 概念股與台積電等目標價。若資本支出見頂,靶材需求成長可能放緩。",
+      "importance": 3,
       "reason": "",
       "title_zh": "資本支出見頂了嗎？高盛最新半導體報告曝 15 檔 ASIC、CPO 概念股，臺積電等目標價一次看｜股市話題",
       "snippet_zh": ""
@@ -204,10 +145,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "FXEmpire 討論 3,400 美元是否為金價底部,以及確認止跌的訊號。屬行情評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:3,400 美元是底部嗎?可確認止跌的訊號",
       "snippet_zh": ""
     },
     {
@@ -225,10 +166,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "油價下跌舒緩通膨疑慮,金價重回 3,700 美元、白銀也回升。貴金屬止跌回穩,金銀靶材原料成本波動暫時收斂。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "油價下跌舒緩通膨疑慮,金價重回 3,700 美元、白銀回升(Kitco 盤後報告)",
       "snippet_zh": ""
     },
     {
@@ -246,10 +187,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "USA Today 報導 2026 年 12 月 11 日白銀價格上漲 1.96%。屬每日行情。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "今日銀價:2026 年 12 月 11 日白銀上漲 1.96%",
       "snippet_zh": ""
     },
     {
@@ -267,73 +208,10 @@
         "原物料與價格"
       ],
       "score": 3.28,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 指出金價守住 3,700 美元支撐,但強勢美元仍是回升的最大阻力。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "b5701dcd920be6b4",
-      "title": "欧莱新材:广东欧莱高新材料股份有限公司关于2027年度开展商品期货和外汇套期保值业务的可行性分析报告",
-      "link": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719878.PDF",
-      "source": "巨潮資訊",
-      "published": "2026-12-11T16:00:00+00:00",
-      "snippet": "",
-      "edition": "official",
-      "entities": [
-        "歐萊新材"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.96,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "歐萊新材:廣東歐萊高新材料股份有限公司關於2027年度開展商品期貨和外匯套期保值業務的可行性分析報告",
-      "snippet_zh": ""
-    },
-    {
-      "id": "0fb9c5ea9d18f500",
-      "title": "欧莱新材(688530.SH)：2027年度拟开展商品期货和外汇套期保值业务",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQa3hEUWdKWWJSY2VvRzc4Z0xPc2ZNcS04b2VIb0thVHVTRW9mTzNXVHNydEpUVzRFYWRHNU5xQUtfWnRBUjI3NzhwZ1RFS1BmNTk3dFRTT1lhQ2pPMHgyeVpCNUZkV1R0UGpkRTNCWktMb3B6UWNCSl9XdWpndldiUkE3ZFBadmhBSS1fX0tPWldreE9rWlQ1MmdoV0U3UDFwQ1RwM0NYSQ?oc=5",
-      "source": "富途牛牛",
-      "published": "2026-12-11T13:14:02+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "歐萊新材"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "歐萊新材(688530.SH)：2027年度擬開展商品期貨和外匯套期保值業務",
-      "snippet_zh": ""
-    },
-    {
-      "id": "938cbd0373f56f41",
-      "title": "Trinity Metals Limited announced that it has received $30 million in funding from C5 Capital Management, LLC, JX Advanced Metals Corporation",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRUFxcUhobl9GOERwNmtsX0tqTy02MHVPZ2pXVm5oVGl1NGprX1V2NVUzRUxRei1pUXJIelBmM0RUVTVkRlVaTnVhWGlsYXZQS1VuMUVIZ0RFbHIzaW9qb3daQm1SQ3NQcE1WZlplOW9WZjZqeVJhZ3FmVlZaX2dyQnA3N3VlNmJWS1ZmdWFFd3R0MmpvT2RTLUxnSmJuRlZTSTdRMTN2Y3ZIc0psMEJBRVhuYU1kMmVhbzNxRkYteEJFSXZKMEpITnl3RXd5aHpuQ3BCdXZ4VmFoblVWUEJqSjE0M1VGdEE?oc=5",
-      "source": "marketscreener.com",
-      "published": "2026-12-11T12:51:44+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "金價守住 3,700 美元支撐,但強勢美元仍是回升最大阻力",
       "snippet_zh": ""
     },
     {
@@ -348,11 +226,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材公告 2027 年度將開展商品期貨套期保值業務,以管理原料價格波動。顯示靶材廠積極避險金屬原料成本。",
+      "importance": 2,
       "reason": "",
       "title_zh": "歐萊新材：關於2027年度開展商品期貨套期保值業務的公告",
       "snippet_zh": ""
@@ -369,11 +248,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材公告董事會換屆選舉。屬例行公司治理公告。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材：關於董事會換屆選舉的公告",
       "snippet_zh": ""
@@ -390,11 +270,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "有研新材公布 2026 年第三次臨時股東會會議資料。屬例行公告。",
+      "importance": 1,
       "reason": "",
       "title_zh": "有研新材(600206):有研新材料股份有限公司2026年第三次臨時股東會會議資料",
       "snippet_zh": ""
@@ -411,76 +292,14 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材預計 2027 年度向銀行等金融機構申請不超過 15 億元的綜合授信額度。屬例行融資安排。",
+      "importance": 2,
       "reason": "",
       "title_zh": "歐萊新材(688530.SH)：預計2027年度向銀行及其他金融機構共申請不超15億元的綜合授信額度",
-      "snippet_zh": ""
-    },
-    {
-      "id": "f3946d1d1719ee7d",
-      "title": "长江存储计划明年在武汉建四座晶圆厂 闪存或先降价",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53VWFvMldfdjFjNk5QcXMtQ0FRZUZTQl9XRHY2Vm1jemtVUVZETGczSmVNc3lleExmUkM5bHdPNmpXNGhpWTd5aDRZZEE4dW9ZREt2cS11MWU3SThQcndhZFo0RW9WMGRJZ3c3ZmtkNA?oc=5",
-      "source": "微博",
-      "published": "2026-12-10T23:01:52+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "長江存儲 (YMTC)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.85,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "長江存儲計劃明年在武漢建四座晶圓廠 閃存或先降價",
-      "snippet_zh": ""
-    },
-    {
-      "id": "9fc4e14e72a1b93b",
-      "title": "アルミニウム製物理蒸着ターゲット市場、先端半導体ノードの立ち上げを追い風に2035年まで成長予測",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPbFE2QnNfbUp2c2ZkdEV5LWEwM0JiTTBfdlZSeEdybmpUOE9hWXc1ZXhzVE9qa0pDR3c1R2FXbXY3NlVqTHVsU1A5TEFKNzd6WEQ5QmFoM0tYMng4ODZFWkJObjVsbk5WcjJwdk5mR1VfTV9hMTNtblUta2t0cmota2RWRmhhdC1KcEdwNnRsemU1c1NfRVNLeXdjclpLOTdVWmQ2cWVRRl81WkcxUTdIT3gtWi0zYTRIVTB6Qmc3a2hBZFNqd05kbXh1Y2xmdzdITUlHMzV0RTF0SUVzVEE?oc=5",
-      "source": "IndexBox",
-      "published": "2026-12-11T10:51:10+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "產業綜合:スパッタリングターゲット"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "c4a2d210406b0274",
-      "title": "聯準會升息 黃金上演逆轉行情！四大利多金礦股後市有看頭",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE90dFBVbVZ6VjA1TjJhZ1F1dWpWQi1fX21RNE45dUtCUGxyd25FYzQzNnBlQmNqNnhTVFYyVGhna0JFbmYwSUZrY0lqaDViQnVURklRVG9EWUtsSUM1NEdFbEdud1o2UQ?oc=5",
-      "source": "民視財經網",
-      "published": "2026-12-11T09:11:19+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "行情綜合:貴金屬"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -495,11 +314,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "聯準會鷹派升息引發貴金屬拋售,紫金黃金國際單日下跌逾 5%。屬行情與股價評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -516,12 +336,13 @@
         "歐萊新材"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.25,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "歐萊新材發布 2026 年度向特定對象發行 A 股募集說明書(註冊稿),推進增資募資。靶材廠募資通常用於擴產,將增加其靶材產能。",
+      "importance": 4,
+      "reason": "靶材供給:歐萊新材推進定向增資",
       "title_zh": "股市必讀：歐萊新材新發布《廣東歐萊高新材料股份有限公司2026年度向特定對象發行A股股票募集說明書（註冊稿）》",
       "snippet_zh": ""
     },
@@ -537,13 +358,14 @@
         "設備綜合:スパッタ装置"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 1.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "QYResearch 發布 2026 年全球磁控濺鍍陰極產業報告,分析市占、競爭與 13.2% 成長率。濺鍍陰極需求成長與靶材用量方向一致。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2026 年全球磁控濺鍍陰極產業報告:市占、競爭狀況與 13.2% 成長率分析|QYResearch",
       "snippet_zh": ""
     }
   ],
