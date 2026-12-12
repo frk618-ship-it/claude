@@ -2,19 +2,19 @@
   "title": "濺鍍靶材製造商財務指標儀表板",
   "news_url": "https://frk618-ship-it.github.io/claude/news/",
   "site_url": "https://frk618-ship-it.github.io/claude/financials/",
-  "generated": "2026-11-20 15:40",
+  "generated": "2026-12-12 08:53",
   "display_currency": "TWD",
   "unit_label": "億台幣",
   "fx": {
     "base": "TWD",
     "rates": {
-      "USD": 32.86899948120117,
-      "JPY": 0.20350000262260437,
-      "CNY": 4.933499813079834,
+      "USD": 33.036598205566406,
+      "JPY": 0.20441600680351257,
+      "CNY": 4.952899932861328,
       "TWD": 1.0
     },
     "source": "Yahoo Finance",
-    "asof": "2026-11-16"
+    "asof": "2026-12-12"
   },
   "metrics": [
     {
@@ -262,15 +262,15 @@
       "segment": "濺鍍靶材、特殊合金",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 4,
-      "close": 50.0,
-      "close_date": "2026-11-13",
+      "close": 41.2,
+      "close_date": "2026-12-11",
       "is_focus": true,
       "note": "",
       "latest": {
         "revenue_ttm": 73.19742,
         "revenue_ttm_yoy": 0.3659813130155736,
         "revenue_yoy": 0.19662251437371348,
-        "market_cap": 54.247,
+        "market_cap": 44.699528,
         "gross_margin_ttm": 0.041232464204339445,
         "operating_margin_ttm": 0.009475470583526031,
         "net_margin_ttm": 0.005273000059291707,
@@ -288,9 +288,9 @@
         "ocf_to_net_income_ttm": -6.468352462626629,
         "fcf_margin_ttm": -0.04994192418257365,
         "capex_to_revenue_ttm": 0.015834301263623774,
-        "pe_ttm": 142.85714285714283,
-        "pb": 1.6991959304747675,
-        "ev_ebitda_ttm": 34.563267293743756,
+        "pe_ttm": 117.71428571428571,
+        "pb": 1.4001374467112084,
+        "ev_ebitda_ttm": 28.445759540713023,
         "fscore": 6.0,
         "zscore": 5.755276255039922
       },
@@ -313,19 +313,19 @@
           "operating_margin": 0.0030060504293705913,
           "net_margin": 0.019350422982505774,
           "roe_ttm": 0.0340765494551409,
-          "dio": 210.90321224352505,
-          "ccc": 253.11271493688076,
-          "debt_ratio": 0.41158904859962875
+          "dio": 124.68134163352526,
+          "ccc": 166.890844326881,
+          "debt_ratio": 0.351654349342106
         },
         "2024Q2": {
-          "revenue": 20.15092,
-          "revenue_yoy": 2.4572961918291436,
-          "gross_margin": 0.07763516504457364,
-          "operating_margin": 0.02817985481556177,
-          "net_margin": 0.0065451105954467586,
+          "revenue": 14.15426,
+          "revenue_yoy": 1.4284483882700925,
+          "gross_margin": 0.06839354371051543,
+          "operating_margin": 0.017745187667882318,
+          "net_margin": 0.009318042765923474,
           "roe_ttm": 0.03123235344400332,
-          "dio": 80.03289988701478,
-          "ccc": 94.9974814437101,
+          "dio": 79.7619888595653,
+          "ccc": 101.32687048811496,
           "debt_ratio": 0.5033321072092095
         },
         "2024Q3": {
@@ -363,7 +363,7 @@
         },
         "2025Q2": {
           "revenue": 16.04273,
-          "revenue_yoy": -0.20387108876418547,
+          "revenue_yoy": 0.13342060976695347,
           "gross_margin": 0.04246534099869536,
           "operating_margin": 0.007633987482180402,
           "net_margin": -0.007235676222189116,
@@ -429,10 +429,6 @@
         }
       },
       "monthly": {
-        "2024-11": {
-          "yoy": 1.2133758439985387,
-          "revenue": 4.42217
-        },
         "2024-12": {
           "yoy": 1.133578931540395,
           "revenue": 3.97298
@@ -524,6 +520,10 @@
         "2026-10": {
           "yoy": 0.04029839763048004,
           "revenue": 5.65475
+        },
+        "2026-11": {
+          "yoy": -0.056107045803326705,
+          "revenue": 4.88357
         }
       },
       "signals": [
@@ -555,7 +555,7 @@
         {
           "level": "注意",
           "topic": "月營收",
-          "message": "2026-10 近 3 月平均營收為近 12 月平均的 0.90 倍,短期動能轉弱"
+          "message": "2026-11 近 3 月平均營收為近 12 月平均的 0.90 倍,短期動能轉弱"
         }
       ],
       "signal_counts": {
@@ -617,15 +617,15 @@
       "segment": "濺鍍靶材、貴金屬材料與精煉回收",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 4,
-      "close": 93.2,
-      "close_date": "2026-11-13",
+      "close": 79.7,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "",
       "latest": {
         "revenue_ttm": 568.33676,
         "revenue_ttm_yoy": 0.5596697413289151,
         "revenue_yoy": 0.4740950153068877,
-        "market_cap": 555.4260524,
+        "market_cap": 474.9727079,
         "gross_margin_ttm": 0.15757104995284837,
         "operating_margin_ttm": 0.11732058295859658,
         "net_margin_ttm": 0.08607687104385084,
@@ -643,9 +643,9 @@
         "ocf_to_net_income_ttm": 0.6391499295287368,
         "fcf_margin_ttm": 0.04833567337787547,
         "capex_to_revenue_ttm": 0.006680352683855959,
-        "pe_ttm": 11.352009744214373,
-        "pb": 3.11021796655155,
-        "ev_ebitda_ttm": 8.491025590513981,
+        "pe_ttm": 9.707673568818514,
+        "pb": 2.659703561525306,
+        "ev_ebitda_ttm": 7.3972405937381,
         "fscore": 8.0,
         "zscore": 5.346225153117005
       },
@@ -784,10 +784,6 @@
         }
       },
       "monthly": {
-        "2024-11": {
-          "yoy": 0.47619180319052723,
-          "revenue": 30.19447
-        },
         "2024-12": {
           "yoy": 0.37031699949789987,
           "revenue": 29.17483
@@ -879,6 +875,10 @@
         "2026-10": {
           "yoy": 0.5280100122013991,
           "revenue": 51.11985
+        },
+        "2026-11": {
+          "yoy": 0.2851871135510422,
+          "revenue": 49.04684
         }
       },
       "signals": [
@@ -961,21 +961,21 @@
       "market": "JP",
       "region": "日本",
       "currency": "JPY",
-      "fx_rate": 0.20350000262260437,
+      "fx_rate": 0.20441600680351257,
       "target_focus": "major",
       "focus_label": "靶材為主要事業之一",
       "segment": "半導體/資訊通信材料(靶材)、銅箔、金屬",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 3,
-      "close": 2403.5,
-      "close_date": "2026-11-16",
+      "close": 1831.0,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "",
       "latest": {
-        "revenue_ttm": 2075.0874917426704,
+        "revenue_ttm": 2084.4279772153495,
         "revenue_ttm_yoy": 0.34854729900237214,
         "revenue_yoy": 0.3204690051922092,
-        "market_cap": 4372.865134513483,
+        "market_cap": 3346.268476748105,
         "gross_margin_ttm": 0.2348526378862782,
         "operating_margin_ttm": 0.10808483679987918,
         "net_margin_ttm": 0.1565648294251539,
@@ -993,15 +993,15 @@
         "ocf_to_net_income_ttm": null,
         "fcf_margin_ttm": null,
         "capex_to_revenue_ttm": null,
-        "pe_ttm": 13.843499055981072,
-        "pb": 3.173988124634423,
+        "pe_ttm": 10.606499449690089,
+        "pb": 2.4179622451448424,
         "ev_ebitda_ttm": null,
         "fscore": null,
         "zscore": 5.294988937387171
       },
       "trend": {
         "2025Q1": {
-          "revenue": 402.9686701932549,
+          "revenue": 404.78253251224754,
           "revenue_yoy": null,
           "gross_margin": 0.22048389295976648,
           "operating_margin": 0.027961963245951148,
@@ -1012,7 +1012,7 @@
           "debt_ratio": 0.4452432654041069
         },
         "2025Q2": {
-          "revenue": 389.24666501641275,
+          "revenue": 390.9987611734867,
           "revenue_yoy": null,
           "gross_margin": 0.21952048348982622,
           "operating_margin": 0.08320437483008845,
@@ -1023,7 +1023,7 @@
           "debt_ratio": 0.44809046218052956
         },
         "2025Q3": {
-          "revenue": 417.40903037935493,
+          "revenue": 419.2878923550248,
           "revenue_yoy": null,
           "gross_margin": 0.25063500962874485,
           "operating_margin": 0.11384345367233016,
@@ -1034,7 +1034,7 @@
           "debt_ratio": 0.4428923083464562
         },
         "2025Q4": {
-          "revenue": 443.8518207201362,
+          "revenue": 445.84970827907324,
           "revenue_yoy": null,
           "gross_margin": 0.21870257531784568,
           "operating_margin": 0.08220660312045812,
@@ -1045,7 +1045,7 @@
           "debt_ratio": 0.4453042759580669
         },
         "2026Q1": {
-          "revenue": 549.7308370846511,
+          "revenue": 552.2053124588729,
           "revenue_yoy": 0.36420242501982125,
           "gross_margin": 0.22415210003775848,
           "operating_margin": 0.012141942266545247,
@@ -1056,7 +1056,7 @@
           "debt_ratio": 0.4431426318492138
         },
         "2026Q2": {
-          "revenue": 530.329146834612,
+          "revenue": 532.7162903702259,
           "revenue_yoy": 0.3624500721470545,
           "gross_margin": 0.22543015456401283,
           "operating_margin": 0.18645914874675754,
@@ -1067,7 +1067,7 @@
           "debt_ratio": 0.5656440946390561
         },
         "2026Q3": {
-          "revenue": 551.1756871032715,
+          "revenue": 553.6566661071778,
           "revenue_yoy": 0.3204690051922092,
           "gross_margin": 0.2675965855387524,
           "operating_margin": 0.14920545841209829,
@@ -1149,43 +1149,43 @@
       "market": "JP",
       "region": "日本",
       "currency": "JPY",
-      "fx_rate": 0.20350000262260437,
+      "fx_rate": 0.20441600680351257,
       "target_focus": "diversified",
       "focus_label": "多角化(靶材占比較低)",
       "segment": "化工為主",
-      "latest_quarter": "2026Q2",
-      "yoy_quarters": null,
-      "close": 2540.5,
-      "close_date": "2026-11-16",
+      "latest_quarter": "2026Q3",
+      "yoy_quarters": 2,
+      "close": 2440.5,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "",
       "latest": {
-        "revenue_ttm": 2134.6397325101493,
-        "revenue_ttm_yoy": null,
-        "revenue_yoy": 0.11849319539179537,
-        "market_cap": 1591.7687423638595,
-        "gross_margin_ttm": 0.26595504321887425,
-        "operating_margin_ttm": 0.105471784991463,
-        "net_margin_ttm": 0.05199611425760489,
-        "roe_ttm": 0.06599755936567708,
-        "roa_ttm": 0.03925638720608272,
-        "asset_turnover_ttm": 0.7549869402085392,
-        "dso": 93.40050250935538,
-        "dio": 113.88198825852297,
-        "dpo": 50.23142185628592,
-        "ccc": 157.05106891159244,
-        "current_ratio": 2.131498572387239,
-        "debt_ratio": 0.3677874060292415,
-        "net_debt_to_equity": 0.0977427173750354,
-        "interest_coverage_ttm": 27.481097108969607,
-        "ocf_to_net_income_ttm": 1.4375160426827032,
+        "revenue_ttm": 2249.5061676695946,
+        "revenue_ttm_yoy": 0.16135385133199365,
+        "revenue_yoy": 0.20271563042545404,
+        "market_cap": 1536.5005631785004,
+        "gross_margin_ttm": 0.24816007923995076,
+        "operating_margin_ttm": 0.09103688928670414,
+        "net_margin_ttm": 0.05543525178221736,
+        "roe_ttm": 0.07331207022114758,
+        "roa_ttm": 0.043607988459652386,
+        "asset_turnover_ttm": 0.7866472516616414,
+        "dso": 95.81559141808755,
+        "dio": 97.33448101909575,
+        "dpo": 46.21574629650896,
+        "ccc": 146.93432614067433,
+        "current_ratio": 2.0977321360619525,
+        "debt_ratio": 0.36882019865095744,
+        "net_debt_to_equity": 0.10854330996009025,
+        "interest_coverage_ttm": 25.04452730862031,
+        "ocf_to_net_income_ttm": 1.1958724018097173,
         "fcf_margin_ttm": null,
         "capex_to_revenue_ttm": null,
-        "pe_ttm": 14.383116864735292,
-        "pb": 0.9298373692823977,
-        "ev_ebitda_ttm": 5.484569336254775,
+        "pe_ttm": 12.345629050395763,
+        "pb": 0.8802926698383122,
+        "ev_ebitda_ttm": 5.683606167563737,
         "fscore": null,
-        "zscore": 5.83985628189425
+        "zscore": 5.786815762343282
       },
       "trend": {
         "2025Q1": {
@@ -1200,7 +1200,7 @@
           "debt_ratio": 0.3201112334984306
         },
         "2025Q2": {
-          "revenue": 498.8354864287376,
+          "revenue": 501.0808691573143,
           "revenue_yoy": null,
           "gross_margin": 0.23119349890669363,
           "operating_margin": 0.06559430175255376,
@@ -1211,7 +1211,7 @@
           "debt_ratio": 0.3238834127210137
         },
         "2025Q3": {
-          "revenue": 516.9123916617036,
+          "revenue": 519.2391430416703,
           "revenue_yoy": null,
           "gross_margin": 0.2660002913259662,
           "operating_margin": 0.11284156985327407,
@@ -1222,7 +1222,7 @@
           "debt_ratio": 0.31599967077758795
         },
         "2025Q4": {
-          "revenue": 522.8708717384934,
+          "revenue": 525.2244437208772,
           "revenue_yoy": null,
           "gross_margin": 0.2594857145081128,
           "operating_margin": 0.09789093909449324,
@@ -1233,7 +1233,7 @@
           "debt_ratio": 0.34275731662322517
         },
         "2026Q1": {
-          "revenue": 536.9123719194531,
+          "revenue": 539.3291481903195,
           "revenue_yoy": null,
           "gross_margin": 0.2657453977615136,
           "operating_margin": 0.09717289710770584,
@@ -1244,7 +1244,7 @@
           "debt_ratio": 0.347643280457078
         },
         "2026Q2": {
-          "revenue": 557.9440971904993,
+          "revenue": 560.4555424934625,
           "revenue_yoy": 0.11849319539179537,
           "gross_margin": 0.2721775223033548,
           "operating_margin": 0.11373434388381101,
@@ -1253,18 +1253,34 @@
           "dio": 113.88198825852297,
           "ccc": 157.05106891159244,
           "debt_ratio": 0.3677874060292415
+        },
+        "2026Q3": {
+          "revenue": 624.497033264935,
+          "revenue_yoy": 0.20271563042545404,
+          "gross_margin": 0.20189327109717417,
+          "operating_margin": 0.05960334268403256,
+          "net_margin": 0.023927751936969523,
+          "roe_ttm": 0.07331207022114758,
+          "dio": 97.33448101909575,
+          "ccc": 146.93432614067433,
+          "debt_ratio": 0.36882019865095744
         }
       },
       "monthly": {},
       "signals": [
         {
           "level": "優勢",
+          "topic": "成長",
+          "message": "2026Q3 營收年增 20.3%,成長動能強"
+        },
+        {
+          "level": "風險",
           "topic": "獲利",
-          "message": "毛利率 27.2%,較去年同季提升 4.1 個百分點"
+          "message": "毛利率 20.2%,較去年同季下滑 6.4 個百分點"
         }
       ],
       "signal_counts": {
-        "風險": 0,
+        "風險": 1,
         "注意": 0,
         "優勢": 1
       },
@@ -1316,21 +1332,21 @@
       "market": "JP",
       "region": "日本",
       "currency": "JPY",
-      "fx_rate": 0.20350000262260437,
+      "fx_rate": 0.20441600680351257,
       "target_focus": "diversified",
       "focus_label": "多角化(靶材占比較低)",
       "segment": "功能材料(含 ITO 等靶材)、金屬、汽車零件",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 2,
-      "close": 1483.5,
-      "close_date": "2026-11-16",
+      "close": 1161.5,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "",
       "latest": {
-        "revenue_ttm": 1679.4529616439343,
+        "revenue_ttm": 1687.0125975883009,
         "revenue_ttm_yoy": 0.18322756318759748,
         "revenue_yoy": 0.17511471178663607,
-        "market_cap": 1727.244409299446,
+        "market_cap": 1358.4258590028758,
         "gross_margin_ttm": 0.2695520572312077,
         "operating_margin_ttm": 0.18017191657659667,
         "net_margin_ttm": 0.13542004934059063,
@@ -1348,8 +1364,8 @@
         "ocf_to_net_income_ttm": null,
         "fcf_margin_ttm": null,
         "capex_to_revenue_ttm": null,
-        "pe_ttm": 7.594326293415896,
-        "pb": 1.9271890353255317,
+        "pe_ttm": 5.945945392519422,
+        "pb": 1.5088844385106877,
         "ev_ebitda_ttm": null,
         "fscore": null,
         "zscore": 6.980518874957261
@@ -1367,7 +1383,7 @@
           "debt_ratio": 0.4819407122794645
         },
         "2025Q2": {
-          "revenue": 343.9964044332504,
+          "revenue": 345.5448179006577,
           "revenue_yoy": null,
           "gross_margin": 0.1798686701372456,
           "operating_margin": 0.06758163748225272,
@@ -1378,7 +1394,7 @@
           "debt_ratio": 0.4874899630138037
         },
         "2025Q3": {
-          "revenue": 397.378525121212,
+          "revenue": 399.1672248053551,
           "revenue_yoy": null,
           "gross_margin": 0.2532006636896227,
           "operating_margin": 0.1451513785898644,
@@ -1389,7 +1405,7 @@
           "debt_ratio": 0.4672462361393921
         },
         "2025Q4": {
-          "revenue": 362.01632966548203,
+          "revenue": 363.64585530310865,
           "revenue_yoy": null,
           "gross_margin": 0.27260462632451726,
           "operating_margin": 0.1796340537957784,
@@ -1400,7 +1416,7 @@
           "debt_ratio": 0.4218180685746317
         },
         "2026Q1": {
-          "revenue": 440.2213806733489,
+          "revenue": 442.2029267176986,
           "revenue_yoy": null,
           "gross_margin": 0.34348318502253555,
           "operating_margin": 0.2736068415578412,
@@ -1411,7 +1427,7 @@
           "debt_ratio": 0.39653123167512805
         },
         "2026Q2": {
-          "revenue": 410.24990028709175,
+          "revenue": 412.09653723567726,
           "revenue_yoy": 0.19259938476100325,
           "gross_margin": 0.20878782918396604,
           "operating_margin": 0.10430214735338324,
@@ -1422,7 +1438,7 @@
           "debt_ratio": 0.4015248836316922
         },
         "2026Q3": {
-          "revenue": 466.9653510180116,
+          "revenue": 469.06727833181617,
           "revenue_yoy": 0.17511471178663607,
           "gross_margin": 0.250872674502216,
           "operating_margin": 0.1591601406738224,
@@ -1494,21 +1510,21 @@
       "market": "JP",
       "region": "日本",
       "currency": "JPY",
-      "fx_rate": 0.20350000262260437,
+      "fx_rate": 0.20441600680351257,
       "target_focus": "diversified",
       "focus_label": "多角化(靶材占比較低)",
       "segment": "化學品為主;資訊電子化學事業含濺鍍靶材",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 2,
-      "close": 513.3,
-      "close_date": "2026-11-16",
+      "close": 448.4,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "",
       "latest": {
-        "revenue_ttm": 4896.0228430974485,
+        "revenue_ttm": 4918.061060966253,
         "revenue_ttm_yoy": 0.07065311659548978,
         "revenue_yoy": 0.0445038594370879,
-        "market_cap": 1706.2688161066906,
+        "market_cap": 1497.2429416500088,
         "gross_margin_ttm": 0.2913885318973128,
         "operating_margin_ttm": 0.06872831380086021,
         "net_margin_ttm": 0.04327804720712513,
@@ -1526,9 +1542,9 @@
         "ocf_to_net_income_ttm": 2.3399921246986737,
         "fcf_margin_ttm": null,
         "capex_to_revenue_ttm": null,
-        "pe_ttm": 8.10445958427738,
-        "pb": 0.7195252406598998,
-        "ev_ebitda_ttm": 6.013457393381117,
+        "pe_ttm": 7.080294391187843,
+        "pb": 0.6285507849442803,
+        "ev_ebitda_ttm": 5.642255289342839,
         "fscore": null,
         "zscore": 2.825771316203618
       },
@@ -1545,7 +1561,7 @@
           "debt_ratio": 0.6876504454930891
         },
         "2025Q2": {
-          "revenue": 1070.6949137985705,
+          "revenue": 1075.514378196001,
           "revenue_yoy": null,
           "gross_margin": 0.31114152126810357,
           "operating_margin": 0.06705059489869616,
@@ -1556,7 +1572,7 @@
           "debt_ratio": 0.6812210903038219
         },
         "2025Q3": {
-          "revenue": 1158.4319049292803,
+          "revenue": 1163.6462953692674,
           "revenue_yoy": null,
           "gross_margin": 0.32037719541716,
           "operating_margin": 0.168195568234918,
@@ -1567,7 +1583,7 @@
           "debt_ratio": 0.649385435806471
         },
         "2025Q4": {
-          "revenue": 1243.2486710223554,
+          "revenue": 1248.8448428449035,
           "revenue_yoy": null,
           "gross_margin": 0.298926396184197,
           "operating_margin": 0.15157799627782426,
@@ -1578,7 +1594,7 @@
           "debt_ratio": 0.6393164248441642
         },
         "2026Q1": {
-          "revenue": 1266.1525963175295,
+          "revenue": 1271.8518644106387,
           "revenue_yoy": null,
           "gross_margin": 0.22431162285354267,
           "operating_margin": -0.045987707895362814,
@@ -1589,7 +1605,7 @@
           "debt_ratio": 0.6368111279717337
         },
         "2026Q2": {
-          "revenue": 1176.6349801638721,
+          "revenue": 1181.9313071778417,
           "revenue_yoy": 0.09894514767932483,
           "gross_margin": 0.3358964647119763,
           "operating_margin": 0.08444324531865327,
@@ -1600,7 +1616,7 @@
           "debt_ratio": 0.6091214460416006
         },
         "2026Q3": {
-          "revenue": 1209.9865955936907,
+          "revenue": 1215.4330465328692,
           "revenue_yoy": 0.0445038594370879,
           "gross_margin": 0.3105528534043741,
           "operating_margin": 0.08836034363290211,
@@ -1666,43 +1682,43 @@
       "market": "JP",
       "region": "日本",
       "currency": "JPY",
-      "fx_rate": 0.20350000262260437,
+      "fx_rate": 0.20441600680351257,
       "target_focus": "diversified",
       "focus_label": "多角化(靶材占比較低)",
       "segment": "真空與濺鍍設備為主;材料事業含濺鍍靶材",
-      "latest_quarter": "2026Q2",
-      "yoy_quarters": 4,
-      "close": 6857.0,
-      "close_date": "2026-11-16",
+      "latest_quarter": "2026Q3",
+      "yoy_quarters": 2,
+      "close": 6652.0,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "",
       "latest": {
-        "revenue_ttm": 547.6795570582152,
-        "revenue_ttm_yoy": 0.07144563347983945,
-        "revenue_yoy": 0.22126445838192188,
-        "market_cap": 686.1710379439978,
-        "gross_margin_ttm": 0.28880095121316834,
-        "operating_margin_ttm": 0.07281982684947795,
-        "net_margin_ttm": 0.06350834169360532,
-        "roe_ttm": 0.07360356907547681,
-        "roa_ttm": 0.04332001865406841,
-        "asset_turnover_ttm": 0.6821154119102172,
-        "dso": 105.60999174182892,
-        "dio": 118.47281931733647,
-        "dpo": 62.921344912893794,
-        "ccc": 161.1614661462716,
-        "current_ratio": 2.4601862185257293,
-        "debt_ratio": 0.3980900488356254,
-        "net_debt_to_equity": -0.24386475988700565,
-        "interest_coverage_ttm": 39.801178203240056,
-        "ocf_to_net_income_ttm": 1.7980341680318277,
-        "fcf_margin_ttm": 0.06478281871214654,
-        "capex_to_revenue_ttm": 0.049407349607996136,
-        "pe_ttm": 19.737485967588725,
-        "pb": 1.3992927728370572,
-        "ev_ebitda_ttm": 9.090931783752673,
+        "revenue_ttm": 592.1931717097759,
+        "revenue_ttm_yoy": 0.29789046967388777,
+        "revenue_yoy": 0.3901079102581122,
+        "market_cap": 668.6532432765496,
+        "gross_margin_ttm": 0.2881429064549534,
+        "operating_margin_ttm": 0.08113565757680359,
+        "net_margin_ttm": 0.07286848463928201,
+        "roe_ttm": 0.09226035689155584,
+        "roa_ttm": 0.05336886201203896,
+        "asset_turnover_ttm": 0.7323997785356555,
+        "dso": 106.07988342269336,
+        "dio": 132.26896385542167,
+        "dpo": 75.8065421686747,
+        "ccc": 162.54230510944035,
+        "current_ratio": 2.3368617731761363,
+        "debt_ratio": 0.4092815528421535,
+        "net_debt_to_equity": -0.23543832440771884,
+        "interest_coverage_ttm": 46.28785811732606,
+        "ocf_to_net_income_ttm": 1.9409284699194695,
+        "fcf_margin_ttm": 0.0912115982050397,
+        "capex_to_revenue_ttm": 0.05022091819123231,
+        "pe_ttm": 15.495222684036003,
+        "pb": 1.3642299803980447,
+        "ev_ebitda_ttm": 7.819675089015592,
         "fscore": null,
-        "zscore": 6.378578776341769
+        "zscore": 6.24904907975674
       },
       "trend": {
         "2025Q1": {
@@ -1717,7 +1733,7 @@
           "debt_ratio": 0.40899835058121753
         },
         "2025Q2": {
-          "revenue": 129.13703166425228,
+          "revenue": 129.718309597373,
           "revenue_yoy": null,
           "gross_margin": 0.3048630590311702,
           "operating_margin": 0.09094204040467711,
@@ -1728,7 +1744,7 @@
           "debt_ratio": 0.38388586420378495
         },
         "2025Q3": {
-          "revenue": 107.30351638287306,
+          "revenue": 107.78651622742414,
           "revenue_yoy": null,
           "gross_margin": 0.2972557795520492,
           "operating_margin": 0.04331582241271407,
@@ -1739,7 +1755,7 @@
           "debt_ratio": 0.39653549996773707
         },
         "2025Q4": {
-          "revenue": 144.81874186635017,
+          "revenue": 145.47060708165168,
           "revenue_yoy": null,
           "gross_margin": 0.29073688943848014,
           "operating_margin": 0.08672924512393906,
@@ -1750,7 +1766,7 @@
           "debt_ratio": null
         },
         "2026Q1": {
-          "revenue": 137.84683177649976,
+          "revenue": 138.46731468856333,
           "revenue_yoy": null,
           "gross_margin": 0.3198500103339337,
           "operating_margin": 0.0924591809619416,
@@ -1761,7 +1777,7 @@
           "debt_ratio": 0.39361291131403014
         },
         "2026Q2": {
-          "revenue": 157.71046703249215,
+          "revenue": 158.4203611126542,
           "revenue_yoy": 0.22126445838192188,
           "gross_margin": 0.254132311384663,
           "operating_margin": 0.06295565104065859,
@@ -1770,6 +1786,17 @@
           "dio": 118.47281931733647,
           "ccc": 161.1614661462716,
           "debt_ratio": 0.3980900488356254
+        },
+        "2026Q3": {
+          "revenue": 149.83488882690668,
+          "revenue_yoy": 0.3901079102581122,
+          "gross_margin": 0.29228229580212556,
+          "operating_margin": 0.08446227097231886,
+          "net_margin": 0.0774908252500034,
+          "roe_ttm": 0.09226035689155584,
+          "dio": 132.26896385542167,
+          "ccc": 162.54230510944035,
+          "debt_ratio": 0.4092815528421535
         }
       },
       "monthly": {},
@@ -1777,22 +1804,22 @@
         {
           "level": "優勢",
           "topic": "成長",
-          "message": "2026Q2 營收年增 22.1%,成長動能強"
-        },
-        {
-          "level": "風險",
-          "topic": "獲利",
-          "message": "毛利率 25.4%,較去年同季下滑 5.1 個百分點"
+          "message": "2026Q3 營收年增 39.0%,成長動能強"
         },
         {
           "level": "注意",
           "topic": "獲利品質",
-          "message": "業外收支挹注稅前淨利比重 62.5%,本業獲利需另行評估"
+          "message": "業外收支挹注稅前淨利比重 32.8%,本業獲利需另行評估"
         },
         {
           "level": "優勢",
           "topic": "營運效率",
-          "message": "存貨天數 118 天,較去年同季縮短 20.4%"
+          "message": "存貨天數 132 天,較去年同季縮短 28.2%"
+        },
+        {
+          "level": "優勢",
+          "topic": "營運效率",
+          "message": "應收帳款天數 106 天,較去年同季縮短 26.2%"
         },
         {
           "level": "優勢",
@@ -1801,9 +1828,9 @@
         }
       ],
       "signal_counts": {
-        "風險": 1,
+        "風險": 0,
         "注意": 1,
-        "優勢": 3
+        "優勢": 4
       },
       "fscore_details": [
         [
@@ -1853,21 +1880,21 @@
       "market": "US",
       "region": "美國",
       "currency": "USD",
-      "fx_rate": 32.86899948120117,
+      "fx_rate": 33.036598205566406,
       "target_focus": "diversified",
       "focus_label": "多角化(靶材占比較低)",
       "segment": "冷媒與特用化學品、電子材料(原 Honeywell 電子材料",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 3,
-      "close": 66.12,
-      "close_date": "2026-11-13",
+      "close": 69.79,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "Solstice Advanced Materials(SOLS):2025Q1、2025Q4 部分損益/現金流量為年度合計減其餘三季推得",
       "latest": {
-        "revenue_ttm": 1371.6233483505248,
+        "revenue_ttm": 1378.617243118286,
         "revenue_ttm_yoy": 0.09899965505346664,
         "revenue_yoy": 0.07946336429308576,
-        "market_cap": 3416.6433673743227,
+        "market_cap": 3624.6730552530867,
         "gross_margin_ttm": 0.30913012221423436,
         "operating_margin_ttm": 0.17181883537023723,
         "net_margin_ttm": 0.0778816199376947,
@@ -1885,15 +1912,15 @@
         "ocf_to_net_income_ttm": 2.643076923076923,
         "fcf_margin_ttm": 0.10232446681044811,
         "capex_to_revenue_ttm": 0.10352264557872035,
-        "pe_ttm": 32.411764705882355,
-        "pb": 6.641999256613419,
-        "ev_ebitda_ttm": 12.691776546666667,
+        "pe_ttm": 34.017418634078055,
+        "pb": 7.010664369616614,
+        "ev_ebitda_ttm": 13.302317183544975,
         "fscore": null,
         "zscore": 2.0357289649873778
       },
       "trend": {
         "2025Q1": {
-          "revenue": 294.8349253463745,
+          "revenue": 296.3382859039307,
           "revenue_yoy": null,
           "gross_margin": 0.35785953177257523,
           "operating_margin": 0.2329988851727982,
@@ -1904,7 +1931,7 @@
           "debt_ratio": null
         },
         "2025Q2": {
-          "revenue": 339.5367646408081,
+          "revenue": 341.268059463501,
           "revenue_yoy": null,
           "gross_margin": 0.3494675701839303,
           "operating_margin": 0.22555663117134558,
@@ -1915,7 +1942,7 @@
           "debt_ratio": 0.772189349112426
         },
         "2025Q3": {
-          "revenue": 318.50060497283937,
+          "revenue": 320.12463661193846,
           "revenue_yoy": null,
           "gross_margin": 0.31991744066047473,
           "operating_margin": 0.17647058823529413,
@@ -1926,7 +1953,7 @@
           "debt_ratio": 0.39374880884314845
         },
         "2025Q4": {
-          "revenue": 324.41702487945554,
+          "revenue": 326.0712242889404,
           "revenue_yoy": null,
           "gross_margin": 0.2613981762917933,
           "operating_margin": 0.12056737588652482,
@@ -1937,7 +1964,7 @@
           "debt_ratio": 0.7572712850343734
         },
         "2026Q1": {
-          "revenue": 326.06047485351564,
+          "revenue": 327.7230541992187,
           "revenue_yoy": 0.10590858416945381,
           "gross_margin": 0.31955645161290325,
           "operating_margin": 0.18245967741935484,
@@ -1948,7 +1975,7 @@
           "debt_ratio": 0.743910925539318
         },
         "2026Q2": {
-          "revenue": 377.33611404418946,
+          "revenue": 379.26014739990234,
           "revenue_yoy": 0.11132623426911903,
           "gross_margin": 0.32229965156794427,
           "operating_margin": 0.19337979094076654,
@@ -1959,7 +1986,7 @@
           "debt_ratio": 0.7316661034133153
         },
         "2026Q3": {
-          "revenue": 343.80973457336427,
+          "revenue": 345.5628172302246,
           "revenue_yoy": 0.07946336429308576,
           "gross_margin": 0.3298279158699809,
           "operating_margin": 0.1864244741873805,
@@ -2041,21 +2068,21 @@
       "market": "US",
       "region": "美國",
       "currency": "USD",
-      "fx_rate": 32.86899948120117,
+      "fx_rate": 33.036598205566406,
       "target_focus": "diversified",
       "focus_label": "多角化(靶材占比較低)",
       "segment": "先進材料、精密光學、電子材料(含靶材)",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 3,
-      "close": 203.93,
-      "close_date": "2026-11-13",
+      "close": 203.43,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "Materion(MTRN):2025Q1 部分損益/現金流量為年度合計減其餘三季推得",
       "latest": {
-        "revenue_ttm": 729.9461945386505,
+        "revenue_ttm": 733.6681834336853,
         "revenue_ttm_yoy": 0.3348437225284471,
         "revenue_yoy": 0.275359256128487,
-        "market_cap": 1398.2752527734845,
+        "market_cap": 1401.9592427629611,
         "gross_margin_ttm": 0.15919854969483613,
         "operating_margin_ttm": 0.06605850032466158,
         "net_margin_ttm": 0.04639643655770466,
@@ -2073,15 +2100,15 @@
         "ocf_to_net_income_ttm": 1.5743235374044025,
         "fcf_margin_ttm": 0.037579690684419034,
         "capex_to_revenue_ttm": 0.03546331144006549,
-        "pe_ttm": 41.1979797979798,
-        "pb": 4.132908358731979,
-        "ev_ebitda_ttm": 20.923420301818492,
+        "pe_ttm": 41.12837682108762,
+        "pb": 4.122775204319357,
+        "ev_ebitda_ttm": 20.876343213304022,
         "fscore": null,
         "zscore": null
       },
       "trend": {
         "2025Q1": {
-          "revenue": 138.15826551933287,
+          "revenue": 138.86273323745726,
           "revenue_yoy": null,
           "gross_margin": 0.18123617157947328,
           "operating_margin": 0.0745604643970214,
@@ -2092,7 +2119,7 @@
           "debt_ratio": null
         },
         "2025Q2": {
-          "revenue": 141.88166578056337,
+          "revenue": 142.60511908218385,
           "revenue_yoy": null,
           "gross_margin": 0.1914895588637301,
           "operating_margin": 0.08895931501327439,
@@ -2103,7 +2130,7 @@
           "debt_ratio": 0.47700359578154694
         },
         "2025Q3": {
-          "revenue": 146.2039392123413,
+          "revenue": 146.94943174621582,
           "revenue_yoy": null,
           "gross_margin": 0.19361837017319833,
           "operating_margin": 0.08682397798600744,
@@ -2114,7 +2141,7 @@
           "debt_ratio": 0.4788126968228944
         },
         "2025Q4": {
-          "revenue": 160.977239719162,
+          "revenue": 161.7980611756897,
           "revenue_yoy": null,
           "gross_margin": 0.1299958754803432,
           "operating_margin": 0.009988688198564993,
@@ -2125,7 +2152,7 @@
           "debt_ratio": 0.476771424022951
         },
         "2026Q1": {
-          "revenue": 180.72164770751954,
+          "revenue": 181.64314571777345,
           "revenue_yoy": 0.30807698712916043,
           "gross_margin": 0.14883853742288441,
           "operating_margin": 0.06706327843091607,
@@ -2136,7 +2163,7 @@
           "debt_ratio": 0.4902719134291645
         },
         "2026Q2": {
-          "revenue": 201.78475995506287,
+          "revenue": 202.8136585798645,
           "revenue_yoy": 0.4222046156911259,
           "gross_margin": 0.16996413131652077,
           "operating_margin": 0.08610275840275221,
@@ -2147,7 +2174,7 @@
           "debt_ratio": 0.46818378390514337
         },
         "2026Q3": {
-          "revenue": 186.46254715690614,
+          "revenue": 187.41331796035766,
           "revenue_yoy": 0.275359256128487,
           "gross_margin": 0.18280068395353347,
           "operating_margin": 0.09179960866576178,
@@ -2219,21 +2246,21 @@
       "market": "CN",
       "region": "中國大陸",
       "currency": "CNY",
-      "fx_rate": 4.933499813079834,
+      "fx_rate": 4.952899932861328,
       "target_focus": "pure",
       "focus_label": "靶材專業廠",
       "segment": "超高純金屬濺射靶材、半導體零部件",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 3,
-      "close": 209.04,
-      "close_date": "2026-11-13",
+      "close": 243.0,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "江豐電子(300666.SZ):2025Q3 部分損益/現金流量為年度合計減其餘三季推得",
       "latest": {
-        "revenue_ttm": 285.06699284939765,
+        "revenue_ttm": 286.1879686306,
         "revenue_ttm_yoy": 0.3567446029503365,
         "revenue_yoy": 0.44421042074118655,
-        "market_cap": 2846.0864698820715,
+        "market_cap": 3321.4628950635542,
         "gross_margin_ttm": 0.29029730763439765,
         "operating_margin_ttm": 0.15156614787675726,
         "net_margin_ttm": 0.1574503607531078,
@@ -2251,15 +2278,15 @@
         "ocf_to_net_income_ttm": 1.0769840469890406,
         "fcf_margin_ttm": -0.06340800492887912,
         "capex_to_revenue_ttm": 0.23297953165264554,
-        "pe_ttm": 62.56850538973917,
-        "pb": 7.606711426526511,
+        "pe_ttm": 72.72141801378355,
+        "pb": 8.842474534280244,
         "ev_ebitda_ttm": null,
         "fscore": null,
         "zscore": 2.515234059856668
       },
       "trend": {
         "2025Q1": {
-          "revenue": 49.3571988799572,
+          "revenue": 49.55128737831116,
           "revenue_yoy": null,
           "gross_margin": 0.3238582637812984,
           "operating_margin": 0.19676345644459994,
@@ -2270,7 +2297,7 @@
           "debt_ratio": 0.5024642173643494
         },
         "2025Q2": {
-          "revenue": 53.984328354644774,
+          "revenue": 54.196612225341795,
           "revenue_yoy": null,
           "gross_margin": 0.2728935151337915,
           "operating_margin": 0.1274427913437637,
@@ -2281,7 +2308,7 @@
           "debt_ratio": 0.5103330113075445
         },
         "2025Q3": {
-          "revenue": 59.027351863574985,
+          "revenue": 59.259466536712644,
           "revenue_yoy": null,
           "gross_margin": 0.27547431589856747,
           "operating_margin": 0.15075472644300686,
@@ -2292,7 +2319,7 @@
           "debt_ratio": null
         },
         "2025Q4": {
-          "revenue": 64.77389244585038,
+          "revenue": 65.02860437850953,
           "revenue_yoy": null,
           "gross_margin": 0.22758084908678233,
           "operating_margin": 0.08704586652855424,
@@ -2303,7 +2330,7 @@
           "debt_ratio": 0.5439826888914087
         },
         "2026Q1": {
-          "revenue": 64.40733340973854,
+          "revenue": 64.66060391349792,
           "revenue_yoy": 0.30492278474686385,
           "gross_margin": 0.32855895397201096,
           "operating_margin": 0.19209963922145368,
@@ -2314,7 +2341,7 @@
           "debt_ratio": 0.5768619444538183
         },
         "2026Q2": {
-          "revenue": 70.63785032367706,
+          "revenue": 70.9156212387085,
           "revenue_yoy": 0.30848808305307784,
           "gross_margin": 0.2778900684453136,
           "operating_margin": 0.13823858080737533,
@@ -2325,7 +2352,7 @@
           "debt_ratio": 0.516972036012291
         },
         "2026Q3": {
-          "revenue": 85.24791667013169,
+          "revenue": 85.58313909988404,
           "revenue_yoy": 0.44421042074118655,
           "gross_margin": 0.3193241663483686,
           "operating_margin": 0.181009757283239,
@@ -2417,21 +2444,21 @@
       "market": "CN",
       "region": "中國大陸",
       "currency": "CNY",
-      "fx_rate": 4.933499813079834,
+      "fx_rate": 4.952899932861328,
       "target_focus": "major",
       "focus_label": "靶材為主要事業之一",
       "segment": "濺射靶材(有研億金)、稀土與光電材料",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 3,
-      "close": 37.36,
-      "close_date": "2026-11-13",
+      "close": 41.17,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "有研新材(600206.SS):2025Q3 部分損益/現金流量為年度合計減其餘三季推得",
       "latest": {
-        "revenue_ttm": 554.2111150520801,
+        "revenue_ttm": 556.39045272789,
         "revenue_ttm_yoy": 0.24985118322262556,
         "revenue_yoy": -0.1386405530815451,
-        "market_cap": 1560.3294554567838,
+        "market_cap": 1726.2144356028818,
         "gross_margin_ttm": 0.08021343056518686,
         "operating_margin_ttm": 0.03992110297383838,
         "net_margin_ttm": 0.02516741249266711,
@@ -2449,15 +2476,15 @@
         "ocf_to_net_income_ttm": 0.0900356322513966,
         "fcf_margin_ttm": -0.010266672482536812,
         "capex_to_revenue_ttm": 0.012532636378445792,
-        "pe_ttm": 111.95795463365384,
-        "pb": 7.067348469654445,
+        "pe_ttm": 123.27539459654331,
+        "pb": 7.788081811982696,
         "ev_ebitda_ttm": null,
         "fscore": null,
         "zscore": 9.171670141581926
       },
       "trend": {
         "2025Q1": {
-          "revenue": 90.76652956104279,
+          "revenue": 91.12345296478271,
           "revenue_yoy": null,
           "gross_margin": 0.06673279704315686,
           "operating_margin": 0.034857267094249376,
@@ -2468,7 +2495,7 @@
           "debt_ratio": 0.33021224306420255
         },
         "2025Q2": {
-          "revenue": 111.2898887834549,
+          "revenue": 111.72751668548584,
           "revenue_yoy": null,
           "gross_margin": 0.08958329639152407,
           "operating_margin": 0.04096506782516181,
@@ -2479,7 +2506,7 @@
           "debt_ratio": 0.34284759663291636
         },
         "2025Q3": {
-          "revenue": 131.94497245087624,
+          "revenue": 132.46382283439635,
           "revenue_yoy": null,
           "gross_margin": 0.1192554038744125,
           "operating_margin": 0.07327769614166545,
@@ -2490,7 +2517,7 @@
           "debt_ratio": null
         },
         "2025Q4": {
-          "revenue": 136.75908156847953,
+          "revenue": 137.29686258888245,
           "revenue_yoy": null,
           "gross_margin": 0.07778250753052794,
           "operating_margin": 0.02005479699139626,
@@ -2501,7 +2528,7 @@
           "debt_ratio": 0.34861565473448836
         },
         "2026Q1": {
-          "revenue": 145.87914932293893,
+          "revenue": 146.4527934047699,
           "revenue_yoy": 0.6071909990216329,
           "gross_margin": 0.06418727658264878,
           "operating_margin": 0.043386170022083864,
@@ -2512,7 +2539,7 @@
           "debt_ratio": 0.35219504191134715
         },
         "2026Q2": {
-          "revenue": 157.92083566670416,
+          "revenue": 158.54183156089783,
           "revenue_yoy": 0.41900434435676925,
           "gross_margin": 0.08345043252243838,
           "operating_margin": 0.0428964164211697,
@@ -2523,7 +2550,7 @@
           "debt_ratio": 0.3272444927214445
         },
         "2026Q3": {
-          "revenue": 113.65204849395752,
+          "revenue": 114.09896517333985,
           "revenue_yoy": -0.1386405530815451,
           "gross_margin": 0.09921126198083068,
           "operating_margin": 0.05524465203500486,
@@ -2615,21 +2642,21 @@
       "market": "CN",
       "region": "中國大陸",
       "currency": "CNY",
-      "fx_rate": 4.933499813079834,
+      "fx_rate": 4.952899932861328,
       "target_focus": "pure",
       "focus_label": "靶材專業廠",
       "segment": "PVD 鍍膜材料(濺射靶材、蒸鍍材料)",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 3,
-      "close": 38.34,
-      "close_date": "2026-11-13",
+      "close": 37.41,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "阿石創(300706.SZ):2025Q3 部分損益/現金流量為年度合計減其餘三季推得",
       "latest": {
-        "revenue_ttm": 78.92045648486614,
+        "revenue_ttm": 79.23079729099274,
         "revenue_ttm_yoy": 0.1581191810080549,
         "revenue_yoy": 0.14885810807591326,
-        "market_cap": 290.41449734685784,
+        "market_cap": 284.48431694582075,
         "gross_margin_ttm": 0.1248451413872106,
         "operating_margin_ttm": 0.0584358670613277,
         "net_margin_ttm": 0.018082184930158125,
@@ -2647,15 +2674,15 @@
         "ocf_to_net_income_ttm": -0.5581868090078753,
         "fcf_margin_ttm": -0.05813069448047584,
         "capex_to_revenue_ttm": 0.04803745737442059,
-        "pe_ttm": 208.37522758770618,
-        "pb": 8.106921607314513,
+        "pe_ttm": 198.6406839059098,
+        "pb": 7.9102748390619695,
         "ev_ebitda_ttm": null,
         "fscore": null,
         "zscore": 1.2499538915821047
       },
       "trend": {
         "2025Q1": {
-          "revenue": 14.852449192271232,
+          "revenue": 14.910853834877015,
           "revenue_yoy": null,
           "gross_margin": 0.05752973728878304,
           "operating_margin": 0.0030073641518270867,
@@ -2666,7 +2693,7 @@
           "debt_ratio": 0.6095140987950809
         },
         "2025Q2": {
-          "revenue": 18.350793909726143,
+          "revenue": 18.42295517726898,
           "revenue_yoy": null,
           "gross_margin": 0.024187701464930652,
           "operating_margin": -0.041487459774224855,
@@ -2677,7 +2704,7 @@
           "debt_ratio": 0.6125607097485871
         },
         "2025Q3": {
-          "revenue": 20.707970785417558,
+          "revenue": 20.789401236190795,
           "revenue_yoy": null,
           "gross_margin": 0.06557599668367711,
           "operating_margin": 0.018539793492192824,
@@ -2688,7 +2715,7 @@
           "debt_ratio": null
         },
         "2025Q4": {
-          "revenue": 16.48484561042309,
+          "revenue": 16.54966936466217,
           "revenue_yoy": null,
           "gross_margin": 0.11669504789894086,
           "operating_margin": 0.012717625194154564,
@@ -2699,7 +2726,7 @@
           "debt_ratio": 0.6406310353940922
         },
         "2026Q1": {
-          "revenue": 21.032841748108865,
+          "revenue": 21.115549696769715,
           "revenue_yoy": 0.4161194208328767,
           "gross_margin": 0.12468902978230326,
           "operating_margin": 0.07052755279398208,
@@ -2710,7 +2737,7 @@
           "debt_ratio": 0.6464390962671905
         },
         "2026Q2": {
-          "revenue": 17.612248987708092,
+          "revenue": 17.68150605731964,
           "revenue_yoy": -0.040245938440113704,
           "gross_margin": 0.14024280588134783,
           "operating_margin": 0.06780833237626509,
@@ -2721,7 +2748,7 @@
           "debt_ratio": 0.6508588410943806
         },
         "2026Q3": {
-          "revenue": 23.7905201386261,
+          "revenue": 23.88407217224121,
           "revenue_yoy": 0.14885810807591326,
           "gross_margin": 0.11923151896214207,
           "operating_margin": 0.07248623046550981,
@@ -2833,21 +2860,21 @@
       "market": "CN",
       "region": "中國大陸",
       "currency": "CNY",
-      "fx_rate": 4.933499813079834,
+      "fx_rate": 4.952899932861328,
       "target_focus": "pure",
       "focus_label": "靶材專業廠",
       "segment": "濺射靶材(顯示面板為主)",
       "latest_quarter": "2026Q3",
       "yoy_quarters": 3,
-      "close": 43.44,
-      "close_date": "2026-11-13",
+      "close": 43.83,
+      "close_date": "2026-12-11",
       "is_focus": false,
       "note": "歐萊新材(688530.SS):2025Q3 部分損益/現金流量為年度合計減其餘三季推得",
       "latest": {
-        "revenue_ttm": 45.40758693459988,
+        "revenue_ttm": 45.58614427906036,
         "revenue_ttm_yoy": 1.0140945514687671,
         "revenue_yoy": 0.5548205405548008,
-        "market_cap": 342.9940338748787,
+        "market_cap": 347.43427294286187,
         "gross_margin_ttm": 0.22178938779412707,
         "operating_margin_ttm": 0.12137665106101415,
         "net_margin_ttm": 0.07857404391384984,
@@ -2865,15 +2892,15 @@
         "ocf_to_net_income_ttm": 0.8118945228778053,
         "fcf_margin_ttm": -0.012034022423030161,
         "capex_to_revenue_ttm": 0.075827858317045,
-        "pe_ttm": 97.03814733982784,
-        "pb": 7.738277578547608,
+        "pe_ttm": 96.99735320934431,
+        "pb": 7.807751065095343,
         "ev_ebitda_ttm": null,
         "fscore": null,
         "zscore": 4.699438419968645
       },
       "trend": {
         "2025Q1": {
-          "revenue": 4.307961637780189,
+          "revenue": 4.324901938774109,
           "revenue_yoy": null,
           "gross_margin": 0.14478026948967368,
           "operating_margin": -0.051181050061497514,
@@ -2884,7 +2911,7 @@
           "debt_ratio": 0.2567091819003267
         },
         "2025Q2": {
-          "revenue": 6.4195686267757415,
+          "revenue": 6.4448124506378175,
           "revenue_yoy": null,
           "gross_margin": 0.10816003442922796,
           "operating_margin": -0.03979834309340465,
@@ -2895,7 +2922,7 @@
           "debt_ratio": 0.3266931344241258
         },
         "2025Q3": {
-          "revenue": 7.480271086587906,
+          "revenue": 7.509685936203003,
           "revenue_yoy": null,
           "gross_margin": 0.03902402026091201,
           "operating_margin": -0.09809328461568902,
@@ -2906,7 +2933,7 @@
           "debt_ratio": null
         },
         "2025Q4": {
-          "revenue": 8.735353439035416,
+          "revenue": 8.769703679122925,
           "revenue_yoy": null,
           "gross_margin": 0.10576690650732512,
           "operating_margin": -0.054341304175938375,
@@ -2917,7 +2944,7 @@
           "debt_ratio": 0.41509599553205534
         },
         "2026Q1": {
-          "revenue": 13.60713516945362,
+          "revenue": 13.660642833824157,
           "revenue_yoy": 2.158601750331537,
           "gross_margin": 0.2800254522118407,
           "operating_margin": 0.20314672003654677,
@@ -2928,7 +2955,7 @@
           "debt_ratio": 0.3863980761151434
         },
         "2026Q2": {
-          "revenue": 11.434619191765785,
+          "revenue": 11.479583819389344,
           "revenue_yoy": 0.7812130154777823,
           "gross_margin": 0.22562528314097724,
           "operating_margin": 0.14428432747276454,
@@ -2939,7 +2966,7 @@
           "debt_ratio": 0.3490315579801703
         },
         "2026Q3": {
-          "revenue": 11.630479134345055,
+          "revenue": 11.676213946723937,
           "revenue_yoy": 0.5548205405548008,
           "gross_margin": 0.23702602388173663,
           "operating_margin": 0.13516469066151987,
