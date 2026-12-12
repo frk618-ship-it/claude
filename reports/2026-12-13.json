@@ -2,43 +2,21 @@
   "generated": "2026-12-13T07:28:09.332301+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 10 則,其中新聞與公司公告 4 則;報導最多的是 SK海力士(1 則)、日月光投控(1 則)、台積電(1 則)、歐萊新材(1 則)。依主題:擴產與投資 2 則、客戶與供應鏈 1 則、產業動態 1 則。",
+    "overview": "記憶體市況急轉直下,現貨價格一個月內跌近 30%,三星、美光、SK 海力士傳出縮減擴產,短期記憶體靶材需求轉弱。相對地,中國長江存儲仍規劃在武漢再建四座晶圓廠,且國產設備比重超過九成,本土靶材廠可望受惠。台積電維持高資本支出,仍是靶材需求的主要支撐。貴金屬整理,黃金 3,743.7 美元、白銀 43.29 美元(-1.39%),鉑金與鈀金小跌。",
     "key_trends": [
-      "擴產與投資(2 則):낸드 가격 한 주 새 20% 급락…삼성·SK하이닉스 증설 축소 검토설",
-      "客戶與供應鏈(1 則):TSMC's $64B CapEx Bet: Growth Catalyst or Margin Risk?",
-      "產業動態(1 則):歐萊新材：關於召開2026年第三次臨時股東會的通知"
+      "記憶體現貨價格一個月跌近 30%",
+      "三星、美光、SK 海力士縮減擴產",
+      "長江存儲逆勢擴產,國產設備逾九成",
+      "台積電維持高資本支出",
+      "貴金屬低檔整理"
     ],
     "watch_points": [
-      "낸드 가격 한 주 새 20% 급락…삼성·SK하이닉스 증설 축소 검토설(KPI뉴스)",
-      "財經焦點／張虔生豪砸692億買9塊地 日月光狂建22座新廠搶AI財(鏡週刊Mirror Media)",
-      "TSMC's $64B CapEx Bet: Growth Catalyst or Margin Risk?(Yahoo! Finance Canada)"
+      "記憶體廠削減資本支出對靶材訂單的影響",
+      "中國本土靶材廠在長江存儲新廠的供應份額"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
-    {
-      "id": "0ad936a1daa76507",
-      "title": "낸드 가격 한 주 새 20% 급락…삼성·SK하이닉스 증설 축소 검토설",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBLaV9faHA4ZFBUOEJtMlBtRVVTdGZsMWQwVVZuWjRsakVXYmhpX2FSUkpEQlI1aV9OUDB0dk9RdThsdzVISFY2dG9hb3kwVC1QRmMwOGRVVdIBU0FVX3lxTE9CdnlvWG4tdzdNRkJxczZaNmtWUUlEelVtVmRsTlUzR1hZaDBNTVZwY1dQR0lQYW56M2dkekxZUXpsUzlkYlg4SVJOejY1TWU4ay1F?oc=5",
-      "source": "KPI뉴스",
-      "published": "2026-12-12T02:27:20+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "原物料與價格",
-        "客戶與供應鏈"
-      ],
-      "score": 6.17,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
     {
       "id": "28f8f6b6194ce2ff",
       "title": "存储现货1个月跌近30%！三星美光海力士急砍扩产 三家被吐槽又联手控价",
@@ -48,38 +26,18 @@
       "snippet": "",
       "edition": "zh-CN",
       "entities": [
-        "美光 (Micron)"
+        "美光 (Micron)",
+        "SK海力士 (SK hynix)"
       ],
       "categories": [
         "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 5.45,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "記憶體現貨價格一個月內跌近 30%,三星、美光、SK 海力士急砍擴產,被批評聯手控價。記憶體廠縮減擴產將減少新產能所需的靶材,短期需求轉弱。",
+      "importance": 4,
+      "reason": "靶材需求:記憶體三巨頭縮減擴產",
       "title_zh": "存儲現貨1個月跌近30%！三星美光海力士急砍擴產 三家被吐槽又聯手控價",
-      "snippet_zh": ""
-    },
-    {
-      "id": "64825f8d9c045c3e",
-      "title": "財經焦點／張虔生豪砸692億買9塊地 日月光狂建22座新廠搶AI財",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oT3kxRGxNMFFpMDV2cXY2aHh1eVNNdEpMVnk1em5VUVdZYkx0NXU0bjFwb2dwX2FaZnZlQ0NIUFVzc0hQVFNXdGNic1hyUk5YVUVLcXVrU2ZmYWs?oc=5",
-      "source": "鏡週刊Mirror Media",
-      "published": "2026-12-12T22:28:59+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -94,13 +52,14 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.8,
-      "summary": "",
-      "importance": 0,
+      "summary": "文章討論台積電 640 億美元資本支出是成長動能還是毛利風險。台積電維持高資本支出,持續支撐靶材需求。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "台積電 640 億美元資本支出押注:成長動能還是毛利風險?",
       "snippet_zh": ""
     },
     {
@@ -115,11 +74,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "政策與貿易"
       ],
       "score": 3.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "美元走軟帶動金價反彈 1.2%,但聯準會鷹派政策前景仍拖累全週表現。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -139,10 +99,10 @@
         "原物料與價格"
       ],
       "score": 3.23,
-      "summary": "",
-      "importance": 0,
+      "summary": "NDTV Profit 認為金價最壞情況可能已過,並整理 2027 年金價預測。屬行情展望。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "「最壞的可能已經過去」:現在該買黃金嗎?2027 年金價預測一覽",
       "snippet_zh": ""
     },
     {
@@ -160,10 +120,10 @@
         "原物料與價格"
       ],
       "score": 3.19,
-      "summary": "",
-      "importance": 0,
+      "summary": "FXEmpire 指出金價多頭回升面臨關鍵壓力。屬技術分析。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金(XAU/USD)價格預測:多頭回升面臨關鍵壓力",
       "snippet_zh": ""
     },
     {
@@ -178,11 +138,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.78,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材公告召開 2026 年第三次臨時股東會。屬例行公告。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材：關於召開2026年第三次臨時股東會的通知",
       "snippet_zh": ""
@@ -199,11 +160,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "香港文匯報認為黃金需求不減,預料明年金價重拾升勢。若金價回升,金靶材原料成本將上升。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -220,11 +182,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價盤中跌至一週低點後急拉,分析師說明反彈原因。屬行情評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
