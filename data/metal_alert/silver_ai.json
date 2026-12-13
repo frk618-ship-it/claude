@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-13T23:40:49+00:00",
+ "generated_at": "2026-12-13T23:44:28+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
@@ -31,33 +31,33 @@
   "placeholder_factors": []
  },
  "base_date": "2026-12-13",
- "base_price": 44.015,
+ "base_price": 44.005,
  "live_quote": {
-  "price": 44.015,
-  "time": "2026-12-13T23:30:00+00:00",
+  "price": 44.0,
+  "time": "2026-12-13T23:34:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
    "date": "2026-12-14",
-   "price": 42.7989,
+   "price": 42.7887,
    "p_up": null
   },
   {
    "date": "2026-12-15",
-   "price": 44.4405,
+   "price": 44.4306,
    "p_up": null
   },
   {
    "date": "2026-12-16",
-   "price": 44.2906,
+   "price": 44.2811,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "白銀 RSI (5)",
-   "effect": -0.0302
+   "effect": -0.0301
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
@@ -81,7 +81,7 @@
   },
   {
    "name": "COT 管理基金淨部位",
-   "effect": 0.0017
+   "effect": 0.0016
   },
   {
    "name": "StockTwits 白銀情緒",
