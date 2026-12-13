@@ -21,45 +21,46 @@ FILE = "silver_ai.json"
 SYMBOL = "SI=F"
 MAX_AGE_DAYS = 4          # 週五收盤後產生的預測要撐過週末;超過就視為過期
 MIN_DAYS_COVERED = 3      # 頁面預測天數(白銀 3 日)中,AI 預測至少要涵蓋幾天才採用
-MIN_HIT_PCT = 50.0        # 冠軍模型的方向命中率(直接多日模型看 T+H)至少要達到這個值
-MIN_HOLDOUT_N = 20        # 命中率至少要有這麼多筆保留集樣本才算數
+MAX_P_VALUE = 0.05        # 滾動回測的命中率要「顯著」贏過猜多數方向(單尾二項檢定)
+MIN_EFFECTIVE_N = 30      # 滾動回測的有效樣本(多日結果重疊,每 H 筆算 1 筆)至少要這麼多
+
+
+def _num(v) -> float | None:
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    return v if v == v else None          # NaN → None
 
 
 def hit_rate_issue(ai: dict) -> str:
     """AI 預測不該採用時回傳原因;可以採用時回傳空字串。
 
-    命中率是匯出時「這次載入的模型」在最新資料最後 15% 上的成績(永遠在訓練段之後,屬於樣本外)。
-    沒有命中率、樣本太少、不是冠軍模型,或沒有贏過「永遠猜多數方向」(保留集裡上漲與下跌較多的那一邊),
-    都不採用(寧可退回統計模型)。
+    門檻看冠軍模型晉升時存下的滾動回測(silver-ai-trader 的 ``model.rolling``):最近 40% 的交易日切成
+    4 段,每段只用之前的資料重新訓練再預測,合併後和「永遠猜多數方向」做二項檢定。
+    沒有滾動回測紀錄(規則改版前上任的舊冠軍)、有效樣本太少、沒贏過猜多數、贏得不顯著,
+    或不是冠軍模型,都不採用(寧可退回統計模型)。單一保留集的命中率只在頁面上顯示,不當門檻。
     """
     m = ai.get("model") or {}
     name = m.get("algorithm") or "冠軍模型"
     if m.get("champion") is False:
         return f"冠軍模型讀取失敗,目前的 {name} 沒有通過晉升裁決"
-    direct = (m.get("method") or "recursive") == "direct"
-    da, n, up = ((m.get("holdout_da_h"), m.get("holdout_n_h"), m.get("holdout_up_h")) if direct
-                 else (m.get("holdout_da"), m.get("holdout_n"), m.get("holdout_up")))
-    what = f" T+{m.get('horizon') or 5} 方向命中率" if direct else "方向命中率"
-    try:
-        da = float(da)
-    except (TypeError, ValueError):
-        return f"{name} 沒有{what}資料,無法確認比猜測準"
-    try:
-        n = int(n)
-    except (TypeError, ValueError):
-        n = 0
-    if n < MIN_HOLDOUT_N:
-        return f"{name} 的{what}只有 {n} 筆保留集樣本(需 {MIN_HOLDOUT_N} 筆),不足以判斷"
-    if da < MIN_HIT_PCT:
-        return f"目前冠軍模型 {name} 的{what} {da:.1f}% 低於 {MIN_HIT_PCT:.0f}%,不比猜測準"
-    try:
-        base = max(float(up), 100 - float(up))
-    except (TypeError, ValueError):
-        return ""
-    if da <= base:
-        side = "上漲" if float(up) >= 50 else "下跌"
-        return (f"目前冠軍模型 {name} 的{what} {da:.1f}% 沒有贏過「永遠猜{side}」的 {base:.1f}%"
-                f"(保留集 {n} 筆)")
+    r = m.get("rolling")
+    if not isinstance(r, dict) or not r:
+        return f"冠軍模型 {name} 沒有滾動回測紀錄(在改用滾動回測晉升之前上任),無法確認比猜多數方向準"
+    h = int(_num(r.get("horizon")) or 1)
+    what = f"滾動回測 T+{h} 方向命中率" if h > 1 else "滾動回測方向命中率"
+    da, maj, pv = _num(r.get("da_h")), _num(r.get("majority")), _num(r.get("p_value"))
+    n_eff = int(_num(r.get("n_eff")) or 0)
+    if da is None or maj is None or pv is None:
+        return f"冠軍模型 {name} 沒有完整的{what}資料,無法確認比猜多數方向準"
+    if n_eff < MIN_EFFECTIVE_N:
+        return f"冠軍模型 {name} 的{what}只有 {n_eff} 筆有效樣本(需 {MIN_EFFECTIVE_N} 筆),不足以判斷"
+    if da <= maj:
+        return f"目前冠軍模型 {name} 的{what} {da:.1f}% 沒有贏過「猜多數方向」的 {maj:.1f}%(有效樣本 {n_eff} 筆)"
+    if pv >= MAX_P_VALUE:
+        return (f"目前冠軍模型 {name} 的{what} {da:.1f}% 只比「猜多數方向」的 {maj:.1f}% 高一點,"
+                f"統計上不顯著(p = {pv:.2f},需 < {MAX_P_VALUE})")
     return ""
 
 
@@ -150,6 +151,8 @@ def model_info(ai: dict) -> dict:
         # 保留集裡實際上漲的比例(%);「永遠猜多數方向」的命中率 = max(up, 100 − up)
         "holdout_up": m.get("holdout_up"),
         "holdout_up_h": m.get("holdout_up_h"),
+        # 滾動回測(晉升與頁面門檻的依據):da_h、n、n_eff、majority、p_value、horizon、folds
+        "rolling": m.get("rolling"),
         # 這次資料來源失敗、以補位值代替的因子(模型有用到的)
         "placeholder_factors": m.get("placeholder_factors") or [],
         # frozen = 沿用模型訓練時存下的正規化範圍;refit = 舊模型沒存,用目前資料重新計算(會隨資料漂移)
