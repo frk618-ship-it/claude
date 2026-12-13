@@ -152,6 +152,10 @@ def model_info(ai: dict) -> dict:
         "holdout_up_h": m.get("holdout_up_h"),
         # 這次資料來源失敗、以補位值代替的因子(模型有用到的)
         "placeholder_factors": m.get("placeholder_factors") or [],
+        # frozen = 沿用模型訓練時存下的正規化範圍;refit = 舊模型沒存,用目前資料重新計算(會隨資料漂移)
+        "scaling": m.get("scaling"),
+        # 最新值超出訓練時範圍的因子(模型沒看過這種輸入)
+        "out_of_range_factors": m.get("out_of_range_factors") or [],
         "drivers_horizon": ai.get("drivers_horizon") or 1,
         "trained_at": m.get("trained_at"),
         "source": m.get("source"),

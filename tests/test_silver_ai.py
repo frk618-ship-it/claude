@@ -214,12 +214,14 @@ def test_engine_shows_base_rate_and_placeholder_factors(tmp_path):
     daily = _daily()
     doc = _ai_file(tmp_path, daily, move=0.03, days=5, drivers_horizon=5)
     doc["model"].update(method="direct", horizon=5, holdout_da_h=61.0, holdout_n_h=71, holdout_up_h=55.0,
-                        champion=True, placeholder_factors=["Google Trends「silver」"],
+                        champion=True, placeholder_factors=["Google Trends「silver」"], scaling="frozen",
+                        out_of_range_factors=["白銀期貨價格 (Lag)"],
                         pred_target="multi", pred_target_name="多日報酬率（直接預測 T+1…T+N）")
     (tmp_path / silver_ai.FILE).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
     ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
     assert ag["model"]["kind"] == "silver-ai" and ag["model"]["holdout_up_h"] == 55.0
     assert ag["model"]["placeholder_factors"] == ["Google Trends「silver」"]
+    assert ag["model"]["scaling"] == "frozen" and ag["model"]["out_of_range_factors"] == ["白銀期貨價格 (Lag)"]
     html = render_page(snap)
-    assert "猜多數方向的命中率" in html and "補位的因子" in html
+    assert "猜多數方向的命中率" in html and "補位的因子" in html and "超出訓練範圍的因子" in html

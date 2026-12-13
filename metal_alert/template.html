@@ -571,6 +571,9 @@ function renderAiForecast(m, f, dp) {
   const upv = direct && hh != null ? ai.holdout_up_h : ai.holdout_up;
   const base = upv == null ? null : Math.max(upv, 100 - upv);
   const ph = ai.placeholder_factors || [];
+  const oor = ai.out_of_range_factors || [];
+  const scaling = ai.scaling === "frozen" ? "沿用訓練時的範圍"
+    : ai.scaling === "refit" ? "以目前資料重新計算(舊模型沒存訓練範圍,尺度會隨資料漂移;重新訓練後會固定)" : "";
   const verdict = vd == null ? "" : vd >= 55
     ? `冠軍模型在最後一段沒參與訓練的資料(保留集)上,${vlabel} ${vd.toFixed(1)}%,有一定的方向參考性。`
     : `冠軍模型在保留集上的${vlabel}為 ${vd.toFixed(1)}%,<b>接近隨機,請把重點放在價格區間</b>。`;
@@ -591,6 +594,8 @@ function renderAiForecast(m, f, dp) {
           <dt>保留集隔日方向命中率</dt><dd>${hd == null ? "—" : hd.toFixed(1) + "%"}${ai.holdout_n ? `(${ai.holdout_n} 個交易日)` : ""}</dd>
           ${direct ? `<dt>保留集 T+${H} 方向命中率</dt><dd>${hh == null ? "—" : hh.toFixed(1) + "%"}${ai.holdout_n_h ? `(${ai.holdout_n_h} 筆)` : ""}</dd>` : ""}
           ${base == null ? "" : `<dt>猜多數方向的命中率</dt><dd>${base.toFixed(1)}%(${upv >= 50 ? "永遠猜上漲" : "永遠猜下跌"};模型要贏過它才採用)</dd>`}
+          ${scaling ? `<dt>輸入正規化</dt><dd>${scaling}</dd>` : ""}
+          ${oor.length ? `<dt>超出訓練範圍的因子</dt><dd>${oor.map(esc).join("、")}(最新值超出模型訓練時看過的範圍,預測要打折扣)</dd>` : ""}
           ${ph.length ? `<dt>補位的因子</dt><dd>${ph.map(esc).join("、")}(資料來源失敗,以中性值代替)</dd>` : ""}
           <dt>模型訓練時間</dt><dd>${fmtStamp(ai.trained_at)}</dd>
           <dt>預測產生時間</dt><dd>${fmtStamp(ai.generated_at)}</dd>
