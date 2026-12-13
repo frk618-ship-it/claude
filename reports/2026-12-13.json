@@ -2,133 +2,22 @@
   "generated": "2026-12-13T16:13:42.224857+08:00",
   "days": 3,
   "digest": {
-    "overview": "記憶體市況急轉直下,現貨價格一個月內跌近 30%,三星、美光、SK 海力士傳出縮減擴產,短期記憶體靶材需求轉弱。相對地,中國長江存儲仍規劃在武漢再建四座晶圓廠,且國產設備比重超過九成,本土靶材廠可望受惠。台積電維持高資本支出,仍是靶材需求的主要支撐。貴金屬整理,黃金 3,743.7 美元、白銀 43.29 美元(-1.39%),鉑金與鈀金小跌。",
+    "overview": "記憶體市況急轉直下,現貨價格一個月內跌近 30%,三星、美光、SK 海力士傳出縮減擴產,短期記憶體靶材需求轉弱。晶圓端則持續加碼,摩根大通估台積電 2027 年資本支出可達 900 億美元,仍是靶材需求的主要支撐。台灣靶材廠鑫科在法說會表示 FOPLP 金屬載板明年放量、產能倍增,前三季營收 56.93 億元;中國長江存儲也逆勢規劃在武漢加建四座晶圓廠。貴金屬整理,黃金 3,743.7 美元、白銀 43.29 美元(-1.39%),鉑金與鈀金小跌。",
     "key_trends": [
-      "記憶體現貨價格一個月跌近 30%",
-      "三星、美光、SK 海力士縮減擴產",
+      "記憶體現貨價格一個月跌近 30%,三巨頭縮減擴產",
+      "台積電 2027 年資本支出估達 900 億美元",
+      "鑫科 FOPLP 載板放量、產能倍增",
       "長江存儲逆勢擴產,國產設備逾九成",
-      "台積電維持高資本支出",
-      "貴金屬低檔整理"
+      "JX金屬布局盧安達鎢、肯亞鉭等非中國原料"
     ],
     "watch_points": [
       "記憶體廠削減資本支出對靶材訂單的影響",
-      "中國本土靶材廠在長江存儲新廠的供應份額"
+      "台積電法說會公布的 2027 年資本支出",
+      "鑫科 FOPLP 載板放量進度"
     ],
     "source": "claude"
   },
   "items": [
-    {
-      "id": "3b1fe386690e4081",
-      "title": "[반도체포커스] 삼성전자·SK하이닉스, 낸드 증설에 신중…AI용 고부가 제품 중심 재편",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBwNWJVeTdjdE9SVS1wYTgyaEl1Q3ZSaVd2MlZnYWh5QnJOamRaV2YwMTBSRFh3alNncEttcVEzUUVWVDlhUmctUG1IZERZODZ1SF9DV2t6SjNDdXp2QmFUR2x6emxnYkkwRmx2VnA1QWtRT2cyT28w?oc=5",
-      "source": "이코노미트리뷴",
-      "published": "2026-12-13T05:26:49+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "三星電子 (Samsung Electronics)",
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 6.48,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "18e2d8d38d7756f3",
-      "title": "記憶體價格一週暴跌20% Samsung與SK海力士傳削減擴產",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOTQ0MFQ4a0VZM0tNbkh5OExLNFhFUzhHQkU0UGpBSjBDQWJuWnVCMEhZOTlVNTYwR1AtXy1KTzhSaF9DaUdiWlF0VjliNHlIQUxFY3Nud3ZRcm1WZGJTbXZmSGdDMFIweXN1TmVid1QyMWJySlpNMURiOFRsX0dRclMtczl1dUR1ODhzT3Z1S25aMXVl?oc=5",
-      "source": "GameApps.hk",
-      "published": "2026-12-12T03:47:09+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "原物料與價格",
-        "客戶與供應鏈"
-      ],
-      "score": 6.13,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "b869e28482c40ec6",
-      "title": "討論牆 | 南亞科斥資 7.88 億元！與台塑工程簽約，承作屏科 3D 新廠工程",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5wWEduLS01SEdtUnp2ckM0VlpjQlhvc016M3BVZDc2eUVOeHNZV1l2bHEzamI3ajc5TE5IbjEzMUhUdkdJcEhDemlaVUJSd1Nob01rX1k1alFvelVTNGczQU9LcmE?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-13T00:42:15+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "併購與合作"
-      ],
-      "score": 5.95,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "討論牆 | 南亞科斥資 7.88 億元！與臺塑工程簽約，承作屏科 3D 新廠工程",
-      "snippet_zh": ""
-    },
-    {
-      "id": "9efb8bc27975cb09",
-      "title": "SK海力士考慮赴馬來西亞建封測廠，配套韓國大規模擴產",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81TU9JU1ZEZXZoLVA4eU5lRGdUSDVMNXdiOXZIOFZsV3NsaUppVjZvNGlLd1pqWF80SHUtenctZVY2ZFhaYUJFb3BPZU9jc245ek03dFNHRENhZkdE?oc=5",
-      "source": "Moomoo",
-      "published": "2026-12-13T04:25:01+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.48,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "8264f7d46034c426",
-      "title": "NAND 現貨一週跌逾 20% 三星、SK 海力士、美光傳放慢擴產",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB1ZEFHSG9VNHFlVVdFcUpQQ3dzeHlxNkhFYlYyX0JnMFVOOG81OTRtdHFrOUZSNTljUHVmWkN5azB4Q3g4bTVEclM4RGJzSkwxYWs5RndkYjNtaTBxR1pXNkhNWDJQSUtNUnJPb3BlSXlVeUh0SkE?oc=5",
-      "source": "https://cyberq.tw/",
-      "published": "2026-12-12T01:00:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "美光 (Micron)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.31,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
     {
       "id": "7b0afdacd00130d8",
       "title": "TSMC's 2027 Capex Seen Reaching $90 Billion as JPMorgan Previews Three Key Variables Ahead of Earnings Call",
@@ -141,35 +30,15 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "營收與財報",
         "客戶與供應鏈"
       ],
       "score": 4.74,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "d6320019c18adff1",
-      "title": "2002 中鋼- 〈鑫科法說〉FOPLP載板明年放量、產能倍增新合金材料切入國際大廠- 股市爆料同學會",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBpYW5fZ2t4ZlJyN1lmV3VNR2JZVEdCeTJxV0JDMl9xdEpMLUJzRFNqZTVnekZjUTl5RnBfZnEyXzZ0RXFpQkhXX2Voek1HS3dQUVp3ZHF2UHM?oc=5",
-      "source": "CMoney",
-      "published": "2026-12-11T13:00:24+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.24,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "摩根大通在台積電法說會前預估其 2027 年資本支出可達 900 億美元,並點出三大關鍵變數。晶圓龍頭資本支出持續上修,是靶材需求最主要的支撐。",
+      "importance": 5,
+      "reason": "靶材需求:台積電 2027 年資本支出估達 900 億美元",
+      "title_zh": "摩根大通預覽法說會三大變數,估台積電 2027 年資本支出達 900 億美元",
       "snippet_zh": ""
     },
     {
@@ -187,51 +56,9 @@
         "擴產與投資"
       ],
       "score": 4.24,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "937d95e588bf4da3",
-      "title": "《其他電》鑫科FOPLP明年H2放量 同步啟動擴產拚量能",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZTFjR0N4X1RQdWZEVUhpVUM5QnhnWjdvNDRxZEtOV1I2bGJaU1psZE1VbXJ0RC16WmFma09IRVVEQ1U1QjktcEJLVjNpM2lWbHp3WXJrOG0zbnF0V1pVdVpHdi1MazE2dlhYZkJqb1BBRmstdExVNjQyMGZQdWVrVVUyUTlNNkFK?oc=5",
-      "source": "富聯網",
-      "published": "2026-12-11T09:14:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.22,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "4b2c3ddf7a3e92ae",
-      "title": "長江存儲大舉擴產將超越 SK 海力士，中國記憶體產能成全球市場最大變數 | 科技新報",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE85ZldLVS0wck8xU2dLRjlRWUVxM0VRdlF2VXE3bE5VZVdSbWprRjVfcVFicUpJdWZjX2I3NVNjdDlSVkVlaWZwRmx1SkxhZDF6UEZtSjJn?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-10T09:06:02+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "長江存儲 (YMTC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.08,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "鑫科於法說會表示,FOPLP 金屬載板明年放量、產能倍增,新合金材料也切入國際大廠。鑫科是台灣靶材廠,擴產並跨入先進封裝載板,將強化其在先進封裝材料的布局。",
+      "importance": 4,
+      "reason": "靶材供給:鑫科 FOPLP 載板擴產、產能倍增",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -250,31 +77,10 @@
         "客戶與供應鏈"
       ],
       "score": 3.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "工商時報分析台積電 26 年前的製程至今仍能獲利,說明其晶圓廠的長期獲利模式。與靶材需求關聯有限。",
+      "importance": 2,
       "reason": "",
       "title_zh": "26年前的製程至今仍能賺錢！臺積電如何將晶圓廠變成「印鈔機」？",
-      "snippet_zh": ""
-    },
-    {
-      "id": "505f1ea68fc0e7af",
-      "title": "中鋼4金雞轉型爆發！中碳獲利大增40％、鑫科訂單旺到2028年 先進封裝、AI新商機全開",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9OZ3ZDcEdzbHR4SGFGYUtEVWRRTHlvS1BweFdHNnp2MXdraDhxdWQ3bm9sZk8xdGh0X0o2Y0wxSGtUcXJfQWFrZXNINA?oc=5",
-      "source": "FTNN 新聞網",
-      "published": "2026-12-12T02:15:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "營收與財報"
-      ],
-      "score": 3.82,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -292,29 +98,8 @@
         "營收與財報"
       ],
       "score": 3.73,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "7566cee8b6d5edf6",
-      "title": "THINTECH MATERIALS TECHNOLOGY CO., LTD. Investor Conference – December 11, 2026",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTzJPWGxBN202emw2dF9BZ3RBMFBKdkFFR0JfZmVHdGNLYkdKdC1mOEJTNTFtajhhLXE3VG5WeWFsU1RuSFBvNzdZMldPblRZRHdJVVJTS1pFRWluT3pENDZCN1B4SWJNUS1DbnI3RWNIVzZlRXJzbW5wdnhRRzZOVA?oc=5",
-      "source": "finance.biggo.com",
-      "published": "2026-12-12T01:06:00+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "技術與新產品"
-      ],
-      "score": 3.61,
-      "summary": "",
-      "importance": 0,
+      "summary": "鑫科 FY2026 第三季法說會揭露前三季營收 56.93 億元、稅前淨利 5,800 萬元,子公司中鋼精材第三季獲利年增 349%,BNCT 訂單能見度直達 2028 年。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -334,10 +119,10 @@
         "原物料與價格"
       ],
       "score": 3.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "肯亞 JKUAT 大學與 NAMICO、SDM 及 JX金屬共同探討肯亞的鉭礦開發潛力。鉭是鉭靶材的原料,JX金屬布局非中國的鉭資源,有助穩定原料供應。",
+      "importance": 4,
+      "reason": "原料成本:JX金屬探勘肯亞鉭礦資源",
+      "title_zh": "JKUAT、NAMICO、SDM 與 JX金屬探討肯亞鉭礦開發前景",
       "snippet_zh": ""
     },
     {
@@ -355,10 +140,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價今年下跌 31%,可能創 2013 年以來最差表現,分析認為還可能再跌 15%。金價走弱將降低金靶材原料成本。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價今年跌 31%,恐創 2013 年來最差表現,可能再跌 15%:投資人該怎麼做?",
       "snippet_zh": ""
     },
     {
@@ -376,10 +161,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "Euronews 討論 2026 年金價大跌後,2027 年能否回升。屬行情展望。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2026 年金價大跌,2027 年會回升嗎?",
       "snippet_zh": ""
     },
     {
@@ -397,157 +182,10 @@
         "原物料與價格"
       ],
       "score": 3.28,
-      "summary": "",
-      "importance": 0,
+      "summary": "國際金價回升,專家預測下週走勢。屬每週行情評論。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "f0e5e56571bf1cbf",
-      "title": "【速報！】なんとJX金属がレアメタル（タングステン）鉱山の22.5億の出資が決定！中国依存の脱却になるかを考察しました！！",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBnLVFhVm9QblRiOGo1UTdxMkxrUlZrUmwxTXgwbWgzdVZTeVY3MHRXbUhIZXJUQXFvaDZV?oc=5",
-      "source": "Howl.Link",
-      "published": "2026-12-12T11:45:34+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.88,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "42b4b6f1f2a8d619",
-      "title": "鑫科 2026-12-11 法說會",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeW9MS09JS0gtU1JZT2VzdzMxREs0YTZpX1dLMkR3aTZqLXlqMXV5alFQOVZHWTZkdkkzaHVLd3NsWlprNjN2VllTeV90U2gxOEpBN0ZlZmNlN2tsVkhhQUJnOVA3WGkzbmd6NFNnUUFyVHN3d0Nkc0VMdC1TMXp0clZEbDY?oc=5",
-      "source": "BigGo 財經",
-      "published": "2026-12-12T01:04:21+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.81,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "bb5549c7bd31d725",
-      "title": "鑫科FOPLP金屬載板 出貨",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBTMm84ckhJVU1iTENreUttSHlMX3lhMDh5MjZydW5yeFJlWmpHT3JaZzhScXp4S2tzck5SeXJId1Z1TGlZWHdqdmVxMXlNTGN2Y01DRExvYVlUcWfSAWBBVV95cUxPTWk3cFdtYjBaS2NyZnNoRXhKTm81Skk5dW0tV1BObnk1X1ZNbDR2cE5XdFFlN3dhckQwTmoySlZxeGlLMWxYeDUxeHdxUDY1N0JvdDU2cXFjdHlGQjJTS3M?oc=5",
-      "source": "經濟日報",
-      "published": "2026-12-11T14:47:04+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.75,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "8e0e472dce30e1a8",
-      "title": "2002 中鋼- 鑫科法說會／FOPLP 載板明年下半年放量新一代改質鋼板月底送樣- 股市爆料同學會",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5semVXTFJZOGxsSmFqYzB6cTVSV0V0NE1aa2Z4TURfUzRGM3hoN0VTNVAwSllRSlBmdEhXUFNOVURGZGNFdmVlSUpuZWUyOHF5U0s2NzN1Rlk?oc=5",
-      "source": "CMoney",
-      "published": "2026-12-11T10:41:49+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.73,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "06912a8453c4a903",
-      "title": "鑫科法說會／FOPLP 載板明年下半年放量 新一代改質鋼板月底送樣",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnbUpoY0ZSUEFlQmxZZmowT04wVDBGNGNRUXFQT3ZHUnVQNzFBR25UQW5zTW5vQ0ZsUE03SEdydUZzNlp2bnc2NERHZG5HdTlCNEJXbGg4TFg3d9IBX0FVX3lxTE5GeXV6YzI4SEg3bnVOUk15cWlMMU8wOWlFS0NCSXBUU2lCejl0YlBBdFZIdjlIMGVsN01RbElGMFVPaXNaMHIzNDM1S2l3OFZ3Yzg2c1V0dWNkTEsweHJJ?oc=5",
-      "source": "經濟日報",
-      "published": "2026-12-11T08:00:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.71,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "a83f969e2e6d95bf",
-      "title": "【鑫科法說會重點內容備忘錄】未來展望趨勢 20261211",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ZNjNZMHNkY3pWV0dGVWFFb01LQlI1YnZRb2Ixb3VLQ1pQRFJUcU8xN0MwZFdZUW9SUG52cl9QbkNEa2JjaGVha1N4RXVOWlMtcFJNd0dxNlBYSnhIVlhjUzl2a091UHc?oc=5",
-      "source": "富果直送",
-      "published": "2026-12-11T00:00:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.67,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "e5cd2b5789eeb930",
-      "title": "JX金属、ルワンダ最大級の鉱山に出資 タングステン・錫を「出資比率以上」確保へ ｜Seizo Trend",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5lLUtmV0lSYmZjNll1SXdmbmU4bElQa0lNZXpld2JhWUVyYjlOZ2J3OWNlQ2p3UzAyVW5ObExzaUp2X3djOXVsbC1SSXh4Vzg?oc=5",
-      "source": "ビジネス+IT",
-      "published": "2026-12-10T22:44:21+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.66,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "國際金價回升,專家怎麼看下週走勢?",
       "snippet_zh": ""
     },
     {
@@ -562,13 +200,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "印度古爾岡 2026 年 12 月 13 日金價報價頁。屬每日報價。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "古爾岡今日金價(2026 年 12 月 13 日)",
       "snippet_zh": ""
     },
     {
@@ -583,11 +222,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.33,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價小幅走高,RHB 認為 4,000 美元的支撐位成為關注焦點。屬行情評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "金價小幅走高，RHB認為US$4,000支撐位成為關注焦點",
       "snippet_zh": ""
@@ -602,7 +242,8 @@
       "edition": "zh-CN",
       "entities": [
         "美光 (Micron)",
-        "SK海力士 (SK hynix)"
+        "SK海力士 (SK hynix)",
+        "三星電子 (Samsung Electronics)"
       ],
       "categories": [
         "擴產與投資",
