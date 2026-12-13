@@ -3,14 +3,14 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-13T16:48:33+00:00",
+ "generated_at": "2026-12-13T17:01:14+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 3,
   "champion": true,
-  "holdout_da": 51.6,
-  "holdout_mape": 3.3,
+  "holdout_da": 51.1,
+  "holdout_mape": 3.4,
   "holdout_n": 186,
   "holdout_up": 48.4,
   "holdout_da_h": 55.4,
@@ -28,60 +28,62 @@
   "out_of_range_factors": [
    "StockTwits 白銀情緒"
   ],
-  "placeholder_factors": []
+  "placeholder_factors": [
+   "Google Trends「silver」"
+  ]
  },
  "base_date": "2026-12-11",
  "base_price": 43.682,
  "live_quote": {
   "price": 43.682,
-  "time": "2026-12-11T21:59:00+00:00",
+  "time": "2026-12-11T21:59:59+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
    "date": "2026-12-14",
-   "price": 42.6922,
+   "price": 42.6538,
    "p_up": null
   },
   {
    "date": "2026-12-15",
-   "price": 43.4503,
+   "price": 42.279,
    "p_up": null
   },
   {
    "date": "2026-12-16",
-   "price": 43.5572,
+   "price": 41.7962,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "白銀 RSI (5)",
-   "effect": -0.0467
+   "effect": -0.021
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": 0.0204
-  },
-  {
-   "name": "金銀比",
-   "effect": 0.0091
-  },
-  {
-   "name": "10 年期利率 (^TNX)",
-   "effect": 0.0052
-  },
-  {
-   "name": "COT 管理基金淨部位",
-   "effect": 0.0046
-  },
-  {
-   "name": "SLV ETF 收盤價",
-   "effect": 0.0034
+   "effect": 0.0072
   },
   {
    "name": "Google Trends「silver」",
-   "effect": -0.0018
+   "effect": -0.0046
+  },
+  {
+   "name": "金銀比",
+   "effect": 0.0041
+  },
+  {
+   "name": "10 年期利率 (^TNX)",
+   "effect": 0.0038
+  },
+  {
+   "name": "SLV ETF 收盤價",
+   "effect": 0.0018
+  },
+  {
+   "name": "COT 管理基金淨部位",
+   "effect": 0.0015
   },
   {
    "name": "StockTwits 白銀情緒",
@@ -90,7 +92,7 @@
  ],
  "drivers_horizon": 3,
  "data_sources": {
-  "real": 14,
+  "real": 13,
   "total": 14
  }
 }
