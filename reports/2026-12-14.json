@@ -2,86 +2,20 @@
   "generated": "2026-12-14T07:28:00.662387+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 16 則,其中新聞與公司公告 10 則;報導最多的是 JX金屬(3 則)、Materion(2 則)、台積電(1 則)、日月光投控(1 則)。依主題:擴產與投資 7 則、產業動態 3 則。",
+    "overview": "JX金屬社長表示,若 AI 資料中心需求如預期成長,未來數年每年平均需投資約 1,500 億日圓,全球主要靶材廠將長期維持高資本支出。中國靶材廠江豐電子也表示,受惠 AI 算力、儲存與邏輯晶片需求,靶材產能利用率維持高檔、訂單飽滿。日經則分析 JX金屬磷化銦(InP)基板已建立高進入門檻。貴金屬小幅回升,黃金漲 0.28% 至 3,754.2 美元、白銀漲 1.52% 至 43.95 美元,鉑金與鈀金分別上漲 0.37% 與 1.36%。",
     "key_trends": [
-      "擴產與投資(7 則):討論牆| 日月光搶地擴產／日月光豪砸692億搶土地廠房吳田玉霸氣喊話客戶：除臺積電只能選我們",
-      "產業動態(3 則):JX金屬、伸びる半導體事業の「種」 InPは高い壁を構築"
+      "JX金屬未來數年平均投資 1,500 億日圓",
+      "江豐電子靶材產能利用率維持高檔",
+      "JX金屬 InP 基板建立高進入門檻",
+      "貴金屬低檔小幅回升"
     ],
     "watch_points": [
-      "討論牆| 日月光搶地擴產／日月光豪砸692億搶土地廠房吳田玉霸氣喊話客戶：除臺積電只能選我們(LINE TODAY)",
-      "SK하이닉스, 생산체계 재편…전공정 증설 맞춰 후공정 확충(PRESS9)",
-      "南亞科斥資 7.88 億元！與臺塑工程簽約，承作屏科 3D 新廠工程 | 科技新報(LINE TODAY)"
+      "主要靶材廠擴產對報價與交期的影響",
+      "中國靶材廠產能吃緊是否帶動擴產"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
-    {
-      "id": "2f316df8f62f2ef7",
-      "title": "討論牆| 日月光搶地擴產／日月光豪砸692億搶土地廠房吳田玉霸氣喊話客戶：除台積電只能選我們",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1IbjNGeGJuOGlfVjdSOWx3VktJNEZOTlFiZGtya204WFprRnBKRjRVUEw5OW83X0ZwRmJEVU5yQkYwOWM0LVFoNFptelBmT2FhbU1yZmwzRENjdmRXYV9IWmhGR3I?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-09T03:26:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)",
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.81,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "討論牆| 日月光搶地擴產／日月光豪砸692億搶土地廠房吳田玉霸氣喊話客戶：除臺積電只能選我們",
-      "snippet_zh": ""
-    },
-    {
-      "id": "14f746de099414dd",
-      "title": "SK하이닉스, 생산체계 재편…전공정 증설 맞춰 후공정 확충",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0zcjNlcFdON1NCRDVnRVJiOUswMEc4YzJrLVRfVzJLSkNxZlhHdkdVSnZEdGEyaDFoWWNzbEVzY1hrYklDSjFfd0Nfb2pCMFFvYk9JMDMtb3dTcG9mdENKQ29JUGE1UQ?oc=5",
-      "source": "PRESS9",
-      "published": "2026-12-13T21:00:00+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "2daf177089fa71cb",
-      "title": "南亞科斥資 7.88 億元！與台塑工程簽約，承作屏科 3D 新廠工程 | 科技新報",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1oZWo3d1M2MmUzVXFMaV9sN2FlRG5pYXBlLXlMU2VCOHBBVzA0VTd6dDlyeXFLaDF1enhtVnAyQ2tNbl9iU09ERkFneVkyQVFOaC1GbTlB?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-09T08:59:22+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "併購與合作"
-      ],
-      "score": 5.34,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "南亞科斥資 7.88 億元！與臺塑工程簽約，承作屏科 3D 新廠工程 | 科技新報",
-      "snippet_zh": ""
-    },
     {
       "id": "db5acfd599a7a3cc",
       "title": "JX金属社長「AIDC需要が想定する速度で伸びる場合、数年は平均1500億円の投資が必要」",
@@ -97,52 +31,10 @@
         "擴產與投資"
       ],
       "score": 4.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "49b56a9389891c32",
-      "title": "鑫科FOPLP載板2027放量、擴產 生醫材料能見度直逼2028",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5PRHRPOU9RdjNrdW5zRGdvWW5sTFU3MXJQMFR1RWRVRG9uOU5XRkpYN011YlRjMnpaWVBJMHhTMVFJSjBwelE2aVlvWnRhZGQ3MmR5anVsVlh0U1F2ekRCcHBya2FIcmY3dzVJ?oc=5",
-      "source": "DIGITIMES",
-      "published": "2026-12-13T18:14:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.47,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "6bbea8296c3e4a39",
-      "title": "JX金属、2027年度も1500億円規模の設備投資へ",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWUwxNENUVUxnd2VtX3ZQLUFEWS13QVYzSkI5SWtjUDJCZ1hSOFlpc1pjYTEzNjNHNndhVWsyV0hmNy1VQ292SWpsWkptV1JEaExGUVFwM01BMGJ2UW93WGpVNklvY3UxNjg4VG45anJaQkZ0OElkSm9BN1c1dnVKNHN4aXhPMVpsOXhLUkdmOFY?oc=5",
-      "source": "Traders Union",
-      "published": "2026-12-13T07:20:48+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "JX金屬社長表示,若 AI 資料中心需求依預期速度成長,未來數年每年平均需投資約 1,500 億日圓。顯示 JX金屬將長期維持高資本支出,持續擴大靶材與先進材料產能。",
+      "importance": 5,
+      "reason": "靶材供給:JX金屬數年平均投資 1,500 億日圓",
+      "title_zh": "JX金屬社長:若 AI 資料中心需求如預期成長,數年內平均需投資 1,500 億日圓",
       "snippet_zh": ""
     },
     {
@@ -157,11 +49,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資"
       ],
       "score": 4.34,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子表示,受惠 AI 算力、儲存與邏輯晶片需求,靶材產品產能利用率維持高檔,訂單持續飽滿。顯示中國本土靶材需求強勁,江豐產能吃緊。",
+      "importance": 3,
       "reason": "",
       "title_zh": "公司問答丨江豐電子：靶材產品的產能利用率維持高位水平受益於AI算力、存儲及邏輯芯片需求釋放公司訂單持續飽滿",
       "snippet_zh": ""
@@ -178,14 +71,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
-        "營收與財報",
-        "原物料與價格"
+        "原物料與價格",
+        "營收與財報"
       ],
       "score": 4.24,
-      "summary": "",
-      "importance": 0,
+      "summary": "Seeking Alpha 調降 AngloGold Ashanti 評等,認為其到 2030 年的獲利取決於金價。與靶材關聯薄弱。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "AngloGold Ashanti 到 2030 年的獲利取決於金價(調降評等)",
       "snippet_zh": ""
     },
     {
@@ -203,10 +96,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "FXEmpire 指出強勢美元可能讓白銀反彈受阻。屬行情評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "白銀價格預測:強勢美元恐讓反彈受阻",
       "snippet_zh": ""
     },
     {
@@ -224,10 +117,10 @@
         "原物料與價格"
       ],
       "score": 3.28,
-      "summary": "",
-      "importance": 0,
+      "summary": "報導指出 2027 年金價可能再度大幅波動。金價波動增加金靶材報價的不確定性。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2027 年金價可能再迎一年劇烈波動",
       "snippet_zh": ""
     },
     {
@@ -245,10 +138,10 @@
         "原物料與價格"
       ],
       "score": 3.24,
-      "summary": "",
-      "importance": 0,
+      "summary": "Livemint 討論 3,400 美元是否為金價底部,以及 2027 年買進前應觀察的關鍵訊號。屬行情評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:3,400 美元是底部嗎?2027 年買進前必看的關鍵訊號",
       "snippet_zh": ""
     },
     {
@@ -263,13 +156,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.98,
-      "summary": "",
-      "importance": 0,
+      "summary": "日經分析 JX金屬半導體事業的成長來源,指出其磷化銦(InP)基板已建立高進入門檻。反映 JX金屬在化合物半導體材料的競爭優勢。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬持續成長的半導體事業「種子」:InP 築起高門檻",
       "snippet_zh": ""
     },
     {
@@ -284,13 +178,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 董事 Robert B. Toth 提交 Form 4 持股申報。屬例行內部人申報。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion Form 4 申報:董事 Robert B. Toth(12 月 4 日)",
       "snippet_zh": ""
     },
     {
@@ -305,11 +200,12 @@
         "通富微電 (TFME)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.56,
-      "summary": "",
-      "importance": 0,
+      "summary": "財富號早評討論通富微電的先進封裝題材。屬一般股市評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.11早評：通富微電（先進封裝）",
       "snippet_zh": ""
@@ -326,34 +222,14 @@
         "產業綜合:スパッタリングターゲット"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "市場報告預估濺鍍靶材市場 2032 年將達 6.2 億美元,半導體微縮與薄膜材料需求支撐成長。屬市場研究預測。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "86ee9d354c857e45",
-      "title": "Materion (MTRN) director Khilnani receives an award of 14 shares held in the directors’ deferred pay plan.",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONzJXcmtyZ0xYdjE2UVhvZEg4U2lHNnRTWHJQYlZrZm9XVHphSHBWVGFBd0JYRE5oYktzLTZEaHdDZFlWb3hXUXNZaG5NN1p0NkJtbFBRekViN2laQURxUW5QWFdHSHdMYUFtRWZoZkNiMmhvM3Y5TFZRUXUweUxmYUkzUmRneWZ0bGdIOEstRElGWUJlNXkzV2xCYzcyeWhLS25uTWVqNHZiX2M?oc=5",
-      "source": "StockTitan",
-      "published": "2026-12-08T17:04:58+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Materion"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.25,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "濺鍍靶材市場 2032 年將達 6.2 億美元,半導體微縮與薄膜材料需求支撐成長",
       "snippet_zh": ""
     }
   ],
