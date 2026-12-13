@@ -47,6 +47,7 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 - `pages.yml`:main 上 `reports/*.json`、`reports/dashboard/**`、`config/forecasts.yaml`、`config/quiz.yaml` 等變動時重建網站;其他 workflow 也會呼叫它。
 - `metal-alert.yml`:每小時預警 + 發布 `/metals/`;`test_email=true` 只寄測試信。
 - `silver-ai-forecast.yml`:從私人 repo `silver-ai-data` 還原白銀 AI 冠軍模型並預測(需 `SILVER_DATA_TOKEN`),寫入 `data/metal_alert/silver_ai.json`。
+- `silver-ai-train.yml`:手動觸發,用真實行情重新訓練白銀 AI 模型、冠軍裁決並備份回 `silver-ai-data`(`SILVER_DATA_TOKEN` 需可寫入),完成後觸發 `silver-ai-forecast.yml`。
 - `fin-report.yml`(財務儀表板,只手動觸發;每月更新由 Claude 排程任務執行)、`fin-mops.yml`(MOPS 應收應付)、`fin-items.yml`(查科目)。
 - `weekly-report.yml`:每週一寄週報。
 
@@ -54,6 +55,6 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 
 - **FinMind** 在雲端容器常回 HTTP 402(限流);大量抓取交給 GitHub Actions。**MOPS** 金額單位是千元,`fin_analyzer/mops.py` 已換算成元;快取在 `data/financials/<代號>/mops_trade.json`。
 - **貴金屬報價**:週末與美國假日沿用前一交易日;`change_pct` 可能跨兩天比較。
-- **白銀 AI 預測**是收盤日後 T+1…T+5;頁面以相對漲跌套到最新價格之後的一週(`metal_alert/silver_ai.py`),基準日落後超過 2 個交易日,或冠軍模型方向命中率(直接多日模型看 T+5)低於 50%,就改用統計模型。
+- **白銀 AI 預測**是收盤日後 T+1…T+3(白銀頁面預測 3 個交易日,其他金屬 5 個,見 `config/metal_alert.yaml` 的 `forecast_days`);頁面以相對漲跌套到最新價格之後(`metal_alert/silver_ai.py`)。基準日落後超過 2 個交易日、命中率資料缺漏或少於 20 筆、不是冠軍模型、方向命中率(直接多日模型看 T+H)低於 50% 或沒贏過「猜多數方向」,就改用統計模型。
 - **Email**:寄件人必須和 SMTP 帳號同網域,否則會被 DMARC 判定冒名進垃圾信;`ALERT_EMAIL_FROM` 要填完整地址(secret 不能引用另一個 secret)。`python -m metal_alert test-email` 會印出網域一致性檢查。
 - 網站有 `SITE_PATH` / `SITE_PASSWORD` 保護;repo 是公開的,不要提交任何金鑰或個資。

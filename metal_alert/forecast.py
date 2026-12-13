@@ -48,8 +48,8 @@ def ewma_sigma(r: np.ndarray, lam: float = LAMBDA) -> np.ndarray:
     return out
 
 
-def features(closes: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """(X [n, 4] with NaN where undefined, sigma per day [n], target y [n] = next-5-day z, NaN at the end)."""
+def features(closes: np.ndarray, horizon: int = HORIZON) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(X [n, 4] with NaN where undefined, sigma per day [n], target y [n] = next-`horizon`-day z, NaN at the end)."""
     lc = np.log(closes)
     r = np.diff(lc, prepend=lc[0])
     sig = ewma_sigma(r)
@@ -65,8 +65,8 @@ def features(closes: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
             (lc[t] - lc[t - 5]) / (s * math.sqrt(5)),
             (lc[t] - ma50) / (s * math.sqrt(50)),
         ]
-        if t + HORIZON < n:
-            y[t] = (lc[t + HORIZON] - lc[t]) / (s * math.sqrt(HORIZON))
+        if t + horizon < n:
+            y[t] = (lc[t + horizon] - lc[t]) / (s * math.sqrt(horizon))
     return X, sig, y
 
 
@@ -77,15 +77,15 @@ def fit(X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return beta, y - X @ beta
 
 
-def _rows(X: np.ndarray, y: np.ndarray, upto: int) -> tuple[np.ndarray, np.ndarray]:
-    """Training rows whose 5-day outcome is known by day `upto` (no look-ahead)."""
-    idx = np.arange(upto - HORIZON + 1)
+def _rows(X: np.ndarray, y: np.ndarray, upto: int, horizon: int = HORIZON) -> tuple[np.ndarray, np.ndarray]:
+    """Training rows whose `horizon`-day outcome is known by day `upto` (no look-ahead)."""
+    idx = np.arange(upto - horizon + 1)
     ok = idx[~np.isnan(X[idx]).any(axis=1) & ~np.isnan(y[idx])]
     return X[ok], y[ok]
 
 
-def predict_z(X: np.ndarray, y: np.ndarray, t: int) -> tuple[float, np.ndarray, np.ndarray] | None:
-    Xt, yt = _rows(X, y, t)
+def predict_z(X: np.ndarray, y: np.ndarray, t: int, horizon: int = HORIZON) -> tuple[float, np.ndarray, np.ndarray] | None:
+    Xt, yt = _rows(X, y, t, horizon)
     if len(yt) < MIN_TRAIN or np.isnan(X[t]).any():
         return None
     beta, resid = fit(Xt, yt)
@@ -93,18 +93,19 @@ def predict_z(X: np.ndarray, y: np.ndarray, t: int) -> tuple[float, np.ndarray, 
     return z, beta, resid
 
 
-def backtest(closes: np.ndarray, X: np.ndarray, sig: np.ndarray, y: np.ndarray, days: int = BACKTEST_DAYS) -> dict | None:
+def backtest(closes: np.ndarray, X: np.ndarray, sig: np.ndarray, y: np.ndarray, days: int = BACKTEST_DAYS,
+             horizon: int = HORIZON) -> dict | None:
     n = len(closes)
     hits = total = covered = 0
     err_model, err_rw = [], []
-    for t in range(max(MIN_TRAIN + HORIZON + 60, n - HORIZON - days), n - HORIZON):
-        p = predict_z(X, y, t)
+    for t in range(max(MIN_TRAIN + horizon + 60, n - horizon - days), n - horizon):
+        p = predict_z(X, y, t, horizon)
         if p is None:
             continue
         z, _, resid = p
-        s5 = sig[t] * math.sqrt(HORIZON)
+        s5 = sig[t] * math.sqrt(horizon)
         lo, med, hi = (z + np.quantile(resid, q) for q in (0.10, 0.50, 0.90))
-        actual = math.log(closes[t + HORIZON] / closes[t])
+        actual = math.log(closes[t + horizon] / closes[t])
         if z != 0 and actual != 0:
             total += 1
             hits += int((z > 0) == (actual > 0))
@@ -134,8 +135,9 @@ def next_weekdays(last_ts: int, k: int = HORIZON) -> list[str]:
     return out
 
 
-def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None = None) -> dict | None:
-    """Forecast from daily bars (oldest first); None when the history is too short.
+def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None = None,
+             horizon: int = HORIZON) -> dict | None:
+    """Forecast ``horizon`` trading days ahead from daily bars (oldest first); None when the history is too short.
 
     ``center`` (date -> price) replaces the statistical centre line with an outside model's
     day-by-day prediction (the silver AI champion, see ``silver_ai.py``). The bands keep this
@@ -145,35 +147,36 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
     closes = np.array([b.close for b in daily], dtype=float)
     if len(closes) < MIN_TRAIN + 80:
         return None
-    X, sig, y = features(closes)
+    H = int(horizon)
+    X, sig, y = features(closes, H)
     t = len(closes) - 1
-    p = predict_z(X, y, t)
+    p = predict_z(X, y, t, H)
     if p is None:
         return None
     z, beta, resid = p
     s = float(sig[t])
     qs = {q: float(np.quantile(resid, q)) for q in QUANTILES}
     base = float(closes[t])
-    days = next_weekdays(daily[-1].ts)
+    days = next_weekdays(daily[-1].ts, H)
     stat_z = z
     if center:
         last_day = days[-1]
         if last_day in center and center[last_day] > 0:
-            # the outside model's 5-day move, in the same sigma units the bands and p_up use
-            z = math.log(center[last_day] / base) / (s * math.sqrt(HORIZON))
+            # the outside model's H-day move, in the same sigma units the bands and p_up use
+            z = math.log(center[last_day] / base) / (s * math.sqrt(H))
     path = []
     for k, day in enumerate(days, start=1):
         sk = s * math.sqrt(k)
         if center and center.get(day, 0) > 0:
             drift = math.log(center[day] / base)
         else:
-            drift = stat_z * s * math.sqrt(HORIZON) * k / HORIZON
+            drift = stat_z * s * math.sqrt(H) * k / H
         row = {"date": day}
         for q, v in qs.items():
             row[f"p{int(q * 100)}"] = round(base * math.exp(drift + (v - qs[0.5]) * sk), 2)
         path.append(row)
-    s5 = s * math.sqrt(HORIZON)
-    # P(5-day return > 0) from the residual distribution shifted by the expectation
+    s5 = s * math.sqrt(H)
+    # P(H-day return > 0) from the residual distribution shifted by the expectation
     p_up = float(np.mean(z + (resid - qs[0.5]) > 0)) * 100
     contrib = X[t] * beta
     drivers = [{"key": key, "name": name, "value": round(float(X[t][i]), 2), "effect": round(float(contrib[i]), 3)}
@@ -184,7 +187,7 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
         stat = {"expected_pct": round((math.exp(stat_z * s5) - 1) * 100, 2),
                 "p_up": round(float(np.mean(stat_z + (resid - qs[0.5]) > 0)) * 100, 1)}
     return {
-        "horizon_days": HORIZON,
+        "horizon_days": H,
         "base_price": round(base, 2),
         "base_date": datetime.fromtimestamp(daily[-1].ts, timezone.utc).astimezone(NY).date().isoformat(),
         "path": path,
@@ -198,6 +201,6 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
         "drivers": drivers,
         "history": [{"date": datetime.fromtimestamp(b.ts, timezone.utc).astimezone(NY).date().isoformat(), "close": round(b.close, 2)}
                     for b in daily[-60:]],
-        "backtest": backtest(closes, X, sig, y) if run_backtest else None,
+        "backtest": backtest(closes, X, sig, y, horizon=H) if run_backtest else None,
         "stat": stat,
     }

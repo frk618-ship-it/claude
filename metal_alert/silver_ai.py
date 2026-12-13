@@ -1,7 +1,7 @@
 """白銀的一週預測改用「白銀 AI 冠軍模型」(https://silver-ai.streamlit.app/)。
 
 每個交易日美東收盤後,「白銀 AI 預測」workflow 會從私人備份 repo 還原 App 的冠軍模型、
-抓最新行情、只做預測(不訓練),把未來 5 個交易日的逐日預測寫到 ``data/metal_alert/silver_ai.json``
+抓最新行情、只做預測(不訓練),把未來 3 個交易日的逐日預測寫到 ``data/metal_alert/silver_ai.json``
 (由 silver-ai-trader 的 ``python -m silver_trader.export`` 產生)。
 
 這裡讀取該檔,把白銀一週預測的中心線換成 AI 模型的逐日預測;50% / 80% 價格區間沿用統計模型
@@ -20,7 +20,7 @@ log = logging.getLogger(__name__)
 FILE = "silver_ai.json"
 SYMBOL = "SI=F"
 MAX_AGE_DAYS = 4          # 週五收盤後產生的預測要撐過週末;超過就視為過期
-MIN_DAYS_COVERED = 3      # 一週 5 個交易日中,AI 預測至少要涵蓋幾天才採用
+MIN_DAYS_COVERED = 3      # 頁面預測天數(白銀 3 日)中,AI 預測至少要涵蓋幾天才採用
 MIN_HIT_PCT = 50.0        # 冠軍模型的方向命中率(直接多日模型看 T+H)至少要達到這個值
 MIN_HOLDOUT_N = 20        # 命中率至少要有這麼多筆保留集樣本才算數
 

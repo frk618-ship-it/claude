@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>貴金屬價格預警</title>
-<meta name="description" content="黃金、白銀、鉑金、鈀金每小時技術指標綜合評分,提示相對低點(進場)與相對高點(出場),並提供未來一週的價格預測區間。">
+<meta name="description" content="黃金、白銀、鉑金、鈀金每小時技術指標綜合評分,提示相對低點(進場)與相對高點(出場),並提供未來數個交易日的價格預測區間(白銀 3 日、其他 5 日)。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
 <style>
 /* Hallmark · restyle · app screen · brand: 鑫科材料 (TTMC) navy and orange, kept · posture: restrained · layout: kept */
@@ -193,12 +193,12 @@ footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: v
         <li>趨勢濾網:價格與 EMA200(小時)及日線 MA50 的關係判斷多空;多頭中的超賣(回檔)訊號加強,空頭中的超賣訊號打折(避免接刀),出場訊號反之。</li>
         <li>分級:<span id="cutoffs"></span>。分數進入進場 / 出場區、或由「留意」升級為「強烈」時發出預警;同方向預警至少間隔 <span id="cooldown"></span> 小時。</li>
         <li>參考停損 / 目標價以 ATR(14)倍數計算;回測統計為過去資料中「分數剛進入該區」後固定根數 K 線的報酬,樣本少時參考性有限。</li>
-        <li>一週價格預測:以近 5 年日線收盤價建模。波動度用 EWMA(λ = 0.94)估計;預期漲跌由 20 日 / 60 日動能、5 日短線反轉與 50 日均線乖離四個標準化因子,以強力收縮的脊迴歸(ridge)對未來 5 個交易日報酬估計,並限制在 ±0.5 個標準差內;價格區間取模型殘差的歷史分位數(保留肥尾),依天數的平方根放大。每天重新以過去資料訓練,並以過去一年逐日回測方向命中率、相對「價格不變」預測的誤差改善,以及 80% 區間的實際涵蓋率。</li>
+        <li>價格預測(白銀未來 3 個交易日、其他未來 5 個交易日):以近 5 年日線收盤價建模。波動度用 EWMA(λ = 0.94)估計;預期漲跌由 20 日 / 60 日動能、5 日短線反轉與 50 日均線乖離四個標準化因子,以強力收縮的脊迴歸(ridge)對未來 N 個交易日報酬估計,並限制在 ±0.5 個標準差內;價格區間取模型殘差的歷史分位數(保留肥尾),依天數的平方根放大。每天重新以過去資料訓練,並以過去一年逐日回測方向命中率、相對「價格不變」預測的誤差改善,以及 80% 區間的實際涵蓋率。</li>
       </ul>
     </details>
     <p>本頁僅為技術指標的量化整理,不構成投資建議;期貨價格與現貨、實體金屬報價有價差。</p>
   </section>
-  <footer>資料來源:Yahoo Finance,每小時更新;一週預測以日線收盤價計算</footer>
+  <footer>資料來源:Yahoo Finance,每小時更新;價格預測以日線收盤價計算</footer>
 </div>
 <div class="tip" id="tip"></div>
 <script>
@@ -498,7 +498,7 @@ function fmtDay(iso) { const [y, mo, d] = iso.split("-").map(Number); const w = 
 function signed(v, d = 2) { return v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(d) + "%"; }
 function renderForecast() {
   const metals = state.data.metals.filter((m) => m.forecast);
-  if (!metals.length) { $("forecast").innerHTML = `<h2>未來一週價格預測</h2><div class="empty">日線資料不足,暫時無法預測。</div>`; return; }
+  if (!metals.length) { $("forecast").innerHTML = `<h2>未來價格預測</h2><div class="empty">日線資料不足,暫時無法預測。</div>`; return; }
   const dp = (v) => (v >= 100 ? 0 : 2);
   const cards = metals.map((m) => {
     const f = m.forecast;
@@ -506,7 +506,7 @@ function renderForecast() {
       <div class="nm">${esc(m.name)} <span class="sym" style="color:var(--muted);font-size:12px">${esc(m.code)}</span>${f.model && f.model.kind === "silver-ai" ? '<span class="ai-tag">AI 冠軍模型</span>' : ""}</div>
       <div class="big">${fmtNum(f.median, dp(f.median))} <span style="font-size:13px;font-weight:400">${fmtPct(f.expected_pct)}</span></div>
       <div class="rng">80% 區間 ${fmtNum(f.range80[0], dp(f.median))} – ${fmtNum(f.range80[1], dp(f.median))}</div>
-      <div class="rng">上漲機率 ${f.p_up.toFixed(0)}%・週波動 ±${f.sigma_week_pct.toFixed(1)}%</div>
+      <div class="rng">${f.horizon_days} 日・上漲機率 ${f.p_up.toFixed(0)}%・波動 ±${f.sigma_week_pct.toFixed(1)}%</div>
     </button>`;
   }).join("");
   const m = cur(), f = m && m.forecast;
@@ -523,7 +523,7 @@ function renderForecast() {
       const skill = bt.skill_pct, hit = bt.hit_rate;
       verdict = (skill != null && skill > 2 && hit != null && hit > 53)
         ? `過去一年回測,方向命中率 ${hit}%,中位數預測誤差比「價格不變」低 ${skill}%,具有一定的方向參考性。`
-        : `過去一年回測,方向命中率 ${hit == null ? "—" : hit + "%"},中位數預測的平均誤差 ${bt.mae_model_pct}%,與「價格不變」的 ${bt.mae_rw_pct}% 相當:<b>一週漲跌方向接近隨機,請把重點放在價格區間</b>。`;
+        : `過去一年回測,方向命中率 ${hit == null ? "—" : hit + "%"},中位數預測的平均誤差 ${bt.mae_model_pct}%,與「價格不變」的 ${bt.mae_rw_pct}% 相當:<b>${f.horizon_days} 日漲跌方向接近隨機,請把重點放在價格區間</b>。`;
       verdict += ` 80% 區間的實際涵蓋率為 ${bt.coverage80}%(理想值 80%)。`;
     }
     body = `
@@ -534,9 +534,9 @@ function renderForecast() {
           <div class="sub">以 ${esc(fmtDay(f.base_date))} 收盤 ${fmtNum(f.base_price, dp(f.base_price))} 為基準,未來 ${f.horizon_days} 個交易日(未扣除假日)。</div></div>
         <div><h2>模型判讀</h2>
           <dl class="kv">
-            <dt>一週預期漲跌</dt><dd>${fmtPct(f.expected_pct)}</dd>
+            <dt>${f.horizon_days} 日預期漲跌</dt><dd>${fmtPct(f.expected_pct)}</dd>
             <dt>上漲機率</dt><dd>${f.p_up.toFixed(1)}%</dd>
-            <dt>一週波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%</dd>
+            <dt>${f.horizon_days} 日波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%</dd>
             <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
           </dl>
           <table style="margin-top:var(--space-sm)"><thead><tr><th>因子</th><th>目前值</th><th>對預測的影響</th></tr></thead><tbody>${drv}</tbody></table>
@@ -548,7 +548,7 @@ function renderForecast() {
       </div>
       <div class="note">${f.model && f.model.fallback_reason ? `白銀 AI 冠軍模型的預測暫時無法使用(${esc(f.model.fallback_reason)}),這裡改用統計模型。 ` : ""}${verdict} 預測僅反映歷史價格的統計特性,無法預知政策、地緣政治或央行決策等突發事件;不構成投資建議。</div>`;
   }
-  $("forecast").innerHTML = `<h2>未來一週價格預測</h2><div class="fc-cards">${cards}</div>${body}`;
+  $("forecast").innerHTML = `<h2>未來價格預測</h2><div class="fc-cards">${cards}</div>${body}`;
   document.querySelectorAll(".fc-card").forEach((el) => el.onclick = () => { state.sel = el.dataset.code; state.hover = null; renderCards(); renderDetail(); });
   if (f) drawForecast(m);
 }
@@ -578,7 +578,7 @@ function renderAiForecast(m, f, dp) {
     ? `冠軍模型在最後一段沒參與訓練的資料(保留集)上,${vlabel} ${vd.toFixed(1)}%,有一定的方向參考性。`
     : `冠軍模型在保留集上的${vlabel}為 ${vd.toFixed(1)}%,<b>接近隨機,請把重點放在價格區間</b>。`;
   const dh = ai.drivers_horizon > 1 ? ` T+${ai.drivers_horizon} ` : "隔日";
-  const stat = f.stat ? `統計模型本身的一週預期為 ${fmtPct(f.stat.expected_pct)}、上漲機率 ${f.stat.p_up.toFixed(0)}%。` : "";
+  const stat = f.stat ? `統計模型本身的 ${f.horizon_days} 日預期為 ${fmtPct(f.stat.expected_pct)}、上漲機率 ${f.stat.p_up.toFixed(0)}%。` : "";
   return `
     <div class="chart" id="c-fc"></div>
     <div class="grid2" style="margin-top:var(--space-sm)">
@@ -600,7 +600,7 @@ function renderAiForecast(m, f, dp) {
           <dt>模型訓練時間</dt><dd>${fmtStamp(ai.trained_at)}</dd>
           <dt>預測產生時間</dt><dd>${fmtStamp(ai.generated_at)}</dd>
           ${ai.base_date ? `<dt>AI 預測基準日</dt><dd>${esc(fmtDay(ai.base_date))}${ai.lag_days ? `(落後最新行情 ${ai.lag_days} 個交易日)` : ""}</dd>` : ""}
-          <dt>一週預期漲跌</dt><dd>${fmtPct(f.expected_pct)}</dd>
+          <dt>${f.horizon_days} 日預期漲跌</dt><dd>${fmtPct(f.expected_pct)}</dd>
           <dt>上漲機率</dt><dd>${f.p_up.toFixed(1)}%</dd>
           <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
         </dl>
@@ -642,7 +642,7 @@ function drawForecast(m) {
     <div class="cap"><b>${esc(m.name)} 近 ${n} 日收盤與未來 ${k} 日預測(${esc(m.unit)})</b>
       <span class="key"><i></i>收盤價</span><span class="key"><i class="med"></i>${f.model && f.model.kind === "silver-ai" ? "AI 模型預測" : "預測中位數"}</span>
       <span class="key"><i class="fan50"></i>50% 區間</span><span class="key"><i class="fan80"></i>80% 區間</span></div>
-    <svg viewBox="0 0 ${Wf} ${H}" role="img" aria-label="${esc(m.name)}未來一週價格預測區間">
+    <svg viewBox="0 0 ${Wf} ${H}" role="img" aria-label="${esc(m.name)}未來 ${m.forecast.horizon_days} 個交易日價格預測區間">
       <g class="axis">${ticks.map((v) => `<line class="gridline" x1="${padL}" x2="${Wf - padR}" y1="${y(v)}" y2="${y(v)}"/>` + (Math.abs(y(v) - y(f.path[k - 1].p50)) < 14 ? "" : `<text x="${Wf - padR + 8}" y="${y(v) + 4}">${fmtNum(v, dp)}</text>`)).join("")}${labels.join("")}</g>
       <rect x="${x(base)}" y="${top}" width="${Wf - padR - x(base)}" height="${H - top - bottom}" fill="var(--neutral)" opacity=".5"/>
       <path d="${band("p10", "p90")}" fill="var(--buy-soft)"/>

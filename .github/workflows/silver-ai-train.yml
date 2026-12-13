@@ -1,0 +1,81 @@
+name: 白銀 AI 訓練
+# 手動觸發:用真實行情重新訓練白銀 AI 模型(程式在 frk618-ship-it/silver-ai-trader),
+# 以現任冠軍的參數與因子為底,套用下面的輸入,跑冠軍裁決,再把狀態備份回私人 repo silver-ai-data。
+# 訓練完成後會接著觸發「白銀 AI 預測」,更新貴金屬預警頁的預測檔。
+#
+# 需要的 secret:
+#   SILVER_DATA_TOKEN   可「寫入」frk618-ship-it/silver-ai-data 的 GitHub fine-grained token
+#                       (Contents: Read and write;只讀的 token 會在備份時失敗)
+# 注意:Streamlit App 若正開著,它手上的舊狀態會在下一次訓練或預測後覆蓋備份;
+#       訓練後請在 App「☁️ 備份與還原」按「從 GitHub 還原」,或重新啟動 App。
+
+on:
+  workflow_dispatch:
+    inputs:
+      future_days:
+        description: "直接多日模型的預測天數 H"
+        default: "3"
+      algorithm:
+        description: "演算法(留空 = 沿用現任冠軍):BiGRU / LSTM / Transformer / TimesFM"
+        default: ""
+      epochs:
+        description: "訓練 epochs(留空 = 沿用)"
+        default: ""
+      seed:
+        description: "亂數種子(留空 = 不固定)"
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: silver-ai-forecast
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SILVER_DATA_REPO: frk618-ship-it/silver-ai-data
+    steps:
+      - name: Check out the silver AI model code
+        uses: actions/checkout@v4
+        with:
+          repository: frk618-ship-it/silver-ai-trader
+          path: silver-ai-trader
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: silver-ai-trader/python/requirements.txt
+
+      - run: pip install -r silver-ai-trader/python/requirements.txt
+
+      - name: Train, pick the champion and back up
+        shell: bash
+        env:
+          SILVER_DATA_TOKEN: ${{ secrets.SILVER_DATA_TOKEN }}
+          FUTURE_DAYS: ${{ inputs.future_days }}
+          ALGORITHM: ${{ inputs.algorithm }}
+          EPOCHS: ${{ inputs.epochs }}
+          SEED: ${{ inputs.seed }}
+        run: |
+          if [ -z "$SILVER_DATA_TOKEN" ]; then
+            echo "::error::尚未設定 SILVER_DATA_TOKEN secret(需要可寫入 ${SILVER_DATA_REPO} 的 GitHub token)"
+            exit 1
+          fi
+          args=()
+          [ -n "$FUTURE_DAYS" ] && args+=(--future-days "$FUTURE_DAYS")
+          [ -n "$ALGORITHM" ] && args+=(--algorithm "$ALGORITHM")
+          [ -n "$EPOCHS" ] && args+=(--epochs "$EPOCHS")
+          [ -n "$SEED" ] && args+=(--seed "$SEED")
+          cd silver-ai-trader/python
+          python -m silver_trader.train "${args[@]}" | tee "$RUNNER_TEMP/train.json"
+
+      - name: Refresh the forecast with the new champion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/silver-ai-forecast.yml/dispatches" -f ref="${GITHUB_REF_NAME}"

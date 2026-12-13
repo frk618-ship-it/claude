@@ -14,6 +14,7 @@ class MetalSpec:
     code: str        # 元素符號,例如 Au
     symbol: str      # Yahoo Finance 代號,例如 GC=F
     unit: str = "USD/oz"
+    forecast_days: int = 5   # 價格預測的交易日數(白銀配合 AI 模型為 3)
 
 
 @dataclass
@@ -48,7 +49,8 @@ DEFAULT_LEVELS = {"strong_buy": 60, "buy": 30, "sell": -30, "strong_sell": -60}
 def load_config(path: str | Path = "config/metal_alert.yaml") -> Config:
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
     s = raw.get("settings") or {}
-    metals = [MetalSpec(str(m["name"]), str(m["code"]), str(m["symbol"]), str(m.get("unit", "USD/oz")))
+    metals = [MetalSpec(str(m["name"]), str(m["code"]), str(m["symbol"]), str(m.get("unit", "USD/oz")),
+                        int(m.get("forecast_days", 5)))
               for m in raw.get("metals") or []]
     alerts = [PriceAlert(str(a["code"]), a.get("below"), a.get("above")) for a in raw.get("price_alerts") or []]
     return Config(

@@ -28,7 +28,7 @@ def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
         ai, why = silver_ai.load(data_dir)
         if ai:
             last_date = datetime.fromtimestamp(daily[-1].ts, timezone.utc).astimezone(NY).date().isoformat()
-            center = silver_ai.center_for(ai, next_weekdays(daily[-1].ts), last_date, daily[-1].close)
+            center = silver_ai.center_for(ai, next_weekdays(daily[-1].ts, spec.forecast_days), last_date, daily[-1].close)
             if center is None:
                 why = (f"AI 預測的基準日({ai.get('base_date')})落後最新行情超過 {silver_ai.MAX_LAG_DAYS} 個交易日"
                        "或涵蓋天數不足,可能尚未更新")
@@ -37,7 +37,7 @@ def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
         else:
             model = {"kind": "stat", "fallback_reason": why}
             log.warning("silver AI forecast not used: %s", why)
-    f = forecast(daily, center=center)
+    f = forecast(daily, center=center, horizon=spec.forecast_days)
     if f is not None and model:
         f["model"] = model
     return f
