@@ -16,7 +16,10 @@ on:
         description: "直接多日模型的預測天數 H"
         default: "3"
       algorithm:
-        description: "演算法(留空 = 沿用現任冠軍):BiGRU / LSTM / Transformer / TimesFM"
+        description: "演算法(留空 = 沿用現任冠軍):BiGRU / LSTM / Transformer / TimesFM / LightGBM / Chronos"
+        default: ""
+      lookback:
+        description: "時間窗天數(留空 = 沿用;Chronos 至少 32,建議 64)"
         default: ""
       epochs:
         description: "訓練 epochs(留空 = 沿用)"
@@ -60,6 +63,7 @@ jobs:
           SILVER_DATA_TOKEN: ${{ secrets.SILVER_DATA_TOKEN }}
           FUTURE_DAYS: ${{ inputs.future_days }}
           ALGORITHM: ${{ inputs.algorithm }}
+          LOOKBACK: ${{ inputs.lookback }}
           EPOCHS: ${{ inputs.epochs }}
           SEED: ${{ inputs.seed }}
         run: |
@@ -70,6 +74,7 @@ jobs:
           args=()
           [ -n "$FUTURE_DAYS" ] && args+=(--future-days "$FUTURE_DAYS")
           [ -n "$ALGORITHM" ] && args+=(--algorithm "$ALGORITHM")
+          [ -n "$LOOKBACK" ] && args+=(--lookback "$LOOKBACK")
           [ -n "$EPOCHS" ] && args+=(--epochs "$EPOCHS")
           [ -n "$SEED" ] && args+=(--seed "$SEED")
           cd silver-ai-trader/python
