@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-13T15:05:36+00:00",
+ "generated_at": "2026-12-13T15:18:53+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
@@ -40,44 +40,44 @@
  "path": [
   {
    "date": "2026-12-14",
-   "price": 42.8147,
+   "price": 42.8426,
    "p_up": null
   },
   {
    "date": "2026-12-15",
-   "price": 43.5809,
+   "price": 43.5667,
    "p_up": null
   },
   {
    "date": "2026-12-16",
-   "price": 43.5456,
+   "price": 43.5807,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "白銀 RSI (5)",
-   "effect": -0.0377
+   "effect": -0.0355
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": 0.0158
+   "effect": 0.0147
   },
   {
    "name": "金銀比",
-   "effect": 0.0077
+   "effect": 0.0073
   },
   {
    "name": "10 年期利率 (^TNX)",
-   "effect": 0.0049
+   "effect": 0.0047
   },
   {
    "name": "SLV ETF 收盤價",
-   "effect": 0.0033
+   "effect": 0.0035
   },
   {
    "name": "COT 管理基金淨部位",
-   "effect": 0.0032
+   "effect": 0.003
   },
   {
    "name": "Google Trends「silver」",
