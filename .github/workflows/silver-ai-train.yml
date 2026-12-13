@@ -39,7 +39,7 @@ concurrency:
 jobs:
   train:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60  # BiGRU with rolling backtests of challenger and champion took ~33 min
     env:
       SILVER_DATA_REPO: frk618-ship-it/silver-ai-data
     steps:
