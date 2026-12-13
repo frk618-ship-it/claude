@@ -1,7 +1,7 @@
 """白銀的一週預測改用「白銀 AI 冠軍模型」(https://silver-ai.streamlit.app/)。
 
 每個交易日美東收盤後,「白銀 AI 預測」workflow 會從私人備份 repo 還原 App 的冠軍模型、
-抓最新行情、只做預測(不訓練),把未來 7 個交易日的逐日預測寫到 ``data/metal_alert/silver_ai.json``
+抓最新行情、只做預測(不訓練),把未來 5 個交易日的逐日預測寫到 ``data/metal_alert/silver_ai.json``
 (由 silver-ai-trader 的 ``python -m silver_trader.export`` 產生)。
 
 這裡讀取該檔,把白銀一週預測的中心線換成 AI 模型的逐日預測;50% / 80% 價格區間沿用統計模型
@@ -21,23 +21,46 @@ FILE = "silver_ai.json"
 SYMBOL = "SI=F"
 MAX_AGE_DAYS = 4          # 週五收盤後產生的預測要撐過週末;超過就視為過期
 MIN_DAYS_COVERED = 3      # 一週 5 個交易日中,AI 預測至少要涵蓋幾天才採用
-MIN_HIT_PCT = 50.0        # 冠軍模型的方向命中率(直接多日模型看 T+H)低於這個值就不採用
+MIN_HIT_PCT = 50.0        # 冠軍模型的方向命中率(直接多日模型看 T+H)至少要達到這個值
+MIN_HOLDOUT_N = 20        # 命中率至少要有這麼多筆保留集樣本才算數
 
 
 def hit_rate_issue(ai: dict) -> str:
-    """冠軍模型的保留期方向命中率不到 MIN_HIT_PCT 時回傳原因;沒有命中率資料時視為可用。"""
+    """AI 預測不該採用時回傳原因;可以採用時回傳空字串。
+
+    命中率是匯出時「這次載入的模型」在最新資料最後 15% 上的成績(永遠在訓練段之後,屬於樣本外)。
+    沒有命中率、樣本太少、不是冠軍模型,或沒有贏過「永遠猜多數方向」(保留集裡上漲與下跌較多的那一邊),
+    都不採用(寧可退回統計模型)。
+    """
     m = ai.get("model") or {}
-    direct = (m.get("method") or "recursive") == "direct" and m.get("holdout_da_h") is not None
-    da = m.get("holdout_da_h") if direct else m.get("holdout_da")
+    name = m.get("algorithm") or "冠軍模型"
+    if m.get("champion") is False:
+        return f"冠軍模型讀取失敗,目前的 {name} 沒有通過晉升裁決"
+    direct = (m.get("method") or "recursive") == "direct"
+    da, n, up = ((m.get("holdout_da_h"), m.get("holdout_n_h"), m.get("holdout_up_h")) if direct
+                 else (m.get("holdout_da"), m.get("holdout_n"), m.get("holdout_up")))
+    what = f" T+{m.get('horizon') or 5} 方向命中率" if direct else "方向命中率"
     try:
         da = float(da)
     except (TypeError, ValueError):
+        return f"{name} 沒有{what}資料,無法確認比猜測準"
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        n = 0
+    if n < MIN_HOLDOUT_N:
+        return f"{name} 的{what}只有 {n} 筆保留集樣本(需 {MIN_HOLDOUT_N} 筆),不足以判斷"
+    if da < MIN_HIT_PCT:
+        return f"目前冠軍模型 {name} 的{what} {da:.1f}% 低於 {MIN_HIT_PCT:.0f}%,不比猜測準"
+    try:
+        base = max(float(up), 100 - float(up))
+    except (TypeError, ValueError):
         return ""
-    if da >= MIN_HIT_PCT:
-        return ""
-    what = f" T+{m.get('horizon') or 5} 方向命中率" if direct else "方向命中率"
-    name = m.get("algorithm") or "冠軍模型"
-    return f"目前冠軍模型 {name} 的{what} {da:.1f}% 低於 {MIN_HIT_PCT:.0f}%,不比猜測準"
+    if da <= base:
+        side = "上漲" if float(up) >= 50 else "下跌"
+        return (f"目前冠軍模型 {name} 的{what} {da:.1f}% 沒有贏過「永遠猜{side}」的 {base:.1f}%"
+                f"(保留集 {n} 筆)")
+    return ""
 
 
 def load(data_dir: Path, now: datetime | None = None) -> tuple[dict | None, str]:
@@ -124,6 +147,11 @@ def model_info(ai: dict) -> dict:
         "horizon": m.get("horizon"),
         "holdout_da_h": m.get("holdout_da_h"),
         "holdout_n_h": m.get("holdout_n_h"),
+        # 保留集裡實際上漲的比例(%);「永遠猜多數方向」的命中率 = max(up, 100 − up)
+        "holdout_up": m.get("holdout_up"),
+        "holdout_up_h": m.get("holdout_up_h"),
+        # 這次資料來源失敗、以補位值代替的因子(模型有用到的)
+        "placeholder_factors": m.get("placeholder_factors") or [],
         "drivers_horizon": ai.get("drivers_horizon") or 1,
         "trained_at": m.get("trained_at"),
         "source": m.get("source"),

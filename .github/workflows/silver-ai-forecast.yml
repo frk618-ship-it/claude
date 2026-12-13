@@ -1,6 +1,6 @@
 name: 白銀 AI 預測
 # 每個交易日美東收盤後,用「白銀 AI 冠軍模型」(https://silver-ai.streamlit.app/,程式在 frk618-ship-it/silver-ai-trader)
-# 預測白銀未來 7 個交易日,寫入 data/metal_alert/silver_ai.json。貴金屬預警頁的「未來一週價格預測」中,
+# 預測白銀未來 5 個交易日,寫入 data/metal_alert/silver_ai.json。貴金屬預警頁的「未來一週價格預測」中,
 # 白銀改以這份預測為中心線(下一次發布網站時生效;「貴金屬價格預警」每小時發布一次)。
 # 只做預測、不訓練:模型由 Streamlit App 訓練並自動備份到私人 repo silver-ai-data,這裡從備份還原。
 #
@@ -57,7 +57,7 @@ jobs:
             exit 1
           fi
           cd silver-ai-trader/python
-          python -m silver_trader.export -o "$GITHUB_WORKSPACE/data/metal_alert/silver_ai.json" --days 7
+          python -m silver_trader.export -o "$GITHUB_WORKSPACE/data/metal_alert/silver_ai.json" --days 5
 
       - name: Commit the forecast
         run: |

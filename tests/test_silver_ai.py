@@ -169,7 +169,8 @@ def test_center_for_rebases_when_a_new_session_has_opened():
 def test_load_rejects_a_champion_worse_than_a_coin_flip(tmp_path):
     daily = _daily()
     doc = _ai_file(tmp_path, daily, move=0.15, days=5)
-    doc["model"].update(algorithm="Transformer", method="direct", horizon=5, holdout_da=48.4, holdout_da_h=44.5)
+    doc["model"].update(algorithm="Transformer", method="direct", horizon=5, holdout_da=48.4, holdout_da_h=44.5,
+                        holdout_n_h=70)
     (tmp_path / silver_ai.FILE).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     ai, why = silver_ai.load(tmp_path)
     assert ai is None and "T+5 方向命中率 44.5%" in why and "Transformer" in why
@@ -180,7 +181,45 @@ def test_load_rejects_a_champion_worse_than_a_coin_flip(tmp_path):
 
 
 def test_hit_rate_check_uses_one_day_rate_for_recursive_models():
-    assert silver_ai.hit_rate_issue({"model": {"holdout_da": 52.3}}) == ""
-    assert "方向命中率 47.0%" in silver_ai.hit_rate_issue({"model": {"holdout_da": 47.0, "holdout_da_h": 60}})
-    assert silver_ai.hit_rate_issue({"model": {"method": "direct", "holdout_da": 40, "holdout_da_h": 55}}) == ""
-    assert silver_ai.hit_rate_issue({"model": {}}) == ""
+    assert silver_ai.hit_rate_issue({"model": {"holdout_da": 52.3, "holdout_n": 75}}) == ""
+    assert "方向命中率 47.0%" in silver_ai.hit_rate_issue({"model": {"holdout_da": 47.0, "holdout_n": 75, "holdout_da_h": 60}})
+    assert silver_ai.hit_rate_issue({"model": {"method": "direct", "holdout_da": 40, "holdout_da_h": 55,
+                                               "holdout_n_h": 70}}) == ""
+
+
+def test_hit_rate_check_fails_closed():
+    # no hit rate at all, or a direct model without its T+H rate: not used
+    assert "沒有方向命中率" in silver_ai.hit_rate_issue({"model": {}})
+    assert "沒有 T+5 方向命中率" in silver_ai.hit_rate_issue({"model": {"method": "direct", "holdout_da": 60, "horizon": 5}})
+    # too few holdout samples to tell
+    assert "只有 12 筆" in silver_ai.hit_rate_issue({"model": {"holdout_da": 70, "holdout_n": 12}})
+    assert "需 20 筆" in silver_ai.hit_rate_issue({"model": {"holdout_da": 70}})
+    # the export fell back to a model that never passed promotion
+    assert "沒有通過晉升" in silver_ai.hit_rate_issue({"model": {"champion": False, "holdout_da": 70, "holdout_n": 80}})
+
+
+def test_hit_rate_check_must_beat_guessing_the_majority_direction():
+    # 58% looks good, but the holdout went up 62% of the time: always guessing "up" scores 62%
+    m = {"method": "direct", "horizon": 5, "holdout_da_h": 58.0, "holdout_n_h": 70, "holdout_up_h": 62.0}
+    why = silver_ai.hit_rate_issue({"model": m})
+    assert "永遠猜上漲" in why and "62.0%" in why
+    assert "永遠猜下跌" in silver_ai.hit_rate_issue({"model": {**m, "holdout_up_h": 35.0, "holdout_da_h": 65.0}})
+    assert silver_ai.hit_rate_issue({"model": {**m, "holdout_da_h": 66.0}}) == ""
+    # a tie with the majority baseline is not better than guessing
+    assert silver_ai.hit_rate_issue({"model": {**m, "holdout_da_h": 62.0}}) != ""
+
+
+def test_engine_shows_base_rate_and_placeholder_factors(tmp_path):
+    cfg = load_config(CONFIG)
+    daily = _daily()
+    doc = _ai_file(tmp_path, daily, move=0.03, days=5, drivers_horizon=5)
+    doc["model"].update(method="direct", horizon=5, holdout_da_h=61.0, holdout_n_h=71, holdout_up_h=55.0,
+                        champion=True, placeholder_factors=["Google Trends「silver」"],
+                        pred_target="multi", pred_target_name="多日報酬率（直接預測 T+1…T+N）")
+    (tmp_path / silver_ai.FILE).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
+    ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
+    assert ag["model"]["kind"] == "silver-ai" and ag["model"]["holdout_up_h"] == 55.0
+    assert ag["model"]["placeholder_factors"] == ["Google Trends「silver」"]
+    html = render_page(snap)
+    assert "猜多數方向的命中率" in html and "補位的因子" in html
