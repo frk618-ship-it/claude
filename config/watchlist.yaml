@@ -237,9 +237,10 @@ entities:
     role: producer
     region: 台灣
     ticker: "3663"
-    aliases: [鑫科材料, 鑫科, Thintech Materials]
-    require_context: true
-    editions: [zh-TW]
+    aliases: [鑫科材料, 鑫科, Thintech Materials, Thintech]
+    require_context: true   # "鑫科" also matches 长鑫科技 (CXMT); use its own context words
+    context_terms: [靶材, 濺鍍, 3663, 法說, 營收, 獲利, FOPLP, 載板, 合金, 鋼板, BNCT, 中鋼, 擴產, Investor Conference]
+    editions: [zh-TW, en]
 
   # ---------- 銷售商 / 代理商 ----------
   - name: Kurt J. Lesker
