@@ -3,26 +3,30 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-12T23:28:32+00:00",
+ "generated_at": "2026-12-13T09:18:55+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 5,
-  "holdout_da_h": 44.0,
+  "champion": true,
+  "holdout_da": 48.9,
+  "holdout_mape": 5.7,
+  "holdout_n": 186,
+  "holdout_up": 48.4,
+  "holdout_da_h": 46.2,
   "holdout_n_h": 182,
+  "holdout_up_h": 41.8,
   "algorithm": "Transformer",
   "pred_target": "multi",
   "pred_target_name": "多日報酬率（直接預測 T+1…T+N）",
   "lookback": 15,
   "layers": 96,
   "n_factors": 9,
-  "holdout_da": 48.38709677419355,
-  "holdout_mape": 5.299124839166021,
-  "holdout_n": 186,
-  "trained_at": "2026-12-09T17:48:41+00:00"
+  "trained_at": "2026-12-09T17:48:41+00:00",
+  "placeholder_factors": []
  },
  "base_date": "2026-12-11",
- "base_price": 43.292,
+ "base_price": 43.682,
  "live_quote": {
   "price": 43.682,
   "time": "2026-12-11T21:59:00+00:00",
@@ -31,62 +35,62 @@
  "path": [
   {
    "date": "2026-12-14",
-   "price": 45.8656,
+   "price": 45.3108,
    "p_up": null
   },
   {
    "date": "2026-12-15",
-   "price": 48.0313,
+   "price": 46.6702,
    "p_up": null
   },
   {
    "date": "2026-12-16",
-   "price": 51.3269,
+   "price": 49.2513,
    "p_up": null
   },
   {
    "date": "2026-12-17",
-   "price": 50.5562,
+   "price": 48.3824,
    "p_up": null
   },
   {
    "date": "2026-12-18",
-   "price": 53.027,
+   "price": 50.913,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "Google Trends「silver」",
-   "effect": 0.2201
+   "effect": 0.2049
   },
   {
    "name": "白銀 RSI (5)",
-   "effect": -0.176
-  },
-  {
-   "name": "金銀比",
-   "effect": 0.0777
+   "effect": -0.1444
   },
   {
    "name": "10 年期利率 (^TNX)",
-   "effect": 0.0612
+   "effect": 0.0594
   },
   {
-   "name": "StockTwits 白銀情緒",
-   "effect": -0.0313
+   "name": "金銀比",
+   "effect": 0.0583
   },
   {
    "name": "COT 管理基金淨部位",
-   "effect": -0.0279
+   "effect": -0.0386
+  },
+  {
+   "name": "StockTwits 白銀情緒",
+   "effect": -0.0185
   },
   {
    "name": "SLV ETF 收盤價",
-   "effect": -0.0107
+   "effect": -0.0154
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
-   "effect": -0.0038
+   "effect": -0.0014
   }
  ],
  "drivers_horizon": 5,
