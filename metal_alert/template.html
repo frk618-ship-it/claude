@@ -150,6 +150,12 @@ footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: v
 .fc-card .nm { font-weight: 600; }
 .fc-card .big { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; margin: var(--space-3xs) 0; }
 .fc-card .rng { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fc-card .lbl { font-size: 12px; color: var(--muted); margin-top: var(--space-3xs); }
+.fc-card .big.range { font-size: 18px; white-space: nowrap; }
+.fc-card .pct { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.range-head { border: 1px solid var(--border); border-radius: 6px; background: var(--page); padding: var(--space-xs) var(--space-sm); margin-bottom: var(--space-sm); font-size: 14px; }
+.range-head b { font-variant-numeric: tabular-nums; font-size: 16px; }
+.range-head .sub { margin-top: var(--space-3xs); }
 .ai-tag { display: inline-block; margin-left: var(--space-3xs); padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 600; line-height: 18px; color: var(--link); background: var(--buy-soft); vertical-align: 1px; }
 .note a, .kv a { color: var(--link); }
 .eff-up, .eff-down { font-weight: 600; white-space: nowrap; } .eff-up { color: var(--up); } .eff-down { color: var(--down); }  /* 漲紅跌綠 */
@@ -496,6 +502,19 @@ function renderAlerts() {
 // ---------- one-week forecast ----------
 function fmtDay(iso) { const [y, mo, d] = iso.split("-").map(Number); const w = "日一二三四五六"[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]; return `${mo}/${d}(${w})`; }
 function signed(v, d = 2) { return v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(d) + "%"; }
+// price ranges are the calibrated part of the forecast; the direction is close to a coin flip
+function rangePct(f, v) { return signed((v / f.base_price - 1) * 100, 1); }
+function rangeHead(m, f, dp) {
+  const last = f.path[f.path.length - 1], bt = f.backtest, d = dp(f.base_price);
+  const ai = f.model && f.model.kind === "silver-ai" ? f.model : null;
+  const dirOk = ai ? !!(ai.rolling && ai.rolling.da_h != null)
+    : !!(bt && bt.skill_pct != null && bt.skill_pct > 2 && bt.hit_rate != null && bt.hit_rate > 53);
+  const cov = bt && bt.coverage80 != null ? `過去一年回測,80% 區間實際涵蓋 ${bt.coverage80}% 的結果${f.band_scale > 1 ? `(已依近期誤差放寬 ${f.band_scale.toFixed(2)} 倍)` : ""}。` : "";
+  return `<div class="range-head">到 ${esc(fmtDay(last.date))}(${f.horizon_days} 個交易日後),${esc(m.name)}有 80% 機率落在
+    <b>${fmtNum(last.p10, d)} – ${fmtNum(last.p90, d)}</b> ${esc(m.unit)}(${rangePct(f, last.p10)} ~ ${rangePct(f, last.p90)}),
+    50% 機率落在 <b>${fmtNum(last.p25, d)} – ${fmtNum(last.p75, d)}</b>(${rangePct(f, last.p25)} ~ ${rangePct(f, last.p75)})。
+    <div class="sub">以 ${esc(fmtDay(f.base_date))} 收盤 ${fmtNum(f.base_price, d)} 為基準。${cov}${dirOk ? "中位數與上漲機率有一定的方向參考性,仍請以區間判讀。" : "漲跌方向接近隨機,中位數與上漲機率僅供參考。"}</div></div>`;
+}
 function renderForecast() {
   const metals = state.data.metals.filter((m) => m.forecast);
   if (!metals.length) { $("forecast").innerHTML = `<h2>未來價格預測</h2><div class="empty">日線資料不足,暫時無法預測。</div>`; return; }
@@ -504,9 +523,10 @@ function renderForecast() {
     const f = m.forecast;
     return `<button class="fc-card" type="button" data-code="${esc(m.code)}" aria-pressed="${m.code === state.sel}">
       <div class="nm">${esc(m.name)} <span class="sym" style="color:var(--muted);font-size:12px">${esc(m.code)}</span>${f.model && f.model.kind === "silver-ai" ? '<span class="ai-tag">AI 冠軍模型</span>' : ""}</div>
-      <div class="big">${fmtNum(f.median, dp(f.median))} <span style="font-size:13px;font-weight:400">${fmtPct(f.expected_pct)}</span></div>
-      <div class="rng">80% 區間 ${fmtNum(f.range80[0], dp(f.median))} – ${fmtNum(f.range80[1], dp(f.median))}</div>
-      <div class="rng">${f.horizon_days} 日・上漲機率 ${f.p_up.toFixed(0)}%・波動 ±${f.sigma_week_pct.toFixed(1)}%</div>
+      <div class="lbl">${f.horizon_days} 日後 80% 區間</div>
+      <div class="big range">${fmtNum(f.range80[0], dp(f.median))} – ${fmtNum(f.range80[1], dp(f.median))}</div>
+      <div class="pct">${rangePct(f, f.range80[0])} ~ ${rangePct(f, f.range80[1])}</div>
+      <div class="rng">參考:中位數 ${fmtNum(f.median, dp(f.median))}・上漲 ${f.p_up.toFixed(0)}%</div>
     </button>`;
   }).join("");
   const m = cur(), f = m && m.forecast;
@@ -514,8 +534,8 @@ function renderForecast() {
   if (f && f.model && f.model.kind === "silver-ai") body = renderAiForecast(m, f, dp);
   else if (f) {
     const last = f.path[f.path.length - 1], bt = f.backtest;
-    const rows = f.path.map((r) => `<tr><td class="nw">${esc(fmtDay(r.date))}</td><td class="num">${fmtNum(r.p50, dp(r.p50))}</td>
-      <td class="num">${fmtNum(r.p25, dp(r.p50))} – ${fmtNum(r.p75, dp(r.p50))}</td><td class="num">${fmtNum(r.p10, dp(r.p50))} – ${fmtNum(r.p90, dp(r.p50))}</td></tr>`).join("");
+    const rows = f.path.map((r) => `<tr><td class="nw">${esc(fmtDay(r.date))}</td><td class="num">${fmtNum(r.p10, dp(r.p50))} – ${fmtNum(r.p90, dp(r.p50))}</td>
+      <td class="num">${fmtNum(r.p25, dp(r.p50))} – ${fmtNum(r.p75, dp(r.p50))}</td><td class="num">${fmtNum(r.p50, dp(r.p50))}</td></tr>`).join("");
     const drv = f.drivers.map((d) => `<tr><td>${esc(d.name)}</td><td class="num">${d.value > 0 ? "+" : ""}${d.value.toFixed(2)}σ</td>
       <td>${Math.abs(d.effect) < 0.02 ? "幾乎無影響" : d.effect > 0 ? '<span class="side-buy">偏多</span>' : '<span class="side-sell">偏空</span>'}</td></tr>`).join("");
     let verdict = "";
@@ -526,18 +546,20 @@ function renderForecast() {
         : `過去一年回測,方向命中率 ${hit == null ? "—" : hit + "%"},中位數預測的平均誤差 ${bt.mae_model_pct}%,與「價格不變」的 ${bt.mae_rw_pct}% 相當:<b>${f.horizon_days} 日漲跌方向接近隨機,請把重點放在價格區間</b>。`;
       verdict += ` 80% 區間的實際涵蓋率為 ${bt.coverage80}%(理想值 80%)${f.band_scale > 1 ? `;依近期實際誤差,區間已放寬為原本的 ${f.band_scale.toFixed(2)} 倍` : ""}。`;
     }
-    body = `
+    body = `${rangeHead(m, f, dp)}
       <div class="chart" id="c-fc"></div>
       <div class="grid2" style="margin-top:var(--space-sm)">
         <div><h2>每日預測(${esc(m.unit)})</h2><div class="scroll"><table style="min-width:420px">
-          <thead><tr><th>日期</th><th>中位數</th><th>50% 區間</th><th>80% 區間</th></tr></thead><tbody>${rows}</tbody></table></div>
-          <div class="sub">以 ${esc(fmtDay(f.base_date))} 收盤 ${fmtNum(f.base_price, dp(f.base_price))} 為基準,未來 ${f.horizon_days} 個交易日(未扣除假日)。</div></div>
+          <thead><tr><th>日期</th><th>80% 區間</th><th>50% 區間</th><th>中位數(參考)</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <div class="sub">未來 ${f.horizon_days} 個交易日(未扣除假日)。</div></div>
         <div><h2>模型判讀</h2>
           <dl class="kv">
-            <dt>${f.horizon_days} 日預期漲跌</dt><dd>${fmtPct(f.expected_pct)}</dd>
-            <dt>上漲機率</dt><dd>${f.p_up.toFixed(1)}%</dd>
-            <dt>${f.horizon_days} 日波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%</dd>
             <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
+            <dt>${esc(fmtDay(last.date))} 50% 區間</dt><dd>${fmtNum(last.p25, dp(last.p50))} – ${fmtNum(last.p75, dp(last.p50))}</dd>
+            <dt>${f.horizon_days} 日波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%</dd>
+            ${bt ? `<dt>80% 區間回測涵蓋率</dt><dd>${bt.coverage80}%(理想 80%)</dd>` : ""}
+            <dt>${f.horizon_days} 日預期漲跌(參考)</dt><dd>${fmtPct(f.expected_pct)}</dd>
+            <dt>上漲機率(參考)</dt><dd>${f.p_up.toFixed(1)}%</dd>
           </dl>
           <table style="margin-top:var(--space-sm)"><thead><tr><th>因子</th><th>目前值</th><th>對預測的影響</th></tr></thead><tbody>${drv}</tbody></table>
           ${bt ? `<table style="margin-top:var(--space-sm)"><thead><tr><th>回測(近 ${bt.n} 個交易日)</th><th></th></tr></thead><tbody>
@@ -560,8 +582,8 @@ function fmtStamp(iso) {
 }
 function renderAiForecast(m, f, dp) {
   const ai = f.model, last = f.path[f.path.length - 1];
-  const rows = f.path.map((r) => `<tr><td class="nw">${esc(fmtDay(r.date))}</td><td class="num">${fmtNum(r.p50, dp(r.p50))}</td>
-    <td class="num">${fmtNum(r.p25, dp(r.p50))} – ${fmtNum(r.p75, dp(r.p50))}</td><td class="num">${fmtNum(r.p10, dp(r.p50))} – ${fmtNum(r.p90, dp(r.p50))}</td></tr>`).join("");
+  const rows = f.path.map((r) => `<tr><td class="nw">${esc(fmtDay(r.date))}</td><td class="num">${fmtNum(r.p10, dp(r.p50))} – ${fmtNum(r.p90, dp(r.p50))}</td>
+    <td class="num">${fmtNum(r.p25, dp(r.p50))} – ${fmtNum(r.p75, dp(r.p50))}</td><td class="num">${fmtNum(r.p50, dp(r.p50))}</td></tr>`).join("");
   const drv = (ai.drivers || []).slice(0, 6).map((d) => `<tr><td>${esc(d.name)}</td>
     <td class="num">${d.effect > 0 ? "+" : ""}${Math.abs(d.effect) >= 0.01 ? d.effect.toFixed(3) : d.effect.toFixed(4)}</td>
     <td>${Math.abs(d.effect) < 1e-4 ? "幾乎無影響" : d.effect > 0 ? '<span class="eff-up">推高</span>' : '<span class="eff-down">壓低</span>'}</td></tr>`).join("");
@@ -584,14 +606,16 @@ function renderAiForecast(m, f, dp) {
     : `冠軍模型在保留集上的${vlabel}為 ${vd.toFixed(1)}%,<b>接近隨機,請把重點放在價格區間</b>。`;
   const dh = ai.drivers_horizon > 1 ? ` T+${ai.drivers_horizon} ` : "隔日";
   const stat = f.stat ? `統計模型本身的 ${f.horizon_days} 日預期為 ${fmtPct(f.stat.expected_pct)}、上漲機率 ${f.stat.p_up.toFixed(0)}%。` : "";
-  return `
+  return `${rangeHead(m, f, dp)}
     <div class="chart" id="c-fc"></div>
     <div class="grid2" style="margin-top:var(--space-sm)">
       <div><h2>每日預測(${esc(m.unit)})</h2><div class="scroll"><table style="min-width:420px">
-        <thead><tr><th>日期</th><th>AI 預測</th><th>50% 區間</th><th>80% 區間</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <div class="sub">以 ${esc(fmtDay(f.base_date))} 收盤 ${fmtNum(f.base_price, dp(f.base_price))} 為基準,未來 ${f.horizon_days} 個交易日(未扣除假日)。</div></div>
+        <thead><tr><th>日期</th><th>80% 區間</th><th>50% 區間</th><th>AI 預測</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="sub">未來 ${f.horizon_days} 個交易日(未扣除假日)。</div></div>
       <div><h2>模型判讀</h2>
         <dl class="kv">
+          <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
+          <dt>${esc(fmtDay(last.date))} 50% 區間</dt><dd>${fmtNum(last.p25, dp(last.p50))} – ${fmtNum(last.p75, dp(last.p50))}</dd>
           <dt>預測模型</dt><dd><a href="${esc(ai.app_url || "#")}" target="_blank" rel="noopener">${esc(ai.name)}</a></dd>
           <dt>演算法／預測目標</dt><dd>${esc(ai.algorithm || "—")}/${esc(ai.target || "—")}</dd>
           <dt>預測方式</dt><dd>${direct ? `直接多日預測(一次輸出 T+1…T+${H})${iter ? `;T+${H + 1}${N > H + 1 ? `…T+${N}` : ""} 由模型逐日迭代延伸` : ""}` : "逐日遞迴推算"}</dd>
@@ -608,7 +632,6 @@ function renderAiForecast(m, f, dp) {
           ${ai.base_date ? `<dt>AI 預測基準日</dt><dd>${esc(fmtDay(ai.base_date))}${ai.lag_days ? `(落後最新行情 ${ai.lag_days} 個交易日)` : ""}</dd>` : ""}
           <dt>${f.horizon_days} 日預期漲跌</dt><dd>${fmtPct(f.expected_pct)}</dd>
           <dt>上漲機率</dt><dd>${f.p_up.toFixed(1)}%</dd>
-          <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
         </dl>
         ${drv ? `<table style="margin-top:var(--space-sm)"><thead><tr><th>影響最大的因子</th><th>對${dh}預測(${esc(m.unit)})</th><th></th></tr></thead><tbody>${drv}</tbody></table>` : ""}
       </div>
