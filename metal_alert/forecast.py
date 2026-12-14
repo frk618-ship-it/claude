@@ -7,7 +7,12 @@ Model, kept deliberately small because a week of a metal price is mostly noise:
   standardized factors -- 20-day and 60-day momentum, 5-day reversal and the distance from the
   50-day average -- fitted on that metal's own history, heavily shrunk and capped at +/-0.5 sigma;
 * spread: empirical quantiles of the fitted residuals (fat tails included), scaled by sigma*sqrt(k)
-  for day k, around a drift that grows linearly to the 5-day expectation.
+  for day k, around a drift that grows linearly to the 5-day expectation;
+* calibration (horizons longer than 5 days only): the in-sample quantiles proved too narrow out of
+  sample for 20-day moves (silver's 80% band held ~65% of outcomes in the last year), so the band is
+  widened -- never narrowed -- by the smallest factor that puts 85% of the last 250 out-of-sample
+  errors known at the time inside it (a split-conformal step; 85% rather than 80% because the
+  overlapping 20-day errors lag the regime by a month, chosen on 2023-2026 data so it is in-sample).
 
 A walk-forward backtest over the last year (refit every day, only past data) reports the hit rate of
 the predicted direction, the median-forecast error against a no-change forecast (random walk) and how
@@ -29,6 +34,8 @@ CAP = 0.5            # |expected 5-day move| <= CAP * 5-day sigma
 QUANTILES = (0.10, 0.25, 0.50, 0.75, 0.90)
 MIN_TRAIN = 250
 BACKTEST_DAYS = 250
+CAL_WINDOW = 250     # out-of-sample errors used to widen the band of longer horizons
+CAL_LEVEL = 0.85
 FACTORS = (
     ("mom20", "20 日動能"),
     ("mom60", "60 日動能"),
@@ -93,19 +100,56 @@ def predict_z(X: np.ndarray, y: np.ndarray, t: int, horizon: int = HORIZON) -> t
     return z, beta, resid
 
 
-def backtest(closes: np.ndarray, X: np.ndarray, sig: np.ndarray, y: np.ndarray, days: int = BACKTEST_DAYS,
-             horizon: int = HORIZON) -> dict | None:
-    n = len(closes)
-    hits = total = covered = 0
-    err_model, err_rw = [], []
-    for t in range(max(MIN_TRAIN + horizon + 60, n - horizon - days), n - horizon):
+def oos_errors(closes: np.ndarray, X: np.ndarray, sig: np.ndarray, y: np.ndarray, start: int,
+               horizon: int = HORIZON) -> dict[int, tuple[float, float, np.ndarray]]:
+    """t -> (actual `horizon`-day move in sigma units minus the prediction z made at t, z, residuals used at t),
+    for every t >= start whose outcome is known (walk-forward: each fit uses only data up to t)."""
+    out = {}
+    for t in range(max(start, 0), len(closes) - horizon):
         p = predict_z(X, y, t, horizon)
         if p is None:
             continue
         z, _, resid = p
+        out[t] = (math.log(closes[t + horizon] / closes[t]) / (sig[t] * math.sqrt(horizon)) - z, z, resid)
+    return out
+
+
+def band_scale(errors: dict[int, tuple[float, float, np.ndarray]], t: int, resid: np.ndarray,
+               horizon: int = HORIZON) -> float:
+    """Factor (>= 1) to widen the residual band at t so CAL_LEVEL of the recent out-of-sample errors
+    known by t fall inside it; 1 for horizons up to 5 days or without enough history."""
+    if horizon <= HORIZON:
+        return 1.0
+    known = [errors[u][0] for u in range(t - horizon - CAL_WINDOW + 1, t - horizon + 1) if u in errors]
+    if len(known) < CAL_WINDOW // 2:
+        return 1.0
+    q10, q50, q90 = (float(np.quantile(resid, q)) for q in (0.10, 0.50, 0.90))
+    e = np.array(known) - q50
+    need = np.maximum(-e / max(q50 - q10, 1e-9), e / max(q90 - q50, 1e-9))
+    return max(1.0, float(np.quantile(need, CAL_LEVEL)))
+
+
+def _cal_start(n: int, horizon: int, days: int) -> int:
+    first = n - horizon - days
+    return first - (horizon + CAL_WINDOW if horizon > HORIZON else 0)
+
+
+def backtest(closes: np.ndarray, X: np.ndarray, sig: np.ndarray, y: np.ndarray, days: int = BACKTEST_DAYS,
+             horizon: int = HORIZON, errors: dict | None = None) -> dict | None:
+    n = len(closes)
+    if errors is None:
+        errors = oos_errors(closes, X, sig, y, _cal_start(n, horizon, days), horizon)
+    hits = total = covered = 0
+    err_model, err_rw = [], []
+    for t in range(max(MIN_TRAIN + horizon + 60, n - horizon - days), n - horizon):
+        if t not in errors:
+            continue
+        _, z, resid = errors[t]
         s5 = sig[t] * math.sqrt(horizon)
-        lo, med, hi = (z + np.quantile(resid, q) for q in (0.10, 0.50, 0.90))
         actual = math.log(closes[t + horizon] / closes[t])
+        c = band_scale(errors, t, resid, horizon)
+        q10, med, q90 = (float(np.quantile(resid, q)) for q in (0.10, 0.50, 0.90))
+        lo, hi, med = z + med - c * (med - q10), z + med + c * (q90 - med), z + med
         if z != 0 and actual != 0:
             total += 1
             hits += int((z > 0) == (actual > 0))
@@ -156,6 +200,11 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
     z, beta, resid = p
     s = float(sig[t])
     qs = {q: float(np.quantile(resid, q)) for q in QUANTILES}
+    errors = None
+    scale = 1.0
+    if H > HORIZON:   # walk-forward errors for the calibration (shared with the backtest)
+        errors = oos_errors(closes, X, sig, y, _cal_start(len(closes), H, BACKTEST_DAYS if run_backtest else 0), H)
+        scale = band_scale(errors, t, resid, H)
     base = float(closes[t])
     days = next_weekdays(daily[-1].ts, H)
     stat_z = z
@@ -173,11 +222,11 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
             drift = stat_z * s * math.sqrt(H) * k / H
         row = {"date": day}
         for q, v in qs.items():
-            row[f"p{int(q * 100)}"] = round(base * math.exp(drift + (v - qs[0.5]) * sk), 2)
+            row[f"p{int(q * 100)}"] = round(base * math.exp(drift + (v - qs[0.5]) * scale * sk), 2)
         path.append(row)
     s5 = s * math.sqrt(H)
     # P(H-day return > 0) from the residual distribution shifted by the expectation
-    p_up = float(np.mean(z + (resid - qs[0.5]) > 0)) * 100
+    p_up = float(np.mean(z + (resid - qs[0.5]) * scale > 0)) * 100
     contrib = X[t] * beta
     drivers = [{"key": key, "name": name, "value": round(float(X[t][i]), 2), "effect": round(float(contrib[i]), 3)}
                for i, (key, name) in enumerate(FACTORS)]
@@ -185,7 +234,7 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
     stat = None
     if center:   # what the statistical model alone would have said, for comparison on the page
         stat = {"expected_pct": round((math.exp(stat_z * s5) - 1) * 100, 2),
-                "p_up": round(float(np.mean(stat_z + (resid - qs[0.5]) > 0)) * 100, 1)}
+                "p_up": round(float(np.mean(stat_z + (resid - qs[0.5]) * scale > 0)) * 100, 1)}
     return {
         "horizon_days": H,
         "base_price": round(base, 2),
@@ -197,10 +246,11 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
         "range80": [last["p10"], last["p90"]],
         "p_up": round(p_up, 1),
         "sigma_week_pct": round(s5 * 100, 2),
+        "band_scale": round(scale, 2),
         "z": round(z, 3),
         "drivers": drivers,
         "history": [{"date": datetime.fromtimestamp(b.ts, timezone.utc).astimezone(NY).date().isoformat(), "close": round(b.close, 2)}
                     for b in daily[-60:]],
-        "backtest": backtest(closes, X, sig, y, horizon=H) if run_backtest else None,
+        "backtest": backtest(closes, X, sig, y, horizon=H, errors=errors) if run_backtest else None,
         "stat": stat,
     }

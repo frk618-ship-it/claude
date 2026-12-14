@@ -41,3 +41,41 @@ def test_short_history_gives_no_forecast():
 def test_next_weekdays_skip_weekends():
     friday = 1_764_342_000  # 2025-11-28 (Fri) 15:00 UTC
     assert F.next_weekdays(friday, 3) == ["2025-12-01", "2025-12-02", "2025-12-03"]
+
+
+def _regime_bars(n=1300, seed=3):
+    """Calm for most of the history, then volatility triples: in-sample quantiles are too narrow."""
+    rnd = random.Random(seed)
+    p, out = 1000.0, []
+    for i in range(n):
+        p *= math.exp(rnd.gauss(0, 0.008 if i < n - 400 else 0.024) + (0.004 if i >= n - 400 and (i // 60) % 2 else 0))
+        out.append(Bar(1_600_000_000 + i * 86400, p, p, p, p))
+    return out
+
+
+def test_short_horizon_bands_are_not_recalibrated():
+    f = F.forecast(_regime_bars())
+    assert f["band_scale"] == 1.0
+
+
+def test_long_horizon_bands_widen_after_a_regime_change():
+    bars = _regime_bars()
+    f = F.forecast(bars, horizon=20)
+    assert f["band_scale"] > 1.0
+    saved = F.CAL_WINDOW
+    try:
+        F.CAL_WINDOW = 10**6                     # no calibration history -> raw residual quantiles
+        raw = F.forecast(bars, horizon=20)
+    finally:
+        F.CAL_WINDOW = saved
+    assert raw["band_scale"] == 1.0
+    assert f["backtest"]["coverage80"] > raw["backtest"]["coverage80"]
+    w = lambda x: x["range80"][1] - x["range80"][0]
+    assert w(f) > w(raw) and f["median"] == raw["median"]   # wider band, same centre
+
+
+def test_band_scale_never_narrows():
+    errors = {t: (0.0, 0.0, None) for t in range(400)}  # every recent error sits on the median
+    resid = [-1.0, -0.5, 0.0, 0.5, 1.0] * 20
+    assert F.band_scale(errors, 399, resid, horizon=20) == 1.0
+    assert F.band_scale(errors, 399, resid, horizon=5) == 1.0
