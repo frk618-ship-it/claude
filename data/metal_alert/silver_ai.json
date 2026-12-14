@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-14T04:52:52+00:00",
+ "generated_at": "2026-12-14T04:56:35+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
@@ -31,33 +31,33 @@
   "placeholder_factors": []
  },
  "base_date": "2026-12-13",
- "base_price": 43.365,
+ "base_price": 43.385,
  "live_quote": {
-  "price": 43.365,
-  "time": "2026-12-14T04:42:00+00:00",
+  "price": 43.385,
+  "time": "2026-12-14T04:45:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
    "date": "2026-12-14",
-   "price": 42.2436,
+   "price": 42.2607,
    "p_up": null
   },
   {
    "date": "2026-12-15",
-   "price": 43.6259,
+   "price": 43.6437,
    "p_up": null
   },
   {
    "date": "2026-12-16",
-   "price": 43.8082,
+   "price": 43.8254,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "白銀 RSI (5)",
-   "effect": -0.0199
+   "effect": -0.02
   },
   {
    "name": "白銀庫存代理 (SLV oz/share×1k)",
