@@ -21,6 +21,9 @@ on:
       lookback:
         description: "時間窗天數(留空 = 沿用;Chronos 至少 32,建議 64)"
         default: ""
+      factors:
+        description: "因子(留空 = 沿用冠軍):all = 全部;+cotNetPctOi,+cotNetChange4w = 在冠軍的因子上增減;a,b = 只用這些"
+        default: ""
       epochs:
         description: "訓練 epochs(留空 = 沿用)"
         default: ""
@@ -64,6 +67,7 @@ jobs:
           FUTURE_DAYS: ${{ inputs.future_days }}
           ALGORITHM: ${{ inputs.algorithm }}
           LOOKBACK: ${{ inputs.lookback }}
+          FACTORS: ${{ inputs.factors }}
           EPOCHS: ${{ inputs.epochs }}
           SEED: ${{ inputs.seed }}
         run: |
@@ -75,6 +79,7 @@ jobs:
           [ -n "$FUTURE_DAYS" ] && args+=(--future-days "$FUTURE_DAYS")
           [ -n "$ALGORITHM" ] && args+=(--algorithm "$ALGORITHM")
           [ -n "$LOOKBACK" ] && args+=(--lookback "$LOOKBACK")
+          [ -n "$FACTORS" ] && args+=(--factors "$FACTORS")
           [ -n "$EPOCHS" ] && args+=(--epochs "$EPOCHS")
           [ -n "$SEED" ] && args+=(--seed "$SEED")
           cd silver-ai-trader/python
