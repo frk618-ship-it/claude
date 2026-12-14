@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-14T12:10:38+00:00",
+ "generated_at": "2026-12-14T12:15:50+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
@@ -34,36 +34,36 @@
   ]
  },
  "base_date": "2026-12-14",
- "base_price": 42.86,
+ "base_price": 42.885,
  "live_quote": {
-  "price": 42.86,
-  "time": "2026-12-14T12:00:00+00:00",
+  "price": 42.885,
+  "time": "2026-12-14T12:05:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
    "date": "2026-12-15",
-   "price": 42.7497,
+   "price": 42.773,
    "p_up": null
   },
   {
    "date": "2026-12-16",
-   "price": 42.1533,
+   "price": 42.177,
    "p_up": null
   },
   {
    "date": "2026-12-17",
-   "price": 41.3854,
+   "price": 41.4089,
    "p_up": null
   },
   {
    "date": "2026-12-18",
-   "price": 41.5369,
+   "price": 41.5594,
    "p_up": null
   },
   {
    "date": "2026-12-21",
-   "price": 40.9442,
+   "price": 40.9705,
    "p_up": null
   }
  ],
