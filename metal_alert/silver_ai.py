@@ -21,7 +21,7 @@ FILE = "silver_ai.json"
 SYMBOL = "SI=F"
 MAX_AGE_DAYS = 4          # 週五收盤後產生的預測要撐過週末;超過就視為過期
 MIN_DAYS_COVERED = 3      # 頁面預測天數(白銀 3 日)中,AI 預測至少要涵蓋幾天才採用
-MAX_P_VALUE = 0.05        # 滾動回測的價格誤差要「顯著」小於「價格不變」(單尾 Diebold-Mariano 檢定)
+MAX_P_VALUE = 0.05        # 滾動回測的命中率要「顯著」贏過猜多數方向(單尾二項檢定)
 MIN_EFFECTIVE_N = 30      # 滾動回測的有效樣本(多日結果重疊,每 H 筆算 1 筆)至少要這麼多
 
 
@@ -37,10 +37,9 @@ def hit_rate_issue(ai: dict) -> str:
     """AI 預測不該採用時回傳原因;可以採用時回傳空字串。
 
     門檻看冠軍模型晉升時存下的滾動回測(silver-ai-trader 的 ``model.rolling``):最近 40% 的交易日切成
-    4 段,每段只用之前的資料重新訓練再預測。採用標準是價格準確度:T+H 的平均絕對百分比誤差(MAPE)
-    要顯著小於「價格不變」(單尾 Diebold-Mariano 檢定,p < MAX_P_VALUE)。沒有價格誤差紀錄(改用價格
-    準確度晉升之前上任的冠軍)、有效樣本太少、誤差沒有比較小、小得不顯著,或不是冠軍模型,都不採用
-    (寧可退回統計模型)。方向命中率與保留集分數只在頁面上顯示,不當門檻。
+    4 段,每段只用之前的資料重新訓練再預測,合併後和「永遠猜多數方向」做二項檢定。
+    沒有滾動回測紀錄(規則改版前上任的舊冠軍)、有效樣本太少、沒贏過猜多數、贏得不顯著,
+    或不是冠軍模型,都不採用(寧可退回統計模型)。單一保留集的命中率只在頁面上顯示,不當門檻。
     """
     m = ai.get("model") or {}
     name = m.get("algorithm") or "冠軍模型"
@@ -48,22 +47,19 @@ def hit_rate_issue(ai: dict) -> str:
         return f"冠軍模型讀取失敗,目前的 {name} 沒有通過晉升裁決"
     r = m.get("rolling")
     if not isinstance(r, dict) or not r:
-        return f"冠軍模型 {name} 沒有滾動回測紀錄(在改用滾動回測晉升之前上任),無法確認比「價格不變」準"
-    if "mape" not in r:
-        return f"冠軍模型 {name} 沒有滾動回測的價格誤差紀錄(在改用價格準確度晉升之前上任),無法確認比「價格不變」準"
+        return f"冠軍模型 {name} 沒有滾動回測紀錄(在改用滾動回測晉升之前上任),無法確認比猜多數方向準"
     h = int(_num(r.get("horizon")) or 1)
-    what = f"滾動回測 T+{h} 價格誤差" if h > 1 else "滾動回測價格誤差"
-    mape, naive, pv = _num(r.get("mape")), _num(r.get("naive_mape")), _num(r.get("mape_p"))
+    what = f"滾動回測 T+{h} 方向命中率" if h > 1 else "滾動回測方向命中率"
+    da, maj, pv = _num(r.get("da_h")), _num(r.get("majority")), _num(r.get("p_value"))
     n_eff = int(_num(r.get("n_eff")) or 0)
-    if mape is None or naive is None or pv is None:
-        return f"冠軍模型 {name} 沒有完整的{what}資料,無法確認比「價格不變」準"
+    if da is None or maj is None or pv is None:
+        return f"冠軍模型 {name} 沒有完整的{what}資料,無法確認比猜多數方向準"
     if n_eff < MIN_EFFECTIVE_N:
         return f"冠軍模型 {name} 的{what}只有 {n_eff} 筆有效樣本(需 {MIN_EFFECTIVE_N} 筆),不足以判斷"
-    if mape >= naive:
-        return (f"目前冠軍模型 {name} 的{what}(MAPE {mape:.2f}%)沒有小於「價格不變」的 {naive:.2f}%"
-                f"(有效樣本 {n_eff} 筆)")
+    if da <= maj:
+        return f"目前冠軍模型 {name} 的{what} {da:.1f}% 沒有贏過「猜多數方向」的 {maj:.1f}%(有效樣本 {n_eff} 筆)"
     if pv >= MAX_P_VALUE:
-        return (f"目前冠軍模型 {name} 的{what}(MAPE {mape:.2f}%)只比「價格不變」的 {naive:.2f}% 小一點,"
+        return (f"目前冠軍模型 {name} 的{what} {da:.1f}% 只比「猜多數方向」的 {maj:.1f}% 高一點,"
                 f"統計上不顯著(p = {pv:.2f},需 < {MAX_P_VALUE})")
     return ""
 

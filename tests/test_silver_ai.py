@@ -28,8 +28,7 @@ def _daily(n=1300, seed=3, end=NOW - 86400, base=30.0):
 
 
 # a champion whose rolling backtest significantly beats guessing the majority direction
-ROLLING = {"da_h": 62.0, "n": 600, "n_eff": 200, "majority": 52.0, "p_value": 0.003, "horizon": 3, "folds": 4,
-           "mape": 2.10, "naive_mape": 2.45, "mape_p": 0.004}
+ROLLING = {"da_h": 62.0, "n": 600, "n_eff": 200, "majority": 52.0, "p_value": 0.003, "horizon": 3, "folds": 4}
 
 
 def _ai_file(tmp_path, daily, move=0.05, days=7, generated=None, **extra):
@@ -177,12 +176,12 @@ def test_center_for_rebases_when_a_new_session_has_opened():
 def test_load_rejects_a_champion_without_a_significant_rolling_win(tmp_path):
     daily = _daily()
     doc = _ai_file(tmp_path, daily, move=0.15, days=5)
-    # a great-looking holdout or hit rate no longer counts: the rolling price error is not significantly smaller
+    # a great-looking holdout no longer counts: the rolling backtest is not significant
     doc["model"].update(algorithm="Transformer", method="direct", horizon=5, holdout_da_h=70.0, holdout_n_h=70,
-                        rolling={**ROLLING, "horizon": 5, "mape": 3.31, "naive_mape": 3.35, "mape_p": 0.41})
+                        rolling={**ROLLING, "horizon": 5, "da_h": 54.3, "majority": 53.3, "p_value": 0.41})
     (tmp_path / silver_ai.FILE).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     ai, why = silver_ai.load(tmp_path)
-    assert ai is None and "滾動回測 T+5 價格誤差(MAPE 3.31%)" in why and "Transformer" in why and "p = 0.41" in why
+    assert ai is None and "滾動回測 T+5 方向命中率 54.3%" in why and "Transformer" in why and "p = 0.41" in why
     snap = run_once(load_config(CONFIG), tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
     ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
     assert ag["model"]["kind"] == "stat" and "滾動回測" in ag["model"]["fallback_reason"]
@@ -191,30 +190,26 @@ def test_load_rejects_a_champion_without_a_significant_rolling_win(tmp_path):
 
 def test_rolling_gate_accepts_a_significant_champion():
     assert silver_ai.hit_rate_issue({"model": {"rolling": ROLLING}}) == ""
-    # the holdout numbers and the direction hit rate do not matter
-    assert silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "da_h": 40.0, "p_value": 0.9},
-                                               "holdout_da_h": 30, "holdout_n_h": 5}}) == ""
+    # the holdout numbers do not matter any more
+    assert silver_ai.hit_rate_issue({"model": {"rolling": ROLLING, "holdout_da_h": 30, "holdout_n_h": 5}}) == ""
 
 
 def test_rolling_gate_fails_closed():
     # legacy champion promoted before the rolling rule: no record, not used
     why = silver_ai.hit_rate_issue({"model": {"algorithm": "LSTM", "holdout_da_h": 70, "holdout_n_h": 180}})
     assert "沒有滾動回測紀錄" in why and "LSTM" in why
-    # champion promoted under the direction rule: no price error record
-    old = {k: v for k, v in ROLLING.items() if k not in ("mape", "naive_mape", "mape_p")}
-    assert "沒有滾動回測的價格誤差紀錄" in silver_ai.hit_rate_issue({"model": {"rolling": old}})
-    assert "沒有完整" in silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "mape_p": None}}})
+    assert "沒有完整" in silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "p_value": None}}})
     assert "只有 12 筆有效樣本" in silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "n_eff": 12}}})
     # the export fell back to a model that never passed promotion
     assert "沒有通過晉升" in silver_ai.hit_rate_issue({"model": {"champion": False, "rolling": ROLLING}})
 
 
-def test_rolling_gate_must_beat_no_change_significantly():
-    why = silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "mape": 2.45}}})
-    assert "沒有小於「價格不變」的 2.45%" in why          # a tie is not a win
-    why = silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "mape": 2.40, "mape_p": 0.2}}})
+def test_rolling_gate_must_beat_the_majority_significantly():
+    why = silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "da_h": 52.0}}})
+    assert "沒有贏過「猜多數方向」的 52.0%" in why          # a tie is not a win
+    why = silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "da_h": 54.0, "p_value": 0.2}}})
     assert "不顯著" in why and "p = 0.20" in why
-    assert "T+1" not in silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "horizon": 1, "mape_p": 0.5}}})
+    assert "T+1" not in silver_ai.hit_rate_issue({"model": {"rolling": {**ROLLING, "horizon": 1, "p_value": 0.5}}})
 
 
 def test_engine_shows_base_rate_and_placeholder_factors(tmp_path):

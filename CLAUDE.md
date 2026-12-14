@@ -55,6 +55,6 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 
 - **FinMind** 在雲端容器常回 HTTP 402(限流);大量抓取交給 GitHub Actions。**MOPS** 金額單位是千元,`fin_analyzer/mops.py` 已換算成元;快取在 `data/financials/<代號>/mops_trade.json`。
 - **貴金屬報價**:週末與美國假日沿用前一交易日;`change_pct` 可能跨兩天比較。
-- **白銀 AI 預測**是收盤日後 T+1…T+5(模型直接預測 T+1…T+3,T+4、T+5 迭代延伸;白銀與其他金屬都預測 5 個交易日,見 `config/metal_alert.yaml` 的 `forecast_days`);頁面以相對漲跌套到最新價格之後(`metal_alert/silver_ai.py`)。基準日落後超過 2 個交易日、不是冠軍模型、沒有滾動回測的價格誤差紀錄(`model.rolling.mape`,改用價格準確度晉升前的舊冠軍沒有)、有效樣本少於 30 筆,或滾動回測 T+H 的價格誤差(MAPE)沒有顯著小於「價格不變」(單尾 Diebold-Mariano 檢定 p ≥ 0.05),就改用統計模型;方向命中率與保留集分數只顯示、不當門檻。
+- **白銀 AI 預測**是收盤日後 T+1…T+5(模型直接預測 T+1…T+3,T+4、T+5 迭代延伸;白銀與其他金屬都預測 5 個交易日,見 `config/metal_alert.yaml` 的 `forecast_days`);頁面以相對漲跌套到最新價格之後(`metal_alert/silver_ai.py`)。基準日落後超過 2 個交易日、不是冠軍模型、沒有滾動回測紀錄(`model.rolling`,規則改版前的舊冠軍沒有)、有效樣本少於 30 筆,或滾動回測的方向命中率沒有顯著贏過「猜多數方向」(p ≥ 0.05),就改用統計模型;單一保留集的命中率只顯示、不當門檻。
 - **Email**:寄件人必須和 SMTP 帳號同網域,否則會被 DMARC 判定冒名進垃圾信;`ALERT_EMAIL_FROM` 要填完整地址(secret 不能引用另一個 secret)。`python -m metal_alert test-email` 會印出網域一致性檢查。
 - 網站有 `SITE_PATH` / `SITE_PASSWORD` 保護;repo 是公開的,不要提交任何金鑰或個資。
