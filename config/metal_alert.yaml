@@ -33,7 +33,7 @@ indicators:
 
 metals:
   - {name: 黃金, code: Au, symbol: GC=F, unit: USD/oz}
-  - {name: 白銀, code: Ag, symbol: SI=F, unit: USD/oz, forecast_days: 5}   # 白銀 AI 模型直接預測 T+1…T+3,T+4、T+5 迭代延伸
+  - {name: 白銀, code: Ag, symbol: SI=F, unit: USD/oz, forecast_days: 20}   # 白銀 AI 模型直接預測 T+1…T+20(約一個月)
   - {name: 鉑金, code: Pt, symbol: PL=F, unit: USD/oz}
   - {name: 鈀金, code: Pd, symbol: PA=F, unit: USD/oz}
 

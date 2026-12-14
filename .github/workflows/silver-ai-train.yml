@@ -14,7 +14,7 @@ on:
     inputs:
       future_days:
         description: "直接多日模型的預測天數 H"
-        default: "3"
+        default: "20"
       algorithm:
         description: "演算法(留空 = 沿用現任冠軍):BiGRU / LSTM / Transformer / TimesFM / LightGBM / Chronos"
         default: ""
@@ -22,8 +22,8 @@ on:
         description: "時間窗天數(留空 = 沿用;Chronos 至少 32,建議 64)"
         default: ""
       history_years:
-        description: "使用資料年數(滾動回測也在這段資料內;留空 = 沿用冠軍)"
-        default: "3"
+        description: "使用資料年數(滾動回測也在這段資料內;T+20 需要約 10 年才有 30 筆以上有效樣本;留空 = 沿用冠軍)"
+        default: "10"
       factors:
         description: "因子(留空 = 沿用冠軍):all = 全部;+cotNetPctOi,+cotNetChange4w = 在冠軍的因子上增減;a,b = 只用這些"
         default: ""
