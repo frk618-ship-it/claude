@@ -118,8 +118,8 @@ def test_engine_uses_ai_for_silver_only(tmp_path):
     snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
     fc = {m["code"]: m["forecast"] for m in snap["metals"]}
     assert fc["Ag"]["model"]["kind"] == "silver-ai" and fc["Ag"]["model"]["algorithm"] == "BiGRU"
-    assert fc["Ag"]["expected_pct"] == pytest.approx(4 * 10 / 12, abs=0.1)     # silver: AI's 10th trading day of 12
-    assert fc["Ag"]["horizon_days"] == 10 and len(fc["Ag"]["path"]) == 10
+    assert fc["Ag"]["expected_pct"] == pytest.approx(4 * 5 / 12, abs=0.1)     # silver: AI's 5th trading day of 12
+    assert fc["Ag"]["horizon_days"] == 5 and len(fc["Ag"]["path"]) == 5
     assert all(fc[c]["horizon_days"] == 5 for c in ("Au", "Pt", "Pd"))
     assert all("model" not in fc[c] for c in ("Au", "Pt", "Pd"))
     html = render_page(snap)
@@ -148,14 +148,14 @@ def test_engine_falls_back_when_ai_dates_do_not_cover_this_week(tmp_path):
 def test_engine_shows_direct_multi_day_model(tmp_path):
     cfg = load_config(CONFIG)
     daily = _daily()
-    doc = _ai_file(tmp_path, daily, move=0.03, days=10, drivers_horizon=10)
-    doc["model"].update(method="direct", horizon=10, holdout_da_h=58.1, holdout_n_h=71,
+    doc = _ai_file(tmp_path, daily, move=0.03, days=5, drivers_horizon=3)
+    doc["model"].update(method="direct", horizon=5, direct_days=3, holdout_da_h=58.1, holdout_n_h=71,
                         pred_target="multi", pred_target_name="多日報酬率（直接預測 T+1…T+N）")
     (tmp_path / silver_ai.FILE).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
     ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
-    assert ag["model"]["method"] == "direct" and ag["model"]["horizon"] == 10
-    assert ag["model"]["holdout_da_h"] == 58.1 and ag["model"]["drivers_horizon"] == 10
+    assert ag["model"]["method"] == "direct" and ag["model"]["horizon"] == 5 and ag["model"]["direct_days"] == 3
+    assert ag["model"]["holdout_da_h"] == 58.1 and ag["model"]["drivers_horizon"] == 3
     assert ag["expected_pct"] == pytest.approx(3.0, abs=0.1)
 
 
@@ -215,8 +215,8 @@ def test_rolling_gate_must_beat_the_majority_significantly():
 def test_engine_shows_base_rate_and_placeholder_factors(tmp_path):
     cfg = load_config(CONFIG)
     daily = _daily()
-    doc = _ai_file(tmp_path, daily, move=0.03, days=10, drivers_horizon=10)
-    doc["model"].update(method="direct", horizon=10, holdout_da_h=61.0, holdout_n_h=71, holdout_up_h=55.0,
+    doc = _ai_file(tmp_path, daily, move=0.03, days=5, drivers_horizon=3)
+    doc["model"].update(method="direct", horizon=5, direct_days=3, holdout_da_h=61.0, holdout_n_h=71, holdout_up_h=55.0,
                         champion=True, placeholder_factors=["Google Trends「silver」"], scaling="frozen",
                         out_of_range_factors=["白銀期貨價格 (Lag)"],
                         pred_target="multi", pred_target_name="多日報酬率（直接預測 T+1…T+N）")
@@ -236,4 +236,4 @@ def test_forecast_horizon_is_configurable():
     assert f3["horizon_days"] == 3 and len(f3["path"]) == 3 and f5["horizon_days"] == 5
     assert f3["sigma_week_pct"] < f5["sigma_week_pct"]           # 3-day spread is narrower than 5-day
     assert f3["backtest"]["n"] > 0
-    assert load_config(CONFIG).metals[1].forecast_days == 10
+    assert load_config(CONFIG).metals[1].forecast_days == 5

@@ -14,7 +14,7 @@ on:
     inputs:
       future_days:
         description: "直接多日模型的預測天數 H"
-        default: "10"
+        default: "3"
       algorithm:
         description: "演算法(留空 = 沿用現任冠軍):BiGRU / LSTM / Transformer / TimesFM / LightGBM / Chronos"
         default: ""
