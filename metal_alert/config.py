@@ -14,7 +14,7 @@ class MetalSpec:
     code: str        # 元素符號,例如 Au
     symbol: str      # Yahoo Finance 代號,例如 GC=F
     unit: str = "USD/oz"
-    forecast_days: int = 5   # 價格預測的交易日數(白銀配合 AI 模型直接預測 T+1…T+5)
+    forecast_days: int = 5   # 價格預測的交易日數(白銀配合 AI 模型直接預測 T+1…T+10)
 
 
 @dataclass
