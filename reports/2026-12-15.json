@@ -2,19 +2,20 @@
   "generated": "2026-12-15T07:27:57.818079+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 26 則,其中新聞與公司公告 18 則;報導最多的是 日月光投控(3 則)、SK海力士(2 則)、台積電(2 則)、JX金屬(2 則)。依主題:產業動態 8 則、擴產與投資 4 則、客戶與供應鏈 3 則、營收與財報 1 則、技術與新產品 1 則。",
+    "overview": "三星電子將明年 DRAM 資本支出提高至 535 億美元、加速平澤 P4 與 P5 建設,SK 海力士也傳出將赴日本興建首座晶圓廠,記憶體龍頭擴產將帶動靶材需求。封裝端持續擴張:台積電先進封裝台美同步擴產,日月光取得路竹約 1.69 萬坪土地使用權擴先進封裝,中國華天科技也在南京啟動板級先進封裝項目。研究機構預估銅濺鍍靶材市場至 2035 年年增 6~8%。貴金屬因美元走強與升息疑慮全面下跌,黃金跌 1.69% 至 3,680.5 美元、白銀跌 3.1% 至 41.95 美元,鉑金與鈀金分別下跌 2.06% 與 2.26%。",
     "key_trends": [
-      "產業動態(8 則):Singulus Taps IPO Veteran Bögershausen as SpaceX Line Payment Looms",
-      "擴產與投資(4 則):SK海力士傳赴日建首座晶圓廠 投資估數千億日圓",
-      "客戶與供應鏈(3 則):Samsung Electronics to Boost Next-Year DRAM Capex to $53.5 Billion; Pyeongtaek P4, P5 'Mega-Fabs' Accelerate",
-      "營收與財報(1 則):【即時新聞】日月光投控擴大高雄先進封裝佈局，租南科1.7萬坪土地月營收創歷史新高！"
+      "三星明年 DRAM 資本支出 535 億美元",
+      "SK 海力士傳赴日建首座晶圓廠",
+      "台積電、日月光、華天擴充先進封裝",
+      "銅靶材市場預估年增 6~8%",
+      "美元走強,貴金屬全面下跌"
     ],
     "watch_points": [
-      "SK海力士傳赴日建首座晶圓廠 投資估數千億日圓(優分析 UAnalyze)",
-      "臺積電先進封裝 臺美兩地擴產(經濟日報)",
-      "聯電（2303）做什麼？累計營收超越去年，股價為何跌破所有均線？成熟製程到矽光子，資本支出與擴產計畫一次掌握(永豐金證券)"
+      "三星平澤 P4、P5 建廠進度與設備採購",
+      "SK 海力士日本建廠是否正式定案",
+      "白銀是否跌向 40 美元"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -33,9 +34,9 @@
         "客戶與供應鏈"
       ],
       "score": 5.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "SK 海力士傳將赴日本興建首座晶圓廠,投資金額估數千億日圓。若成真,將在日本新增記憶體產能,帶動當地靶材需求並有利日系靶材廠。",
+      "importance": 4,
+      "reason": "靶材需求:SK 海力士傳赴日建首座晶圓廠",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -55,74 +56,10 @@
         "客戶與供應鏈"
       ],
       "score": 5.46,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "台積電先進封裝在台灣與美國兩地同步擴產。先進封裝產能擴大,將增加封裝製程所需的銅、鈦等靶材用量。",
+      "importance": 4,
+      "reason": "靶材需求:台積電台美兩地擴產先進封裝",
       "title_zh": "臺積電先進封裝 臺美兩地擴產",
-      "snippet_zh": ""
-    },
-    {
-      "id": "373ef666d7dbae70",
-      "title": "聯電（2303）做什麼？累計營收超越去年，股價為何跌破所有均線？成熟製程到矽光子，資本支出與擴產計畫一次掌握",
-      "link": "https://news.google.com/rss/articles/CBMimwVBVV95cUxQZG4zby13aV8tdmp3bHVGNklqQXJaMlBNOFh4eFdLT0xfd05uSERwdmQ1TzRTSmhQYVJhR1hZUzN0ckxaTnFMZ3d0cXVxTFpvS1UzOWVYUkdsMGUwbkZTQThHczdfOS13X2ZDN2lieWFpNDZha1VGOVBrVXRoX2ZNWVgxZ0U1V2U5UEhFX2NMMUd1Nm54TVBhNFBWRGdiUFdSSWdTNjkyRUtPODFSbENmY2JHWVNULWdpT1hGU0pTMWdoV2NOMUtKQ3ZaWU5zdmp6NzVkQldOb05TMEl2NnZVR2c5TTJ4UmQyMWdOTVFMNWV2N19Sb25hSWJWaTljelE1TmZoT25NUWpHVE5LV3pBTVl5MHpiOUJtVkEwRTZBby13d1BBajVCcUhKVlg5WVY4c1c4RmVrNks4VjNGdURMM012M3NVaWFUM3dqamtRZWVIcHF5b2hhTEJSclNUTGxsZlhxa0xaN2dodHRqNDl6RGJrdXFjdV84RzZRRHNlTmFyeDRBYVc0Z2MxV3FhLXdxVmZFZUw1SlFEZHltSk1rdzRNSm54WktZMi1heXg5YzFZcGtlcXA4WnRWSS0yWjVkdVJ4amNvRS1sdDBqeFJTdmxJaEhOR0RkUUp5MVhxb1hJZUZEbTk2cUZQNnItTmFVaHZLX3k2VF9TeXIzcG9kYnhmNm8ycjJfZ2xvZGFtcTRoLVhpcDAxYm5tb0FaNlprbjBqSnZ4YmpmSC1meC1VM3JFcXIzUjlvckVldExiU2dUZHVBdWlfYlNjRXRZeWNCT3hkT3FuR0s5eVMzMzFvT0FUQ0FHbzUwZEw1RFhJRFBzWTVKdXZIX0twU0ljV3JWX1Boak4tS1FHSGtIc3BNUUtoejdud1pHOThn?oc=5",
-      "source": "永豐金證券",
-      "published": "2026-12-14T06:20:38+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "營收與財報"
-      ],
-      "score": 5.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "d27c7a64c40a57eb",
-      "title": "日月光取高雄路科土地使用權資產 擴先進封裝產能",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBLa1NFa3p2UjJVWXhvVHdtcWIyd0ZiZ2I2YjJDV3FqV2dIRXltQ0F3ZjBCT1JNaVdOZXppU0lQSlRydl9lWjY5b1ZMTTlmWkQxb1UyTkwwUDMzZUdMOUJN0gFfQVVfeXFMUEtrU0VrenZSMlVZeG9Ud21xYjJ3RmJnYjZiMkNXcWpXZ0hFeW1DQXdmMEJPUk1pV05lemlTSVBKVHJ2X2VaNjlvVkxNOWZaRDFvVTJOTDBQMzNlR0w5Qk0?oc=5",
-      "source": "經濟日報",
-      "published": "2026-12-14T10:54:39+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "3e80c9b498c984b6",
-      "title": "【即時新聞】日月光投控擴大高雄先進封裝布局，租南科1.7萬坪土地月營收創歷史新高！",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSDFoSUdseUhoZWcwb2FGWERNZEhGS2ctTS1MQmJyOGFKbHRYdEV0bHY2X3E3bmNjYnZidVN0alU2LXcwR081MDBZbmFBRk9Vb1ZNNG5VZnBqYTVLZ2dxY29BNmYwS3lXanVqeVV2Q1NGSEFyTExhQld0QnRGOTVJRm5GZk9BSWZQd0lmWHlXTDk?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-14T22:13:14+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "營收與財報"
-      ],
-      "score": 3.99,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "【即時新聞】日月光投控擴大高雄先進封裝佈局，租南科1.7萬坪土地月營收創歷史新高！",
       "snippet_zh": ""
     },
     {
@@ -137,13 +74,14 @@
         "三星電子 (Samsung Electronics)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.99,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "三星電子將明年 DRAM 資本支出提高至 535 億美元,加速平澤 P4、P5 大型晶圓廠建設。記憶體龍頭大幅擴產,將顯著帶動 DRAM 製程靶材需求。",
+      "importance": 5,
+      "reason": "靶材需求:三星明年 DRAM 資本支出 535 億美元",
+      "title_zh": "三星電子明年 DRAM 資本支出提高至 535 億美元,平澤 P4、P5 超大型晶圓廠加速建設",
       "snippet_zh": ""
     },
     {
@@ -161,8 +99,8 @@
         "客戶與供應鏈"
       ],
       "score": 3.88,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電推出五款「晶圓廠樂高」積木周邊商品。與靶材無關。",
+      "importance": 1,
       "reason": "",
       "title_zh": "每組不到千元！臺積電推五款「晶圓廠樂高」超吸睛，一次擁有全球廠區",
       "snippet_zh": ""
@@ -182,10 +120,10 @@
         "客戶與供應鏈"
       ],
       "score": 3.86,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析認為儘管市場擔憂 AI 資本支出,資料中心支出增加仍可支撐三星與 SK 海力士。屬產業評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "資料中心支出增加,儘管有 AI 資本支出疑慮仍可支撐三星與 SK 海力士",
       "snippet_zh": ""
     },
     {
@@ -203,10 +141,10 @@
         "技術與新產品"
       ],
       "score": 3.78,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬技術主管表示航空太空領域因特殊而具潛力,也考慮合作。顯示 JX金屬拓展先進材料應用領域。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬技術主管:航空太空「因特殊而有潛力」,也將推動合作",
       "snippet_zh": ""
     },
     {
@@ -221,12 +159,13 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格"
       ],
       "score": 3.71,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "日月光投控代子公司日月光半導體公告,取得南科高雄園區路竹段土地使用權,面積約 1.69 萬坪,每月租金約 125 萬元,土地使用權總金額約 3.13 億元。用於擴大先進封裝產能,將帶動封裝製程靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:日月光取得路竹 1.69 萬坪擴先進封裝",
       "title_zh": "",
       "snippet_zh": "1.標的物之名稱及性質（如坐落臺中市北區ＸＸ段ＸＸ小段土地）: 坐落於南部科學園區高雄園區路科段87地號土地 2.事實發生日:115/12/14~115/12/14 3.董事會通過日期: 不適用 4.其他核決日期: 核決層級:總經理核決 民國115年12月14日 5.交易單位數量（如ＸＸ平方公尺，摺合ＸＸ坪）、每單位價格及交易總金額: 交易單位數量：土地面積56,007.24平方公尺（約當16,942.19坪） 每單位價格：每月租金預計新臺幣1,251,762元（未稅） 交易總金額：使用權資產總金額預計新臺幣312,511,358元（未稅） 6.交易相對人及其與公司之關係（交易相對人如屬自然人"
     },
@@ -245,10 +184,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "強勢美元與聯準會可能進一步升息,金價持續回落。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "強勢美元與聯準會續升息展望,金價延續跌勢",
       "snippet_zh": ""
     },
     {
@@ -266,10 +205,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 報導美國 PPI 公布前美元走強,金銀價格雙雙下滑。貴金屬回落使金、銀靶材原料成本下降。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美國 PPI 公布前美元走強,金銀價格下滑(Kitco 盤後報告)",
       "snippet_zh": ""
     },
     {
@@ -287,10 +226,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "USA Today 報導 2026 年 12 月 14 日金價下跌 2.01%。屬每日行情。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "今日金價:2026 年 12 月 14 日黃金下跌 2.01%",
       "snippet_zh": ""
     },
     {
@@ -308,10 +247,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "聯準會升息壓力下,金價跌向 3,700 美元。屬每日行情。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "今日金價:聯準會升息壓力下,金價跌向 3,700 美元",
       "snippet_zh": ""
     },
     {
@@ -329,8 +268,8 @@
         "原物料與價格"
       ],
       "score": 3.25,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析認為聯準會鷹派壓力可能讓白銀價格走向 40 美元。白銀走弱將降低銀靶材原料成本。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -347,55 +286,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.99,
-      "summary": "",
-      "importance": 0,
+      "summary": "Singulus 延攬具 IPO 經驗的 Bögershausen 擔任財務長,同時 SpaceX 產線付款與交貨在即。屬鍍膜設備廠人事與訂單進度。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "15d2c5b2ba5579e2",
-      "title": "Singulus Names IPO-Seasoned Finance Chief as SpaceX Delivery Window Nears",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPOE1vY3JkTDRfZnNXZ2hpbEM0R1dFMEtYUE1HTkVXeE1wVXJXVmNsTFNYbUVaVHpZRjQwWElyaE5KcEV6VmdjaE1vWU1aNmFpbng3ZDMxYXdYQ3NHV2F1OTQzSUJvXzhLRUFGUmRkT0F6R0VHSlVJUkdRZHlCVEl0REpGOHpGaVFuaGZPc3FfZ0FONjRTeWFXRkZkeUhFZXhCZnpaQUJzeG02Mlk3YmhMc2dQSkVrN3pPeU1pREdxU1pXM1hWekhBWFlTWl9oNUJKUU1GQ0k1RkJCMGwxX1E?oc=5",
-      "source": "AD HOC NEWS",
-      "published": "2026-12-14T21:42:58+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Singulus Technologies"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.99,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "dbd6f25a958e382f",
-      "title": "아바코, 국내외 MLCC 핵심 공정 장비 수주 확보…설비 공급 확대",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA2YUFjZG1BUXhZVHcwQnFTY2lLd0FwbnpDdi1XaTVqVG5LSm5aeGcwazgyRnpEZlpGTU9fakRZSWs1dDRKcVNHZmphTnRjeXM4eE1UUHkyU3cyZk1fRXR0bnhHdVlOYTFwRE41RlhCMNIBc0FVX3lxTFAwU1pQR3A5X2FnTGhSY1p3MTNwVURqcnE0SlZPRHRkbmQzMUZaeFAyenFCYVprRUswbG1IM3pTNFMzb2g0MUNuMjV3aVk1NTJ4blpHUzdwMm5OQXhETmQ3YkhRTWpITF8zdFYzbFVvY1E0NW8?oc=5",
-      "source": "데일리포스트",
-      "published": "2026-12-14T13:24:49+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "아바코 (AVACO)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "Singulus 延攬 IPO 老將 Bögershausen 任財務長,SpaceX 產線付款在即",
       "snippet_zh": ""
     },
     {
@@ -410,12 +308,13 @@
         "華天科技 (Huatian)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "華天科技控股的盤古半導體高階板級先進封裝產業化項目落腳南京江北新區。中國封測廠擴充板級封裝產能,將帶動當地封裝靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:華天科技南京板級先進封裝項目",
       "title_zh": "華天科技控股的盤古半導體科技股份有限公司高端板級先進封裝產業化建設項目落戶南京江北新區",
       "snippet_zh": ""
     },
@@ -431,76 +330,14 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "財富號收評提及有研新材等個股。屬一般股市評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.14收評：有研新材、襄陽軸承、中京電子，新開倉位：立新能源",
-      "snippet_zh": ""
-    },
-    {
-      "id": "58493ed156b286a9",
-      "title": "JX金属、電磁波シールドシート「Mighty Shield」など展示へ…新機能性材料展 2026",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBEQVZHTWU5bHRMTTVQUHdiMmdlejJYX25qenEwZXl4bzdzM2sxd1ZwakhJTHNJbVhxdV8wUjRpYnF6aUwtNWd4VkVFZkNDc2dOT0h4SE93UFM1SENBZko0?oc=5",
-      "source": "レスポンス（Response.jp）",
-      "published": "2026-12-14T07:30:02+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.9,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "ee38ab33499849a9",
-      "title": "股市必读：12月11日江丰电子发生1笔大宗交易 成交金额1674.27万元",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE12VERsXzhUdzZwVWtscGR5dVZGbS1nWGE5cFUwOXpseHpiSENWNmdTRkJzdF85b1RzN3c0aC1zR1BiQnJORkxFdUp0OVNSWUUxNFE?oc=5",
-      "source": "Sohu",
-      "published": "2026-12-13T16:40:07+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "江豐電子 (KFMI)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.82,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "股市必讀：12月11日江豐電子發生1筆大宗交易 成交金額1674.27萬元",
-      "snippet_zh": ""
-    },
-    {
-      "id": "587c357bbc312002",
-      "title": "鑫科法說會／FOPLP 載板明年下半年放量新一代改質鋼板月底送樣| 個股情報| 股市",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5iRjRXaGd2d0NKRFhZRlBSLXhyLXRVMi1kOVE0a0M4eFJvRldzRnk5ZWQ4cGJqeFlkcGZub2VVVXlUVlc1YXVnTlNJWV9YQXhxMWhXb2c4aEh5T0RRd2hpZmczRURvaGlpSTdjTXc0VE9FUkE?oc=5",
-      "source": "UDN",
-      "published": "2026-12-11T10:38:42+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "鑫科材料 (Thintech)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -512,37 +349,18 @@
       "snippet": "",
       "edition": "en",
       "entities": [
-        "產業綜合:Sputtering Target"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "fefa94f0ae992bff",
-      "title": "구리 스퍼터링 타깃 시장 2035년 전망: 첨단 노드 배선 수요가 6~8% 성장률 뒷받침 - 뉴스 및 통계",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQbG1OcnMteHZKSGFNeGc0TU0weVFWamZBekxCNVRveHFlak0wSWdFTkhyeG1QeGprdDV0Q2c1aVduZTNsckhZS0phUVFReFhkNERYY3dkaEp6ZmhKRG9vdFllRnAtZ1pRN1llb2tSMzBEQ0wxZFFPdjc3UHdaZkV6blpVLU9TZzhmUFRtTGhsRmIwR010NGV1aEJqMWtiVGFkcDNfZVZ3T1Y0QWxXOVh3LWphRnhIdEpnOFdFdHZVNF9DUmdNUnhWY3RCcllGTmM?oc=5",
-      "source": "IndexBox",
-      "published": "2026-12-14T21:01:18+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
+        "產業綜合:Sputtering Target",
         "產業綜合:스퍼터링 타겟"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "IndexBox 預測銅濺鍍靶材市場至 2035 年將因先進製程互連層數增加,維持 6~8% 年複合成長率。屬市場研究預測,與銅靶材需求方向一致。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "銅濺鍍靶材市場 2035 年展望:先進製程互連層數增加帶動 6~8% 年複合成長",
       "snippet_zh": ""
     },
     {
@@ -557,13 +375,14 @@
         "產業綜合:スパッタリングターゲット"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.42,
-      "summary": "",
-      "importance": 0,
+      "summary": "文章介紹日本半導體用濺鍍靶材的需求與主要用途。屬產業介紹。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "日本半導體用濺鍍靶材需求與主要用途",
       "snippet_zh": ""
     }
   ],
