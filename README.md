@@ -270,7 +270,7 @@ Yahoo Finance chart API ─► 1h K 線(60 天)+ 日 K 線(5 年)
     - 預測檔是 `data/metal_alert/silver_ai.json`,由「白銀 AI 預測」workflow(`.github/workflows/silver-ai-forecast.yml`)產生:每個交易日美東收盤後(台北約 06:23)執行,從備份還原冠軍模型、抓最新行情、只預測不訓練,再 commit 回 repo。下一次發布網站時生效。
     - 需要 secret `SILVER_DATA_TOKEN`:可讀取 `silver-ai-data` 的 GitHub token,可沿用 App 的 token。剛在 App 訓練出新冠軍時,可到 Actions 手動執行這個 workflow。
     - 預測檔不存在、超過 4 天或日期對不上本週時,白銀自動改回統計模型,頁面會註明原因。讀取與合併邏輯在 `metal_alert/silver_ai.py`。
-    - 模型直接預測 T+1…T+3,T+4、T+5 由模型迭代延伸(時間窗往後滑一天、價格換成模型自己的預測)。頁面採用前會檢查:是冠軍模型,且晉升時存下的滾動回測(最近 40% 交易日切 4 段、每段只用之前的資料訓練)有效樣本至少 30 筆、方向命中率顯著贏過「猜多數方向」(二項檢定 p < 0.05);保留集命中率只顯示、不當門檻;模型判讀區另列輸入正規化方式、超出訓練範圍與補位的因子。
+    - 模型直接預測 T+1…T+3,T+4、T+5 由模型迭代延伸(時間窗往後滑一天、價格換成模型自己的預測)。頁面採用前會檢查:是冠軍模型,且晉升時存下的滾動回測(最近 40% 交易日切 4 段、每段只用之前的資料訓練)有效樣本至少 30 筆、T+H 的價格誤差(MAPE)顯著小於「價格不變」(單尾 Diebold-Mariano 檢定 p < 0.05,Newey-West 修正重疊樣本);方向命中率與保留集命中率只顯示、不當門檻;模型判讀區另列輸入正規化方式、超出訓練範圍與補位的因子。
     - 「白銀 AI 訓練」workflow(`.github/workflows/silver-ai-train.yml`,手動觸發)可不開 App 直接用真實行情重新訓練,跑冠軍裁決並備份回 `silver-ai-data`(`SILVER_DATA_TOKEN` 需可寫入),完成後自動觸發「白銀 AI 預測」。輸入可指定演算法(BiGRU / LSTM / Transformer / TimesFM / LightGBM / Chronos)、lookback、使用資料年數(`history_years`,預設 3 年)、因子(`factors`:`all`、`+cotNetPctOi,+cotNetChange4w` 這類增減,或直接列出要用的因子)、epochs 與種子;Chronos 的 lookback 至少 32。
 - **預警紀錄**:最近的預警與觸發原因。支援深色模式與手機版面。
 

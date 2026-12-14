@@ -576,9 +576,12 @@ function renderAiForecast(m, f, dp) {
   const scaling = ai.scaling === "frozen" ? "沿用訓練時的範圍"
     : ai.scaling === "refit" ? "以目前資料重新計算(舊模型沒存訓練範圍,尺度會隨資料漂移;重新訓練後會固定)" : "";
   const rl = ai.rolling;
-  const verdict = rl && rl.da_h != null
-    ? `冠軍模型在滾動回測(${rl.folds ?? "—"} 段、${rl.n ?? "—"} 筆,每段只用之前的資料訓練)的 T+${rl.horizon || H} 方向命中率 ${rl.da_h.toFixed(1)}%,`
-      + `顯著贏過「猜多數方向」的 ${rl.majority.toFixed(1)}%(p = ${rl.p_value < 0.001 ? "<0.001" : rl.p_value.toFixed(3)});仍會失準,請搭配價格區間判讀。`
+  const fp = (p) => p < 0.001 ? "<0.001" : p.toFixed(3);
+  const verdict = rl && rl.mape != null && rl.naive_mape != null && rl.mape_p != null
+    ? `冠軍模型在滾動回測(${rl.folds ?? "—"} 段、${rl.n ?? "—"} 筆,每段只用之前的資料訓練)的 T+${rl.horizon || H} 價格誤差 MAPE ${rl.mape.toFixed(2)}%,`
+      + `顯著小於「價格不變」的 ${rl.naive_mape.toFixed(2)}%(p = ${fp(rl.mape_p)})`
+      + (rl.da_h != null ? `;方向命中率 ${rl.da_h.toFixed(1)}%(猜多數 ${rl.majority.toFixed(1)}%)僅供參考` : "")
+      + `。仍會失準,請搭配價格區間判讀。`
     : vd == null ? "" : vd >= 55
     ? `冠軍模型在最後一段沒參與訓練的資料(保留集)上,${vlabel} ${vd.toFixed(1)}%,有一定的方向參考性。`
     : `冠軍模型在保留集上的${vlabel}為 ${vd.toFixed(1)}%,<b>接近隨機,請把重點放在價格區間</b>。`;
@@ -598,7 +601,8 @@ function renderAiForecast(m, f, dp) {
           <dt>回看天數／因子數</dt><dd>${ai.lookback ?? "—"} 天/${ai.n_factors ?? "—"} 個</dd>
           <dt>保留集隔日方向命中率</dt><dd>${hd == null ? "—" : hd.toFixed(1) + "%"}${ai.holdout_n ? `(${ai.holdout_n} 個交易日)` : ""}</dd>
           ${direct ? `<dt>保留集 T+${H} 方向命中率</dt><dd>${hh == null ? "—" : hh.toFixed(1) + "%"}${ai.holdout_n_h ? `(${ai.holdout_n_h} 筆)` : ""}</dd>` : ""}
-          ${rl && rl.da_h != null ? `<dt>滾動回測 T+${rl.horizon || H} 方向命中率</dt><dd>${rl.da_h.toFixed(1)}%(猜多數 ${rl.majority.toFixed(1)}%,p = ${rl.p_value < 0.001 ? "<0.001" : rl.p_value.toFixed(3)};${rl.folds ?? "—"} 段、有效樣本 ${rl.n_eff ?? "—"} 筆;採用門檻)</dd>` : ""}
+          ${rl && rl.mape != null ? `<dt>滾動回測 T+${rl.horizon || H} 價格誤差</dt><dd>MAPE ${rl.mape.toFixed(2)}%(價格不變 ${rl.naive_mape != null ? rl.naive_mape.toFixed(2) + "%" : "—"},p = ${rl.mape_p != null ? fp(rl.mape_p) : "—"};${rl.folds ?? "—"} 段、有效樣本 ${rl.n_eff ?? "—"} 筆;採用門檻)</dd>` : ""}
+          ${rl && rl.da_h != null ? `<dt>滾動回測 T+${rl.horizon || H} 方向命中率</dt><dd>${rl.da_h.toFixed(1)}%(猜多數 ${rl.majority.toFixed(1)}%,p = ${fp(rl.p_value)};僅供參考)</dd>` : ""}
           ${base == null ? "" : `<dt>猜多數方向的命中率</dt><dd>${base.toFixed(1)}%(保留集${upv >= 50 ? "永遠猜上漲" : "永遠猜下跌"})</dd>`}
           ${scaling ? `<dt>輸入正規化</dt><dd>${scaling}</dd>` : ""}
           ${oor.length ? `<dt>超出訓練範圍的因子</dt><dd>${oor.map(esc).join("、")}(最新值超出模型訓練時看過的範圍,預測要打折扣)</dd>` : ""}
