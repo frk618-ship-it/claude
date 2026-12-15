@@ -3,18 +3,18 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-15T16:41:25+00:00",
+ "generated_at": "2026-12-15T17:16:38+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 20,
   "direct_days": 3,
   "champion": true,
-  "holdout_da": 53.8,
-  "holdout_mape": 3.3,
+  "holdout_da": 48.4,
+  "holdout_mape": 3.4,
   "holdout_n": 186,
   "holdout_up": 48.9,
-  "holdout_da_h": 53.8,
+  "holdout_da_h": 56.0,
   "holdout_n_h": 184,
   "holdout_up_h": 44.6,
   "rolling": null,
@@ -29,145 +29,147 @@
   "out_of_range_factors": [
    "StockTwits 白銀情緒"
   ],
-  "placeholder_factors": []
+  "placeholder_factors": [
+   "Google Trends「silver」"
+  ]
  },
  "base_date": "2026-12-15",
- "base_price": 43.175,
+ "base_price": 43.18,
  "live_quote": {
-  "price": 43.175,
-  "time": "2026-12-15T16:31:00+00:00",
+  "price": 43.18,
+  "time": "2026-12-15T17:06:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
    "date": "2026-12-16",
-   "price": 43.4571,
+   "price": 42.954,
    "p_up": null
   },
   {
    "date": "2026-12-17",
-   "price": 42.9319,
+   "price": 42.8083,
    "p_up": null
   },
   {
    "date": "2026-12-18",
-   "price": 43.1299,
+   "price": 42.7174,
    "p_up": null
   },
   {
    "date": "2026-12-21",
-   "price": 43.753,
+   "price": 43.4212,
    "p_up": null
   },
   {
    "date": "2026-12-22",
-   "price": 46.5372,
+   "price": 42.4732,
    "p_up": null
   },
   {
    "date": "2026-12-23",
-   "price": 47.8845,
+   "price": 42.0765,
    "p_up": null
   },
   {
    "date": "2026-12-24",
-   "price": 46.7479,
+   "price": 42.7346,
    "p_up": null
   },
   {
    "date": "2026-12-25",
-   "price": 47.5394,
+   "price": 41.457,
    "p_up": null
   },
   {
    "date": "2026-12-28",
-   "price": 49.0201,
+   "price": 41.1218,
    "p_up": null
   },
   {
    "date": "2026-12-29",
-   "price": 48.072,
+   "price": 39.939,
    "p_up": null
   },
   {
    "date": "2026-12-30",
-   "price": 48.6817,
+   "price": 38.9146,
    "p_up": null
   },
   {
    "date": "2026-12-31",
-   "price": 50.5713,
+   "price": 37.5357,
    "p_up": null
   },
   {
    "date": "2027-01-01",
-   "price": 49.6529,
+   "price": 36.5161,
    "p_up": null
   },
   {
    "date": "2027-01-04",
-   "price": 50.9451,
+   "price": 39.9263,
    "p_up": null
   },
   {
    "date": "2027-01-05",
-   "price": 53.2203,
+   "price": 36.6425,
    "p_up": null
   },
   {
    "date": "2027-01-06",
-   "price": 52.2708,
+   "price": 35.7597,
    "p_up": null
   },
   {
    "date": "2027-01-07",
-   "price": 52.8811,
+   "price": 40.659,
    "p_up": null
   },
   {
    "date": "2027-01-08",
-   "price": 55.0878,
+   "price": 37.2847,
    "p_up": null
   },
   {
    "date": "2027-01-11",
-   "price": 53.9102,
+   "price": 36.3506,
    "p_up": null
   },
   {
    "date": "2027-01-12",
-   "price": 54.2902,
+   "price": 41.2818,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "白銀 RSI (5)",
-   "effect": -0.0325
+   "effect": -0.0175
   },
   {
    "name": "SLV 每股含銀量代理 (SLV 價 ÷ 白銀價 ×1k)",
-   "effect": 0.0176
+   "effect": 0.0132
   },
   {
    "name": "Google Trends「silver」",
-   "effect": 0.008
+   "effect": 0.0053
   },
   {
    "name": "金銀比",
-   "effect": 0.0051
-  },
-  {
-   "name": "SLV ETF 收盤價",
-   "effect": 0.0027
+   "effect": 0.0017
   },
   {
    "name": "10 年期利率 (^TNX)",
-   "effect": 0.0026
+   "effect": 0.0009
+  },
+  {
+   "name": "SLV ETF 收盤價",
+   "effect": 0.0002
   },
   {
    "name": "COT 管理基金淨部位",
-   "effect": -0.0022
+   "effect": -0.0001
   },
   {
    "name": "StockTwits 白銀情緒",
@@ -176,7 +178,7 @@
  ],
  "drivers_horizon": 3,
  "data_sources": {
-  "real": 14,
+  "real": 13,
   "total": 14
  }
 }
