@@ -32,6 +32,8 @@ def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
             if center is None:
                 why = (f"AI 預測的基準日({ai.get('base_date')})落後最新行情超過 {silver_ai.MAX_LAG_DAYS} 個交易日"
                        "或涵蓋天數不足,可能尚未更新")
+            elif issue := silver_ai.week_move_issue(center, daily[-1].close):
+                center, why = None, issue
         if center:
             model = silver_ai.model_info(ai)
         else:

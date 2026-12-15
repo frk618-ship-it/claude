@@ -237,3 +237,23 @@ def test_forecast_horizon_is_configurable():
     assert f3["sigma_week_pct"] < f5["sigma_week_pct"]           # 3-day spread is narrower than 5-day
     assert f3["backtest"]["n"] > 0
     assert load_config(CONFIG).metals[1].forecast_days == 20
+
+
+def test_week_move_guard():
+    week = ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21"]
+    ok = {d: 40.0 * (1 + 0.04 * (k + 1)) for k, d in enumerate(week)}        # T+5 +20%: kept
+    assert silver_ai.week_move_issue(ok, 40.0) == ""
+    wild = {d: 40.0 * (1 + 0.09 * (k + 1)) for k, d in enumerate(week)}      # T+5 +45%
+    assert "2026-12-18" in silver_ai.week_move_issue(wild, 40.0) and "±21%" in silver_ai.week_move_issue(wild, 40.0)
+    crash = {d: 40.0 * (1 - 0.06 * (k + 1)) for k, d in enumerate(week[:3])}  # short path: last day, -18%
+    assert silver_ai.week_move_issue(crash, 40.0) == ""
+    assert silver_ai.week_move_issue({"2026-12-14": 30.0}, 40.0) != ""      # -25%
+
+
+def test_engine_falls_back_when_the_ai_week_move_is_implausible(tmp_path):
+    cfg = load_config(CONFIG)
+    daily = _daily()
+    _ai_file(tmp_path, daily, move=0.9, days=20)   # +4.5% a day: about +22.5% by T+5
+    snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
+    ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
+    assert ag["model"]["kind"] == "stat" and "±21%" in ag["model"]["fallback_reason"]

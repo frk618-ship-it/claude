@@ -94,6 +94,23 @@ def load(data_dir: Path, now: datetime | None = None) -> tuple[dict | None, str]
     return ai, ""
 
 
+MAX_WEEK_MOVE = 0.21      # AI 第 5 個交易日的漲跌超過 ±21%(約白銀一週波動的 3 倍)就視為離譜,不採用
+WEEK_DAYS = 5
+
+
+def week_move_issue(center: dict[str, float], base_price: float) -> str:
+    """AI 中心線第 WEEK_DAYS 個交易日(不足則最後一天)相對基準價的漲跌超過 MAX_WEEK_MOVE 時回傳原因。"""
+    if not center or not base_price or base_price <= 0:
+        return ""
+    days = sorted(center)
+    day = days[min(WEEK_DAYS, len(days)) - 1]
+    move = center[day] / base_price - 1
+    if abs(move) <= MAX_WEEK_MOVE:
+        return ""
+    return (f"AI 預測一週後({day}){move * 100:+.1f}%,超過 ±{MAX_WEEK_MOVE * 100:.0f}% 的合理範圍"
+            "(約白銀一週波動的 3 倍)")
+
+
 MAX_LAG_DAYS = 2          # AI 預測的基準日最多落後最新日 K 幾個交易日仍採用
 
 
