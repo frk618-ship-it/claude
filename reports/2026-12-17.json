@@ -2,42 +2,22 @@
   "generated": "2026-12-17T07:27:54.304975+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 36 則,其中新聞與公司公告 27 則;報導最多的是 聯電(8 則)、台積電(6 則)、格羅方德(2 則)、JX金屬(2 則)。依主題:擴產與投資 18 則、產業動態 8 則、客戶與供應鏈 1 則。",
+    "overview": "晶圓廠在美國的擴產潮是今天的焦點:台積電拍板投資 226 億美元在德州建 2 奈米新廠,三星也把德州投資擴大到 181 兆韓元、增建 3 座工廠,英特爾亞利桑那新廠敲定廠務承包商,格芯紐約新廠則傳出取得銀行融資。台灣方面,聯電董事會通過約 1,389 億元資本預算擴充產能,彭博也報導台積電同步興建 20 座新廠。多家晶圓廠同時擴產,將推升 2027~2028 年濺鍍靶材的需求,美國在地供應能力成為靶材廠布局的關鍵。記憶體方面則有三大廠考慮削減 NAND 資本支出的消息,與晶圓代工的擴產形成對比。貴金屬普遍回落,金價跌 1.34% 至每盎司 3,688 美元,銀價 42.88 美元(-0.14%),鉑金跌 1.52%。",
     "key_trends": [
-      "擴產與投資(18 則):投資7485億 臺積電將蓋德州新廠區",
-      "產業動態(8 則):Deutsche Bank Keeps Singulus on Its Short-Term Buy List as SpaceX Ties Deepen",
-      "客戶與供應鏈(1 則):三星海力士美光擬削減NAND資本支出 避免供應過剩"
+      "台積電、三星、英特爾、格芯同步擴大美國晶圓產能",
+      "聯電追加約 1,389 億元資本預算,成熟製程擴產",
+      "台積電同步興建 20 座新廠,全球擴張速度空前",
+      "記憶體廠考慮削減 NAND 資本支出,與代工擴產分歧",
+      "美元走強壓抑金價,貴金屬普遍回落"
     ],
     "watch_points": [
-      "投資7485億 臺積電將蓋德州新廠區(自由財經)",
-      "삼성전자, 미 텍사스에 181조원 투자 확대…공장 3곳 증설(연합뉴스TV)",
-      "英特爾亞利桑那新廠敲定廠務承包商 預計2028年底投產(優分析 UAnalyze)"
+      "美國新廠時程對當地靶材供應與認證的需求",
+      "聯電資本預算的實際設備與材料採購節奏",
+      "德國商業銀行看好銀價 2027 年上看 50 美元"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
-    {
-      "id": "8e7a6179fc341b0d",
-      "title": "投資7485億 台積電將蓋德州新廠區",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Ia0p6MFoyeVgtN21GZ0JvakdQMGhqZnRZcHNKMHluTTI0WmlvMDRucDdHUmRURmFPbExraDhaV2JwQURQaHIzbTNrWTRmcXZockhsMjhB0gFbQVVfeXFMTVRJeTFlLWZSdTF3VlUxTWY1Zld2dHZJM2NDR2ZFSWtZTWlRNWplX3dFMEpFMnREZFVvNEJ1SU5KNGZkdXF2Y2czU1hrMnFsdXUwdmZDUUY4VnZNYw?oc=5",
-      "source": "自由財經",
-      "published": "2026-12-16T21:30:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.49,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "投資7485億 臺積電將蓋德州新廠區",
-      "snippet_zh": ""
-    },
     {
       "id": "94e8aa2ae10dd1c8",
       "title": "삼성전자, 미 텍사스에 181조원 투자 확대…공장 3곳 증설",
@@ -54,10 +34,10 @@
         "客戶與供應鏈"
       ],
       "score": 5.48,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "三星電子擴大在美國德州的投資至 181 兆韓元,增建 3 座工廠。美國晶圓產能大幅擴張,將推升當地濺鍍靶材需求。",
+      "importance": 5,
+      "reason": "靶材需求:三星德州投資擴至 181 兆韓元",
+      "title_zh": "三星電子擴大美國德州投資至 181 兆韓元,增建 3 座工廠",
       "snippet_zh": ""
     },
     {
@@ -76,9 +56,9 @@
         "客戶與供應鏈"
       ],
       "score": 5.45,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "英特爾亞利桑那新廠敲定廠務承包商,預計 2028 年底投產。新廠進入建廠階段,未來將帶動製程材料需求。",
+      "importance": 4,
+      "reason": "靶材需求:英特爾亞利桑那新廠 2028 投產",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -98,120 +78,10 @@
         "客戶與供應鏈"
       ],
       "score": 5.45,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "彭博報導台積電同步興建 20 座新廠,全球擴張速度前所未見。晶圓產能全面擴張,是靶材需求成長的主要動能。",
+      "importance": 4,
+      "reason": "靶材需求:台積電同步興建 20 座新廠",
       "title_zh": "臺積電同步打造20座新廠 彭博：全球擴張速度前所未見",
-      "snippet_zh": ""
-    },
-    {
-      "id": "2c22700161872003",
-      "title": "聯電砸1389億擴充產能！同步斥資近億元買智原IP 縮短客戶3至6個月開發期",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9BeG5Ia0F3Mm1RSGRtZXJWMkhSVmR4aDF5NmRiT2FLVHdtWW1kWUhQbU9iV2gxMlpaRzZGWWlqWUNuUnFKbHpSMXBDbndvX2pYbWJ5ZUlVVUY4V1JuRXpBLUs5OEdQWHNxXzZrRTZ2WQ?oc=5",
-      "source": "知新聞",
-      "published": "2026-12-16T10:12:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "97aad3d709bcb97a",
-      "title": "台積電赴德州預計投入226億美元建廠，規劃2031年啟用-財經焦點情報站",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOM2lMSVJpM05iZ2hVZlJJd0JEOHNRRUVqbkRFZGZCZk5QX1Z5M0xmaVh2WkdhcjFfUmplRWVZUEtsajBHX0ZIN3liQTNHS21DbmJsZTFJNGVTcmtqTXJ4N2Z4RHVVNkViMHFuSWxPY3UweERBcU5kbHRvR0ROaUFVTHNB?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-16T06:20:38+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "臺積電赴德州預計投入226億美元建廠，規劃2031年啟用-財經焦點情報站",
-      "snippet_zh": ""
-    },
-    {
-      "id": "90c5b6fec7b9cb7c",
-      "title": "台積電德州新廠拍板！投資226億美元落腳布拉索斯郡，初步規畫1座2奈米廠",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1EN3Vpc1FjRXJzUXc3S05LNjZkQTdwWTNoeUhwSXpSa0tFVEVybVcyWkFyTW9ZRUF4MXZhMXlVbm5YLVo4WGl3QkxnMXg4YnBKVFpTbXVLMlV1Z1lpN2s4bmVqamhIZWRNYldiYU56S1daVDNFNnR3ckJpMA?oc=5",
-      "source": "數位時代",
-      "published": "2026-12-16T03:15:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.38,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "臺積電德州新廠拍板！投資226億美元落腳布拉索斯郡，初步規畫1座2奈米廠",
-      "snippet_zh": ""
-    },
-    {
-      "id": "a4232e35caaef98c",
-      "title": "台積電蓋德州2奈米新廠 經長：1.6奈米製程2030前只會在台灣生產",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XVFVUYWRJUWRQUVBLLW13YVdXYTFOOFhCaWtqZWx3X051NkltSl9BMVNXUzNlejNIbWhlcGE3RGJfdzcweGJ1NldmMVkxRXBNOTJweHhwX1VBME9XX3Vn0gFkQVVfeXFMTi1CZVR0UmhpSWlKb19XVTRMamF6SnBoUWhLSktQX0FjX210ZU9ranRQS3JrLTMtVXFLTG9CenBWelQ1RE5Uckx2X2hROHFDTEIwRDYySGxhM2pvWXRuQnI0UlZ4Wg?oc=5",
-      "source": "自由財經",
-      "published": "2026-12-16T02:45:57+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.38,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "臺積電蓋德州2奈米新廠 經長：1.6奈米製程2030前只會在臺灣生產",
-      "snippet_zh": ""
-    },
-    {
-      "id": "53530b3c258623fd",
-      "title": "台積電德州新廠拍板！砸7458億鎖定2奈米 魏哲家揭布局關鍵",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAtUTdhODBrUUpIZ3podVoyUWtzQzNoUi04bDlzXzdrcmtMbXJDaXZiNWlNancyckh2bGRLVkFkbTY3b1d2Mzd1YVQ3ZHJmSm5lb1RkZVJIVzIwY3gxNjNN0gFkQVVfeXFMTzFZRVRzWEpCT1BWU19zdURLbWNXUkJraUt0UXNlOTJvTVZ2ZVhTMVh6blFWdWFWc3BrdXpFRmZva0tVR2szSkxhM0tma21WdkFTT0FxM0pXYVNYOWwyQnpyZnhpUw?oc=5",
-      "source": "自由財經",
-      "published": "2026-12-16T01:32:39+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.37,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "臺積電德州新廠拍板！砸7458億鎖定2奈米 魏哲家揭布局關鍵",
       "snippet_zh": ""
     },
     {
@@ -229,135 +99,9 @@
         "擴產與投資"
       ],
       "score": 4.46,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "d904e5c1daf93687",
-      "title": "聯電通過1389億擴產預算，並取得智原IP",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9BNWtCTGdZOVFCWXdWUDJkcGJiWkxGMl9aQV8xOWFJQkF1Z0pZc1drZkhjaUYzcW14MWhldzJ4SW9ldUxGRXgyTFhxZmgxX2lKSVhDN0xKZFRtT00xYnY1QWRuelAyRUY5UktMdHNDQmJqd1BLbmx4V2V3?oc=5",
-      "source": "CMoney",
-      "published": "2026-12-16T15:25:11+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.45,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "dcd5f390903023a3",
-      "title": "2303 聯電 - 聯電砸1389億元擴充產能並斥資近億元取得智原IP授權 - 股市爆料同學會",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5DVTl2TGFMSEpZRlRZY3JBODBYbTBFbGY1emwxbUkwajF6MGotRS13YnJ3eDVwclZjaFdPQjFjR2JfVTNvN0pCbWwzazBkb3ZfM3R0bUVwT1Q?oc=5",
-      "source": "CMoney",
-      "published": "2026-12-16T13:05:20+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.44,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "7451175de4cfee92",
-      "title": "聯電砸1389億元擴充產能 並斥資近億元取得智原IP授權",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zeXlVMTI2VGNzMjZ2SVB0WmtSZDAwX1N1MlJWbnZ5c3I4RWVldk9EbWlTbjY5MTBNQ05wUGt1aGRpZldzTWw5QzBZMDhZR0d4WXpsaEFhV21HQdIBX0FVX3lxTE1Lc0pXZkU5YTFSd0pYMTRleWtOLUJldUhQZGJOU2NLYzA5aUxVUVhSX2NqWXB6c180aURrMVg1Z2tfMXBIU2ZCMkw2TU1GRnNVUTdNa0VHSlphRGVmMlBj?oc=5",
-      "source": "經濟日報",
-      "published": "2026-12-16T12:35:34+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.44,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "e33111f1013bdb4f",
-      "title": "聯電大手筆擴產！追加近1400億元資本支出預算",
-      "link": "https://news.google.com/rss/articles/CBMixAJBVV95cUxNa0ZicUFONk9acTNqVzhXVEJmYVdMMG5HaHdkTm9FR1RtcHNyNVA3TjdwdDRwSlNoMFhVUlJSVnRRVXVJZ05raVFtSXhwai1ZVEc5Zlg2TnVIYk84d1QzN2EwU0JQVFpCcVltMkZRTDRxdERVLUV1bE9MZUp0RDBiWVNiU1lHODVYZlYwbDd2M3lXaEFZbnc5SEVqWWp5U3lRbF84aDBtT01yaW00VndsR2JGM0ZNejdmMnFJQkV1U09FYXUyNVVkcXU0NGdLZElZUXFfcFVOMVNBN1daUEszX2dfN19RcUJaQ1kyRmUzSTUtRGFwTExPMlpUUG9KcjRaemxZRXhDRXBvTWFCM1Vad3F2S1pJS0lnZGZJbTB5Rm8wYlh5Vk0zYmtDZFdFNEtBaDMzb2ZhUi1jcTV1TWw4SzZiSWE?oc=5",
-      "source": "Yahoo股市",
-      "published": "2026-12-16T11:14:51+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.43,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "78033e9ed1b02d8a",
-      "title": "聯電砸1389億擴充產能 同步斥資近億元買下智原科IP | 產業動態 | 財經",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5oVW1McEoxdjhrNTVBcFlMSVozMWdyNXB2ODl5ZE5TSkxJd240Q2hiNF9pUHhlWVlNcUI4Ul9wTG1jZ29yRU5wWno1cm4?oc=5",
-      "source": "NOWnews今日新聞",
-      "published": "2026-12-16T11:00:51+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.43,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "a7c4d8ec4cfa6699",
-      "title": "聯電追加資本支出預算1389億元 因應擴產需求",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE53VlNock84VDBmQnRja2prNUR2dGVkMVpGR1dHMDRIN3VnbGZiTXVKc0tCUVMyMFJCaElwWWZmYkRnRzFpZ3pYMDVOQkZkU2NuUDQ3Um1ZWlQ?oc=5",
-      "source": "自由時報",
-      "published": "2026-12-16T10:56:03+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.43,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "格芯紐約新廠傳獲美國兩大銀行參與融資。新廠資金到位有助推進建廠,未來將增加成熟製程材料需求。",
+      "importance": 4,
+      "reason": "靶材需求:格芯紐約新廠獲銀行融資",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -376,9 +120,9 @@
         "擴產與投資"
       ],
       "score": 4.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "聯電董事會通過約 1,389 億元資本預算,用於產能建置,並斥資近億元取得智原 IP 授權。晶圓代工產能擴充將帶動濺鍍靶材需求。",
+      "importance": 5,
+      "reason": "靶材需求:聯電通過 1,389 億元資本預算",
       "title_zh": "",
       "snippet_zh": "1.董事會或股東會決議日期:115/12/16 2.投資計畫內容:資本預算執行案 3.預計投資金額:新臺幣138,926佰萬元 4.預計投資日期:依各資本支出預算案計畫 5.資金來源:營運資金 6.具體目的:供產能建置需求 7.其他應敘明事項:無"
     },
@@ -397,50 +141,8 @@
         "擴產與投資"
       ],
       "score": 4.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "145fc3eac680230f",
-      "title": "聯電射三箭擴大投資布局 資本支出調高至1,389億元",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zVzdtNm5UUWNPdU1EYTh5Y2wtczJRMS02LTNPY0pmQnVzMm9hX1J2eklhQWdyR3lVZkFHSEd0T2NlVEk1RDhkekt2dnhLX1Jzb1hwZ3JfN3JLd9IBX0FVX3lxTE1IZlJodFhPVUoza2MwZ3VQRy1DX0liZzlGNlZ4ZE5EX1FVMHVPV01obVpTT1E1WFh3VkdnRFdFanBlaFVMTlFyX0FTVTRPbG9DVUJaU2J3aE9IS1JRTEZV?oc=5",
-      "source": "經濟日報",
-      "published": "2026-12-15T08:00:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.26,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "聯電射三箭擴大投資佈局 資本支出調高至1,389億元",
-      "snippet_zh": ""
-    },
-    {
-      "id": "00c03c35786d8a55",
-      "title": "日月光取高雄路科土地使用權資產擴先進封裝產能| 產經",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpbFRjQU1jOXVXZ21XRlJtWW5CYUxoQ0Exc2NRS3lDMHZGdTJkV2owMEZhNmxHU3NvaGxzdzJWVVBCaGZIQzd5a2M5Wms3bXU1TGFIMTcyTUtGc1BOYXc?oc=5",
-      "source": "中央社 CNA",
-      "published": "2026-12-14T10:42:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.14,
-      "summary": "",
-      "importance": 0,
+      "summary": "論壇話題指日月光投控因訂單轉入而加快擴產。屬投資人討論,延續日月光擴充封測產能的趨勢。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -460,10 +162,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "美元測試年內高點、美股反彈,金價與銀價雙雙走低。貴金屬回落使金、銀靶材原料成本下降。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美元挑戰年內高點、華爾街反彈,金銀價格下跌——Kitco 午盤報告",
       "snippet_zh": ""
     },
     {
@@ -481,10 +183,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "技術分析指出金價空頭動能使關鍵支撐面臨考驗。屬短線行情評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:空頭動能使關鍵支撐岌岌可危",
       "snippet_zh": ""
     },
     {
@@ -502,10 +204,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "加拿大 TSX 指數收高,油價上漲抵銷金價下跌。屬股市行情,與靶材關聯薄弱。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "油價上漲抵銷金價下跌,TSX 收高",
       "snippet_zh": ""
     },
     {
@@ -523,31 +225,10 @@
         "原物料與價格"
       ],
       "score": 3.26,
-      "summary": "",
-      "importance": 0,
+      "summary": "現貨黃金報價 3,625.08 美元,下跌 77.75 美元。屬即時行情頁。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "c10e31e79866ceb7",
-      "title": "三星海力士美光拟削减NAND资本支出 避免供应过剩",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9xM1RLdm5XSkg4VUY1c1VuRUJPaXdZUk5OeGhDZ2NGaXhYSlZsZFNyTkF3TXQxMURDVDRqbEE5eUM0Y0dYdmpUbzRSUDYzX3VBQUF3SVBB?oc=5",
-      "source": "腾讯新闻",
-      "published": "2026-12-11T12:34:16+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "美光 (Micron)"
-      ],
-      "categories": [
-        "客戶與供應鏈"
-      ],
-      "score": 3.22,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "三星海力士美光擬削減NAND資本支出 避免供應過剩",
       "snippet_zh": ""
     },
     {
@@ -562,55 +243,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.99,
-      "summary": "",
-      "importance": 0,
+      "summary": "德意志銀行將 Singulus 維持在短線買進名單,理由是與 SpaceX 的合作加深。屬股票評等,濺鍍設備廠業務展望受關注。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "22896a50692bed5e",
-      "title": "아바코, 2026년 결산배당 주당 500원 계획",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MZ00wVENLbl9YLTl0aHhuODJERVVfUmVaTG9lT0M4cjZ1ZlVCbktreFE1V3JGQk9HLVd3MUxRazJTU3FWdFVzVWNoQTEtNV9Fc3RsNXE3WWNxSktOeUVKWC0zZkhsZw?oc=5",
-      "source": "비건뉴스",
-      "published": "2026-12-16T21:23:32+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "아바코 (AVACO)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.99,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "86750fe78b827acd",
-      "title": "How Investors Are Reacting To GlobalFoundries (GFS) New Fab Deal",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOX3d3aGhnSktOckJVNDhTYjFkUnN5RS1SS1pTRXZjT25iMDdWX1FaV1AyVXlkTG1RckVaWFltTkp2aTVSSFotLUR5UW9yTmVMZFlNZW95aFNVU3lsSWVOTUp3dXM0M3hQR2JoejJyUnlSYjNzRjFvTHFhTl96Wkd0aVpOeElPZFU3MlpLUnhvREZITjI3eVprNnA5UXhBSlBDRE40MmRVREZxVmc?oc=5",
-      "source": "Yahoo Finance",
-      "published": "2026-12-16T18:10:55+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "格羅方德 (GlobalFoundries)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.97,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "德意志銀行續將 Singulus 列入短線買進名單,與 SpaceX 關係加深",
       "snippet_zh": ""
     },
     {
@@ -625,11 +265,12 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "原物料類股年底走強,Materion 股價大漲逾 59% 領先,名列 10 大強勢美股。屬股價表現,無新營運消息。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -646,13 +287,14 @@
         "Intevac"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "StockTitan 上 Intevac 的股價走勢與技術分析頁面,屬股票數據資訊。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Intevac(IVAC)股價走勢與技術分析",
       "snippet_zh": ""
     },
     {
@@ -667,11 +309,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子 12 月 16 日股價下跌 6.35%,半導體設備 ETF 重倉該股。屬股價波動,無營運消息。",
+      "importance": 2,
       "reason": "",
       "title_zh": "12月16日江豐電子跌6.35%，半導體設備ETF國泰基金重倉該股",
       "snippet_zh": ""
@@ -688,13 +331,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.89,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX 金屬(5016.T)股價互動圖表頁面,屬股票數據資訊。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬(5016.T)股價互動圖表",
       "snippet_zh": ""
     },
     {
@@ -709,13 +353,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "Yahoo 財經上持有 JX 金屬的基金與投資組合列表,屬股票數據資訊。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬持股名單",
       "snippet_zh": ""
     },
     {
@@ -730,11 +375,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.77,
-      "summary": "",
-      "importance": 0,
+      "summary": "12 月 15 日盤後復盤文章,提及有研新材等個股走勢,屬股市評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.15覆盤：永鼎股份，金安國紀，掌閱科技，有研新材，粵傳媒",
       "snippet_zh": ""
@@ -751,13 +397,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "德國商業銀行預估 2027 年金價回升至 4,100 美元,銀價表現將優於黃金並上看 50 美元。若預測成真,金、銀靶材原料成本將再度上升。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "德國商業銀行:金價 2027 年回升至 4,100 美元,銀價表現更佳上看 50 美元",
       "snippet_zh": ""
     },
     {
@@ -772,13 +419,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.05,
-      "summary": "",
-      "importance": 0,
+      "summary": "Simply Wall St 上 JX 金屬的股價預測與分析師預估頁面,屬股票數據資訊。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬(TSE:5016)股價預測與分析師預估",
       "snippet_zh": ""
     }
   ],
