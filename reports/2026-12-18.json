@@ -2,19 +2,20 @@
   "generated": "2026-12-18T07:28:01.014319+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 47 則,其中新聞與公司公告 31 則;報導最多的是 台積電(8 則)、JX金屬(6 則)、聯電(5 則)、日月光投控(4 則)。依主題:擴產與投資 13 則、產業動態 11 則、客戶與供應鏈 3 則、營收與財報 2 則、原物料與價格 2 則。",
+    "overview": "今天的焦點仍是晶圓與封測廠的大規模擴產:台積電代子公司公告取得德州布拉索斯郡最多 3,300 英畝土地,德州 2 奈米新廠正式進入購地階段;三星德州投資擴大到 1,330 億美元的消息也持續發酵。記憶體方面,美光與蘋果簽訂 85 億美元協議擴產 LPDDR5X;封測方面,日月光今年購地買廠支出達 707 億元,超過全台建商購地總額。一家金屬材料廠的 FOPLP 金屬載板開始小量出貨,半導體靶材精密加工最快明年第三季挹注營運,為台灣靶材供給增添新變數。貴金屬強勁反彈,金價漲 1.96% 至每盎司 3,710 美元,銀價大漲 5.07% 至 43.48 美元,鉑金與鈀金分別上漲 4.13% 與 7.4%。",
     "key_trends": [
-      "擴產與投資(13 則):晶圓代工／聯電看好明年報價 世界先進量產先扛新廠成本",
-      "產業動態(11 則):通富微電(002156)：26Q3扣非利潤高增 AI算力驅動先進封裝持續成長",
-      "客戶與供應鏈(3 則):TSMC plans a 2-nanometer factory in Brazos County, Texas, with estimated capital expenditure of $22.6 billion.",
-      "營收與財報(2 則):AI資本支出龐大卻沒錢！法人試算臺積電EPS「最慘下修16%」 1情況仍點做防禦股…聯發科、日月光也被喊"
+      "台積電、三星在德州的擴產進入購地與建廠階段",
+      "日月光大舉購地買廠,先進封裝產能持續擴充",
+      "美光獲蘋果長約背書擴產 LPDDR5X",
+      "台灣金屬材料廠跨入 FOPLP 載板與靶材精密加工",
+      "銀、鉑、鈀大幅反彈,機構上調 2027 年金銀價格預測"
     ],
     "watch_points": [
-      "晶圓代工／聯電看好明年報價 世界先進量產先扛新廠成本(優分析 UAnalyze)",
-      "【即時新聞】鎖定2奈米先進製程需求！臺積電(TSM)斥資226億美元擴建德州新廠(CMoney投資網誌)",
-      "AI資本支出龐大卻沒錢！法人試算臺積電EPS「最慘下修16%」 1情況仍點做防禦股…聯發科、日月光也被喊(Yahoo股市)"
+      "美國新廠的設備與材料採購時程",
+      "瑞銀、德國商業銀行等機構的 2027 年金銀價格預測能否兌現",
+      "日本稀土商業化政策對 JX 金屬等材料廠的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -30,38 +31,16 @@
         "世界先進 (VIS)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資",
         "原物料與價格",
         "技術與新產品"
       ],
       "score": 7.09,
-      "summary": "",
-      "importance": 0,
+      "summary": "聯電看好明年晶圓代工報價,世界先進則以量產先承擔新廠成本。成熟製程產能利用率與報價回升,有助支撐相關靶材需求。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "e944d26d988a179a",
-      "title": "【即時新聞】鎖定2奈米先進製程需求！台積電(TSM)斥資226億美元擴建德州新廠",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVVR3Y0lyZ3dyU0pQT0d5SUEwcFRBRWVNUWJNNmNFeVc0UzJkNVJwWENhelN5YTd3VzN0bVJ3cXV1aDJibXBXdGFvekpCOUhRWHBfRTJHeFFZb1lMaUhHank0djd4UzFfRklSSGdaNnZPQi1qNTc5WWRKVElKSGxPUllhM0ZIeUQ2cGN2cWdxNlY?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-17T02:59:20+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "技術與新產品",
-        "客戶與供應鏈"
-      ],
-      "score": 6.18,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "【即時新聞】鎖定2奈米先進製程需求！臺積電(TSM)斥資226億美元擴建德州新廠",
       "snippet_zh": ""
     },
     {
@@ -81,8 +60,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.9,
-      "summary": "",
-      "importance": 0,
+      "summary": "法人試算 AI 資本支出龐大,台積電 EPS 最多可能下修 16%,並點名聯發科、日月光等防禦股。屬財務試算與投資觀點。",
+      "importance": 2,
       "reason": "",
       "title_zh": "AI資本支出龐大卻沒錢！法人試算臺積電EPS「最慘下修16%」 1情況仍點做防禦股…聯發科、日月光也被喊",
       "snippet_zh": ""
@@ -99,12 +78,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
+        "客戶與供應鏈",
+        "擴產與投資"
       ],
       "score": 5.4,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電德州新廠拍板後,多家重要客戶表態支持,唯獨輝達未發聲。屬市場解讀,顯示美國新廠的客戶承諾仍受關注。",
+      "importance": 3,
       "reason": "",
       "title_zh": "重要客戶力挺臺積電德州新廠正式拍板，獨缺輝達未發聲耐人尋味",
       "snippet_zh": ""
@@ -121,36 +100,14 @@
         "美光 (Micron)"
       ],
       "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
+        "客戶與供應鏈",
+        "擴產與投資"
       ],
       "score": 5.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "美光與蘋果簽訂 85 億美元協議,擴產搶攻 LPDDR5X 商機。記憶體擴產有大客戶背書,將帶動 DRAM 製程的靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:美光獲蘋果 85 億美元協議擴產",
       "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "4229440c482d15aa",
-      "title": "三星對決台積電！猛砸1330億美元投資美國 德州再建3座晶圓廠",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE93SEs1amZHT2I4by1ubHdfSXB6eTdmX0hGMU9yQkYtV04zSzE4d1RzV1dmUkluVmpPSVFOQ1hUNlhEMWxpLXlId09qQ1pmNGs?oc=5",
-      "source": "TVBS新聞",
-      "published": "2026-12-17T04:26:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.39,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "三星對決臺積電！猛砸1330億美元投資美國 德州再建3座晶圓廠",
       "snippet_zh": ""
     },
     {
@@ -165,58 +122,15 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 5.39,
-      "summary": "",
-      "importance": 0,
+      "summary": "高盛看好台積電,認為在特定情況下目標價可看 5 字頭,並提到超微、高通支持其 226 億美元擴產。屬投資評等。",
+      "importance": 2,
       "reason": "",
       "title_zh": "臺積電最後甜甜價？高盛送暖「1情況目標價看5字頭」 226億美元擴產超微、高通都支持",
-      "snippet_zh": ""
-    },
-    {
-      "id": "61b7df521d16e461",
-      "title": "韓國三星電子德州半導體投資增至1,330億美元、擴大約3.6倍，將增建3座晶圓廠",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQSlR6bnRqcjd2b2tlNnRGbm9OSjByWWQzeVVCUjQ3Q3JGcTV0LXJ6Z1pBRnJfYnlQelhHYW1wa0JKTXBYRTlBTjRCNDlmcnRSOWhFQkJYUUhKSnNxbDJfbDZmd1NjMGZzc1JEa2xDODIwRkFVeDZkYzhB?oc=5",
-      "source": "BigGo 財經",
-      "published": "2026-12-17T00:35:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "三星電子 (Samsung Electronics)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.36,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "e73e9798131d09cb",
-      "title": "德州州長宣布 台積電已選定布拉索斯郡設立半導體新廠 投資226億美元",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0TlM0b1ZaRXNha0N5ZU54ZEh3N1pXMGl5dzRZc1dhdUJPQW5FSlBBZlhfcDM2TzdDVU5tbXNzaGtGRnhKNmFURUtmRHpzWUxTQUdWSjBBM0FzUdIBX0FVX3lxTE9sQ3gxMjE2T3JMZlJJWGxPSTBXNFFlbkF1WVQxUDAyT3NUNXFLNHBvalBZamJzbFhLcG9Ld3cxeFUtbkh5X3JLakZ0MXNXWlVzcUFCRkl2VjNKdVk4NURz?oc=5",
-      "source": "經濟日報",
-      "published": "2026-12-15T23:45:52+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.22,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "德州州長宣佈 臺積電已選定布拉索斯郡設立半導體新廠 投資226億美元",
       "snippet_zh": ""
     },
     {
@@ -231,13 +145,14 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格",
         "客戶與供應鏈"
       ],
       "score": 4.65,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "台積電代子公司 TSMC Arizona 公告取得美國德州布拉索斯郡土地,面積不超過 3,300 英畝,董事會已於 12 月 16 日通過。德州新廠正式進入購地階段,美國先進製程產能擴張將帶動當地靶材需求。",
+      "importance": 5,
+      "reason": "靶材需求:台積電取得德州新廠土地",
       "title_zh": "臺積電:本公司代子公司TSMC Arizona公告取得不動產",
       "snippet_zh": "1.標的物之名稱及性質（如坐落臺中市北區ＸＸ段ＸＸ小段土地）: 土地(坐落於northwest corner of Koppe Bridge Road and I & Gn Road, Brazos County, Texas, USA) 2.事實發生日:115/12/16~115/12/16 3.董事會通過日期: 民國115年12月16日 4.其他核決日期: 不適用 5.交易單位數量（如ＸＸ平方公尺，摺合ＸＸ坪）、每單位價格及交易總金額: (1)取得標的面積：不超過3,300英畝。 (2)交易總金額：依目前可取得之土地價格每英畝美金55仟元估算時 總金額為美金181,500仟元。 實際交易總"
     },
@@ -256,9 +171,9 @@
         "擴產與投資"
       ],
       "score": 4.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "日月光今年購地買廠支出達 707 億元,超過全台建商購地總額。封測龍頭大舉擴充產能,將持續推升先進封裝相關濺鍍材料需求。",
+      "importance": 4,
+      "reason": "靶材需求:日月光購地買廠達 707 億元",
       "title_zh": "科技廠擴產太狂！日月光買廠花707億 超車全臺建商購地總額",
       "snippet_zh": ""
     },
@@ -274,11 +189,12 @@
         "聯電 (UMC)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資"
       ],
       "score": 4.38,
-      "summary": "",
-      "importance": 0,
+      "summary": "聯電宣布 1,389 億元擴產後股價大漲近 5%,相關概念股獲大戶卡位。屬股價反應。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -298,50 +214,8 @@
         "擴產與投資"
       ],
       "score": 4.38,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "db658ea5d3a139ad",
-      "title": "【即時新聞】聯電記者會宣布砸1389億擴產，外資狂掃1.7萬張能追嗎？",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZ2ZwLUdpTFhUdTU2UHNjcUo4TVJQOVdJV2xiclYzTFU0aDVQU08wRS00ekF1TkRRbDF2S0JsXzUyZVBrbXZlVDRPNERYa2N5bnc3aEJXbWgyNWRyQzRsY01raHc2TkVSamZXeTg2cm55R3Nia3R1OE10LVE5V1FQT0d4SzlmSUlFd1h5R1l3d3A?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-17T02:23:22+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.37,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "【即時新聞】聯電記者會宣佈砸1389億擴產，外資狂掃1.7萬張能追嗎？",
-      "snippet_zh": ""
-    },
-    {
-      "id": "cedafd35b8e50987",
-      "title": "聯電（2303）做什麼？重訊記者會：砸1,389億擴充產能！成熟製程到矽光子，資本支出與擴產計畫一次掌握",
-      "link": "https://news.google.com/rss/articles/CBMizgRBVV95cUxOYzZncHBKeGlqS0d4UUpOOVNYaFdzLVg1eEFTNzhQNy05UDAxX3JZQnRQdlJhMjloLVFoQVAtU09IQnhZRkNiOGdiUl9rZEI4X3lVLUVCaFA4V2dkTExBOGJPdFQ3eXFJSU80QmdGQkNOQndzSm9HQU9uSmlxa1hVSkxvd0NpNEhiV0tjMjh2U0dGX3BpNGNkM3ZpeVpRQnBBTXhvZVZzSW1ET3JmbVV0VEVoVHFXVlQ5MVNaN3l3a2hpeFV5a0tjSVBWejBXX1NrTVlnSGpqcGx4WVRuSjljeS12R1ZhaGdvVG55bUdoX2luWE9oc01PcGU1Z2RJNmJoUGpaZ2Q3WHdDQjFIUFRuaVNJWklVeXhzOW51OWV1a0lkSzJ1VERBRjdoZFRvNG1FaDhUY1ptbU9MWXZLVThwako0cVM2OUdtanY1NUtYU2V3ZkZCQy1HYlFMVzZLcnhZaVVpOXZzZi1KaTkxN090blRKZDlpbS1IU0FsOU1PNWVWWTVmY0hYalg2ekwzMlBpQy1pMUJwdjNBUUxJazJjdGctU19PN2JHTlctaThBaElQa1Z4QjdFOVRYTzhrYVhSMVI1YXloOHhjYlhNa2ZFZWlSb1BGQWlKRC12NXpSbmtjb2tSZkVjOENKSXpRU2tqeWNoZGVWSVhmTHpRQmI5ODE5V090Q1E5TGR6QWhyazU2aFg2WFJLR01XRGhXSmNyMS1JUkZrVmdGSTBaUVFBRmJqSVNtakdHRXRLeEFtSWpUa255dktObC1Zd0t0Zw?oc=5",
-      "source": "永豐金證券",
-      "published": "2026-12-17T00:37:28+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.36,
-      "summary": "",
-      "importance": 0,
+      "summary": "矽品董事長蔡祺文 80 歲仍親自領軍擴產。屬人物報導,延續日月光集團擴產趨勢。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -361,92 +235,8 @@
         "營收與財報"
       ],
       "score": 3.97,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "7f0d4e163293da58",
-      "title": "TSMC plans a 2-nanometer factory in Brazos County, Texas, with estimated capital expenditure of $22.6 billion.",
-      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOcDctdGZ1SDRfSlZpTWNsTHZkTUhDN09DUS1qeUdEVjlGd1d2a2w0N3dFTnkya2VnNDl2V04yTmk1OS10NTliRGJhQWE5c1VQLURacXdkd1UxN09JMHdoMTJtTWdFbUFLR2kwa2Q3VG1HZ2hmRTUyQUlONE81UU9RQWFEWmZOZjlEMG9GeENORTZCOVFsOHB5SS1hMlZ2RUFkSXk3VjNIOHZnYklKczZzWVoyMkdtRXZSRWI3RUk0SUlOMHNZbERGcmcwS05HUkh4SGR4WFBxbnJHcXFhYmo0?oc=5",
-      "source": "finchannel",
-      "published": "2026-12-17T16:21:21+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "客戶與供應鏈"
-      ],
-      "score": 3.96,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "43f4d45c502afb53",
-      "title": "三星電子斥750億美元在德州建三座晶圓廠及升級基礎設施",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9oUG90TjVPZ0JaYUk5OGszTWhpVlRWZjZLZXlzeGpXU09wWDZ0c0RMYnRYZGV2QkxhM1FqSXVYTlVkQU82T1RBUWpmZGZIUnhjdW93UWtudHZSVmpsZGZ1OFhWYTRpOHE0LTRrYWNud3M?oc=5",
-      "source": "AAstocks",
-      "published": "2026-12-17T04:32:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "三星電子 (Samsung Electronics)"
-      ],
-      "categories": [
-        "客戶與供應鏈"
-      ],
-      "score": 3.89,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "b0f8f337bca182ef",
-      "title": "聯電資本預算再加碼！1,389 億元擴充 IP 資源、前進面板級封裝",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1sNF82VXdqZnJ6NDZ5dWFHR0I1NXRaaFJ3dzZfdUNkdEZveHQ2VDlvTW94Tkk5MzZSTElOYkhhMF83Wkh1S1JYbERKZlNfOFFBM3I2TDJNX3liZnlCNkFHOVgwd0VjZEdpVHJuTDlZSQ?oc=5",
-      "source": "鏈新聞 ABMedia",
-      "published": "2026-12-17T04:14:56+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)"
-      ],
-      "categories": [
-        "客戶與供應鏈"
-      ],
-      "score": 3.89,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "1f4ca5f8870ca7fb",
-      "title": "Japan's JX Advanced Metals wants to escape copper price trap with chip investment",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMmZKTkpTVGI5MU5FLXdkNzlUZmlJMlpTRTFKU0ktd1FhUWJYaHBHYmNfYjdTMEowM1d6eVFGRl9uLWZCdC0zRU10RXFIeVBlQS1GcENWTDNCLWFmQ1VZWnNBcWU1RzZmZTZyQ2Z4cEwxSFdUT05MV2Zjc1lNZk9zOW5sa0ZER2hPaEt2cWNBc29tRldlVnM1YVItYWFlMHl6eGlGNFBSRUpybkhPMGI3ODR1d2ZVOUZXY3JjbWllalF3dw?oc=5",
-      "source": "Nikkei Asia",
-      "published": "2026-12-16T18:33:00+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "原物料與價格"
-      ],
-      "score": 3.63,
-      "summary": "",
-      "importance": 0,
+      "summary": "美股科技股上漲帶動日月光投控 ADR 大漲逾 8%,市場看好先進封裝需求。屬股價波動。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -466,31 +256,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "回顧過去十年銀價的五個轉折點。屬行情回顧文章。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "b51a3e01e71c8135",
-      "title": "機構2027貴金屬展望：金銀年末目標價格分別爲4100和50美元，白銀表現有望超過黃金",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IdjFBdmdaS0VGdHFEOWhnMUR6Y3JjWHVfWmhfQTl0R3hLNUt6MXNxR0hDVWVpZzBlNFBvNE5FUXdlS1FuS0locU9ZRVFXUjFQamFlZENicEJyWUpq?oc=5",
-      "source": "Moomoo",
-      "published": "2026-12-17T02:16:42+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "行情綜合:貴金屬"
-      ],
-      "categories": [
-        "原物料與價格"
-      ],
-      "score": 3.17,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "機構2027貴金屬展望：金銀年末目標價格分別為4100和50美元，白銀表現有望超過黃金",
+      "title_zh": "過去十年銀價的五個轉折點",
       "snippet_zh": ""
     },
     {
@@ -505,11 +274,12 @@
         "通富微電 (TFME)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "通富微電 2026 年第三季扣非淨利大幅成長,AI 算力帶動先進封裝持續成長。中國封測廠營運轉強,有助當地封裝材料需求。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -526,11 +296,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "有研新材(600206)12 月 17 日主力資金淨賣出 1.12 億元,屬個股資金流向資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "股票行情快報：有研新材（600206）12月17日主力資金淨賣出1.12億元_主力研究",
       "snippet_zh": ""
@@ -547,11 +318,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材(688530)12 月 17 日主力資金淨賣出 1,682.56 萬元,屬個股資金流向資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "股票行情快報：歐萊新材（688530）12月17日主力資金淨賣出1682.56萬元_主力研究",
       "snippet_zh": ""
@@ -568,55 +340,14 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "有研新材表示截至 2026 年 12 月 10 日股東戶數為 324,656 戶,屬例行股東資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "有研新材(600206.SH)：截至2026年12月10日，公司股東戶數為324656_公司新聞_財經",
-      "snippet_zh": ""
-    },
-    {
-      "id": "03d786483e003497",
-      "title": "JX金属が6%高、ソフトバンクGが大幅続伸、ブレーキが一時31%安（17日）",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1FUjFVcWk3N2dCbG9hd3hlOWwtX3FwNkRxS0ZLY1RONWtsM0xtLU14M2xBN21LVlY2eE5wTTNlc2lCbnpHMTRzenNNSjJvYWp0Nk93cXk1RDl3V01feUZKZWVTcEttd0xrZWoxRnY4X0g0QmlodGZmMTVHSllrZw?oc=5",
-      "source": "日本経済新聞",
-      "published": "2026-12-17T06:45:07+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.9,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "ce393ec087076c83",
-      "title": "[일본 특징주] JX금속 장중 5% 급등...다카이치 \"2031년 희토류 상업 생산\"",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBtSWNYa1Q0QktvWjFuX3did0NvQWZqR1k4N2xuRno3aTJwemV1b2hvWnpQbU9VTFhGQmYzTEp6bFNYVU5aa0U3UlBNaWk2eUJSWHVGQnRidFktWWdI?oc=5",
-      "source": "뉴스핌",
-      "published": "2026-12-17T06:32:00+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.9,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -631,13 +362,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "政策與貿易",
         "產業動態"
       ],
       "score": 2.89,
-      "summary": "",
-      "importance": 0,
+      "summary": "日本首相高市表示 2031 年將商業化生產稀土,JX 金屬股價大幅續漲。屬股價題材,無公司營運消息。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "高市首相表明稀土「2031 年商業化生產」,JX 金屬股價大幅續漲",
       "snippet_zh": ""
     },
     {
@@ -652,34 +384,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.88,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX 金屬股價從今年上市以來高點 5,828 日圓跌到不到三分之一,但全年財測已兩度上修。文章回顧其可轉債與公開收購內容。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "633b9a8773d1169f",
-      "title": "株価は5,828円→2,000円割れ【JX金属】2026年は上場来高値更新後、3分の1以下に。通期予想は2度の上方修正",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1CakYzN25faFFrUVZKSENMbUp2R0RhSXRlbnYyQ25DbVduNmFUcVRYRWVtYWFLNXpoMWY3WEl6U2xPcENkLThYVFRvRFE?oc=5",
-      "source": "LIMO | くらしとお金の経済メディア",
-      "published": "2026-12-17T03:10:00+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.88,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬 2026 年股價從上市高點 5,828 日圓跌到三分之一以下,全年財測兩度上修",
       "snippet_zh": ""
     },
     {
@@ -694,11 +406,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.87,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子(300666)12 月 16 日主力資金淨賣出 3.48 億元,屬個股資金流向資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "江豐電子（300666）12月16日主力資金淨賣出3.48億元_主力研究",
       "snippet_zh": ""
@@ -715,13 +428,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "Hwang Inchan 向 Materion 提交初始持股申報,屬例行內部人揭露。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Hwang Inchan 向 Materion 提交初始持股聲明",
       "snippet_zh": ""
     },
     {
@@ -736,11 +450,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.77,
-      "summary": "",
-      "importance": 0,
+      "summary": "12 月 16 日盤後復盤提及有研新材等個股,屬股市評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.16覆盤總結：有研新材，中國長城，信雅達",
       "snippet_zh": ""
@@ -757,11 +472,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.58,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材(688530)12 月 14 日主力資金淨賣出 723.85 萬元,屬個股資金流向資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材（688530）12月14日主力資金淨賣出723.85萬元_主力研究",
       "snippet_zh": ""
@@ -778,13 +494,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "美元走弱、美股大漲,金價與銀價同步反彈。貴金屬回升使金、銀靶材原料成本上揚。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美元回落、華爾街大漲,金銀價格反彈——Kitco 午盤報告",
       "snippet_zh": ""
     },
     {
@@ -799,13 +516,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "探討金價需要哪些條件才能再度挑戰先前高點。屬行情分析。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價要重回前高需要什麼條件?",
       "snippet_zh": ""
     },
     {
@@ -820,13 +538,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析銀價在不同市場週期中如何受金價、美元與實質利率影響。屬行情分析。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "什麼在推動銀價?跨市場週期的金價、美元與實質利率",
       "snippet_zh": ""
     },
     {
@@ -841,11 +560,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "12 月 14 日盤後解析有研新材走勢,屬股市評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.14盤後解析：有研新材",
       "snippet_zh": ""
@@ -862,11 +582,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.4,
-      "summary": "",
-      "importance": 0,
+      "summary": "瑞銀發布 2027 年金價預測,在特定關鍵情境下上看每盎司 5,500 美元。若成真,金靶材原料成本將大幅上升。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -883,34 +604,14 @@
         "產業綜合:スパッタリングターゲット"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調機構發布 2026~2032 年釕濺鍍靶材全球市場報告,涵蓋旋轉式與非旋轉式。屬市場研究報告推廣。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "ea984a0eaacd2011",
-      "title": "黃金牛市歸來？瑞銀研判：若AI泡沫破裂，金價明年底將重返5500美元",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSDdLVGp3UzVKQnJIZ3hQOW13LXJ4aXpRbWgxOTZsQVZkcEpLLW5oNlNWbjR4Q3duaUZpXzBfdTFkdkg3bEdKdVBVU182eDNOUVcyVDFBX2xZUnlJMTRMX3JuX0xnVlRuSDRYYmprVUljRzVIYk1RbEJsWllWZTZJWDFFYS1xLVlLNURHYXRMczFad29aQklJQkwtczdTR0h0SGJFTnpzaw?oc=5",
-      "source": "Moomoo",
-      "published": "2026-12-17T01:48:31+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "行情綜合:貴金屬"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.37,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "釕濺鍍靶材全球市場(2026~2032 年)規模與分析報告(旋轉式、非旋轉式)",
       "snippet_zh": ""
     },
     {
@@ -925,34 +626,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.34,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 董事長暨執行長 Jugal K. Vijayvargiya 等人的 Form 4 持股申報,屬例行內部人交易揭露。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "da419fed0f99f19c",
-      "title": "Form 4 Materion Corp: Robert J. Phillippy (Director) For: 4 December By Investing.com",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPakhCakVCTllXTENLU1Vlb1g0VFVvcERsWG5JdXFWT3ZRRi1NQlhKTHBsT3ZMWFNMUFdHZnRzcFVGRllnQlI4dXpwUGExOTllTDdjWFh0WkN2YXVxanJDZXZ2cXdHdEtTZmhVYWpXTnJQM3FsSXZsRWRPbTZuSXhRel9tVkJkcUxHRUtsS3ljNkplMjFKMnZQby0xSGlERVNhQklGT24zMjNpZTNaNWQtZlFLNXJ0VWp5R09Mb0x4VWlXUQ?oc=5",
-      "source": "Investing.com Nigeria",
-      "published": "2026-12-13T09:19:50+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Materion"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.34,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion Form 4:董事、總裁暨執行長 Jugal K. Vijayvargiya(12 月 4 日)",
       "snippet_zh": ""
     },
     {
@@ -968,34 +649,14 @@
         "設備綜合:Sputtering Equipment"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.05,
-      "summary": "",
-      "importance": 0,
+      "summary": "IndexBox 發布南韓二氧化矽濺鍍靶材市場規模、趨勢與 2035 年預測報告。屬市場研究報告推廣。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "e981fcd9fc4d617e",
-      "title": "《半導體》日月光先進封裝火",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPYmtkbVhqZU9nZWxCVmxaa3dkakthbHVxcHl3NnI3SzExaXhxVno0RFotRk16RnhkUk9rRDQweWlxRHFvQ0k2QkozSGgxN0NZSE4zN0NwRG00eG5LZ1VnZ2VTVnpZN1NvOVpfbTB2SGM2WHlSMDBFNktvVlRHNmpOcFFtMUhKbWRM?oc=5",
-      "source": "富聯網",
-      "published": "2026-12-11T00:06:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.0,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "南韓二氧化矽濺鍍靶材市場:規模、趨勢與 2035 年預測",
       "snippet_zh": ""
     },
     {
@@ -1010,12 +671,13 @@
         "產業綜合:濺鍍靶材"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 1.59,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "一家金屬材料廠的 FOPLP 金屬載板已開始小量出貨,明年下半年拚放量,半導體靶材精密加工最快第三季挹注營運。靶材加工新產能加入,可能增加台灣靶材供應鏈的選擇。",
+      "importance": 4,
+      "reason": "靶材供給:金屬材料廠靶材加工明年挹注",
       "title_zh": "",
       "snippet_zh": ""
     }
