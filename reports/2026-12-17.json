@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T07:27:54.304975+08:00",
+  "generated": "2026-12-17T09:54:26.584943+08:00",
   "days": 7,
   "digest": {
     "overview": "晶圓廠在美國的擴產潮是今天的焦點:台積電拍板投資 226 億美元在德州建 2 奈米新廠,三星也把德州投資擴大到 181 兆韓元、增建 3 座工廠,英特爾亞利桑那新廠敲定廠務承包商,格芯紐約新廠則傳出取得銀行融資。台灣方面,聯電董事會通過約 1,389 億元資本預算擴充產能,彭博也報導台積電同步興建 20 座新廠。多家晶圓廠同時擴產,將推升 2027~2028 年濺鍍靶材的需求,美國在地供應能力成為靶材廠布局的關鍵。記憶體方面則有三大廠考慮削減 NAND 資本支出的消息,與晶圓代工的擴產形成對比。貴金屬普遍回落,金價跌 1.34% 至每盎司 3,688 美元,銀價 42.88 美元(-0.14%),鉑金跌 1.52%。",
@@ -18,6 +18,242 @@
     "source": "claude"
   },
   "items": [
+    {
+      "id": "10ab69e5d90eec07",
+      "title": "台積電砸226億美元德州設新廠 龔明鑫：最先進製程一定留台灣",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4yNUZfWDhsNXJsamJSdS1XYTZQVzd4ZnYwS19yb2g1UmVJTWFvLVFLN1RWTnB1dElQbExYQlMyUzJrZnVyZHZsRXlNUUlPUV9XTk91R282UXdKQVVjSDQ4SXBJaks?oc=5",
+      "source": "民報",
+      "published": "2026-12-16T03:39:39+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "台積電 (TSMC)"
+      ],
+      "categories": [
+        "擴產與投資",
+        "技術與新產品",
+        "客戶與供應鏈"
+      ],
+      "score": 6.17,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "臺積電砸226億美元德州設新廠 龔明鑫：最先進製程一定留臺灣",
+      "snippet_zh": ""
+    },
+    {
+      "id": "3ee9e114f69fa62a",
+      "title": "聯電(2303)砸近1389億元擴產，客戶導入能否撐起回報？-林彥廷看盤室",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPM0lzUk1fQXVEZEYwdURNR1gydHlOcEdpMXJmMWt1ZGVJVGlVdnkxYXFHcnJlVmtiZ29fbXhZb0pDLV9XT2FTMHMyVXZvVmJnRmRVVjEybHFPRTBHbEFhc18xLTl3NzF4c09pYVcwbGJxbU8tOFFRUWZ1YjliXzBoVXBvOA?oc=5",
+      "source": "CMoney投資網誌",
+      "published": "2026-12-17T01:22:55+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "聯電 (UMC)"
+      ],
+      "categories": [
+        "擴產與投資",
+        "客戶與供應鏈"
+      ],
+      "score": 5.5,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "408b6f92511abc06",
+      "title": "台積電選定德州建新廠 美國務院：樂見加碼投資",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8yVFVrQzF4T3V5cEtCZU5LZ2UwbTBZam5sRFRhNWg5bUJpZDhRNkxiQi1VS1pvLXAtaU4tTE9lQ213RjNQN1ZTRkpQRFFWai1INTRtdGNFVWU2QnNkXzBJ0gFkQVVfeXFMTmJmYXdUbERtN3VjQmJwYk5WUWtJNXNvZ3BENElmNVgzOEhfS0p1eFNVVk5COE1maE9vdE1fUlJJMWJlT3c0MnJLQ0pnZzhQamlCYXRhakxaemdnc0FtM1AwOXVidg?oc=5",
+      "source": "自由財經",
+      "published": "2026-12-17T00:28:33+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "台積電 (TSMC)"
+      ],
+      "categories": [
+        "擴產與投資",
+        "客戶與供應鏈"
+      ],
+      "score": 5.49,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "臺積電選定德州建新廠 美國務院：樂見加碼投資",
+      "snippet_zh": ""
+    },
+    {
+      "id": "1c1d8610bd2b0d4a",
+      "title": "國際產經：三星電子德州投資加碼至1330億美元，增建3座晶圓廠，攻2奈米製程",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNejV5U3EtVWNjWXB2S0N4U25KeTdaMmNOdkw3OUsyWUNmZF9qYVVuMmVtQ0lQaTlpMEVtTllLdm1QTko3QmxvbERiWU1MRk9IUng2dzhUUE10RWpEUnZ4X0Y0Mk9rYWU2b2tkV0lpNU9Bb1BLb0dzOU9KU2FEYVZqZi1ORkw1eEhi?oc=5",
+      "source": "富聯網",
+      "published": "2026-12-17T00:26:00+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "三星電子 (Samsung Electronics)"
+      ],
+      "categories": [
+        "擴產與投資",
+        "客戶與供應鏈"
+      ],
+      "score": 5.49,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "70878c985fb6fa2f",
+      "title": "台積電砸226億美元布局德州 打造2奈米先進晶圓廠",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBVOVBCLUs4empscUtsNDk4N19DYlZyT0hXZnhMcUF5bmE0LWxYUm5YX2JOWEg4Y0k1cV95NGVCaTEtSGxfM2VkSUNPV0ZMaXcwb0xiRzU1NzN5U1dPTXVIRjBVRVA1RDgtLW9GQ2o3eVRxNExWc2d2UTNn?oc=5",
+      "source": "電子工程專輯",
+      "published": "2026-12-17T01:13:10+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "台積電 (TSMC)"
+      ],
+      "categories": [
+        "客戶與供應鏈"
+      ],
+      "score": 4.0,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "臺積電砸226億美元佈局德州 打造2奈米先進晶圓廠",
+      "snippet_zh": ""
+    },
+    {
+      "id": "72cf1129ff321a8d",
+      "title": "Materion Stock Price Forecast. Should You Buy MTRN?",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5MeUFNbkhwMTZoSmw4ZUVQOFJHbEt6R2hmRDVSZXhxSHU3d0dSY1JmR2lKM1l5UFVCQTRiRHBraDVLRjVpVXk1Wg?oc=5",
+      "source": "StockInvest.us",
+      "published": "2026-12-14T08:00:00+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "Materion"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.41,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "2ea8902800f47d86",
+      "title": "On Aug. 15, 1971, Gold's Official Price Was $35 an Ounce. A 22-Year-Old Ray Dalio Was on the Stock Exchange Floor the Next Morning. Gold Has Since Risen More Than 100 Times",
+      "link": "https://news.google.com/rss/articles/CBMivAJBVV95cUxPejRxX3J3Nzc5T1pOYWgxUmd2MzB6QVZsamVfU1ljZjZuUkF1NWh0b0JxNHFxZUtTVVVNeXdwSWZCZEpZOUpLQVZXeVFKTHBwa094eEFCUU1WdlBxWWZ1MWN2dnprVHd3b0tRYUoteXNsRFZsLTFkeV8zRDZxUFIxNkZkaHVfU19rajFZLWVUY3dUOG5CWkVaa0VBcFJDVnhhWmJMRFl4M1pLRnQtQzFBcS1IMS1rZEFaM3dsc3pQMUNXaExMQ0J0ejFWSjE0VVJ6OWQ2X2NadlR1TEFzOTRTbGFVbG9KTm1HUUZVRnBxalZzeHMtN2p3MHZWM082LWpLdncxRFlLVlJwNEhYWS13WHhmSzdqcmppWExnVE5EdG9SX1VXbkVyN2I1eDBPY1VvbDlUZWxZZHpwMHRC?oc=5",
+      "source": "24/7 Wall St.",
+      "published": "2026-12-17T00:08:00+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.29,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "63cf84f650437487",
+      "title": "光洋科（1785）股價後市怎麼走？－熱門話題｜股市爆料同學會",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBCeEpfbVFIc3lLRkt3WnJvZXZ3bnFBX3h5TjlkVkg1TGxlT2RlRFRLbFM3ZWpVYnpkNnpvZ285TE95T1lGUTRNLUtxSXhCZERyb3dlV25RR29ZVXZrZW9FQXlJczk4Wi1t?oc=5",
+      "source": "CMoney",
+      "published": "2026-12-16T16:01:12+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "光洋科 (Solar Applied Materials)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.94,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "f1853d937f0efadf",
+      "title": "股票行情快报：阿石创（300706）12月16日主力资金净卖出350.13万元_主力研究",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE55TmU0MkRadG9kdEpNX0p0ZjktMGljSTJ0Ui1SbnFMeURhY05WRlc0RkRPUjlxODdUYXpYWGtxdndRbm5oSEc1LUY2T0U2VFllbmtNMEFsenBMUnZDcndSekJ3?oc=5",
+      "source": "证券之星",
+      "published": "2026-12-16T13:30:22+00:00",
+      "snippet": "",
+      "edition": "zh-CN",
+      "entities": [
+        "阿石創 (Acetron)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.93,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "股票行情快報：阿石創（300706）12月16日主力資金淨賣出350.13萬元_主力研究",
+      "snippet_zh": ""
+    },
+    {
+      "id": "9509ed62c6a1889b",
+      "title": "碳纤维板块12月16日跌0.68%，江丰电子领跌，主力资金净流出4.68亿元",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5SWjlCYUUzNlFmLU8tdzg3UU5fdTZaa1RrUEZXbHJFUDdIR2RxVWJxSzdZeGJDT2t4VS1MVHd5Q0U5RjFCTmJsRko0Y1hBdW1WeEJKclN3?oc=5",
+      "source": "Sohu",
+      "published": "2026-12-16T09:08:06+00:00",
+      "snippet": "",
+      "edition": "zh-CN",
+      "entities": [
+        "江豐電子 (KFMI)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.9,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "碳纖維板塊12月16日跌0.68%，江豐電子領跌，主力資金淨流出4.68億元",
+      "snippet_zh": ""
+    },
+    {
+      "id": "13986eea49307f1b",
+      "title": "12.14早评：有研新材、襄阳轴承、中京电子",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNdFFicWFvTkZyT2V1THlkcmRsQUVmWXd4b2laZF8wV191OGlyX3o0ZFIwajY0OGdleUNoM01KeDAwYWkzMVJselJfZmpFSzRRcTkzdUtpcnlLN1NoNzBaVDVMSmdJZEcxUTZKazBDLTNrcWdDNGYxZmVWTGpLcjlFWlhrUHAtUE11S0lmbkN1WFE5YzFPMi14djVGNnZoeGt3dlplaDhpc0JSZlBRaUkxTm1jUnhWX3M0ZUhGOWNOeTRCZmJ3WTZoVUJGZFRzdFNCekhOaVFpRFFjNFE1d0s3eGFMNTFQbll2MHY2cU51NDZHd28ya2Y3Si1fdy1Za21KNmc?oc=5",
+      "source": "财富号",
+      "published": "2026-12-13T08:00:00+00:00",
+      "snippet": "",
+      "edition": "zh-CN",
+      "entities": [
+        "有研新材 (GRINM)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.46,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "12.14早評：有研新材、襄陽軸承、中京電子",
+      "snippet_zh": ""
+    },
     {
       "id": "94e8aa2ae10dd1c8",
       "title": "삼성전자, 미 텍사스에 181조원 투자 확대…공장 3곳 증설",
@@ -434,44 +670,42 @@
     {
       "name": "黃金",
       "code": "Au",
-      "price": 3688.0,
+      "price": 3686.0,
       "prev": 3738.1,
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": -1.34
+      "change_pct": -1.39
     },
     {
       "name": "白銀",
       "code": "Ag",
-      "price": 42.88,
+      "price": 42.74,
       "prev": 42.94,
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": -0.14
+      "change_pct": -0.47
     },
     {
       "name": "鉑金",
       "code": "Pt",
-      "price": 1285.8,
+      "price": 1280.7,
       "prev": 1305.6,
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": -1.52
+      "change_pct": -1.91
     },
     {
       "name": "鈀金",
       "code": "Pd",
       "price": 883.0,
       "prev": 886.6,
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
       "change_pct": -0.41
     }
-  ],
-  "papers": [],
-  "research_days": 30
+  ]
 }
