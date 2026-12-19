@@ -2,19 +2,19 @@
   "generated": "2026-12-20T07:28:14.207047+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 23 則,其中新聞與公司公告 11 則;報導最多的是 JX金屬(3 則)、Singulus Technologies(2 則)、南亞科(2 則)、美光(1 則)。依主題:產業動態 8 則、客戶與供應鏈 1 則、技術與新產品 1 則、擴產與投資 1 則。",
+    "overview": "週末新聞量較少,重點是美國的擴產潮延續:美光與三星合計砸逾千億美元在美國擴建先進封裝與晶圓廠,日月光今年購地 9 塊、規劃 22 座新廠的消息也持續受到關注。南亞科明年資本支出上限 3,028 億元仍是記憶體產業的討論焦點,市場對擴產與股價重挫的看法分歧。另有市調指出氫能燃料電池與電解槽擴產將帶動 PVD 鍍膜市場成長,值得留意靶材的新應用。貴金屬方面,12 月 18 日收盤金價跌 1.52% 至每盎司 3,677.9 美元,銀價跌 1.32% 至 42.75 美元,聯準會升息預期使金價連續第二週下跌。",
     "key_trends": [
-      "產業動態(8 則):Singulus Shares Climb 7% as MPCM Doubles Target on Faster SpaceX Rollout",
-      "客戶與供應鏈(1 則):美光與三星擴大在美佈局 砸逾千億美元擴建先進封裝與晶圓廠",
-      "技術與新產品(1 則):JX金屬の技術がAI時代に花開く？！｜キオックマ",
-      "擴產與投資(1 則):財經焦點／張虔生豪砸692億買9塊地 日月光狂建22座新廠搶AI財 | 鏡週刊"
+      "美光、三星擴大美國先進封裝與晶圓產能",
+      "日月光大舉購地建廠搶 AI 封測需求",
+      "南亞科擴產引發記憶體供需疑慮",
+      "氫能設備成為 PVD 鍍膜的潛在新市場",
+      "聯準會升息預期壓抑金銀價格"
     ],
     "watch_points": [
-      "美光與三星擴大在美佈局 砸逾千億美元擴建先進封裝與晶圓廠(Yahoo股市)",
-      "JX金屬の技術がAI時代に花開く？！｜キオックマ(Howl.link)",
-      "財經焦點／張虔生豪砸692億買9塊地 日月光狂建22座新廠搶AI財 | 鏡週刊(LINE TODAY)"
+      "聖誕節前後美元與升息預期對金銀價格的影響",
+      "美國新廠的材料採購與在地供應認證進度"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -26,14 +26,16 @@
       "snippet": "",
       "edition": "zh-TW",
       "entities": [
-        "產業綜合:濺鍍靶材"
+        "產業綜合:濺鍍靶材",
+        "產業綜合:Sputtering Target"
       ],
       "categories": [
+        "技術與新產品",
         "擴產與投資"
       ],
       "score": 3.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調報告指出,氫能燃料電池與電解槽擴產將帶動 PVD 鍍膜市場成長至 2035 年。氫能設備若大量採用 PVD 鍍膜,可能開啟靶材的新應用市場。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -50,12 +52,13 @@
         "美光 (Micron)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.87,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "美光與三星擴大在美國布局,合計砸逾千億美元擴建先進封裝與晶圓廠。記憶體大廠的美國產能擴張,將帶動當地濺鍍靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:美光三星砸逾千億美元在美擴產",
       "title_zh": "美光與三星擴大在美佈局 砸逾千億美元擴建先進封裝與晶圓廠",
       "snippet_zh": ""
     },
@@ -74,31 +77,10 @@
         "技術與新產品"
       ],
       "score": 3.73,
-      "summary": "",
-      "importance": 0,
+      "summary": "介紹 JX 金屬的材料技術如何在 AI 時代發揮作用的企業推廣文章。屬公司形象內容,無新營運資訊。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "4339b2eaa0558d7e",
-      "title": "財經焦點／張虔生豪砸692億買9塊地 日月光狂建22座新廠搶AI財 | 鏡週刊",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9GNmhtOVpCS2tRN3h0eFB4NGdGWFlNeXNxV2dWbjVtLTNKaC16YkJnVU5xUjdRWHlQNV9ybW9ndWxBUTduZDgyR2tPbWR6MWdrTG9jUV93?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-12T23:31:01+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 3.5,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬的技術將在 AI 時代開花結果?",
       "snippet_zh": ""
     },
     {
@@ -116,10 +98,10 @@
         "原物料與價格"
       ],
       "score": 3.28,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價週線收在每盎司 3,658 美元附近,市場押注聯準會升息,威脅聖誕節前的反彈。屬行情評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "今日金價:收在 3,658 美元附近,升息預期威脅聖誕反彈",
       "snippet_zh": ""
     },
     {
@@ -137,10 +119,10 @@
         "原物料與價格"
       ],
       "score": 3.26,
-      "summary": "",
-      "importance": 0,
+      "summary": "技術分析指出金價連續兩週下跌,反彈恐受威脅。屬短線行情評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:連兩週賣壓使反彈面臨風險",
       "snippet_zh": ""
     },
     {
@@ -158,10 +140,10 @@
         "原物料與價格"
       ],
       "score": 3.2,
-      "summary": "",
-      "importance": 0,
+      "summary": "印度金價在聯準會升息風險下停留在每 10 克 12.5 萬盧比的低檔,文章探討投資人是否應續抱多頭。屬行情評論。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:升息風險下金價停在 12.5 萬盧比低點,投資人該續抱嗎?",
       "snippet_zh": ""
     },
     {
@@ -179,52 +161,10 @@
         "原物料與價格"
       ],
       "score": 3.2,
-      "summary": "",
-      "importance": 0,
+      "summary": "技術分析指出金價守住支撐,出現多頭反轉訊號。屬短線行情評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "25d048b74b489f20",
-      "title": "Singulus Shares Climb 7% as MPCM Doubles Target on Faster SpaceX Rollout",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMGt1d2RES1RHaFNsNWpNbUFiazE4X3ZBSGRtaXVBa3RyN0QtZjZ0dmVwMmx0aTBtMENydTg3UFd1WXA1M3dBTjdVNHpSVUdIWE9xOTBfUGV6OEV3RUkzVkZsQ1VOMmFmQUwwWnZJaWx3Q0syeTZiNFQ5alMtQ21xOEw2Vi1UenZFSEZ1MzlxWnlkdVMxTzVqTU9yUzZaVGpEMm05ckhrck9pMlFqNHRySXVIYWZzX3Jsc2hma2VEUkVvdnJ2bTNHSUI4ak1RRDUwd0h5OHJVcGt0eU8tRlBpNm5WSWZKUQ?oc=5",
-      "source": "AD HOC NEWS",
-      "published": "2026-12-19T15:33:34+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Singulus Technologies"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.95,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "f8861369af3b4d84",
-      "title": "南亞科 2027 年資本支出上限 3,028 億元，今年預算的 4.3 倍",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9IUTZkSVplakRNNzM1Zzc2dWN1czNUV1M1OUlSVDFNYkVaUTlhVDFleV9rMjdLQ0RIVmRDOUZqdEM4N05LSEJYeXZpb3czSGdvckM3dk05eXlabVVZMHJGSmY2MnBHZG8?oc=5",
-      "source": "鏈新聞 ABMedia",
-      "published": "2026-12-19T02:07:52+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.87,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:支撐守住,出現多頭反轉訊號",
       "snippet_zh": ""
     },
     {
@@ -239,13 +179,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.87,
-      "summary": "",
-      "importance": 0,
+      "summary": "Singulus 董事會將在新年交接,MPCM 押注其 SpaceX 相關產線快速放量。濺鍍設備廠經營層異動,屬公司治理消息。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Singulus 董事會新年交接,MPCM 押注 SpaceX 業務快速放量",
       "snippet_zh": ""
     },
     {
@@ -260,34 +201,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.87,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX 金屬與水戶 HollyHock 足球隊合作推出廣告。屬企業形象活動,與靶材供需無關。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "52d35f392f41430e",
-      "title": "「JX金属CTOが語った」「キオクシア×NVIDIA」 注目5本 - 日経テックフォーサイト",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZ0FjZld5ajdIdjg0d09sVHRnM0U5dkxBQjAtallPVzk3X1ZpU3QtSDRURDlVLVZyTy1rb0p2b2RKbml0a2JvSjZwdVIwZ1ItSDlBSXB3UFF0OXI4LXBaSHc2U2hpRGZvREFfYy12bmJVSk5ZaEszWm0zY0NadDlLYWozQXZUWFU?oc=5",
-      "source": "日本経済新聞",
-      "published": "2026-12-18T23:00:00+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.85,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬 × 水戶 HollyHock 合作廣告「與這座城市、與那道背影同行」篇",
       "snippet_zh": ""
     },
     {
@@ -302,34 +223,14 @@
         "Stanford Advanced Materials"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.84,
-      "summary": "",
-      "importance": 0,
+      "summary": "Stanford Advanced Materials 推出用於彩妝的油溶性玻尿酸。與靶材業務無關。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "0acd9f3f418afd43",
-      "title": "1301 台塑- 記憶體罩陰影…南亞科沒在怕加碼資本支出- 股市爆料同學會",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE43NWtZeVpadzNEOUxfQ3h0WmJobTFhc1JWVGdyRmw1Smh6TWt4TmRxMXBma0ZwR09hNG9HTmEwV2N5cVFiaEcxY2tFaWtta3NFekVRcE5iUUs?oc=5",
-      "source": "CMoney",
-      "published": "2026-12-18T19:17:51+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.83,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "1301 臺塑- 記憶體罩陰影…南亞科沒在怕加碼資本支出- 股市爆料同學會",
+      "title_zh": "Stanford Advanced Materials 推出彩妝用油溶性玻尿酸",
       "snippet_zh": ""
     },
     {
@@ -344,76 +245,14 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.79,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子股東會通過選舉第五屆董事會獨立董事等議案,屬例行公司治理公告。",
+      "importance": 1,
       "reason": "",
       "title_zh": "江豐電子：股東會審議通過《關於選舉公司第五屆董事會獨立董事暨獨立非執行董事的議案》等議案",
-      "snippet_zh": ""
-    },
-    {
-      "id": "c428cf4a06664dc2",
-      "title": "南亞科（2408）股價重挫！為何2027年資本支出仍上看3,028億元創新高？後市怎麼看？",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUFluckE3TU5tUnRtbjhnbERISDR2ZkZWU1B2VEd6ejRvVUFEdTdBU2t1eGtadUllWWZxQ3JoYTFZbXFqYllVclRZVjJ3OVNZMnhIV0syMzJVMDIzamdmVVp0LUNUdDdDbnU0MjRyVTFkWHU2TFpDelhoYTREaG1rNkt1VnFjMWprb2xLYTh4U3NmWmp0QWdkU2M0RQ?oc=5",
-      "source": "TOP1markets",
-      "published": "2026-12-18T09:56:22+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.78,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "d2abb9bf2d03af43",
-      "title": "PVD Coatings Market Expands as Hydrogen Fuel Cell and Electrolyzer Production Scales Through 2035",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZ255bHJfbkNoUFpKcVNqcGNtX2s5ZGllU19CR0RLZVc1VktyZ0szLW1MRjRUMkNiWjBXSUFDV1MwWWxPWmRreG5MRWVHbi13TkR6ZDFkNlkySkU3b0d5dFQ3OEs2Sk13SkxkdGRKNjNYYldZTjdHYzc0OEtYWmdTU2lBTUJvQlZzMG9rYVRaOUZGODZNOTFKMUFGODBuWUVpR21kNVFSR0RUd3p6aV9sTVlNanhHUU9DRUx4b2UxLXFyMWVtSUE?oc=5",
-      "source": "IndexBox",
-      "published": "2026-12-19T13:46:14+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "產業綜合:Sputtering Target"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.44,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "509ce3d679dfa2c6",
-      "title": "有研新材（600206）12月15日主力资金净买入5031.88万元",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8xS0s4Z0xmQ3FXSXZScXdxLTRtX19xY0RhbDRzNWxhZExzclFWYU5qWFhBSGp1c1J6TVgzOU9HeTh2Q3JIMzM2Nk1xVHhzNkVqb1E?oc=5",
-      "source": "Sohu",
-      "published": "2026-12-16T00:17:20+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "有研新材 (GRINM)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.43,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "有研新材（600206）12月15日主力資金淨買入5031.88萬元",
       "snippet_zh": ""
     },
     {
@@ -428,32 +267,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "326e96d68160dcef",
-      "title": "黃金反彈行情受挫 週五盤中下探3,653美元 - 商傳媒 - SUN MEDIA",
-      "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNVUVZVWJFZ0JCVjBMajEtdFZJY2V4WmNMS2Fjc3RxbmFZdXl4c0YtaEdIVFJMU1NfZm0tSDhxaDlkc1RNOE9DSGRjSDNWQzJMQXNWampoV1NVSWhtQzBHcUhSTEMzazd0VWl4b2hOOGVFdUFWM2tlTDBpZk9nelpNbExPalF5czR6emF6cHhJODVSQTNNNnBublltbmhDOU9kdkotLU5fSXhpOUxJM2hnTndOTUluNGYwMDVCU1BqRndNU0MteENzRDlEeXhrOEpnVnBpUms5UnRydzFWUVhLRkJ3VEMwTkFOdGZTT3Z4RVc4bVZtZTF1S19XSHFXOHBtbWtoa0JIb1QwS2twMU12dWQwelg4Mk1WWDVUMVVXcV9MLWw0cmk4Qld3?oc=5",
-      "source": "商傳媒 - SUN MEDIA",
-      "published": "2026-12-18T22:36:28+00:00",
-      "snippet": "黃金反彈行情受挫 週五盤中下探3,653美元 商傳媒 - SUN MEDIA",
-      "edition": "zh-TW",
-      "entities": [
-        "行情綜合:貴金屬"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.35,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析師看好黃金牛市延續,認為反彈仍有空間。屬行情評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -470,11 +289,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.28,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價反彈逾 1%,分析提醒須留意美元、美債殖利率與油價三項因素。屬行情評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -491,11 +311,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.12,
-      "summary": "",
-      "importance": 0,
+      "summary": "12 月 14 日盤前評論提及有研新材等個股,屬股市評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12.14早評：永鼎股份，金安國紀，掌閱科技，有研新材，粵傳媒",
       "snippet_zh": ""
