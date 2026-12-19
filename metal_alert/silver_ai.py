@@ -115,14 +115,12 @@ MAX_LAG_DAYS = 2          # AI 預測的基準日最多落後最新日 K 幾個�
 
 
 def _weekdays_between(a: str, b: str) -> int:
-    """a 之後到 b(含)之間的平日數;b 不晚於 a 時為 0。"""
-    from datetime import date, timedelta
+    """a 之後到 b(含)之間的美國交易日數(跳過週末與休市日);b 不晚於 a 時為 0。"""
+    from datetime import date
 
-    d, end, n = date.fromisoformat(a), date.fromisoformat(b), 0
-    while d < end:
-        d += timedelta(days=1)
-        n += d.weekday() < 5
-    return n
+    from .market_days import trading_days_between
+
+    return trading_days_between(date.fromisoformat(a), date.fromisoformat(b))
 
 
 def center_for(ai: dict, days: list[str], last_date: str | None = None, base_price: float | None = None) -> dict[str, float] | None:

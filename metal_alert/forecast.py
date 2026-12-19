@@ -22,10 +22,12 @@ often the 80% range held the actual price, so the page can say plainly how much 
 from __future__ import annotations
 
 import math
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 import numpy as np
+
+from .market_days import next_trading_days
 
 HORIZON = 5
 LAMBDA = 0.94
@@ -170,13 +172,9 @@ def backtest(closes: np.ndarray, X: np.ndarray, sig: np.ndarray, y: np.ndarray, 
 
 
 def next_weekdays(last_ts: int, k: int = HORIZON) -> list[str]:
+    """The k US trading days after the bar at ``last_ts`` (weekends and exchange holidays skipped)."""
     d = datetime.fromtimestamp(last_ts, timezone.utc).astimezone(NY).date()
-    out = []
-    while len(out) < k:
-        d += timedelta(days=1)
-        if d.weekday() < 5:
-            out.append(d.isoformat())
-    return out
+    return [x.isoformat() for x in next_trading_days(d, k)]
 
 
 def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None = None,
