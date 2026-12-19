@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T07:28:08.732957+08:00",
+  "generated": "2026-12-19T08:52:29.426256+08:00",
   "days": 7,
   "digest": {
     "overview": "記憶體擴產是今天的最大焦點:南亞科董事會通過明年資本支出上限 3,028 億元,年增逾 3 倍、創新高,將投入新廠房與 10 奈米級製程,但股價重挫近 9%,反映市場對記憶體供過於求的疑慮。封測方面,矽品取得中科后里約 12.5 萬平方公尺土地使用權,英特爾檳城 70 億美元先進封裝廠在停工兩年後開幕;美國則有格芯取得 210 億美元融資擴產,日本鎧俠今年設備投資約 5 兆日圓。晶圓、記憶體與封測同步擴產,明年起濺鍍靶材需求可望持續成長。貴金屬方面,美元升至 21 個月高點,金價跌 1.59% 至每盎司 3,675.1 美元,銀價 43.1 美元(-0.51%),鈀金則上漲 1.24%。",
@@ -18,6 +18,48 @@
     "source": "claude"
   },
   "items": [
+    {
+      "id": "de89d7310ee9e21d",
+      "title": "日美半導體合作再進一階 摩根大通、美銀加入格羅方德紐約建廠融資",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5DVmYzRXRWT3FrR205dmltX0Nxd1JCNHZOZWRjYWJVQkliamVrN0NPVVdwTUxTOW9QOUl3RXdzLU4tWFIwMjZaQi1GZUVmQ0J3WGozZzc1cjlSVV9lckREVWpIRVdYZ3VEang1T2VWd2dnbEFhX211YWtB?oc=5",
+      "source": "BigGo 財經",
+      "published": "2026-12-18T06:20:51+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "格羅方德 (GlobalFoundries)"
+      ],
+      "categories": [
+        "擴產與投資"
+      ],
+      "score": 4.39,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "3c586f1705dde109",
+      "title": "Gold price set for second weekly fall as hawkish Fed keeps investors wary",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVWg3RHFJOVRlQnVWc1pPM2wyMVhacTZmWUZYWlhvODFxVHN5VzhIV0l5NDg1bE9obHNMa3FhdTFESFlJSW80enM3RGVMZUduelVmanRteVNvREstOUJkOGk4Z19kRVN1UGsyNURzWWVqNlN5Si1aa3hIMWVBbUVQM25QMmdKbnhQZm9DZXo0ZEhYY204OC1SU3JvTEdyMzBWSjFB?oc=5",
+      "source": "Mining.com",
+      "published": "2026-12-18T20:24:24+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.27,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
     {
       "id": "fa78698f53394ce0",
       "title": "TWA00 加權指數- 美光營收連七季創高，南亞科擴產與終端承壓- 股市爆料同學會",
@@ -658,7 +700,5 @@
       "source": "Yahoo Finance",
       "change_pct": 1.24
     }
-  ],
-  "papers": [],
-  "research_days": 30
+  ]
 }
