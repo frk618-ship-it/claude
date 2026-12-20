@@ -55,7 +55,7 @@ section{display:grid;gap:var(--space-md);min-width:0}
 .tag{font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .st{font-size:.74rem;font-weight:700;padding:1px 8px;border-radius:4px;white-space:nowrap}
 .st-招標中{background:var(--open-soft);color:var(--open)}.st-已決標{background:var(--done-soft);color:var(--done)}
-.st-無法決標{background:var(--fail-soft);color:var(--fail)}.st-已截止{background:var(--closed-soft);color:var(--closed)}
+.st-無法決標{background:var(--fail-soft);color:var(--fail)}.st-已截止,.st-未見決標{background:var(--closed-soft);color:var(--closed)}
 .t details{font-size:.82rem;color:var(--muted)}
 .t details summary{cursor:pointer;width:max-content;max-width:100%}
 .t details ul{margin:var(--space-2xs) 0 0;padding-left:1.2em}
@@ -84,7 +84,7 @@ section{display:grid;gap:var(--space-md);min-width:0}
     <h2 id="h-list">標案清單</h2>
     <div class="filters">
       <input type="search" id="q" placeholder="搜尋標案名稱、機關、廠商" aria-label="搜尋標案名稱、機關、廠商">
-      <select id="status" aria-label="狀態"><option value="">全部狀態</option><option>招標中</option><option>已截止</option><option>已決標</option><option>無法決標</option></select>
+      <select id="status" aria-label="狀態"><option value="">全部狀態</option><option>招標中</option><option>已截止</option><option>已決標</option><option>無法決標</option><option>未見決標</option></select>
       <select id="year" aria-label="年度"><option value="">全部年度</option></select>
       <span class="count" id="count" aria-live="polite"></span>
     </div>

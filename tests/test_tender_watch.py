@@ -54,6 +54,17 @@ def test_merge_groups_notices_into_one_tender():
     assert ts[1]["status"] == "已截止"  # past the bid deadline with no award notice yet
 
 
+def test_a_failed_tender_put_out_again_counts_as_open():
+    recs = [
+        rec("20261209", "N1", "白銀2,500公斤", "無法決標公告"),
+        rec("20261216", "T2", "白銀2,500公斤", "公開招標公告", detail={"領投開標:截止投標": "115/12/22 13:00"}),
+    ]
+    assert merge(recs, CFG, today=date(2026, 12, 20))[0]["status"] == "招標中"
+    assert merge(recs, CFG, today=date(2026, 12, 23))[0]["status"] == "無法決標"
+    stale = [rec("20240101", "S", "純鈦板", "公開招標公告", job="S1")]  # no deadline, no award for months
+    assert merge(stale, CFG, today=date(2026, 12, 20))[0]["status"] == "未見決標"
+
+
 class FakeClient:
     def __init__(self, pages):
         self.pages, self.calls = pages, []

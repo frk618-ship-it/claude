@@ -7,7 +7,7 @@ categories:
   - key: target
     label: 靶材
     keywords: [靶材, 濺鍍靶, 濺射靶, 鍍膜靶, 濺鍍材料]
-    exclude: [射擊, 靶場, 靶紙, 靶機, 標靶, 箭靶, 飛靶]
+    exclude: [射擊, 靶場, 靶紙, 靶機, 標靶, 箭靶, 飛靶, 訓場]
   - key: ti
     label: 純鈦
     keywords: [純鈦, 鈦板, 鈦管, 鈦棒, 鈦材, 鈦金屬, 鈦線, 鈦錠]
@@ -23,4 +23,4 @@ categories:
   - key: silver
     label: 白銀
     keywords: [白銀, 銀錠, 銀條, 純銀, 銀粉, 銀漿, 銀塊, 硝酸銀]
-    exclude: [銀髮, 銀行, 純銀行]
+    exclude: [銀髮, 銀行, 工程, 整修, 排水, 銀錠路, 銀錠大樓, 技術服務]  # 銀錠也是地名(溪湖銀錠路、內門銀錠大樓)

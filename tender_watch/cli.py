@@ -21,6 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("-c", "--config", default="config/tenders.yaml")
     f.add_argument("-o", "--out", default=DEFAULT_OUT)
     f.add_argument("--years", type=int, help="只保留最近 N 年(預設看設定檔)")
+    f.add_argument("--offline", action="store_true", help="不連網,只用已存的公告依新設定重新整理")
     f.add_argument("--pause", type=float, default=2.0, help="每次請求間隔秒數")
     s = sub.add_parser("site", help="產生網頁 <out>/index.html")
     s.add_argument("-i", "--input", default=DEFAULT_OUT)
@@ -32,13 +33,13 @@ def main(argv: list[str] | None = None) -> int:
         cfg = load_config(args.config)
         if args.years:
             cfg.years = args.years
-        rep = run(cfg, args.out, Client(pause=args.pause))
+        rep = run(cfg, args.out, Client(pause=args.pause), search=not args.offline)
         for c in rep["summary"]["categories"]:
             print(f"{c['label']}: {c['count']} 案(招標中 {c['open']}、已決標 {c['awarded']})")
         if rep["failed_keywords"]:
             print("失敗的關鍵字:", "、".join(rep["failed_keywords"]))
         # every keyword failing means the API refused us: fail the job instead of publishing nothing new
-        return 1 if len(rep["failed_keywords"]) == sum(len(c.keywords) for c in cfg.categories) else 0
+        return 1 if not args.offline and len(rep["failed_keywords"]) == sum(len(c.keywords) for c in cfg.categories) else 0
 
     src = Path(args.input)
     if not src.exists():

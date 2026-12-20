@@ -202,8 +202,11 @@ def merge(records: list[dict], cfg: Config, today: date | None = None) -> list[d
             bidders += bd
         types = [str((n.get("brief") or {}).get("type") or "") for n in notes]
         status = status_of(types)
-        if status == "招標中" and deadline and deadline[:10] < today.isoformat():
-            status = "已截止"
+        if status != "已決標" and deadline:
+            # a failed tender is often re-tendered under the same job number: an open deadline wins
+            status = "招標中" if deadline[:10] >= today.isoformat() else ("無法決標" if status == "無法決標" else "已截止")
+        elif status == "招標中" and _iso(latest.get("date")) < (today - timedelta(days=45)).isoformat():
+            status = "未見決標"  # no deadline in the data and no award notice for weeks: don't call it open
         tenders.append({
             "id": f"{unit_id}|{job}",
             "title": title,
@@ -269,8 +272,9 @@ def summarize(tenders: list[dict], cfg: Config) -> dict:
     }
 
 
-def run(cfg: Config, out: str | Path, client: Client | None = None, today: date | None = None) -> dict:
-    """Search every keyword, merge with the previous file (so a partial run keeps older finds) and write it."""
+def run(cfg: Config, out: str | Path, client: Client | None = None, today: date | None = None, search: bool = True) -> dict:
+    """Search every keyword, merge with the previous file (so a partial run keeps older finds) and write it.
+    search=False only re-groups the stored notices (e.g. after changing keywords or exclude words)."""
     client = client or Client()
     today = today or datetime.now(TPE).date()
     since = int((today - timedelta(days=365 * cfg.years)).strftime("%Y%m%d"))
@@ -278,7 +282,7 @@ def run(cfg: Config, out: str | Path, client: Client | None = None, today: date 
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
     records: list[dict] = list(old.get("records") or [])
     failed = []
-    for c in cfg.categories:
+    for c in cfg.categories if search else []:
         for kw in c.keywords:
             try:
                 got = search_title(client, kw, since, cfg.max_pages)

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T14:22+08:00",
+ "generated_at": "2026-12-20T14:25+08:00",
  "since": "2023-12-21",
  "source": "政府電子採購網(經 g0v 標案 API,pcc-api.openfun.app)",
  "config": [
@@ -73,16 +73,16 @@
    {
     "key": "target",
     "label": "靶材",
-    "count": 8,
-    "open": 4,
-    "awarded": 4,
-    "award_total": 27205930
+    "count": 5,
+    "open": 0,
+    "awarded": 2,
+    "award_total": 20320930
    },
    {
     "key": "ti",
     "label": "純鈦",
     "count": 25,
-    "open": 3,
+    "open": 1,
     "awarded": 15,
     "award_total": 172467076
    },
@@ -90,7 +90,7 @@
     "key": "ti_alloy",
     "label": "鈦合金",
     "count": 44,
-    "open": 2,
+    "open": 1,
     "awarded": 37,
     "award_total": 291174122
    },
@@ -98,17 +98,17 @@
     "key": "ni_alloy",
     "label": "鎳基合金",
     "count": 29,
-    "open": 12,
+    "open": 0,
     "awarded": 15,
     "award_total": 677047324
    },
    {
     "key": "silver",
     "label": "白銀",
-    "count": 24,
-    "open": 3,
-    "awarded": 20,
-    "award_total": 512477599
+    "count": 19,
+    "open": 1,
+    "awarded": 15,
+    "award_total": 463519148
    }
   ],
   "top_agencies": [
@@ -118,7 +118,7 @@
    },
    {
     "name": "國防部海軍司令部",
-    "count": 16
+    "count": 13
    },
    {
     "name": "中央造幣廠",
@@ -165,10 +165,6 @@
     "count": 3
    },
    {
-    "name": "高雄市立內門國民中學",
-    "count": 3
-   },
-   {
     "name": "臺中榮民總醫院",
     "count": 3
    },
@@ -190,6 +186,10 @@
    },
    {
     "name": "台灣電力股份有限公司大潭發電廠",
+    "count": 2
+   },
+   {
+    "name": "衛生福利部屏東醫院",
     "count": 2
    }
   ],
@@ -373,7 +373,7 @@
     "ti_alloy"
    ],
    "subject": "財物類352-醫藥產品",
-   "status": "無法決標",
+   "status": "招標中",
    "first_date": "2026-11-10",
    "latest_date": "2026-12-18",
    "deadline": "2026-12-23 17:00",
@@ -478,7 +478,7 @@
     "ti"
    ],
    "subject": "財物類352-醫藥產品",
-   "status": "無法決標",
+   "status": "招標中",
    "first_date": "2026-11-16",
    "latest_date": "2026-12-16",
    "deadline": "2026-12-21 17:00",
@@ -515,7 +515,7 @@
     "silver"
    ],
    "subject": "財物類413-基本貴金屬及包覆貴金屬之金屬",
-   "status": "無法決標",
+   "status": "招標中",
    "first_date": "2026-11-11",
    "latest_date": "2026-12-16",
    "deadline": "2026-12-22 13:00",
@@ -843,52 +843,6 @@
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261021&fn=BDM-1-71311437.xml"
   },
   {
-   "id": "3.76.47|115-171-174-131",
-   "title": "溪湖鎮銀錠排水、頂庄排水及崙仔腳排水改善工程",
-   "unit_id": "3.76.47",
-   "unit_name": "彰化縣政府",
-   "job_number": "115-171-174-131",
-   "categories": [
-    "silver"
-   ],
-   "subject": "工程類5133-水道、海港、水壩及其他水利工程",
-   "status": "已決標",
-   "first_date": "2026-09-29",
-   "latest_date": "2026-10-21",
-   "deadline": "2026-10-20 09:00",
-   "budget": 10060000,
-   "award": 9355800,
-   "winners": [
-    "五運營造有限公司"
-   ],
-   "bidders": [
-    "五運營造有限公司"
-   ],
-   "notices": [
-    {
-     "date": "2026-10-21",
-     "type": "決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261021&fn=BDM-1-71310855.xml"
-    },
-    {
-     "date": "2026-10-12",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzNDc4MjU"
-    },
-    {
-     "date": "2026-10-12",
-     "type": "無法決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261012&fn=NAI-1-71302337.xml"
-    },
-    {
-     "date": "2026-09-29",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzMzcxMzQ"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261021&fn=BDM-1-71310855.xml"
-  },
-  {
    "id": "3.5.48|PE16028",
    "title": "大五金(銅鎳合金管34項)",
    "unit_id": "3.5.48",
@@ -898,7 +852,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-10-20",
    "latest_date": "2026-10-20",
    "deadline": null,
@@ -1017,7 +971,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-10-05",
    "latest_date": "2026-10-05",
    "deadline": null,
@@ -1136,7 +1090,7 @@
     "target"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-08-27",
    "latest_date": "2026-08-27",
    "deadline": null,
@@ -1441,7 +1395,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-06-24",
    "latest_date": "2026-06-24",
    "deadline": null,
@@ -1597,7 +1551,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-01-28",
    "latest_date": "2026-05-18",
    "deadline": null,
@@ -1666,7 +1620,7 @@
     "silver"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-05-08",
    "latest_date": "2026-05-08",
    "deadline": null,
@@ -1693,7 +1647,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-05-07",
    "latest_date": "2026-05-07",
    "deadline": null,
@@ -1937,7 +1891,7 @@
     "target"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-03-18",
    "latest_date": "2026-03-18",
    "deadline": null,
@@ -2062,7 +2016,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2026-01-22",
    "latest_date": "2026-01-22",
    "deadline": null,
@@ -2140,52 +2094,6 @@
     }
    ],
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20260121&fn=BDM-1-71093132.xml"
-  },
-  {
-   "id": "3.97.6|114-007",
-   "title": "高雄市立內門國民中學「銀錠大樓東側廁所整修工程」",
-   "unit_id": "3.97.6",
-   "unit_name": "高雄市立內門國民中學",
-   "job_number": "114-007",
-   "categories": [
-    "silver"
-   ],
-   "subject": "工程類5179-其他裝修工程",
-   "status": "已決標",
-   "first_date": "2025-12-24",
-   "latest_date": "2026-01-15",
-   "deadline": "2026-01-12 17:00",
-   "budget": 3628651,
-   "award": 3628651,
-   "winners": [
-    "鑫茂億營造有限公司"
-   ],
-   "bidders": [
-    "鑫茂億營造有限公司"
-   ],
-   "notices": [
-    {
-     "date": "2026-01-15",
-     "type": "決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20260115&fn=BDM-1-71087426.xml"
-    },
-    {
-     "date": "2026-01-07",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzExMTcwODY"
-    },
-    {
-     "date": "2026-01-07",
-     "type": "無法決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20260107&fn=NAI-1-71078611.xml"
-    },
-    {
-     "date": "2025-12-24",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzExMDU0OTA"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20260115&fn=BDM-1-71087426.xml"
   },
   {
    "id": "A.21.100.32|2880-114078",
@@ -2842,37 +2750,6 @@
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20251016&fn=BDM-1-70994843.xml"
   },
   {
-   "id": "3.97.6|114-006",
-   "title": "高雄市立內門國民中學銀錠大樓東側廁所整修工程委託設計監造技術服務",
-   "unit_id": "3.97.6",
-   "unit_name": "高雄市立內門國民中學",
-   "job_number": "114-006",
-   "categories": [
-    "silver"
-   ],
-   "subject": null,
-   "status": "已決標",
-   "first_date": "2025-09-24",
-   "latest_date": "2025-09-24",
-   "deadline": null,
-   "budget": null,
-   "award": 294000,
-   "winners": [
-    "鍾佳霖建築師事務所"
-   ],
-   "bidders": [
-    "鍾佳霖建築師事務所"
-   ],
-   "notices": [
-    {
-     "date": "2025-09-24",
-     "type": "決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250924&fn=BDM-1-70979916.xml"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250924&fn=BDM-1-70979916.xml"
-  },
-  {
    "id": "3.9.20.1|UM141490",
    "title": "114-117 年總分院鈦金屬血管夾開口合約招標案",
    "unit_id": "3.9.20.1",
@@ -2918,7 +2795,7 @@
     "silver"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2025-09-17",
    "latest_date": "2025-09-17",
    "deadline": null,
@@ -3095,56 +2972,6 @@
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250826&fn=BDM-1-70957900.xml"
   },
   {
-   "id": "3.5.48|PC14039P039",
-   "title": "訓場靶材採購案",
-   "unit_id": "3.5.48",
-   "unit_name": "國防部海軍司令部",
-   "job_number": "PC14039P039",
-   "categories": [
-    "target"
-   ],
-   "subject": "財物類31-木製品,軟木製品,草及編結材料產品",
-   "status": "已決標",
-   "first_date": "2025-06-12",
-   "latest_date": "2025-08-04",
-   "deadline": "2025-07-09 17:00",
-   "budget": 6000000,
-   "award": 4680000,
-   "winners": [
-    "喬威土木包工業",
-    "尚皇室內裝修工程有限公司",
-    "晶櫻科技企業有限公司"
-   ],
-   "bidders": [
-    "喬威土木包工業",
-    "尚皇室內裝修工程有限公司",
-    "晶櫻科技企業有限公司"
-   ],
-   "notices": [
-    {
-     "date": "2025-08-04",
-     "type": "決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250804&fn=BDM-1-70941648.xml"
-    },
-    {
-     "date": "2025-07-03",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzA5NDQyOTQ"
-    },
-    {
-     "date": "2025-07-01",
-     "type": "無法決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250701&fn=NAI-1-70914885.xml"
-    },
-    {
-     "date": "2025-06-12",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzA5MjY5NDU"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250804&fn=BDM-1-70941648.xml"
-  },
-  {
    "id": "3.5.48|PE14069P186",
    "title": "銅鎳合金管等45項",
    "unit_id": "3.5.48",
@@ -3200,7 +3027,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2025-07-11",
    "latest_date": "2025-07-11",
    "deadline": null,
@@ -3227,7 +3054,7 @@
     "ti"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2025-07-03",
    "latest_date": "2025-07-03",
    "deadline": null,
@@ -3245,42 +3072,6 @@
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250703&fn=PPW-1-70071351.xml"
   },
   {
-   "id": "3.97.6|114-005",
-   "title": "高雄市立內門國民中學「114年銀錠大樓前庭地坪及右側排水環境整建工程｣採購",
-   "unit_id": "3.97.6",
-   "unit_name": "高雄市立內門國民中學",
-   "job_number": "114-005",
-   "categories": [
-    "silver"
-   ],
-   "subject": "工程類5162-水管及排水設施鋪設工程",
-   "status": "已決標",
-   "first_date": "2025-06-13",
-   "latest_date": "2025-06-20",
-   "deadline": "2025-06-18 17:00",
-   "budget": 1292235,
-   "award": 1230000,
-   "winners": [
-    "慶鴻土木包工業"
-   ],
-   "bidders": [
-    "慶鴻土木包工業"
-   ],
-   "notices": [
-    {
-     "date": "2025-06-20",
-     "type": "決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250620&fn=BDM-1-70907468.xml"
-    },
-    {
-     "date": "2025-06-13",
-     "type": "公開取得報價單或企劃書公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzA5Mjc2OTc"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250620&fn=BDM-1-70907468.xml"
-  },
-  {
    "id": "45002910|BE114A08P",
    "title": "龍潭院區廢鈦合金單價決標整批交貨標售",
    "unit_id": "45002910",
@@ -3290,7 +3081,7 @@
     "ti_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2025-06-04",
    "latest_date": "2025-06-04",
    "deadline": null,
@@ -3446,49 +3237,6 @@
     }
    ],
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250506&fn=BDM-1-70869253.xml"
-  },
-  {
-   "id": "3.13.52.11|RC-114-1111-0001",
-   "title": "溪湖-溪湖鎮銀錠路等汰換管線工程",
-   "unit_id": "3.13.52.11",
-   "unit_name": "台灣自來水股份有限公司第十一區管理處",
-   "job_number": "RC-114-1111-0001",
-   "categories": [
-    "silver"
-   ],
-   "subject": "工程類5162-水管及排水設施鋪設工程",
-   "status": "已決標",
-   "first_date": "2025-04-18",
-   "latest_date": "2025-04-30",
-   "deadline": "2025-04-29 09:30",
-   "budget": 48749617,
-   "award": 34450000,
-   "winners": [
-    "世杰工程有限公司"
-   ],
-   "bidders": [
-    "世杰工程有限公司",
-    "振益水電工業股份有限公司",
-    "禾諧工程有限公司",
-    "沅盛工程有限公司",
-    "祐晨工程有限公司",
-    "益邦營造有限公司",
-    "宬泰工程有限公司",
-    "宏堡工程股份有限公司"
-   ],
-   "notices": [
-    {
-     "date": "2025-04-30",
-     "type": "決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250430&fn=BDM-1-70864898.xml"
-    },
-    {
-     "date": "2025-04-18",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzA4NzkxMjA"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250430&fn=BDM-1-70864898.xml"
   },
   {
    "id": "3.47.2|114037813",
@@ -3876,33 +3624,6 @@
    "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzA4NTA2Mjg"
   },
   {
-   "id": "3.5.48|PC14039P",
-   "title": "三軍聯訓基地訓場靶材採購",
-   "unit_id": "3.5.48",
-   "unit_name": "國防部海軍司令部",
-   "job_number": "PC14039P",
-   "categories": [
-    "target"
-   ],
-   "subject": null,
-   "status": "招標中",
-   "first_date": "2025-03-03",
-   "latest_date": "2025-03-03",
-   "deadline": null,
-   "budget": null,
-   "award": null,
-   "winners": [],
-   "bidders": [],
-   "notices": [
-    {
-     "date": "2025-03-03",
-     "type": "公開徵求廠商提供參考資料公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250303&fn=PPW-1-70060902.xml"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250303&fn=PPW-1-70060902.xml"
-  },
-  {
    "id": "A.21.100.50|KM114-0123",
    "title": "鈦合金股骨/脛骨微創與鎖定骨折內固定系統",
    "unit_id": "A.21.100.50",
@@ -4089,7 +3810,7 @@
     "silver"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2025-01-02",
    "latest_date": "2025-01-02",
    "deadline": null,
@@ -4660,7 +4381,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2024-08-07",
    "latest_date": "2024-08-07",
    "deadline": null,
@@ -4743,7 +4464,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2024-07-18",
    "latest_date": "2024-07-18",
    "deadline": null,
@@ -4770,7 +4491,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2024-07-15",
    "latest_date": "2024-07-15",
    "deadline": null,
@@ -4797,7 +4518,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2024-07-11",
    "latest_date": "2024-07-11",
    "deadline": null,
@@ -5181,7 +4902,7 @@
     "ni_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2024-05-24",
    "latest_date": "2024-05-24",
    "deadline": null,
@@ -5587,45 +5308,6 @@
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20240320&fn=BDM-1-70536927.xml"
   },
   {
-   "id": "3.5.48|PC13040P040",
-   "title": "三軍聯訓基地訓場靶材採購案",
-   "unit_id": "3.5.48",
-   "unit_name": "國防部海軍司令部",
-   "job_number": "PC13040P040",
-   "categories": [
-    "target"
-   ],
-   "subject": "財物類31-木製品,軟木製品,草及編結材料產品",
-   "status": "已決標",
-   "first_date": "2024-02-19",
-   "latest_date": "2024-03-07",
-   "deadline": "2024-02-27 17:00",
-   "budget": 3000000,
-   "award": 2205000,
-   "winners": [
-    "鼎欣開發企業社"
-   ],
-   "bidders": [
-    "鼎欣開發企業社",
-    "竣雅廣告社",
-    "裕輝企業行",
-    "泓尚室內裝修工程有限公司"
-   ],
-   "notices": [
-    {
-     "date": "2024-03-07",
-     "type": "決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20240307&fn=BDM-1-70526677.xml"
-    },
-    {
-     "date": "2024-02-19",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzA1MTkzODQ"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20240307&fn=BDM-1-70526677.xml"
-  },
-  {
    "id": "A.21.100.43|112112701R",
    "title": "鈦合金股骨固定系統",
    "unit_id": "A.21.100.43",
@@ -5676,7 +5358,7 @@
     "target"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2024-02-21",
    "latest_date": "2024-02-21",
    "deadline": null,
@@ -5779,7 +5461,7 @@
     "ti"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2024-01-11",
    "latest_date": "2024-01-11",
    "deadline": null,
@@ -5806,7 +5488,7 @@
     "ti_alloy"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2024-01-10",
    "latest_date": "2024-01-10",
    "deadline": null,
@@ -5896,7 +5578,7 @@
     "ti"
    ],
    "subject": null,
-   "status": "招標中",
+   "status": "未見決標",
    "first_date": "2023-12-28",
    "latest_date": "2023-12-28",
    "deadline": null,
