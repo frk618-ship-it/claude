@@ -1,9 +1,12 @@
 name: 政府標案
 # 依標案名稱搜尋政府電子採購網(g0v 標案 API,pcc-api.openfun.app)中靶材、純鈦、鈦合金、鎳基合金、白銀的標案
-# (關鍵字在 config/tenders.yaml),整理成 reports/tenders/tenders.json,commit 回 main 後重新發布網站(<網站>/tenders/)。
+# (關鍵字在 config/tenders.yaml),整理成 reports/tenders/tenders.json,commit 回 main 後重新發布網站(<網站>/tenders/)。每週一自動執行,也可手動觸發。
 # API 對訪客依 IP 限流,所以在 GitHub Actions 上抓;每次請求間隔幾秒,遇到 429 會退避重試。
 
 on:
+  schedule:
+    # 每週一台北時間 05:41(UTC 週日 21:41),在商機雷達(06:23)與每日新聞(07:27)之前
+    - cron: "41 21 * * 0"
   workflow_dispatch:
     inputs:
       years:
