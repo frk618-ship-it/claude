@@ -542,8 +542,12 @@ function renderForecast() {
     let verdict = "";
     if (volAi) {
       const rl = volAi.rolling || {}, v = volAi.vol || {};
+      const vb = f.vol_blend;
       verdict += `價格區間的寬度改用${esc(volAi.name)}(${esc(volAi.algorithm || "")})預測的未來 ${v.horizon ?? "—"} 個交易日波動:年化 ${v.annual_pct ?? "—"}%`
-        + `(前 ${v.horizon ?? "—"} 日實際 ${v.naive_annual_pct ?? "—"}%)。它在滾動回測(${rl.folds ?? "—"} 段、有效樣本 ${rl.n_eff ?? "—"} 筆)的波動平均誤差 ${rl.err != null ? rl.err.toFixed(1) : "—"}%,`
+        + `(前 ${v.horizon ?? "—"} 日實際 ${v.naive_annual_pct ?? "—"}%)`
+        + (vb && vb.ai_days < f.horizon_days && vb.long_run_annual_pct != null
+          ? `;第 ${vb.ai_days} 個交易日之後,波動以半衰期 ${vb.half_life} 個交易日逐步回到過去一年的實際波動(年化 ${vb.long_run_annual_pct}%)` : "")
+        + `。它在滾動回測(${rl.folds ?? "—"} 段、有效樣本 ${rl.n_eff ?? "—"} 筆)的波動平均誤差 ${rl.err != null ? rl.err.toFixed(1) : "—"}%,`
         + `顯著小於「沿用前 ${rl.horizon ?? "—"} 日波動」的 ${rl.naive_err != null ? rl.naive_err.toFixed(1) : "—"}%(p = ${rl.p_value == null ? "—" : rl.p_value < 0.001 ? "<0.001" : rl.p_value.toFixed(3)});中位數與漲跌方向仍是統計模型。 `;
     }
     if (bt) {

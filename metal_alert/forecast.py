@@ -177,8 +177,37 @@ def next_weekdays(last_ts: int, k: int = HORIZON) -> list[str]:
     return [x.isoformat() for x in next_trading_days(d, k)]
 
 
+LONG_RUN_DAYS = 252      # long-run volatility: realized over the past year
+VOL_HALF_LIFE = 10       # trading days for an outside volatility to drift halfway back to the long-run level
+
+
+def long_run_sigma(closes, days: int = LONG_RUN_DAYS) -> float | None:
+    """Daily realized volatility (log-return RMS) of the last ``days`` returns."""
+    c = np.asarray(closes, dtype=float)[-(days + 1):]
+    c = c[c > 0]
+    if len(c) < 30:
+        return None
+    r = np.diff(np.log(c))
+    return float(np.sqrt(np.mean(r * r)))
+
+
+def blend_sigma(ai: float, ai_days: int, long_run: float | None, horizon: int,
+                half_life: float = VOL_HALF_LIFE) -> list[float]:
+    """Daily volatility for each forecast day: the outside forecast for its own ``ai_days``, then the variance
+    decays back to the long-run level with the given half-life (a GARCH-style term structure)."""
+    out = []
+    phi = 0.5 ** (1 / half_life)
+    for k in range(1, int(horizon) + 1):
+        if long_run is None or k <= ai_days:
+            out.append(float(ai))
+        else:
+            v = long_run ** 2 + (ai ** 2 - long_run ** 2) * phi ** (k - ai_days)
+            out.append(math.sqrt(max(v, 0.0)))
+    return out
+
+
 def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None = None,
-             horizon: int = HORIZON, sigma: float | None = None) -> dict | None:
+             horizon: int = HORIZON, sigma: float | list[float] | None = None) -> dict | None:
     """Forecast ``horizon`` trading days ahead from daily bars (oldest first); None when the history is too short.
 
     ``center`` (date -> price) replaces the statistical centre line with an outside model's
@@ -188,7 +217,8 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
 
     ``sigma`` (daily log-return volatility) replaces this model's EWMA volatility with an outside
     forecast (the silver AI volatility model): the bands use it directly, without the calibration
-    stretch that corrects the EWMA estimate, and the expected move stays the statistical one.
+    stretch that corrects the EWMA estimate, and the expected move stays the statistical one. A list gives
+    one daily volatility per forecast day (see ``blend_sigma``); the band on day k uses their summed variance.
     """
     closes = np.array([b.close for b in daily], dtype=float)
     if len(closes) < MIN_TRAIN + 80:
@@ -210,10 +240,16 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
     base = float(closes[t])
     days = next_weekdays(daily[-1].ts, H)
     stat_s, stat_scale = s, scale
-    if sigma and sigma > 0:
+    cum = [s * math.sqrt(k) for k in range(1, H + 1)]      # k-day sigma
+    if isinstance(sigma, (int, float)):
+        sigma = [float(sigma)] * H if sigma > 0 else None
+    if sigma and len(sigma) >= H and all(v > 0 for v in sigma[:H]):
         move = z * s * math.sqrt(H)              # expected H-day log move, kept as is
-        s, scale = float(sigma), 1.0
-        z = move / (s * math.sqrt(H))
+        cum = list(np.sqrt(np.cumsum(np.square(np.asarray(sigma[:H], dtype=float)))))
+        s, scale = cum[-1] / math.sqrt(H), 1.0   # s: the average daily sigma over the H days
+        z = move / cum[-1]
+    else:
+        sigma = None
     stat_z = z
     if center:
         last_day = days[-1]
@@ -222,7 +258,7 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
             z = math.log(center[last_day] / base) / (s * math.sqrt(H))
     path = []
     for k, day in enumerate(days, start=1):
-        sk = s * math.sqrt(k)
+        sk = cum[k - 1]
         if center and center.get(day, 0) > 0:
             drift = math.log(center[day] / base)
         else:

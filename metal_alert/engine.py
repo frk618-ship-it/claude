@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,7 +13,7 @@ from zoneinfo import ZoneInfo
 from . import alerts as al
 from . import silver_ai
 from .config import Config
-from .forecast import NY, forecast, next_weekdays
+from .forecast import NY, VOL_HALF_LIFE, blend_sigma, forecast, long_run_sigma, next_weekdays
 from .signals import analyse
 from .yahoo import Fetcher, fetch_bars, http_fetch
 
@@ -28,13 +29,20 @@ def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
     """
     if not daily:
         return None
-    center, sigma, model = None, None, None
+    center, sigma, model, blend = None, None, None, None
     if spec.symbol == silver_ai.SYMBOL and data_dir is not None:
         ai, why = silver_ai.load(data_dir)
         if ai:
             last_date = datetime.fromtimestamp(daily[-1].ts, timezone.utc).astimezone(NY).date().isoformat()
             if silver_ai.is_vol(ai):
                 sigma = silver_ai.sigma_for(ai, last_date)
+                if sigma is not None:
+                    # the AI's own horizon, then back to the long-run volatility
+                    ai_days = int((ai.get("vol") or {}).get("horizon") or spec.forecast_days)
+                    long_run = long_run_sigma([b.close for b in daily])
+                    sigma = blend_sigma(sigma, ai_days, long_run, spec.forecast_days)
+                    blend = {"ai_days": min(ai_days, spec.forecast_days), "half_life": VOL_HALF_LIFE,
+                             "long_run_annual_pct": round(long_run * math.sqrt(252) * 100, 1) if long_run else None}
                 if sigma is None:
                     why = (f"AI 波動預測的基準日({ai.get('base_date')})落後最新行情超過 {silver_ai.MAX_LAG_DAYS} "
                            "個交易日或數值不合理,可能尚未更新")
@@ -54,6 +62,8 @@ def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
     f = forecast(daily, center=center, horizon=spec.forecast_days, sigma=sigma)
     if f is not None and model:
         f["model"] = model
+        if sigma and blend:
+            f["vol_blend"] = blend
     return f
 
 

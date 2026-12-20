@@ -306,3 +306,25 @@ def test_vol_gate_needs_a_significant_win_over_the_naive_guess(tmp_path):
     _vol_file(tmp_path, daily)
     ai, why = silver_ai.load(tmp_path)
     assert ai is not None and why == ""
+
+
+def test_blend_sigma_keeps_the_ai_horizon_then_reverts():
+    path = F.blend_sigma(0.02, 5, 0.04, 20, half_life=10)
+    assert path[:5] == [0.02] * 5
+    assert 0.02 < path[5] < path[10] < path[-1] < 0.04
+    assert path[14] ** 2 == pytest.approx(0.04 ** 2 + (0.02 ** 2 - 0.04 ** 2) * 0.5, rel=1e-9)   # one half-life
+    assert F.blend_sigma(0.02, 5, None, 8) == [0.02] * 8
+    assert F.long_run_sigma([100 * math.exp(0.01 * (i % 2)) for i in range(300)]) == pytest.approx(0.01)
+
+
+def test_engine_blends_a_short_ai_volatility_into_the_long_run(tmp_path):
+    cfg = load_config(CONFIG)
+    daily = _daily()
+    ai = _vol_file(tmp_path, daily, daily_vol=0.005)
+    ai["vol"]["horizon"] = 5
+    (tmp_path / silver_ai.FILE).write_text(json.dumps(ai, ensure_ascii=False), encoding="utf-8")
+    snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
+    ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
+    assert ag["vol_blend"]["ai_days"] == 5 and ag["vol_blend"]["long_run_annual_pct"] > 0
+    assert ag["sigma_week_pct"] > 0.5 * math.sqrt(20)          # wider than the 5-day AI level held for 20 days
+    assert "逐步回到過去一年的實際波動" in render_page(snap)
