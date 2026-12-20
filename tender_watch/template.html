@@ -67,6 +67,15 @@ section{display:grid;gap:var(--space-md);min-width:0}
 .rank li span{color:var(--muted);font-size:.8rem}
 .empty{color:var(--muted);padding:var(--space-lg);text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:8px}
 .note{font-size:.82rem;color:var(--muted)}
+.mint{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:var(--space-sm) var(--space-md);display:grid;gap:var(--space-sm);min-width:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mint table{border-collapse:collapse;width:100%;min-width:720px;font-size:.86rem}
+.mint th,.mint td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.mint th{color:var(--muted);font-weight:600;font-size:.8rem}
+.mint td.num,.mint th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mint tr.sub td{color:var(--muted);font-size:.8rem;border-bottom-style:dashed;white-space:normal}
+.mint .win{font-weight:600}
+.open-call{background:var(--open-soft);border-radius:6px;padding:var(--space-xs) var(--space-sm);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -79,6 +88,10 @@ section{display:grid;gap:var(--space-md);min-width:0}
   <section aria-labelledby="h-stats">
     <h2 id="h-stats">品項概況 <small>點卡片篩選</small></h2>
     <div class="stats" id="stats"></div>
+  </section>
+  <section aria-labelledby="h-mint" id="mint-sec" hidden>
+    <h2 id="h-mint">中央造幣廠白銀採購 <small>每公斤單價與國際行情比較</small></h2>
+    <div class="mint" id="mint"></div>
   </section>
   <section aria-labelledby="h-list">
     <h2 id="h-list">標案清單</h2>
@@ -139,7 +152,31 @@ function render() {
   $("foot").textContent = `資料來源:${DATA.source}。依標案名稱比對關鍵字,可能漏掉名稱沒寫材質的標案,也可能含少數無關標案;金額與得標廠商以採購網公告為準。${DATA.failed_keywords && DATA.failed_keywords.length ? `本次未抓到:${DATA.failed_keywords.join("、")}。` : ""}`;
 }
 
+function renderMint() {
+  const m = DATA && DATA.mint_silver;
+  if (!m || !(m.awards || []).length) return;
+  $("mint-sec").hidden = false;
+  const n = (v) => v == null ? "—" : Math.round(v).toLocaleString();
+  const pct = (v) => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+  const open = (m.open || []).map((o) => `<div class="open-call"><b>招標中:</b><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.title)}</a>(案號 <span class="mono">${esc(o.job_number)}</span>),截止投標 <b class="mono">${esc(o.deadline || "—")}</b>。
+    以 ${esc(o.market_date || "—")} 行情計,每公斤約 <b class="mono">${n(o.market_per_kg)}</b> 元,${n(o.kg)} 公斤約 <b class="mono">${money(o.market_total)}</b>;過去決標溢價 ${esc(premiumRange(m.awards))}。</div>`).join("");
+  const rows = m.awards.map((r) => `<tr><td class="mono">${esc(r.award_date)}</td><td class="num">${n(r.kg)}</td>
+      <td class="num"><b>${n(r.per_kg)}</b></td><td class="num"><b>${pct(r.premium_pct)}</b></td><td class="num">${n(r.market_per_kg)}</td><td class="num">${n(r.reserve_per_kg)}</td>
+      <td class="win">${esc(r.winner)}</td><td class="num">${r.bidders ?? "—"}</td><td class="num">${n(r.award)}</td>
+      <td><a href="${esc(r.url)}" target="_blank" rel="noopener">公告</a></td></tr>`
+    + r.supplements.map((x) => `<tr class="sub"><td colspan="10">└ 追加 <span class="mono">${esc(x.job_number)}</span>:${n(x.award)} 元,約 ${x.kg ?? "—"} 公斤(交貨超重,依原單價補付)</td></tr>`).join("")).join("");
+  $("mint").innerHTML = `${open}<div class="scroll"><table>
+    <thead><tr><th>決標日</th><th class="num">數量(kg)</th><th class="num">每公斤(元)</th><th class="num">溢價</th><th class="num">國際行情/kg</th><th class="num">底價/kg</th>
+      <th>得標廠商</th><th class="num">投標家數</th><th class="num">決標金額(元)</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">國際行情 = 決標日前一個美國交易日的 COMEX 白銀收盤價 × 美元兌台幣匯率(投標在台北 13:00 截止,早於當天美國開盤)。溢價 = 每公斤決標價 ÷ 國際行情 − 1,包含運費、精煉與資金成本。未得標廠商:${m.awards.map((r) => r.losers.length ? `${esc(r.award_date)} ${r.losers.map(esc).join("、")}` : "").filter(Boolean).join(";") || "—"}。</p>`;
+}
+function premiumRange(rows) {
+  const v = rows.map((r) => r.premium_pct).filter((x) => x != null);
+  return v.length ? `${Math.min(...v).toFixed(1)}% ~ ${Math.max(...v).toFixed(1)}%` : "—";
+}
+
 if (DATA) {
+  renderMint();
   const years = [...new Set(DATA.tenders.map((t) => t.latest_date.slice(0, 4)))].sort().reverse();
   $("year").innerHTML += years.map((y) => `<option>${y}</option>`).join("");
 }

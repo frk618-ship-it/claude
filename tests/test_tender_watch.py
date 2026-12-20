@@ -129,3 +129,27 @@ def test_a_dash_one_job_is_tagged_as_a_supplement_of_the_original():
             rec("20260817", "B", "白銀1,000公斤", "決標公告", job="115041314-1", detail={"決標資料:總決標金額": "313,824元"})]
     ts = {t["job_number"]: t for t in merge(recs, CFG, today=date(2026, 12, 20))}
     assert ts["115041314-1"]["supplement_of"] == "115041314" and ts["115041314"]["supplement_of"] is None
+
+
+def test_mint_silver_per_kg_and_premium_against_the_close_before_the_award(tmp_path):
+    from tender_watch.prices import kg_in, mint_silver, roc_date
+
+    assert kg_in("白銀3,000公斤") == 3000 and kg_in("白銀條塊外包裝") is None and roc_date("115/05/05") == "2026-05-05"
+    det = {"latest_date": "2026-05-07", "api": {"records": [{"date": "20260507", "brief": {"type": "決標公告"}, "detail": {
+        "決標資料:決標日期": "115/05/05", "決標資料:底價金額": "82,775,700元", "決標資料:總決標金額": "80,169,600元", "投標廠商:投標廠商家數": "1"}}]}}
+    (tmp_path / "3.47.2_115041314.json").write_text(json.dumps(det, ensure_ascii=False), encoding="utf-8")
+    t = lambda job, status, award, sup=None, deadline=None: {
+        "unit_id": "3.47.2", "unit_name": "中央造幣廠", "job_number": job, "title": "白銀1,000公斤" if job != "N" else "白銀2,500公斤",
+        "status": status, "award": award, "supplement_of": sup, "latest_date": "2026-05-07", "deadline": deadline,
+        "winners": ["鑫科材料科技股份有限公司"], "bidders": ["鑫科材料科技股份有限公司"], "url": "u"}
+    rep = {"tenders": [t("115041314", "已決標", 80169600), t("115041314-1", "已決標", 313824, "115041314"),
+                       t("N", "招標中", None, deadline="2026-12-22 13:00")]}
+    # 2026-05-05 is the award day: the close of 05-04 (and not 05-05) is the benchmark
+    hist = {"SI=F": {"2026-05-04": 73.11, "2026-05-05": 99.0, "2026-12-18": 43.0},
+            "TWD=X": {"2026-05-04": 31.6, "2026-05-05": 31.6, "2026-12-18": 33.0}}
+    out = mint_silver(rep, tmp_path, history=hist.__getitem__, today=date(2026, 12, 20))
+    a = out["awards"][0]
+    assert (a["per_kg"], a["reserve_per_kg"], a["bidders"], a["market_date"]) == (80170, 82776, 1, "2026-05-04")
+    assert a["market_per_kg"] == round(73.11 * 32.1507466 * 31.6) and a["premium_pct"] == 7.9
+    assert a["supplements"] == [{"job_number": "115041314-1", "award": 313824, "kg": 3.91}] and len(out["awards"]) == 1
+    assert out["open"][0]["market_total"] == round(43.0 * 32.1507466 * 33.0 * 2500)

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T14:44+08:00",
+ "generated_at": "2026-12-20T14:46+08:00",
  "since": "2023-12-21",
  "source": "政府電子採購網(經 g0v 標案 API,pcc-api.openfun.app)",
  "config": [
@@ -17196,5 +17196,115 @@
     "領投開標:截止投標": "113/01/17 17:00"
    }
   }
- ]
+ ],
+ "mint_silver": {
+  "awards": [
+   {
+    "job_number": "115041314",
+    "award_date": "2026-05-05",
+    "kg": 1000.0,
+    "winner": "鑫科材料科技股份有限公司",
+    "bidders": 1,
+    "losers": [],
+    "award": 80169600,
+    "reserve": 82775700,
+    "per_kg": 80170,
+    "reserve_per_kg": 82776,
+    "market_date": "2026-05-04",
+    "market_per_kg": 74270,
+    "premium_pct": 7.9,
+    "supplements": [
+     {
+      "job_number": "115041314-1",
+      "award": 313824,
+      "kg": 3.91
+     }
+    ],
+    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20260507&fn=BDM-1-71172167.xml"
+   },
+   {
+    "job_number": "114130814",
+    "award_date": "2025-12-09",
+    "kg": 3000.0,
+    "winner": "寰宇精密檢測股份有限公司",
+    "bidders": 2,
+    "losers": [
+     "鑫科材料科技股份有限公司"
+    ],
+    "award": 187015500,
+    "reserve": 187673850,
+    "per_kg": 62338,
+    "reserve_per_kg": 62558,
+    "market_date": "2025-12-08",
+    "market_per_kg": 58096,
+    "premium_pct": 7.3,
+    "supplements": [
+     {
+      "job_number": "114130814-1",
+      "award": 1236172,
+      "kg": 19.83
+     }
+    ],
+    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20251224&fn=BDM-1-71060368.xml"
+   },
+   {
+    "job_number": "113145414",
+    "award_date": "2025-02-18",
+    "kg": 3000.0,
+    "winner": "鑫科材料科技股份有限公司",
+    "bidders": 3,
+    "losers": [
+     "台灣松田產業股份有限公司 (Matsuda Sangyo (Taiwan) Co., Ltd.)",
+     "寰宇精密檢測股份有限公司"
+    ],
+    "award": 108952200,
+    "reserve": 108990000,
+    "per_kg": 36317,
+    "reserve_per_kg": 36330,
+    "market_date": "2025-02-14",
+    "market_per_kg": 34448,
+    "premium_pct": 5.4,
+    "supplements": [
+     {
+      "job_number": "113145414-1",
+      "award": 445190,
+      "kg": 12.26
+     }
+    ],
+    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20250220&fn=BDM-1-70810400.xml"
+   },
+   {
+    "job_number": "113003714",
+    "award_date": "2024-02-20",
+    "kg": 2800.0,
+    "winner": "鑫科材料科技股份有限公司",
+    "bidders": 3,
+    "losers": [
+     "寰宇精密檢測股份有限公司",
+     "台灣松田產業股份有限公司"
+    ],
+    "award": 70631442,
+    "reserve": 73341240,
+    "per_kg": 25226,
+    "reserve_per_kg": 26193,
+    "market_date": "2024-02-16",
+    "market_per_kg": 23612,
+    "premium_pct": 6.8,
+    "supplements": [],
+    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20240326&fn=BDM-1-70540908.xml"
+   }
+  ],
+  "open": [
+   {
+    "job_number": "115129114",
+    "title": "白銀2,500公斤",
+    "kg": 2500.0,
+    "deadline": "2026-12-22 13:00",
+    "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjgwNDg",
+    "market_date": "2026-12-18",
+    "market_per_kg": 45868,
+    "market_total": 114669643
+   }
+  ]
+ }
 }

@@ -40,6 +40,12 @@ def main(argv: list[str] | None = None) -> int:
 
             got = fetch_details(rep, cfg.details, Path(args.out).parent / "details", client)
             print(f"公告明細:更新 {len(got)} 案")
+        from .prices import mint_silver
+
+        rep["mint_silver"] = mint_silver(rep, Path(args.out).parent / "details")
+        Path(args.out).write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+        for r in rep["mint_silver"].get("awards", []):
+            print(f"造幣廠白銀 {r['award_date']} {r['kg']:,.0f} kg:每公斤 {r['per_kg']:,} 元,溢價 {r['premium_pct']}%")
         for c in rep["summary"]["categories"]:
             print(f"{c['label']}: {c['count']} 案(招標中 {c['open']}、已決標 {c['awarded']})")
         if rep["failed_keywords"]:
