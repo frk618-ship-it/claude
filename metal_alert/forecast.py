@@ -178,13 +178,17 @@ def next_weekdays(last_ts: int, k: int = HORIZON) -> list[str]:
 
 
 def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None = None,
-             horizon: int = HORIZON) -> dict | None:
+             horizon: int = HORIZON, sigma: float | None = None) -> dict | None:
     """Forecast ``horizon`` trading days ahead from daily bars (oldest first); None when the history is too short.
 
     ``center`` (date -> price) replaces the statistical centre line with an outside model's
     day-by-day prediction (the silver AI champion, see ``silver_ai.py``). The bands keep this
     model's volatility and residual quantiles around the new centre; days the outside model does
     not cover fall back to the statistical drift.
+
+    ``sigma`` (daily log-return volatility) replaces this model's EWMA volatility with an outside
+    forecast (the silver AI volatility model): the bands use it directly, without the calibration
+    stretch that corrects the EWMA estimate, and the expected move stays the statistical one.
     """
     closes = np.array([b.close for b in daily], dtype=float)
     if len(closes) < MIN_TRAIN + 80:
@@ -205,6 +209,11 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
         scale = band_scale(errors, t, resid, H)
     base = float(closes[t])
     days = next_weekdays(daily[-1].ts, H)
+    stat_s, stat_scale = s, scale
+    if sigma and sigma > 0:
+        move = z * s * math.sqrt(H)              # expected H-day log move, kept as is
+        s, scale = float(sigma), 1.0
+        z = move / (s * math.sqrt(H))
     stat_z = z
     if center:
         last_day = days[-1]
@@ -244,6 +253,8 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
         "range80": [last["p10"], last["p90"]],
         "p_up": round(p_up, 1),
         "sigma_week_pct": round(s5 * 100, 2),
+        # with an outside volatility: what the statistical model's (calibrated) H-day sigma would have been
+        "stat_sigma_pct": round(stat_s * stat_scale * math.sqrt(H) * 100, 2) if sigma else None,
         "band_scale": round(scale, 2),
         "z": round(z, 3),
         "drivers": drivers,

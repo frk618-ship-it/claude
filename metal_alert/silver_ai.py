@@ -48,6 +48,8 @@ def hit_rate_issue(ai: dict) -> str:
     r = m.get("rolling")
     if not isinstance(r, dict) or not r:
         return f"冠軍模型 {name} 沒有滾動回測紀錄(在改用滾動回測晉升之前上任),無法確認比猜多數方向準"
+    if is_vol(ai):
+        return _vol_issue(name, r)
     h = int(_num(r.get("horizon")) or 1)
     what = f"滾動回測 T+{h} 方向命中率" if h > 1 else "滾動回測方向命中率"
     da, maj, pv = _num(r.get("da_h")), _num(r.get("majority")), _num(r.get("p_value"))
@@ -62,6 +64,45 @@ def hit_rate_issue(ai: dict) -> str:
         return (f"目前冠軍模型 {name} 的{what} {da:.1f}% 只比「猜多數方向」的 {maj:.1f}% 高一點,"
                 f"統計上不顯著(p = {pv:.2f},需 < {MAX_P_VALUE})")
     return ""
+
+
+def is_vol(ai: dict) -> bool:
+    """波動模型:預測未來 H 日的波動(價格區間寬度),不預測價格方向。"""
+    return (ai.get("model") or {}).get("pred_target") == "vol" or bool(ai.get("vol"))
+
+
+def _vol_issue(name: str, r: dict) -> str:
+    """波動模型的門檻:滾動回測的平均誤差要顯著小於「沿用前 H 日波動」(單尾 Diebold-Mariano 檢定)。"""
+    if r.get("target") != "vol":
+        return f"波動模型 {name} 的滾動回測紀錄格式不符"
+    h = int(_num(r.get("horizon")) or 1)
+    err, naive, pv = _num(r.get("err")), _num(r.get("naive_err")), _num(r.get("p_value"))
+    n_eff = int(_num(r.get("n_eff")) or 0)
+    what = f"滾動回測 {h} 日波動平均誤差"
+    if err is None or naive is None or pv is None:
+        return f"波動模型 {name} 沒有完整的{what}資料"
+    if n_eff < MIN_EFFECTIVE_N:
+        return f"波動模型 {name} 的{what}只有 {n_eff} 筆有效樣本(需 {MIN_EFFECTIVE_N} 筆),不足以判斷"
+    if err >= naive:
+        return f"波動模型 {name} 的{what} {err:.1f}% 沒有比「沿用前 {h} 日波動」的 {naive:.1f}% 準"
+    if pv >= MAX_P_VALUE:
+        return (f"波動模型 {name} 的{what} {err:.1f}% 只比「沿用前 {h} 日波動」的 {naive:.1f}% 好一點,"
+                f"統計上不顯著(p = {pv:.2f},需 < {MAX_P_VALUE})")
+    return ""
+
+
+def sigma_for(ai: dict, last_date: str | None) -> float | None:
+    """波動模型預測的日波動(對數報酬標準差);基準日落後超過 MAX_LAG_DAYS 個交易日或數值不合理就不採用。"""
+    v = ai.get("vol") or {}
+    d = _num(v.get("daily"))
+    if d is None or not 0 < d < 0.2:
+        return None
+    if last_date and ai.get("base_date"):
+        lag = _weekdays_between(ai["base_date"], last_date)
+        if lag > MAX_LAG_DAYS:
+            return None
+        ai["_lag_days"] = lag
+    return d
 
 
 def load(data_dir: Path, now: datetime | None = None) -> tuple[dict | None, str]:
@@ -148,9 +189,12 @@ def center_for(ai: dict, days: list[str], last_date: str | None = None, base_pri
 
 def model_info(ai: dict) -> dict:
     m = ai.get("model") or {}
+    vol = is_vol(ai)
     return {
-        "kind": "silver-ai",
-        "name": "白銀 AI 冠軍模型",
+        # silver-ai-vol: the AI sets the width of the price bands; the centre line stays statistical
+        "kind": "silver-ai-vol" if vol else "silver-ai",
+        "name": "白銀 AI 波動模型" if vol else "白銀 AI 冠軍模型",
+        "vol": ai.get("vol") if vol else None,
         "app_url": ai.get("app_url"),
         "algorithm": m.get("algorithm"),
         "target": m.get("pred_target_name") or m.get("pred_target"),

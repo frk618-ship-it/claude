@@ -20,26 +20,38 @@ log = logging.getLogger(__name__)
 
 
 def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
-    """One-week forecast; silver uses the silver AI champion model's prediction as the centre line."""
+    """Price forecast; silver can use the silver AI champion.
+
+    A price model (multi-day returns) replaces the centre line; a volatility model replaces the width of the
+    price bands and leaves the centre line statistical. Either way, when the AI cannot be used the page falls
+    back to the statistical model and says why.
+    """
     if not daily:
         return None
-    center, model = None, None
+    center, sigma, model = None, None, None
     if spec.symbol == silver_ai.SYMBOL and data_dir is not None:
         ai, why = silver_ai.load(data_dir)
         if ai:
             last_date = datetime.fromtimestamp(daily[-1].ts, timezone.utc).astimezone(NY).date().isoformat()
-            center = silver_ai.center_for(ai, next_weekdays(daily[-1].ts, spec.forecast_days), last_date, daily[-1].close)
-            if center is None:
-                why = (f"AI 預測的基準日({ai.get('base_date')})落後最新行情超過 {silver_ai.MAX_LAG_DAYS} 個交易日"
-                       "或涵蓋天數不足,可能尚未更新")
-            elif issue := silver_ai.week_move_issue(center, daily[-1].close):
-                center, why = None, issue
-        if center:
+            if silver_ai.is_vol(ai):
+                sigma = silver_ai.sigma_for(ai, last_date)
+                if sigma is None:
+                    why = (f"AI 波動預測的基準日({ai.get('base_date')})落後最新行情超過 {silver_ai.MAX_LAG_DAYS} "
+                           "個交易日或數值不合理,可能尚未更新")
+            else:
+                center = silver_ai.center_for(ai, next_weekdays(daily[-1].ts, spec.forecast_days), last_date,
+                                              daily[-1].close)
+                if center is None:
+                    why = (f"AI 預測的基準日({ai.get('base_date')})落後最新行情超過 {silver_ai.MAX_LAG_DAYS} 個交易日"
+                           "或涵蓋天數不足,可能尚未更新")
+                elif issue := silver_ai.week_move_issue(center, daily[-1].close):
+                    center, why = None, issue
+        if center or sigma:
             model = silver_ai.model_info(ai)
         else:
             model = {"kind": "stat", "fallback_reason": why}
             log.warning("silver AI forecast not used: %s", why)
-    f = forecast(daily, center=center, horizon=spec.forecast_days)
+    f = forecast(daily, center=center, horizon=spec.forecast_days, sigma=sigma)
     if f is not None and model:
         f["model"] = model
     return f

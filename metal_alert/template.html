@@ -522,7 +522,7 @@ function renderForecast() {
   const cards = metals.map((m) => {
     const f = m.forecast;
     return `<button class="fc-card" type="button" data-code="${esc(m.code)}" aria-pressed="${m.code === state.sel}">
-      <div class="nm">${esc(m.name)} <span class="sym" style="color:var(--muted);font-size:12px">${esc(m.code)}</span>${f.model && f.model.kind === "silver-ai" ? '<span class="ai-tag">AI 冠軍模型</span>' : ""}</div>
+      <div class="nm">${esc(m.name)} <span class="sym" style="color:var(--muted);font-size:12px">${esc(m.code)}</span>${f.model && f.model.kind === "silver-ai" ? '<span class="ai-tag">AI 冠軍模型</span>' : f.model && f.model.kind === "silver-ai-vol" ? '<span class="ai-tag">AI 波動模型</span>' : ""}</div>
       <div class="lbl">${f.horizon_days} 日後 80% 區間</div>
       <div class="big range">${fmtNum(f.range80[0], dp(f.median))} – ${fmtNum(f.range80[1], dp(f.median))}</div>
       <div class="pct">${rangePct(f, f.range80[0])} ~ ${rangePct(f, f.range80[1])}</div>
@@ -538,10 +538,17 @@ function renderForecast() {
       <td class="num">${fmtNum(r.p25, dp(r.p50))} – ${fmtNum(r.p75, dp(r.p50))}</td><td class="num">${fmtNum(r.p50, dp(r.p50))}</td></tr>`).join("");
     const drv = f.drivers.map((d) => `<tr><td>${esc(d.name)}</td><td class="num">${d.value > 0 ? "+" : ""}${d.value.toFixed(2)}σ</td>
       <td>${Math.abs(d.effect) < 0.02 ? "幾乎無影響" : d.effect > 0 ? '<span class="side-buy">偏多</span>' : '<span class="side-sell">偏空</span>'}</td></tr>`).join("");
+    const volAi = f.model && f.model.kind === "silver-ai-vol" ? f.model : null;
     let verdict = "";
+    if (volAi) {
+      const rl = volAi.rolling || {}, v = volAi.vol || {};
+      verdict += `價格區間的寬度改用${esc(volAi.name)}(${esc(volAi.algorithm || "")})預測的未來 ${v.horizon ?? "—"} 個交易日波動:年化 ${v.annual_pct ?? "—"}%`
+        + `(前 ${v.horizon ?? "—"} 日實際 ${v.naive_annual_pct ?? "—"}%)。它在滾動回測(${rl.folds ?? "—"} 段、有效樣本 ${rl.n_eff ?? "—"} 筆)的波動平均誤差 ${rl.err != null ? rl.err.toFixed(1) : "—"}%,`
+        + `顯著小於「沿用前 ${rl.horizon ?? "—"} 日波動」的 ${rl.naive_err != null ? rl.naive_err.toFixed(1) : "—"}%(p = ${rl.p_value == null ? "—" : rl.p_value < 0.001 ? "<0.001" : rl.p_value.toFixed(3)});中位數與漲跌方向仍是統計模型。 `;
+    }
     if (bt) {
       const skill = bt.skill_pct, hit = bt.hit_rate;
-      verdict = (skill != null && skill > 2 && hit != null && hit > 53)
+      verdict += (skill != null && skill > 2 && hit != null && hit > 53)
         ? `過去一年回測,方向命中率 ${hit}%,中位數預測誤差比「價格不變」低 ${skill}%,具有一定的方向參考性。`
         : `過去一年回測,方向命中率 ${hit == null ? "—" : hit + "%"},中位數預測的平均誤差 ${bt.mae_model_pct}%,與「價格不變」的 ${bt.mae_rw_pct}% 相當:<b>${f.horizon_days} 日漲跌方向接近隨機,請把重點放在價格區間</b>。`;
       verdict += ` 80% 區間的實際涵蓋率為 ${bt.coverage80}%(理想值 80%)${f.band_scale > 1 ? `;依近期實際誤差,區間已放寬為原本的 ${f.band_scale.toFixed(2)} 倍` : ""}。`;
@@ -551,12 +558,12 @@ function renderForecast() {
       <div class="grid2" style="margin-top:var(--space-sm)">
         <div><h2>每日預測(${esc(m.unit)})</h2><div class="scroll"><table style="min-width:420px">
           <thead><tr><th>日期</th><th>80% 區間</th><th>50% 區間</th><th>中位數(參考)</th></tr></thead><tbody>${rows}</tbody></table></div>
-          <div class="sub">未來 ${f.horizon_days} 個交易日(未扣除假日)。</div></div>
+          <div class="sub">未來 ${f.horizon_days} 個交易日(已跳過週末與美國休市日)。</div></div>
         <div><h2>模型判讀</h2>
           <dl class="kv">
             <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
             <dt>${esc(fmtDay(last.date))} 50% 區間</dt><dd>${fmtNum(last.p25, dp(last.p50))} – ${fmtNum(last.p75, dp(last.p50))}</dd>
-            <dt>${f.horizon_days} 日波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%</dd>
+            <dt>${f.horizon_days} 日波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%${volAi ? `(AI 波動模型;統計模型為 ±${f.stat_sigma_pct.toFixed(2)}%)` : ""}</dd>
             ${bt ? `<dt>80% 區間回測涵蓋率</dt><dd>${bt.coverage80}%(理想 80%)</dd>` : ""}
             <dt>${f.horizon_days} 日預期漲跌(參考)</dt><dd>${fmtPct(f.expected_pct)}</dd>
             <dt>上漲機率(參考)</dt><dd>${f.p_up.toFixed(1)}%</dd>

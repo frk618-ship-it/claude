@@ -13,8 +13,11 @@ on:
   workflow_dispatch:
     inputs:
       future_days:
-        description: "直接多日模型的預測天數 H"
+        description: "預測天數 H(多日報酬率:預測 T+1…T+H;波動:預測未來 H 日的實現波動)"
         default: "20"
+      pred_target:
+        description: "預測目標(留空 = 沿用冠軍):multi = 多日報酬率 / vol = 波動率(價格區間寬度)"
+        default: ""
       algorithm:
         description: "演算法(留空 = 沿用現任冠軍):BiGRU / LSTM / Transformer / TimesFM / LightGBM / Chronos"
         default: ""
@@ -30,6 +33,15 @@ on:
       epochs:
         description: "訓練 epochs(留空 = 沿用)"
         default: ""
+      lr:
+        description: "學習率(留空 = 沿用;有參數搜尋時由搜尋決定)"
+        default: ""
+      depth:
+        description: "網路層數(留空 = 沿用;0 = 演算法預設;有參數搜尋時由搜尋決定)"
+        default: ""
+      search_trials:
+        description: "訓練前先搜尋學習率與層數的組數(0 = 不搜尋;共 15 種組合,只用滾動回測區段之前的資料)"
+        default: "0"
       seed:
         description: "亂數種子(留空 = 不固定)"
         default: ""
@@ -45,7 +57,7 @@ concurrency:
 jobs:
   train:
     runs-on: ubuntu-latest
-    timeout-minutes: 60  # BiGRU with rolling backtests of challenger and champion took ~33 min
+    timeout-minutes: 150  # BiGRU with rolling backtests of challenger and champion took ~33 min; a search adds more
     env:
       SILVER_DATA_REPO: frk618-ship-it/silver-ai-data
     steps:
@@ -74,6 +86,10 @@ jobs:
           HISTORY_YEARS: ${{ inputs.history_years }}
           EPOCHS: ${{ inputs.epochs }}
           SEED: ${{ inputs.seed }}
+          PRED_TARGET: ${{ inputs.pred_target }}
+          LR: ${{ inputs.lr }}
+          DEPTH: ${{ inputs.depth }}
+          SEARCH_TRIALS: ${{ inputs.search_trials }}
         run: |
           if [ -z "$SILVER_DATA_TOKEN" ]; then
             echo "::error::尚未設定 SILVER_DATA_TOKEN secret(需要可寫入 ${SILVER_DATA_REPO} 的 GitHub token)"
@@ -87,6 +103,10 @@ jobs:
           [ -n "$HISTORY_YEARS" ] && args+=(--history-years "$HISTORY_YEARS")
           [ -n "$EPOCHS" ] && args+=(--epochs "$EPOCHS")
           [ -n "$SEED" ] && args+=(--seed "$SEED")
+          [ -n "$PRED_TARGET" ] && args+=(--pred-target "$PRED_TARGET")
+          [ -n "$LR" ] && args+=(--lr "$LR")
+          [ -n "$DEPTH" ] && args+=(--depth "$DEPTH")
+          [ -n "$SEARCH_TRIALS" ] && args+=(--search-trials "$SEARCH_TRIALS")
           cd silver-ai-trader/python
           python -m silver_trader.train "${args[@]}" | tee "$RUNNER_TEMP/train.json"
 

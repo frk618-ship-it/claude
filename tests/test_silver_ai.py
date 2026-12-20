@@ -257,3 +257,52 @@ def test_engine_falls_back_when_the_ai_week_move_is_implausible(tmp_path):
     snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
     ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
     assert ag["model"]["kind"] == "stat" and "±21%" in ag["model"]["fallback_reason"]
+
+
+# ---------- volatility model: the AI sets the band width ----------
+
+VOL_ROLLING = {"target": "vol", "err": 18.0, "naive_err": 26.0, "win": 68.0, "n": 1000, "n_eff": 50,
+               "p_value": 0.004, "horizon": 20, "folds": 4}
+
+
+def _vol_file(tmp_path, daily, daily_vol=0.03, rolling=None):
+    model = {"source": "冠軍模型", "algorithm": "LSTM", "pred_target": "vol", "pred_target_name": "波動率",
+             "lookback": 10, "n_factors": 9, "champion": True, "rolling": dict(rolling or VOL_ROLLING)}
+    vol = {"horizon": 20, "daily": daily_vol, "annual_pct": round(daily_vol * math.sqrt(252) * 100, 2),
+           "naive_daily": 0.02, "naive_annual_pct": 31.75}
+    return _ai_file(tmp_path, daily, move=0.0, days=20, model=model, vol=vol)
+
+
+def test_sigma_widens_the_bands_but_keeps_the_centre():
+    daily = _daily()
+    plain = F.forecast(daily, horizon=20)
+    wide = F.forecast(daily, horizon=20, sigma=0.03)
+    assert wide["sigma_week_pct"] == pytest.approx(3 * math.sqrt(20), abs=0.01)
+    assert wide["stat_sigma_pct"] == pytest.approx(plain["sigma_week_pct"] * plain["band_scale"], rel=0.01)
+    assert wide["expected_pct"] == pytest.approx(plain["expected_pct"], abs=0.01)   # same expected move
+    w = lambda f: f["range80"][1] - f["range80"][0]  # noqa: E731
+    assert w(wide) > w(plain) and plain["stat_sigma_pct"] is None
+
+
+def test_engine_uses_the_ai_volatility_for_silver_bands(tmp_path):
+    cfg = load_config(CONFIG)
+    daily = _daily()
+    _vol_file(tmp_path, daily, daily_vol=0.03)
+    snap = run_once(cfg, tmp_path, fetch=_fetch_for(daily), notify=False, record=False)
+    ag = next(m for m in snap["metals"] if m["code"] == "Ag")["forecast"]
+    assert ag["model"]["kind"] == "silver-ai-vol" and ag["model"]["vol"]["daily"] == 0.03
+    assert ag["sigma_week_pct"] == pytest.approx(3 * math.sqrt(20), abs=0.01)
+    assert "AI 波動模型" in render_page(snap)
+
+
+def test_vol_gate_needs_a_significant_win_over_the_naive_guess(tmp_path):
+    daily = _daily()
+    _vol_file(tmp_path, daily, rolling={**VOL_ROLLING, "p_value": 0.2})
+    ai, why = silver_ai.load(tmp_path)
+    assert ai is None and "不顯著" in why
+    _vol_file(tmp_path, daily, rolling={**VOL_ROLLING, "err": 27.0})
+    ai, why = silver_ai.load(tmp_path)
+    assert ai is None and "沿用前 20 日波動" in why
+    _vol_file(tmp_path, daily)
+    ai, why = silver_ai.load(tmp_path)
+    assert ai is not None and why == ""
