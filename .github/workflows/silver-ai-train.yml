@@ -42,6 +42,9 @@ on:
       search_trials:
         description: "訓練前先搜尋學習率與層數的組數(0 = 不搜尋;共 15 種組合,只用滾動回測區段之前的資料)"
         default: "0"
+      layers:
+        description: "每層的隱藏單元數(留空 = 沿用冠軍設定)"
+        default: ""
       vol_residual:
         description: "波動目標改學「相對前 N 日波動的變化」(只在 pred_target=vol 時有效)"
         type: boolean
@@ -95,6 +98,7 @@ jobs:
           DEPTH: ${{ inputs.depth }}
           SEARCH_TRIALS: ${{ inputs.search_trials }}
           VOL_RESIDUAL: ${{ inputs.vol_residual }}
+          LAYERS: ${{ inputs.layers }}
         run: |
           if [ -z "$SILVER_DATA_TOKEN" ]; then
             echo "::error::尚未設定 SILVER_DATA_TOKEN secret(需要可寫入 ${SILVER_DATA_REPO} 的 GitHub token)"
@@ -113,6 +117,7 @@ jobs:
           [ -n "$DEPTH" ] && args+=(--depth "$DEPTH")
           [ -n "$SEARCH_TRIALS" ] && args+=(--search-trials "$SEARCH_TRIALS")
           [ "$VOL_RESIDUAL" = "true" ] && args+=(--vol-residual)
+          [ -n "$LAYERS" ] && args+=(--layers "$LAYERS")
           cd silver-ai-trader/python
           python -m silver_trader.train "${args[@]}" | tee "$RUNNER_TEMP/train.json"
 
