@@ -33,7 +33,13 @@ def main(argv: list[str] | None = None) -> int:
         cfg = load_config(args.config)
         if args.years:
             cfg.years = args.years
-        rep = run(cfg, args.out, Client(pause=args.pause), search=not args.offline)
+        client = Client(pause=args.pause)
+        rep = run(cfg, args.out, client, search=not args.offline)
+        if cfg.details and not args.offline:
+            from .details import fetch_details
+
+            got = fetch_details(rep, cfg.details, Path(args.out).parent / "details", client)
+            print(f"公告明細:更新 {len(got)} 案")
         for c in rep["summary"]["categories"]:
             print(f"{c['label']}: {c['count']} 案(招標中 {c['open']}、已決標 {c['awarded']})")
         if rep["failed_keywords"]:

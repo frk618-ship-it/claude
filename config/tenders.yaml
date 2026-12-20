@@ -3,6 +3,9 @@
 # 每個關鍵字是一個片語(API 會加引號精確比對);exclude 是標題含有就排除的字。
 years: 3            # 只保留最近 N 年的公告
 max_pages: 5        # 每個關鍵字最多抓幾頁(每頁 100 筆,依日期新到舊)
+# 另外抓完整公告明細(品項、數量、各家投標金額)的標案 → reports/tenders/details/
+details:
+  - {unit: 中央造幣廠, title: 白銀, exclude: [包裝, 遮罩]}
 categories:
   - key: target
     label: 靶材

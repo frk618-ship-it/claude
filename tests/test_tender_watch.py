@@ -97,3 +97,28 @@ def test_site_page_embeds_the_report(tmp_path):
               today=date(2025, 12, 20))
     html = write_site(rep, tmp_path / "site").read_text(encoding="utf-8")
     assert "白銀<\\/script>採購" in html and '"records"' not in html and 'aria-current=page>政府標案' in html
+
+
+def test_details_are_fetched_for_matching_tenders_and_refreshed_only_on_new_notices(tmp_path):
+    from tender_watch.details import fetch_details
+
+    rep = {"tenders": [
+        {"unit_id": "3.47.2", "unit_name": "中央造幣廠", "job_number": "J-1", "title": "白銀1,000公斤", "latest_date": "2026-08-17"},
+        {"unit_id": "3.47.2", "unit_name": "中央造幣廠", "job_number": "J2", "title": "白銀條塊外包裝材料", "latest_date": "2026-08-17"},
+        {"unit_id": "9.9", "unit_name": "臺北榮民總醫院", "job_number": "J3", "title": "白銀", "latest_date": "2026-08-17"},
+    ]}
+    rules = [{"unit": "中央造幣廠", "title": "白銀", "exclude": ["包裝"]}]
+
+    class C:
+        calls = []
+
+        def get(self, path, params, columns=True):
+            assert path == "tender" and columns is False
+            self.calls.append(params["job_number"])
+            return {"records": [{"detail": {"決標品項:第1品項:品項名稱": "白銀"}}]}
+
+    c = C()
+    assert [p.name for p in fetch_details(rep, rules, tmp_path, c)] == ["3.47.2_J-1.json"]
+    assert fetch_details(rep, rules, tmp_path, c) == [] and c.calls == ["J-1"]  # unchanged: not fetched again
+    rep["tenders"][0]["latest_date"] = "2026-09-01"
+    assert len(fetch_details(rep, rules, tmp_path, c)) == 1

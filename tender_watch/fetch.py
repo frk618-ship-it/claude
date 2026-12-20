@@ -41,13 +41,14 @@ class Config:
     categories: list[Category]
     years: int = 3
     max_pages: int = 5
+    details: list[dict] = field(default_factory=list)
 
 
 def load_config(path: str | Path = "config/tenders.yaml") -> Config:
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
     cats = [Category(c["key"], c["label"], [str(k) for k in c["keywords"]], [str(x) for x in c.get("exclude") or []])
             for c in raw.get("categories", [])]
-    return Config(cats, int(raw.get("years", 3)), int(raw.get("max_pages", 5)))
+    return Config(cats, int(raw.get("years", 3)), int(raw.get("max_pages", 5)), list(raw.get("details") or []))
 
 
 class Client:
@@ -60,17 +61,17 @@ class Client:
         self._last = 0.0
         self.columns = True
 
-    def get(self, path: str, params: dict) -> dict:
+    def get(self, path: str, params: dict, columns: bool = True) -> dict:
         for attempt in range(self.retries + 1):
             wait = self._last + self.pause - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
             q = dict(params)
-            if self.columns:
+            if columns and self.columns:
                 q["columns[]"] = COLUMNS
             r = self.s.get(f"{API}/{path}", params=q, timeout=60)
             self._last = time.monotonic()
-            if r.status_code == 400 and self.columns:
+            if r.status_code == 400 and columns and self.columns:
                 log.warning("API 不接受詳細欄位(%s),改成不帶欄位", r.text[:200])
                 self.columns = False
                 continue
