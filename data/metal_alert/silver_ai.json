@@ -3,31 +3,41 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-20T15:29:33+00:00",
+ "generated_at": "2026-12-20T16:30:49+00:00",
  "model": {
   "source": "冠軍模型",
-  "method": "direct",
+  "method": "recursive",
   "horizon": 20,
-  "direct_days": 3,
+  "direct_days": null,
   "champion": true,
-  "holdout_da": 53.8,
-  "holdout_mape": 3.4,
-  "holdout_n": 186,
-  "holdout_up": 48.4,
-  "holdout_da_h": 52.7,
-  "holdout_n_h": 184,
-  "holdout_up_h": 44.6,
-  "rolling": null,
+  "holdout_da": null,
+  "holdout_mape": null,
+  "holdout_n": 371,
+  "holdout_up": null,
+  "holdout_da_h": null,
+  "holdout_n_h": null,
+  "holdout_up_h": null,
+  "rolling": {
+   "target": "vol",
+   "err": 46.5,
+   "naive_err": 66.7,
+   "win": 60.2,
+   "n": 1002,
+   "n_eff": 201,
+   "p_value": 0.0001,
+   "horizon": 5,
+   "folds": 4
+  },
   "algorithm": "LSTM",
-  "pred_target": "multi",
-  "pred_target_name": "多日報酬率（直接預測 T+1…T+N）",
+  "pred_target": "vol",
+  "pred_target_name": "波動率（未來 N 個交易日的實現波動）",
   "lookback": 15,
-  "layers": 96,
-  "n_factors": 9,
-  "trained_at": "2026-12-13T10:47:58+00:00",
+  "layers": 32,
+  "n_factors": 4,
+  "trained_at": "2026-12-20T16:29:35+00:00",
   "scaling": "frozen",
   "out_of_range_factors": [
-   "StockTwits 白銀情緒"
+   "白銀期貨價格 (Lag)"
   ],
   "placeholder_factors": []
  },
@@ -41,141 +51,129 @@
  "path": [
   {
    "date": "2026-12-21",
-   "price": 44.0183,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2026-12-22",
-   "price": 46.3741,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2026-12-23",
-   "price": 48.0089,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2026-12-24",
-   "price": 46.2276,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2026-12-28",
-   "price": 44.7708,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2026-12-29",
-   "price": 46.6525,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2026-12-30",
-   "price": 45.6284,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2026-12-31",
-   "price": 44.7984,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-04",
-   "price": 48.1566,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-05",
-   "price": 46.9381,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-06",
-   "price": 46.7381,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-07",
-   "price": 48.8502,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-08",
-   "price": 47.0648,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-11",
-   "price": 45.8283,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-12",
-   "price": 48.8617,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-13",
-   "price": 48.4845,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-14",
-   "price": 47.5616,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-15",
-   "price": 50.7771,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-19",
-   "price": 50.409,
+   "price": 43.139,
    "p_up": null
   },
   {
    "date": "2027-01-20",
-   "price": 49.4511,
+   "price": 43.139,
    "p_up": null
   }
  ],
  "drivers": [
   {
-   "name": "白銀 RSI (5)",
-   "effect": -0.0619
+   "name": "短 / 長期實現波動比 (log rv5 / rv20)",
+   "effect": -125.1346
   },
   {
-   "name": "SLV 每股含銀量代理 (SLV 價 ÷ 白銀價 ×1k)",
-   "effect": 0.038
+   "name": "隱含 / 實現波動比 (log silverIv / rv20)",
+   "effect": 77.406
   },
   {
-   "name": "金銀比",
-   "effect": 0.0117
-  },
-  {
-   "name": "COT 管理基金淨部位",
-   "effect": 0.0066
-  },
-  {
-   "name": "10 年期利率 (^TNX)",
-   "effect": 0.0045
-  },
-  {
-   "name": "Google Trends「silver」",
-   "effect": 0.0033
-  },
-  {
-   "name": "SLV ETF 收盤價",
-   "effect": -0.0023
-  },
-  {
-   "name": "StockTwits 白銀情緒",
-   "effect": 0.0
+   "name": "VIX 恐慌指數",
+   "effect": 28.223
   }
  ],
- "vol": null,
- "drivers_horizon": 3,
+ "vol": {
+  "horizon": 20,
+  "daily": 0.023019,
+  "annual_pct": 36.54,
+  "naive_daily": 0.03739,
+  "naive_annual_pct": 59.36,
+  "holdout_err": 45.6,
+  "holdout_naive_err": 64.7
+ },
+ "drivers_horizon": 1,
  "data_sources": {
   "real": 16,
   "total": 16
