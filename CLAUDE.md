@@ -40,7 +40,7 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 
 ## 每日新聞摘要流程(排程任務「靶材新聞每日觸發與摘要」,台北 07:27)
 
-觸發蒐集、寫摘要、apply-digest 與提交的完整規則都在 `target-news-digest` 技能(`.claude/skills/target-news-digest/SKILL.md`)。
+觸發蒐集、寫摘要、apply-digest 與提交的完整規則都在 `target-news-digest` 技能(`.claude/skills/target-news-digest/SKILL.md`)。同一個排程任務也會補觸發 `silver-ai-forecast.yml`,週一另外檢查 `tenders.yml` 有沒有跑(沒跑就觸發),並回報招標中的標案與截止日(特別是中央造幣廠白銀)。
 
 ## 主要 workflows(`.github/workflows/`)
 
