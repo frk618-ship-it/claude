@@ -48,7 +48,7 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 - `pages.yml`:main 上 `reports/*.json`、`reports/dashboard/**`、`config/forecasts.yaml`、`config/quiz.yaml` 等變動時重建網站;其他 workflow 也會呼叫它。
 - `metal-alert.yml`:每小時預警 + 發布 `/metals/`;`test_email=true` 只寄測試信。
 - `silver-ai-forecast.yml`:從私人 repo `silver-ai-data` 還原白銀 AI 冠軍模型並預測(需 `SILVER_DATA_TOKEN`),寫入 `data/metal_alert/silver_ai.json`。
-- `silver-ai-train.yml`:手動觸發,用真實行情重新訓練白銀 AI 模型、冠軍裁決並備份回 `silver-ai-data`(`SILVER_DATA_TOKEN` 需可寫入),完成後觸發 `silver-ai-forecast.yml`。輸入 `pred_target=vol` 改訓練波動模型(只決定白銀價格區間寬度,中位數仍用統計模型;須顯著勝過「沿用前 N 日波動」才升冠軍),`vol_residual=true` 讓波動模型改學「相對前 N 日波動的變化」,`search_trials=N` 先在滾動回測區之前的資料搜尋學習率與層數(`lr`、`depth` 也可直接指定)。
+- `silver-ai-train.yml`:手動觸發,用真實行情重新訓練白銀 AI 模型、冠軍裁決並備份回 `silver-ai-data`(`SILVER_DATA_TOKEN` 需可寫入),完成後觸發 `silver-ai-forecast.yml`。輸入 `pred_target=vol` 改訓練波動模型(只決定白銀價格區間寬度,中位數仍用統計模型;須顯著勝過「沿用前 N 日波動」才升冠軍),`vol_residual=true` 讓波動模型改學「相對前 N 日波動的變化」(不看價格水準、輸出限在訓練範圍;目前冠軍是 5 日波動變化模型,因子 ivRvRatio、rvRatio、vixPrices),`layers` 指定每層單元數,`search_trials=N` 先在滾動回測區之前的資料搜尋學習率與層數(`lr`、`depth` 也可直接指定)。
 - `fin-report.yml`(財務儀表板,只手動觸發;每月更新由 Claude 排程任務執行)、`fin-mops.yml`(MOPS 應收應付)、`fin-items.yml`(查科目)。
 - `weekly-report.yml`:每週一寄週報。
 - `tenders.yml`:每週一台北 05:41 自動執行(也可手動),搜尋政府標案 → `reports/tenders/tenders.json` → 發布 `/tenders/`。pcc-api.openfun.app 對訪客依 IP 限流,雲端容器常被擋(429),一律在 Actions 上抓。
