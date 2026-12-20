@@ -122,3 +122,10 @@ def test_details_are_fetched_for_matching_tenders_and_refreshed_only_on_new_noti
     assert fetch_details(rep, rules, tmp_path, c) == [] and c.calls == ["J-1"]  # unchanged: not fetched again
     rep["tenders"][0]["latest_date"] = "2026-09-01"
     assert len(fetch_details(rep, rules, tmp_path, c)) == 1
+
+
+def test_a_dash_one_job_is_tagged_as_a_supplement_of_the_original():
+    recs = [rec("20260507", "A", "白銀1,000公斤", "決標公告", job="115041314", detail={"決標資料:總決標金額": "80,169,600元"}),
+            rec("20260817", "B", "白銀1,000公斤", "決標公告", job="115041314-1", detail={"決標資料:總決標金額": "313,824元"})]
+    ts = {t["job_number"]: t for t in merge(recs, CFG, today=date(2026, 12, 20))}
+    assert ts["115041314-1"]["supplement_of"] == "115041314" and ts["115041314"]["supplement_of"] is None

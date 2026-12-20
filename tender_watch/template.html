@@ -123,10 +123,10 @@ function render() {
   $("count").textContent = `${rows.length} 案`;
   $("list").innerHTML = rows.length ? rows.slice(0, shown).map((t) => `<article class="t">
       <div class="t-head"><span class="st st-${esc(t.status)}">${esc(t.status)}</span>${t.categories.map((k) => `<span class="tag">${esc(labels[k] || k)}</span>`).join("")}
-        <span class="note mono">${esc(t.latest_date)}</span></div>
+        ${t.supplement_of ? `<span class="tag" title="同一合約的小額追加採購(例如交貨超重補付),不是這批的成交價">原案 ${esc(t.supplement_of)} 的追加</span>` : ""}<span class="note mono">${esc(t.latest_date)}</span></div>
       <a class="t-title" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>
       <div class="t-meta"><span>機關 <b>${esc(t.unit_name)}</b></span><span>案號 <span class="mono">${esc(t.job_number)}</span></span>
-        ${t.budget ? `<span>預算 <b class="mono">${money(t.budget)}</b></span>` : ""}${t.award ? `<span>決標 <b class="mono">${money(t.award)}</b></span>` : ""}
+        ${t.budget ? `<span>預算 <b class="mono">${money(t.budget)}</b></span>` : ""}${t.award ? `<span>${t.supplement_of ? "追加決標" : "決標"} <b class="mono">${money(t.award)}</b></span>` : ""}
         ${t.deadline ? `<span>截止投標 <b class="mono">${esc(t.deadline)}</b></span>` : ""}
         ${t.winners.length ? `<span>得標 <b>${t.winners.map(esc).join("、")}</b></span>` : ""}</div>
       ${t.notices.length > 1 || t.bidders.length > t.winners.length ? `<details><summary>公告紀錄 ${t.notices.length} 則${t.bidders.length ? `・投標廠商 ${t.bidders.length} 家` : ""}</summary>

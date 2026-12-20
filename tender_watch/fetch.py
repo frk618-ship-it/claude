@@ -228,6 +228,12 @@ def merge(records: list[dict], cfg: Config, today: date | None = None) -> list[d
                          "url": _url(n)} for n in reversed(notes)],
             "url": _url(latest),
         })
+    # "<job>-1" under the same agency is a small follow-up award on the original contract (e.g. the Mint
+    # paying for the extra weight delivered, under 採購法 22-1-4): tag it so its tiny amount isn't read as a price
+    jobs = {(t["unit_id"], t["job_number"]) for t in tenders}
+    for t in tenders:
+        m = re.match(r"^(.+)-\d+$", t["job_number"])
+        t["supplement_of"] = m.group(1) if m and (t["unit_id"], m.group(1)) in jobs else None
     tenders.sort(key=lambda t: (t["latest_date"], t["title"]), reverse=True)
     return tenders
 
