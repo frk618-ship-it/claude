@@ -3,18 +3,18 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-20T05:45:15+00:00",
+ "generated_at": "2026-12-20T12:46:35+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
   "horizon": 20,
   "direct_days": 3,
   "champion": true,
-  "holdout_da": 52.7,
+  "holdout_da": 52.2,
   "holdout_mape": 3.4,
   "holdout_n": 186,
   "holdout_up": 48.4,
-  "holdout_da_h": 54.3,
+  "holdout_da_h": 53.3,
   "holdout_n_h": 184,
   "holdout_up_h": 44.6,
   "rolling": null,
@@ -126,7 +126,7 @@
   },
   {
    "date": "2027-01-15",
-   "price": 54.5574,
+   "price": 54.5575,
    "p_up": null
   },
   {
