@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-20T12:46:35+00:00",
+ "generated_at": "2026-12-20T13:12:55+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "direct",
@@ -126,7 +126,7 @@
   },
   {
    "date": "2027-01-15",
-   "price": 54.5575,
+   "price": 54.5574,
    "p_up": null
   },
   {
@@ -177,7 +177,7 @@
  "vol": null,
  "drivers_horizon": 3,
  "data_sources": {
-  "real": 14,
-  "total": 14
+  "real": 16,
+  "total": 16
  }
 }
