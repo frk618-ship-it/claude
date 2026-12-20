@@ -23,6 +23,7 @@ PAGES = [
     ("financials", "財務儀表板", "financials/", "bars"),
     ("metals", "貴金屬預警", "metals/", "bell"),
     ("leads", "商機雷達", "leads/", "radar"),
+    ("tenders", "政府標案", "tenders/", "gavel"),
     ("companies", "公司追蹤", "news/companies.html", "building"),
     ("search", "全站搜尋", "news/search.html", "search"),
 ]
@@ -37,6 +38,7 @@ ICONS = {
     "bars": '<path d="M4 20h16"/><rect x="6" y="11" width="3" height="7"/><rect x="11" y="7" width="3" height="11"/><rect x="16" y="4" width="3" height="14"/>',
     "bell": '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
     "radar": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l5-5"/><circle cx="16.5" cy="9.5" r="1" fill="currentColor"/>',
+    "gavel": '<path d="M14 4l6 6M11 7l6 6M12.5 5.5l-6 6 4 4 6-6"/><path d="M8.5 13.5L3 19l2 2 5.5-5.5"/><path d="M13 21h8"/>',
     "menu": '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
     "close": '<path d="M6 6l12 12M18 6L6 18"/>',
 }

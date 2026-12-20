@@ -1,0 +1,26 @@
+# 政府採購標案追蹤(tender_watch):用 g0v 標案 API(pcc-api.openfun.app,資料來自政府電子採購網)
+# 依「標案名稱」搜尋下列關鍵字,整理成 <網站>/tenders/ 的標案參考頁。
+# 每個關鍵字是一個片語(API 會加引號精確比對);exclude 是標題含有就排除的字。
+years: 3            # 只保留最近 N 年的公告
+max_pages: 5        # 每個關鍵字最多抓幾頁(每頁 100 筆,依日期新到舊)
+categories:
+  - key: target
+    label: 靶材
+    keywords: [靶材, 濺鍍靶, 濺射靶, 鍍膜靶, 濺鍍材料]
+    exclude: [射擊, 靶場, 靶紙, 靶機, 標靶, 箭靶, 飛靶]
+  - key: ti
+    label: 純鈦
+    keywords: [純鈦, 鈦板, 鈦管, 鈦棒, 鈦材, 鈦金屬, 鈦線, 鈦錠]
+    exclude: []
+  - key: ti_alloy
+    label: 鈦合金
+    keywords: [鈦合金, 6Al4V, Ti64]
+    exclude: []
+  - key: ni_alloy
+    label: 鎳基合金
+    keywords: [鎳基合金, 鎳合金, 鎳基, 英高鎳, Inconel, 赫史特, Hastelloy, 蒙納爾, Monel]
+    exclude: []
+  - key: silver
+    label: 白銀
+    keywords: [白銀, 銀錠, 銀條, 純銀, 銀粉, 銀漿, 銀塊, 硝酸銀]
+    exclude: [銀髮, 銀行, 純銀行]

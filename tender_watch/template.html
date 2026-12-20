@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>政府標案參考</title>
+<meta name="description" content="政府電子採購網中靶材、純鈦、鈦合金、鎳基合金與白銀相關標案">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--bg:#f3f4f6;--surface:#fbfcfd;--fg:#131415;--muted:#4d4e4f;--faint:#7c7d80;--line:#dfe1e5;
+--accent:#173c66;--accent-2:#005a7f;--accent-soft:#e4eaf2;--brand-orange:#f39043;
+--open:#006300;--open-soft:#e3f1e3;--done:#1f5fa8;--done-soft:#e4ecf7;--fail:#b35a10;--fail-soft:#fdeedf;--closed:#7c7d80;--closed-soft:#eceef1;
+--on-accent:#fbfcfd;--focus:#1f5fa8;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-3xl:96px;
+--ease-out:cubic-bezier(.16,1,.3,1);--dur-micro:120ms;--font:"Geist","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1319;--surface:#161c24;--fg:#eef0f3;--muted:#b4b6ba;--faint:#888889;--line:#29313c;
+--accent:#7fa6d6;--accent-2:#4fb3cf;--accent-soft:#1a2a40;--open:#0ca30c;--open-soft:#14261a;--done:#7fa6d6;--done-soft:#1a2a40;--fail:#f39043;--fail-soft:#3a2614;--closed:#888889;--closed-soft:#20262f;--on-accent:#0f1319;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1319;--surface:#161c24;--fg:#eef0f3;--muted:#b4b6ba;--faint:#888889;--line:#29313c;
+--accent:#7fa6d6;--accent-2:#4fb3cf;--accent-soft:#1a2a40;--open:#0ca30c;--open-soft:#14261a;--done:#7fa6d6;--done-soft:#1a2a40;--fail:#f39043;--fail-soft:#3a2614;--closed:#888889;--closed-soft:#20262f;--on-accent:#0f1319;color-scheme:dark}
+*{box-sizing:border-box}html,body{overflow-x:clip}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:var(--space-lg) var(--space-md) var(--space-3xl);display:grid;gap:var(--space-xl)}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+h1,h2{margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.15;letter-spacing:-.02em}
+h2{font-size:1.2rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2xs) var(--space-sm)}
+h2 small{font-size:.8rem;color:var(--muted);font-weight:400}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header.top{display:grid;gap:var(--space-sm);padding-bottom:var(--space-lg);border-bottom:3px solid var(--accent);position:relative}
+header.top::after{content:"";position:absolute;left:0;bottom:-3px;width:96px;height:3px;background:var(--brand-orange)}
+.meta{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-md);color:var(--muted);font-size:.86rem}
+.lede{max-width:72ch;color:var(--muted);margin:0}
+section{display:grid;gap:var(--space-md);min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--space-sm)}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:var(--space-sm) var(--space-md);text-align:left;cursor:pointer;display:grid;gap:2px;
+  transition:border-color var(--dur-micro) var(--ease-out)}
+.stat:hover{border-color:var(--accent)}
+.stat[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.stat .k{font-size:.86rem;color:var(--muted);font-weight:600}
+.stat .v{font-size:1.7rem;font-weight:700;line-height:1.2}
+.stat .s{font-size:.78rem;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-sm);align-items:center}
+.filters input[type=search]{flex:1 1 220px;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.filters select{flex:none;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.count{color:var(--muted);font-size:.86rem}
+@media (max-width:600px){.filters input[type=search]{flex-basis:100%}.filters select{min-width:7.5em}}
+.list{display:grid;gap:var(--space-sm)}
+.t{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:var(--space-sm) var(--space-md);display:grid;gap:var(--space-2xs);min-width:0}
+.t-head{display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-xs);align-items:center}
+.t-title{font-weight:600;font-size:1rem;overflow-wrap:anywhere}
+.t-meta{display:flex;flex-wrap:wrap;gap:2px var(--space-md);font-size:.84rem;color:var(--muted)}
+.t-meta b{color:var(--fg);font-weight:600}
+.tag{font-size:.74rem;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.st{font-size:.74rem;font-weight:700;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.st-招標中{background:var(--open-soft);color:var(--open)}.st-已決標{background:var(--done-soft);color:var(--done)}
+.st-無法決標{background:var(--fail-soft);color:var(--fail)}.st-已截止{background:var(--closed-soft);color:var(--closed)}
+.t details{font-size:.82rem;color:var(--muted)}
+.t details summary{cursor:pointer;width:max-content;max-width:100%}
+.t details ul{margin:var(--space-2xs) 0 0;padding-left:1.2em}
+.more{justify-self:start;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer}
+.more:hover{border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-lg)}
+.rank{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:var(--space-sm) var(--space-md);min-width:0}
+.rank ol{margin:var(--space-xs) 0 0;padding-left:1.6em;display:grid;gap:2px;font-size:.88rem}
+.rank li span{color:var(--muted);font-size:.8rem}
+.empty{color:var(--muted);padding:var(--space-lg);text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:8px}
+.note{font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>政府標案參考</h1>
+    <p class="lede">政府電子採購網中,標案名稱含靶材、純鈦、鈦合金、鎳基合金或白銀相關字詞的招標與決標公告。點標題可開啟採購網原始公告。</p>
+    <div class="meta" id="meta"></div>
+  </header>
+  <section aria-labelledby="h-stats">
+    <h2 id="h-stats">品項概況 <small>點卡片篩選</small></h2>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section aria-labelledby="h-list">
+    <h2 id="h-list">標案清單</h2>
+    <div class="filters">
+      <input type="search" id="q" placeholder="搜尋標案名稱、機關、廠商" aria-label="搜尋標案名稱、機關、廠商">
+      <select id="status" aria-label="狀態"><option value="">全部狀態</option><option>招標中</option><option>已截止</option><option>已決標</option><option>無法決標</option></select>
+      <select id="year" aria-label="年度"><option value="">全部年度</option></select>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="list" id="list"></div>
+    <button type="button" class="more" id="more" hidden>顯示更多</button>
+  </section>
+  <section aria-labelledby="h-rank">
+    <h2 id="h-rank">誰在買、誰在得標</h2>
+    <div class="grid2">
+      <div class="rank"><b>常採購的機關</b><ol id="agencies"></ol></div>
+      <div class="rank"><b>常得標的廠商</b><ol id="winners"></ol></div>
+    </div>
+    <p class="note" id="foot"></p>
+  </section>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const money = (n) => n == null ? "—" : n >= 1e8 ? (n / 1e8).toFixed(2) + " 億" : n >= 1e4 ? Math.round(n / 1e4).toLocaleString() + " 萬" : n.toLocaleString() + " 元";
+const PAGE = 40;
+let cat = "", shown = PAGE;
+
+function render() {
+  if (!DATA) { $("list").innerHTML = '<div class="empty">還沒有標案資料。</div>'; return; }
+  const labels = Object.fromEntries(DATA.config.map((c) => [c.key, c.label]));
+  $("meta").innerHTML = `<span>資料期間 ${esc(DATA.since)} 起</span><span>更新 ${esc(DATA.generated_at.replace("T", " "))}</span><span>共 ${DATA.tenders.length} 案</span>`;
+  $("stats").innerHTML = DATA.summary.categories.map((c) => `<button type="button" class="stat" data-cat="${esc(c.key)}" aria-pressed="${cat === c.key}">
+    <span class="k">${esc(c.label)}</span><span class="v mono">${c.count}</span>
+    <span class="s">招標中 ${c.open}・已決標 ${c.awarded}${c.award_total ? `・決標 ${money(c.award_total)}` : ""}</span></button>`).join("");
+  document.querySelectorAll(".stat").forEach((b) => b.onclick = () => { cat = cat === b.dataset.cat ? "" : b.dataset.cat; shown = PAGE; render(); });
+
+  const q = $("q").value.trim().toLowerCase(), st = $("status").value, yr = $("year").value;
+  const rows = DATA.tenders.filter((t) => (!cat || t.categories.includes(cat)) && (!st || t.status === st) && (!yr || t.latest_date.startsWith(yr))
+    && (!q || [t.title, t.unit_name, ...t.winners, ...t.bidders].join(" ").toLowerCase().includes(q)));
+  $("count").textContent = `${rows.length} 案`;
+  $("list").innerHTML = rows.length ? rows.slice(0, shown).map((t) => `<article class="t">
+      <div class="t-head"><span class="st st-${esc(t.status)}">${esc(t.status)}</span>${t.categories.map((k) => `<span class="tag">${esc(labels[k] || k)}</span>`).join("")}
+        <span class="note mono">${esc(t.latest_date)}</span></div>
+      <a class="t-title" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>
+      <div class="t-meta"><span>機關 <b>${esc(t.unit_name)}</b></span><span>案號 <span class="mono">${esc(t.job_number)}</span></span>
+        ${t.budget ? `<span>預算 <b class="mono">${money(t.budget)}</b></span>` : ""}${t.award ? `<span>決標 <b class="mono">${money(t.award)}</b></span>` : ""}
+        ${t.deadline ? `<span>截止投標 <b class="mono">${esc(t.deadline)}</b></span>` : ""}
+        ${t.winners.length ? `<span>得標 <b>${t.winners.map(esc).join("、")}</b></span>` : ""}</div>
+      ${t.notices.length > 1 || t.bidders.length > t.winners.length ? `<details><summary>公告紀錄 ${t.notices.length} 則${t.bidders.length ? `・投標廠商 ${t.bidders.length} 家` : ""}</summary>
+        ${t.bidders.length ? `<div>投標廠商:${t.bidders.map(esc).join("、")}</div>` : ""}
+        <ul>${t.notices.map((n) => `<li><span class="mono">${esc(n.date)}</span> <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.type || "公告")}</a></li>`).join("")}</ul></details>` : ""}
+    </article>`).join("") : '<div class="empty">沒有符合條件的標案。</div>';
+  $("more").hidden = rows.length <= shown;
+  $("agencies").innerHTML = DATA.summary.top_agencies.slice(0, 12).map((a) => `<li>${esc(a.name)} <span>${a.count} 案</span></li>`).join("");
+  $("winners").innerHTML = DATA.summary.top_winners.length ? DATA.summary.top_winners.slice(0, 12).map((w) => `<li>${esc(w.name)} <span>${w.count} 案${w.award ? `・${money(w.award)}` : ""}・${w.categories.map((k) => labels[k] || k).join("/")}</span></li>`).join("") : "<li>還沒有決標資料</li>";
+  $("foot").textContent = `資料來源:${DATA.source}。依標案名稱比對關鍵字,可能漏掉名稱沒寫材質的標案,也可能含少數無關標案;金額與得標廠商以採購網公告為準。${DATA.failed_keywords && DATA.failed_keywords.length ? `本次未抓到:${DATA.failed_keywords.join("、")}。` : ""}`;
+}
+
+if (DATA) {
+  const years = [...new Set(DATA.tenders.map((t) => t.latest_date.slice(0, 4)))].sort().reverse();
+  $("year").innerHTML += years.map((y) => `<option>${y}</option>`).join("");
+}
+$("q").addEventListener("input", () => { shown = PAGE; render(); });
+$("status").addEventListener("change", () => { shown = PAGE; render(); });
+$("year").addEventListener("change", () => { shown = PAGE; render(); });
+$("more").addEventListener("click", () => { shown += PAGE; render(); });
+render();
+</script>
+</body>
+</html>

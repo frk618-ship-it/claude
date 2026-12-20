@@ -10,6 +10,7 @@
 | `fin_analyzer/` | 靶材廠財務指標儀表板(台股 FinMind + MOPS,其他 Yahoo) | `python -m fin_analyzer fetch / mops-trade / dashboard / items` |
 | `metal_alert/` | 金銀鉑鈀每小時技術指標預警、一週價格預測、白銀 AI 冠軍模型中心線、email 通知 | `python -m metal_alert run / site --fetch / test-email` |
 | `lead_radar/` | 商機雷達(客群熱點、開發名單) | `python -m lead_radar run / site / demo` |
+| `tender_watch/` | 政府標案參考(靶材、純鈦、鈦合金、鎳基合金、白銀;g0v 標案 API,關鍵字在 `config/tenders.yaml`) | `python -m tender_watch fetch / site` |
 
 設定在 `config/*.yaml`(追蹤公司清單是 `config/watchlist.yaml`);資料在 `data/`;每日新聞報告在 `reports/YYYY-MM-DD.json|md`。詳細說明見 `README.md`。
 
@@ -50,6 +51,7 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 - `silver-ai-train.yml`:手動觸發,用真實行情重新訓練白銀 AI 模型、冠軍裁決並備份回 `silver-ai-data`(`SILVER_DATA_TOKEN` 需可寫入),完成後觸發 `silver-ai-forecast.yml`。輸入 `pred_target=vol` 改訓練波動模型(只決定白銀價格區間寬度,中位數仍用統計模型;須顯著勝過「沿用前 N 日波動」才升冠軍),`search_trials=N` 先在滾動回測區之前的資料搜尋學習率與層數(`lr`、`depth` 也可直接指定)。
 - `fin-report.yml`(財務儀表板,只手動觸發;每月更新由 Claude 排程任務執行)、`fin-mops.yml`(MOPS 應收應付)、`fin-items.yml`(查科目)。
 - `weekly-report.yml`:每週一寄週報。
+- `tenders.yml`:手動觸發,搜尋政府標案 → `reports/tenders/tenders.json` → 發布 `/tenders/`。pcc-api.openfun.app 對訪客依 IP 限流,雲端容器常被擋(429),一律在 Actions 上抓。
 
 ## 已知陷阱
 
