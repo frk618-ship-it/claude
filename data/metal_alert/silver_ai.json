@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-20T16:30:49+00:00",
+ "generated_at": "2026-12-20T16:34:54+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "recursive",
@@ -165,11 +165,11 @@
   }
  ],
  "vol": {
-  "horizon": 20,
+  "horizon": 5,
   "daily": 0.023019,
   "annual_pct": 36.54,
-  "naive_daily": 0.03739,
-  "naive_annual_pct": 59.36,
+  "naive_daily": 0.03361,
+  "naive_annual_pct": 53.35,
   "holdout_err": 45.6,
   "holdout_naive_err": 64.7
  },
