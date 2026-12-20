@@ -131,25 +131,45 @@ def test_a_dash_one_job_is_tagged_as_a_supplement_of_the_original():
     assert ts["115041314-1"]["supplement_of"] == "115041314" and ts["115041314"]["supplement_of"] is None
 
 
-def test_mint_silver_per_kg_and_premium_against_the_close_before_the_award(tmp_path):
-    from tender_watch.prices import kg_in, mint_silver, roc_date
+def test_mint_silver_uses_the_1pm_taipei_price_and_a_trial_bid_for_open_tenders(tmp_path):
+    from datetime import datetime, timedelta, timezone
+
+    from tender_watch.prices import TPE, Market, kg_in, mint_silver, roc_date, summary_lines
 
     assert kg_in("白銀3,000公斤") == 3000 and kg_in("白銀條塊外包裝") is None and roc_date("115/05/05") == "2026-05-05"
     det = {"latest_date": "2026-05-07", "api": {"records": [{"date": "20260507", "brief": {"type": "決標公告"}, "detail": {
         "決標資料:決標日期": "115/05/05", "決標資料:底價金額": "82,775,700元", "決標資料:總決標金額": "80,169,600元", "投標廠商:投標廠商家數": "1"}}]}}
     (tmp_path / "3.47.2_115041314.json").write_text(json.dumps(det, ensure_ascii=False), encoding="utf-8")
-    t = lambda job, status, award, sup=None, deadline=None: {
-        "unit_id": "3.47.2", "unit_name": "中央造幣廠", "job_number": job, "title": "白銀1,000公斤" if job != "N" else "白銀2,500公斤",
-        "status": status, "award": award, "supplement_of": sup, "latest_date": "2026-05-07", "deadline": deadline,
+    t = lambda job, title, status, award, sup=None, deadline=None, latest="2026-05-07": {
+        "unit_id": "3.47.2", "unit_name": "中央造幣廠", "job_number": job, "title": title, "status": status, "award": award,
+        "supplement_of": sup, "latest_date": latest, "deadline": deadline,
         "winners": ["鑫科材料科技股份有限公司"], "bidders": ["鑫科材料科技股份有限公司"], "url": "u"}
-    rep = {"tenders": [t("115041314", "已決標", 80169600), t("115041314-1", "已決標", 313824, "115041314"),
-                       t("N", "招標中", None, deadline="2026-12-22 13:00")]}
-    # 2026-05-05 is the award day: the close of 05-04 (and not 05-05) is the benchmark
-    hist = {"SI=F": {"2026-05-04": 73.11, "2026-05-05": 99.0, "2026-12-18": 43.0},
-            "TWD=X": {"2026-05-04": 31.6, "2026-05-05": 31.6, "2026-12-18": 33.0}}
-    out = mint_silver(rep, tmp_path, history=hist.__getitem__, today=date(2026, 12, 20))
-    a = out["awards"][0]
-    assert (a["per_kg"], a["reserve_per_kg"], a["bidders"], a["market_date"]) == (80170, 82776, 1, "2026-05-04")
-    assert a["market_per_kg"] == round(73.11 * 32.1507466 * 31.6) and a["premium_pct"] == 7.9
-    assert a["supplements"] == [{"job_number": "115041314-1", "award": 313824, "kg": 3.91}] and len(out["awards"]) == 1
-    assert out["open"][0]["market_total"] == round(43.0 * 32.1507466 * 33.0 * 2500)
+    rep = {"tenders": [t("115041314", "白銀1,000公斤", "已決標", 80169600), t("115041314-1", "白銀1,000公斤", "已決標", 313824, "115041314"),
+                       t("X", "白銀2,800公斤", "已決標", 70631442, latest="2024-03-26", deadline="2024-02-20 13:00"),
+                       t("N", "白銀2,500公斤", "招標中", None, deadline="2026-12-22 13:00")]}
+
+    def h(day, hour_tpe):  # bar start in unix seconds for an hour given in Taipei time
+        return int(datetime.fromisoformat(day).replace(hour=hour_tpe, tzinfo=TPE).timestamp())
+
+    m = Market(
+        daily={"SI=F": {"2024-02-16": 23.0, "2026-05-04": 70.0}, "TWD=X": {"2024-02-16": 31.4, "2026-05-04": 31.0}},
+        hourly={"SI=F": [(h("2026-05-05", 11), 71.0, 72.0), (h("2026-05-05", 12), 72.0, 73.0), (h("2026-05-05", 14), 99.0, 99.0),
+                         (h("2026-12-18", 12), 42.0, 43.0)],
+                "TWD=X": [(h("2026-05-05", 12), 31.5, 31.6), (h("2026-12-18", 12), 33.0, 33.0)]})
+    # Monday 07:30: today's 13:00 hasn't come, the weekend has no bars -> Friday 13:00 is the latest
+    out = mint_silver(rep, tmp_path, m, now=datetime(2026, 12, 21, 7, 30, tzinfo=TPE))
+    a = {r["job_number"]: r for r in out["awards"]}
+    new, old = a["115041314"], a["X"]
+    assert (new["per_kg"], new["reserve_per_kg"], new["bidders"]) == (80170, 82776, 1)
+    assert new["market_at"] == "2026-05-05 13:00" and new["market_per_kg"] == round(73.0 * 32.1507466 * 31.6)  # the 12:00 bar's close
+    assert (old["market_basis"], old["market_at"]) == ("close", "2024-02-16 收盤")  # no hourly data that far back
+    reopen = Market(hourly={"S": [(h("2025-02-17", 12), 1.0, 2.0), (h("2025-02-18", 13), 3.0, 4.0)]})
+    assert reopen.at("S", datetime(2025, 2, 18, 13, tzinfo=TPE)) == 3.0  # reopening at 13:00 after a US holiday: its open
+    assert reopen.at("S", datetime(2025, 2, 18, 12, tzinfo=TPE)) is None  # the previous close is a day old
+    assert new["supplements"] == [{"job_number": "115041314-1", "award": 313824, "kg": round(313824 / 80170, 2)}]
+    o = out["open"][0]
+    mkt = 43.0 * 32.1507466 * 33.0
+    assert o["market_at"] == "2026-12-18 13:00" and o["market_total"] == round(mkt * 2500)
+    lo = min(new["premium_pct"], old["premium_pct"])
+    assert o["trial"]["low"] == {"premium_pct": lo, "per_kg": round(mkt * (1 + lo / 100)), "total": round(mkt * (1 + lo / 100) * 2500)}
+    assert "試算" in summary_lines(out)[0]

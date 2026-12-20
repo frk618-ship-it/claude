@@ -17210,8 +17210,9 @@
     "reserve": 82775700,
     "per_kg": 80170,
     "reserve_per_kg": 82776,
-    "market_date": "2026-05-04",
-    "market_per_kg": 74270,
+    "market_at": "2026-05-05 13:00",
+    "market_basis": "13:00",
+    "market_per_kg": 74329,
     "premium_pct": 7.9,
     "supplements": [
      {
@@ -17235,9 +17236,10 @@
     "reserve": 187673850,
     "per_kg": 62338,
     "reserve_per_kg": 62558,
-    "market_date": "2025-12-08",
-    "market_per_kg": 58096,
-    "premium_pct": 7.3,
+    "market_at": "2025-12-09 13:00",
+    "market_basis": "13:00",
+    "market_per_kg": 58820,
+    "premium_pct": 6.0,
     "supplements": [
      {
       "job_number": "114130814-1",
@@ -17261,9 +17263,10 @@
     "reserve": 108990000,
     "per_kg": 36317,
     "reserve_per_kg": 36330,
-    "market_date": "2025-02-14",
-    "market_per_kg": 34448,
-    "premium_pct": 5.4,
+    "market_at": "2025-02-18 13:00",
+    "market_basis": "13:00",
+    "market_per_kg": 34690,
+    "premium_pct": 4.7,
     "supplements": [
      {
       "job_number": "113145414-1",
@@ -17287,7 +17290,8 @@
     "reserve": 73341240,
     "per_kg": 25226,
     "reserve_per_kg": 26193,
-    "market_date": "2024-02-16",
+    "market_at": "2024-02-16 收盤",
+    "market_basis": "close",
     "market_per_kg": 23612,
     "premium_pct": 6.8,
     "supplements": [],
@@ -17301,10 +17305,28 @@
     "kg": 2500.0,
     "deadline": "2026-12-22 13:00",
     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjgwNDg",
-    "market_date": "2026-12-18",
-    "market_per_kg": 45868,
-    "market_total": 114669643
+    "market_at": "2026-12-18 13:00",
+    "market_per_kg": 45705,
+    "market_total": 114261447,
+    "trial": {
+     "low": {
+      "premium_pct": 4.7,
+      "per_kg": 47853,
+      "total": 119631735
+     },
+     "avg": {
+      "premium_pct": 6.3,
+      "per_kg": 48607,
+      "total": 121517048
+     },
+     "high": {
+      "premium_pct": 7.9,
+      "per_kg": 49315,
+      "total": 123288101
+     }
+    }
    }
-  ]
+  ],
+  "computed_at": "2026-12-20T14:53+08:00"
  }
 }

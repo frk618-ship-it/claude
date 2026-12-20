@@ -10,7 +10,7 @@
 | `fin_analyzer/` | 靶材廠財務指標儀表板(台股 FinMind + MOPS,其他 Yahoo) | `python -m fin_analyzer fetch / mops-trade / dashboard / items` |
 | `metal_alert/` | 金銀鉑鈀每小時技術指標預警、一週價格預測、白銀 AI 冠軍模型中心線、email 通知 | `python -m metal_alert run / site --fetch / test-email` |
 | `lead_radar/` | 商機雷達(客群熱點、開發名單) | `python -m lead_radar run / site / demo` |
-| `tender_watch/` | 政府標案參考(靶材、純鈦、鈦合金、鎳基合金、白銀;g0v 標案 API,關鍵字在 `config/tenders.yaml`);中央造幣廠白銀每公斤單價與對國際行情的溢價(`prices.py`,明細在 `reports/tenders/details/`) | `python -m tender_watch fetch / site` |
+| `tender_watch/` | 政府標案參考(靶材、純鈦、鈦合金、鎳基合金、白銀;g0v 標案 API,關鍵字在 `config/tenders.yaml`);中央造幣廠白銀每公斤單價與對台北 13:00 國際盤價的溢價、招標中案件試算(`prices.py`、`python -m tender_watch silver`,明細在 `reports/tenders/details/`) | `python -m tender_watch fetch / site` |
 
 設定在 `config/*.yaml`(追蹤公司清單是 `config/watchlist.yaml`);資料在 `data/`;每日新聞報告在 `reports/YYYY-MM-DD.json|md`。詳細說明見 `README.md`。
 

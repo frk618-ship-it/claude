@@ -159,20 +159,16 @@ function renderMint() {
   const n = (v) => v == null ? "—" : Math.round(v).toLocaleString();
   const pct = (v) => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%";
   const open = (m.open || []).map((o) => `<div class="open-call"><b>招標中:</b><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.title)}</a>(案號 <span class="mono">${esc(o.job_number)}</span>),截止投標 <b class="mono">${esc(o.deadline || "—")}</b>。
-    以 ${esc(o.market_date || "—")} 行情計,每公斤約 <b class="mono">${n(o.market_per_kg)}</b> 元,${n(o.kg)} 公斤約 <b class="mono">${money(o.market_total)}</b>;過去決標溢價 ${esc(premiumRange(m.awards))}。</div>`).join("");
+    以 ${esc(o.market_at || "—")} 國際盤價計,每公斤約 <b class="mono">${n(o.market_per_kg)}</b> 元,${n(o.kg)} 公斤約 <b class="mono">${money(o.market_total)}</b>${o.trial && o.trial.low ? `;依過去溢價 ${o.trial.low.premium_pct}%~${o.trial.high.premium_pct}% 試算,每公斤 <b class="mono">${n(o.trial.low.per_kg)}~${n(o.trial.high.per_kg)}</b> 元,總價 <b class="mono">${money(o.trial.low.total)}~${money(o.trial.high.total)}</b>` : ""}。</div>`).join("");
   const rows = m.awards.map((r) => `<tr><td class="mono">${esc(r.award_date)}</td><td class="num">${n(r.kg)}</td>
-      <td class="num"><b>${n(r.per_kg)}</b></td><td class="num"><b>${pct(r.premium_pct)}</b></td><td class="num">${n(r.market_per_kg)}</td><td class="num">${n(r.reserve_per_kg)}</td>
+      <td class="num"><b>${n(r.per_kg)}</b></td><td class="num"><b>${pct(r.premium_pct)}</b></td><td class="num">${n(r.market_per_kg)}${r.market_basis === "close" ? "*" : ""}</td><td class="num">${n(r.reserve_per_kg)}</td>
       <td class="win">${esc(r.winner)}</td><td class="num">${r.bidders ?? "—"}</td><td class="num">${n(r.award)}</td>
       <td><a href="${esc(r.url)}" target="_blank" rel="noopener">公告</a></td></tr>`
     + r.supplements.map((x) => `<tr class="sub"><td colspan="10">└ 追加 <span class="mono">${esc(x.job_number)}</span>:${n(x.award)} 元,約 ${x.kg ?? "—"} 公斤(交貨超重,依原單價補付)</td></tr>`).join("")).join("");
   $("mint").innerHTML = `${open}<div class="scroll"><table>
     <thead><tr><th>決標日</th><th class="num">數量(kg)</th><th class="num">每公斤(元)</th><th class="num">溢價</th><th class="num">國際行情/kg</th><th class="num">底價/kg</th>
       <th>得標廠商</th><th class="num">投標家數</th><th class="num">決標金額(元)</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="note">國際行情 = 決標日前一個美國交易日的 COMEX 白銀收盤價 × 美元兌台幣匯率(投標在台北 13:00 截止,早於當天美國開盤)。溢價 = 每公斤決標價 ÷ 國際行情 − 1,包含運費、精煉與資金成本。未得標廠商:${m.awards.map((r) => r.losers.length ? `${esc(r.award_date)} ${r.losers.map(esc).join("、")}` : "").filter(Boolean).join(";") || "—"}。</p>`;
-}
-function premiumRange(rows) {
-  const v = rows.map((r) => r.premium_pct).filter((x) => x != null);
-  return v.length ? `${Math.min(...v).toFixed(1)}% ~ ${Math.max(...v).toFixed(1)}%` : "—";
+    <p class="note">國際行情 = 決標日台北 13:00(投標截止時)的 COMEX 白銀盤價 × 美元兌台幣匯率;標 * 的是小時資料不足,改用前一個交易日收盤。溢價 = 每公斤決標價 ÷ 國際行情 − 1,包含運費、精煉與資金成本。未得標廠商:${m.awards.map((r) => r.losers.length ? `${esc(r.award_date)} ${r.losers.map(esc).join("、")}` : "").filter(Boolean).join(";") || "—"}。</p>`;
 }
 
 if (DATA) {

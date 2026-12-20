@@ -23,6 +23,9 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--years", type=int, help="只保留最近 N 年(預設看設定檔)")
     f.add_argument("--offline", action="store_true", help="不連網,只用已存的公告依新設定重新整理")
     f.add_argument("--pause", type=float, default=2.0, help="每次請求間隔秒數")
+    sv = sub.add_parser("silver", help="中央造幣廠白銀:每公斤單價、溢價與招標中案件的試算(用最近一次台北 13:00 國際盤價)")
+    sv.add_argument("-i", "--input", default=DEFAULT_OUT)
+    sv.add_argument("--write", action="store_true", help="把結果寫回 JSON(網頁會用)")
     s = sub.add_parser("site", help="產生網頁 <out>/index.html")
     s.add_argument("-i", "--input", default=DEFAULT_OUT)
     s.add_argument("-o", "--out", default="site/tenders")
@@ -40,18 +43,28 @@ def main(argv: list[str] | None = None) -> int:
 
             got = fetch_details(rep, cfg.details, Path(args.out).parent / "details", client)
             print(f"公告明細:更新 {len(got)} 案")
-        from .prices import mint_silver
+        from .prices import mint_silver, summary_lines
 
         rep["mint_silver"] = mint_silver(rep, Path(args.out).parent / "details")
         Path(args.out).write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
-        for r in rep["mint_silver"].get("awards", []):
-            print(f"造幣廠白銀 {r['award_date']} {r['kg']:,.0f} kg:每公斤 {r['per_kg']:,} 元,溢價 {r['premium_pct']}%")
+        print("\n".join(summary_lines(rep["mint_silver"])))
         for c in rep["summary"]["categories"]:
             print(f"{c['label']}: {c['count']} 案(招標中 {c['open']}、已決標 {c['awarded']})")
         if rep["failed_keywords"]:
             print("失敗的關鍵字:", "、".join(rep["failed_keywords"]))
         # every keyword failing means the API refused us: fail the job instead of publishing nothing new
         return 1 if not args.offline and len(rep["failed_keywords"]) == sum(len(c.keywords) for c in cfg.categories) else 0
+
+    if args.cmd == "silver":
+        from .prices import mint_silver, summary_lines
+
+        src = Path(args.input)
+        rep = json.loads(src.read_text(encoding="utf-8"))
+        rep["mint_silver"] = mint_silver(rep, src.parent / "details")
+        print("\n".join(summary_lines(rep["mint_silver"])) or "沒有中央造幣廠白銀標案")
+        if args.write:
+            src.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0
 
     src = Path(args.input)
     if not src.exists():
