@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T07:28:14.207047+08:00",
+  "generated": "2026-12-20T07:59:13.562361+08:00",
   "days": 7,
   "digest": {
     "overview": "週末新聞量較少,重點是美國的擴產潮延續:美光與三星合計砸逾千億美元在美國擴建先進封裝與晶圓廠,日月光今年購地 9 塊、規劃 22 座新廠的消息也持續受到關注。南亞科明年資本支出上限 3,028 億元仍是記憶體產業的討論焦點,市場對擴產與股價重挫的看法分歧。另有市調指出氫能燃料電池與電解槽擴產將帶動 PVD 鍍膜市場成長,值得留意靶材的新應用。貴金屬方面,12 月 18 日收盤金價跌 1.52% 至每盎司 3,677.9 美元,銀價跌 1.32% 至 42.75 美元,聯準會升息預期使金價連續第二週下跌。",
@@ -17,6 +17,27 @@
     "source": "claude"
   },
   "items": [
+    {
+      "id": "698818b6c20302c4",
+      "title": "JX ADVANCED METALS CORP (JXADF) Stock Price and Data",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1WOTg3dC1VOWFRT19QN1pLTkZLV0hKX1p3cm9qNGN6QWQ3VUVDMi1FR0JfczZXbTM2VEppMTFUdFhaSXRrd3lKSFM3eGJ3QUNpYy1KOXgzWVY2amhGUDNXUnl1UWRYcHNhaGc?oc=5",
+      "source": "Business Insider",
+      "published": "2026-12-14T01:55:09+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "JX金屬 (JX Advanced Metals)"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 2.95,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
     {
       "id": "d72c007c4ed21b39",
       "title": "氫能燃料電池與電解槽擴產，帶動PVD鍍膜市場成長至2035年 - 新聞與統計",
@@ -363,7 +384,5 @@
       "source": "Yahoo Finance",
       "change_pct": -0.56
     }
-  ],
-  "papers": [],
-  "research_days": 30
+  ]
 }
