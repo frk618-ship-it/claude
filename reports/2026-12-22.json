@@ -2,67 +2,22 @@
   "generated": "2026-12-22T07:28:11.453651+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 51 則,其中新聞與公司公告 40 則;報導最多的是 SK海力士(12 則)、Singulus Technologies(6 則)、有研新材(5 則)、三星電子(4 則)。依主題:產業動態 20 則、擴產與投資 15 則、客戶與供應鏈 2 則、技術與新產品 2 則、原物料與價格 1 則。",
+    "overview": "三星與 SK 海力士今年半導體設備投資合計約 120 兆韓元,是今天最多媒體報導的消息,兩大記憶體廠維持高資本支出,持續支撐 PVD 機台與靶材需求。國內方面,南亞科上修資本支出至 3,028 億元並切入 10 奈米新製程,日月光則南北同步擴產、目標明年先進封測營收倍增。市場面也出現雜音:伺服器 DDR5 模組現貨價跌近四成,媒體開始討論記憶體擴產是否過熱。貴金屬走弱,美債殖利率突破 5% 使金價跌向 3,600 美元,白銀收 42.39 美元、下跌 0.8%。",
     "key_trends": [
-      "產業動態(20 則):江豐電子中證指數ESG評級獲AA，位居A股同行業7家公司排名第1，與滬硅產業等同級、高於天嶽先進等",
-      "擴產與投資(15 則):삼성전자·SK하이닉스, 올해 반도체 설비투자 120조원대… 중장기 속도전",
-      "客戶與供應鏈(2 則):Samsung, SK hynix eye $89 bln in 2026 capex",
-      "技術與新產品(2 則):通富微電12月21日回應AI算力話題：佈局Chiplet等先進封裝技術形成差異化優勢_公司新聞"
+      "韓國記憶體雙雄設備投資約 120 兆韓元",
+      "南亞科上修資本支出並切入 10 奈米製程",
+      "日月光、通富微電、精材持續加碼先進封裝",
+      "DDR5 現貨價大跌,記憶體擴產過熱疑慮浮現",
+      "美債殖利率走高壓抑金銀價格"
     ],
     "watch_points": [
-      "삼성전자·SK하이닉스, 올해 반도체 설비투자 120조원대… 중장기 속도전(천지일보)",
-      "[영상]삼성전자·SK하이닉스, 올해 설비투자 120조원대 전망(비즈니스플러스)",
-      "【即時新聞】臺積電德州建廠營運成本對毛利率的影響及最新分析，外資狂掃！(CMoney投資網誌)"
+      "記憶體現貨價下跌是否讓明年擴產與靶材拉貨放緩",
+      "日月光擴產的設備與材料採購時程",
+      "ING 預估 2027 年底銀價 54 美元,銀靶成本走勢"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
-    {
-      "id": "292f87a8e5427c83",
-      "title": "삼성전자·SK하이닉스, 올해 반도체 설비투자 120조원대… 중장기 속도전",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rUk5MRGJmemNURXZmQWpUMXhkM3FlX3pBYmdFajdodU5sT2liZExYa2xTWGZXQWIxcmp3WTJEVV9yMVF6U2xpN29CQUNnbW91WVN5OXdfSERHSTVsMTdocFlZYm9CZG5acnc?oc=5",
-      "source": "천지일보",
-      "published": "2026-12-21T04:45:00+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "三星電子 (Samsung Electronics)",
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 6.39,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "27b763aea4f481b6",
-      "title": "[영상]삼성전자·SK하이닉스, 올해 설비투자 120조원대 전망",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5vRTNHVFN6ZVNERkctMTBFQnI0cGpEMU1fa3JfeUtiR2pDNWxyOHM0aHFkeTgxUVlqc3NMMVJtWENSSFc5T3AtX09xTWhVaGdsMkxXZ1JKZ2steUdFOE11a3ZubloxTlFBeUJsN0dlYw?oc=5",
-      "source": "비즈니스플러스",
-      "published": "2026-12-21T04:41:01+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "三星電子 (Samsung Electronics)",
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 6.39,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
     {
       "id": "67a48c038da23d69",
       "title": "【即時新聞】台積電德州建廠營運成本對毛利率的影響及最新分析，外資狂掃！",
@@ -75,82 +30,15 @@
         "台積電 (TSMC)"
       ],
       "categories": [
-        "擴產與投資",
         "營收與財報",
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 6.38,
-      "summary": "",
-      "importance": 0,
+      "summary": "投資網誌分析台積電德州建廠的營運成本對毛利率的影響,並提到外資買超;屬於前幾天德州建廠消息的延伸評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "【即時新聞】臺積電德州建廠營運成本對毛利率的影響及最新分析，外資狂掃！",
-      "snippet_zh": ""
-    },
-    {
-      "id": "d8e44d37f0eb9045",
-      "title": "삼성전자·SK하이닉스, 올해 반도체 설비투자 120조원대...AI 수요 대응 총력",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1zWGxmNGhvcTR2STJEWHk2SEl1RF8zWkpHYUdVbDlQVjBFYlpSRXZnazM2ZThFQ2ZrOE04N2JLSDJLdElPc294RUNiMVQ0cGhFZFlZVno2UWtTeTFicTFaa0t4emFNRGs?oc=5",
-      "source": "M이코노미뉴스",
-      "published": "2026-12-20T22:36:25+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "三星電子 (Samsung Electronics)",
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 6.35,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "bfeea220029769ca",
-      "title": "삼성·SK하이닉스, 올해 반도체 설비투자 120조원대…내년에도 확대 지속",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5LOXczY2JrVmtIclpMdXBuWTRmRTI4RkNqRnlOOHRfSjJlMF8xREp2RHJ3aTNlYTB4SG9uUV9ab2M1cENKdjI1eXZaRjM5Q01senVCVktYR2xuamNvZUlqTkI0TWlLUjNjblE?oc=5",
-      "source": "https://www.sisaworld.kr/",
-      "published": "2026-12-21T12:54:54+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.44,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "0c29e1db30684d6e",
-      "title": "3595 山太士- 日月光投控南北擴產，明年先進封測營收拚倍增- 台視財經- 股市爆料同學會",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5QOERUYkgtak0tdnJsLURRNnZOSm9WczR6RUF4NDdLZ2ItRzNqRGdSSlV2aGdjRGREaS05MjliVmt4SlU2LUpHa3BTZ2dza2hTbWxveUxYM3o?oc=5",
-      "source": "CMoney",
-      "published": "2026-12-21T12:07:11+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "日月光投控 (ASE)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "營收與財報"
-      ],
-      "score": 5.43,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "3595 山太士- 日月光投控南北擴產，明年先進封測營收拚倍增- 臺視財經- 股市爆料同學會",
       "snippet_zh": ""
     },
     {
@@ -166,11 +54,12 @@
         "南亞科 (Nanya Technology)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資"
       ],
       "score": 5.42,
-      "summary": "",
-      "importance": 0,
+      "summary": "今周刊探討南亞科、華邦電等記憶體股需求擴大能持續多久,並有人提醒大幅擴產「最怕的事」;反映市場對記憶體擴產過熱的疑慮。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -187,36 +76,15 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 5.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "韓媒報導 SK 海力士在大舉設備投資與股東回饋下,現金能力仍穩健、維持財務穩定;顯示其擴產資金來源無虞。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "420c57d5e92d6421",
-      "title": "삼성·SK하이닉스, 올해 반도체 설비투자 120조원대 전망",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBva09hbWJJWW5YWjVYaVdjUk1xT1VfNDVtTjQ2UkI2a0k4aDYtQ0hPYVB3OEF4cEx6RVRQQkdzUzJ1dHNpODI1TVR6RmJGSkxLUTNDa0toY0dPZ0w5Vnp5M095X05SdmN4XzBJbmFR?oc=5",
-      "source": "세이프머니",
-      "published": "2026-12-21T07:33:32+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "設備投資與股東回饋並行仍保有穩健現金實力,SK海力士維持財務穩定",
       "snippet_zh": ""
     },
     {
@@ -235,9 +103,9 @@
         "營收與財報"
       ],
       "score": 5.38,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "日月光投控南北同步擴產,目標明年先進封測營收倍增;先進封裝的凸塊與 RDL 使用 PVD,擴產延續對濺鍍機台與靶材的需求。",
+      "importance": 4,
+      "reason": "靶材需求:日月光南北擴產拚先進封測倍增",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -250,147 +118,17 @@
       "snippet": "",
       "edition": "zh-TW",
       "entities": [
-        "SK海力士 (SK hynix)"
+        "SK海力士 (SK hynix)",
+        "三星電子 (Samsung Electronics)"
       ],
       "categories": [
         "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 5.37,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "e68e949727014590",
-      "title": "삼성·SK하이닉스, 올해 설비투자 120조 투입",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3VS05d1FRaTgwdTQ4YVVQdlJFWGQycE9wNXZfSXNNYVFIajJMUEpTOWxLWTdBd0NOc1hFNlR3QWZMT3Z2cjNEb0cwOTRZUXRhemNHVHNSaUhGZmtjM0NITXJUNjFrR1NnU1NBQw?oc=5",
-      "source": "기계설비신문",
-      "published": "2026-12-21T00:45:32+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.36,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "d69f775dac2a8be2",
-      "title": "삼성·SK하이닉스, 올해 설비투자에 120조 투입…주주환원 200조",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBTVVhScjZKZUY4SnNGQzZsTlZ5SjJqS2N4VFhWMHVaWGtuM3J2XzVxX052cWt3UDlwTVY0VTcxRnVlVmdFMmdqUW0zVDI4RUVNSFNLN2cxQlhvZnlka1JNSV9yVFpTT3c?oc=5",
-      "source": "청년일보",
-      "published": "2026-12-21T00:35:47+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.36,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "e6347e3b8150629f",
-      "title": "AI 훈풍 탄 삼성·SK하이닉스, 올해 설비투자 120조원대 '초격차 속도전'",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9lVVNheUMyVFpJREFIYk5fUG1QYW5wN3E2Uy13WWZNVGI4cGpoeG1ZdEE4SXhrYXkyYU5FenRQNU9VTTk0TTZ0YnJaS0d5S3U3c3NBeA?oc=5",
-      "source": "타임뉴스",
-      "published": "2026-12-20T23:42:23+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.36,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "3c33eb79a14e7db1",
-      "title": "Singulus stock price forecast: SpaceX partnership drives 3,300% rally",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVHVKRVB1VzdQOGdIeHJybWxuTE1lZUtZZXZjdXdMNG5NNHFIVWFBN0Z3S2RzTmp3VUYxNERsMVRORDNnSHljNVhuSGJGLXJaajNfZjBjRjVibzZqYXFNMmFTRC1pSzhDcS1nRFg3SU5BZmZ0RjVhaEJmZkk4WlZITUxRSHYwNkVuVmNrOA?oc=5",
-      "source": "Traders Union",
-      "published": "2026-12-21T13:21:31+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Singulus Technologies"
-      ],
-      "categories": [
-        "併購與合作",
-        "原物料與價格"
-      ],
-      "score": 5.24,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "4bbf1b08eadb6bd4",
-      "title": "SK海力士傳赴日建首座晶圓廠 投資估數千億日圓 | 優分析",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9UZWFFRWprZzJFMVdOY1EtUkdRajd5WjR2NW1OVkJVa1puVG5Ga3AwdWgtZXpxWGltMS1JN0t5N1owUzlsNjVNekxFbzVGT3llR2dSeDZ3?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-15T03:55:20+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 4.53,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "c6ff1a3b120c3188",
-      "title": "高速光互連推升材料需求 JX金屬擴大InP基板投資",
-      "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQeVhFakozMnJuUFczQzJiV2JlV0tQOXFPMHo3SDdWYjdlQjdvOGFrLWh4YjNibHByV1FnQThoZlZSM3NMakRSSGllaTBDYlVLWThteF84aDI1ODBnYng3VmlpM0JBV3hDXzhabFE1QTFKUDJlTl9kWFMwODMyYU5FdWhFV2o1Y0l2MGxhQkhOTEF4TmVyQWEzcjR6WkJqWURSc0phNEdlVmpwY25mVFlRcWh0M2c4Q1VkZHY3YnpzRzdxWkhqWGZ4WmM1cGRGb3p0R2RydXcwaXlmYi1ETFVJTVBEeXFDVVQ0VmluWXBJQ2RuN3JLX3NFWlpMVmx2elJUVmV5UTNFYktYNjhGcVdLdWMxV1cybTlQbXZrZmRhcDVfb1kwQWQ1OA?oc=5",
-      "source": "CTIMES",
-      "published": "2026-12-21T16:22:17+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.46,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "三星與 SK 海力士今年半導體設備投資合計約 120 兆韓元,持續擴產 AI 記憶體;兩大記憶體廠維持高資本支出,直接支撐 PVD 機台與 Cu、Ta、W 等靶材需求。",
+      "importance": 5,
+      "reason": "靶材需求:三星SK海力士設備投資120兆韓元",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -406,32 +144,12 @@
         "產業綜合:濺鍍靶材"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資"
       ],
       "score": 3.9,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "6fa338a633aa6607",
-      "title": "Samsung, SK hynix eye $89 bln in 2026 capex",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9kMVNCcEJxbFRLMERua29tbWJVOUlVY1NaZkJCWlhLazBQbGJ5WVZ5ck04elhOUmlmOVc5SC0zNnFxSmpnZUZRcnBWZHR1ajI4MGNwVzIzZmJnV2M?oc=5",
-      "source": "Aju Press",
-      "published": "2026-12-21T00:56:57+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "客戶與供應鏈"
-      ],
-      "score": 3.87,
-      "summary": "",
-      "importance": 0,
+      "summary": "IndexBox 市場報告指出,半導體晶圓廠投資升溫,全球鋁濺鍍靶材市場可望成長至 2035 年;屬於市調機構對鋁靶需求的長期展望。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -451,73 +169,10 @@
         "技術與新產品"
       ],
       "score": 3.8,
-      "summary": "",
-      "importance": 0,
+      "summary": "通富微電回應 AI 算力議題,表示已布局 Chiplet 等先進封裝技術形成差異化;先進封裝布局與 PVD 製程需求相關,但沒有具體擴產數字。",
+      "importance": 3,
       "reason": "",
       "title_zh": "通富微電12月21日回應AI算力話題：佈局Chiplet等先進封裝技術形成差異化優勢_公司新聞",
-      "snippet_zh": ""
-    },
-    {
-      "id": "1485b28c6452e608",
-      "title": "Analysts Double Price Target - Singulus, Rheinmetall and Strategic Resources Under Review",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOb1gxVWlqeDhFeXE5TVZpODFJTzZ5U1RfenVwTlRFUlpBelhvcFlERGthbXJOak1Da2FuZVlTSzBLV3RpdmR6Tl93a2JELURKZ2lFTklQb3Z4cmN5MUYwcjQ1cGZoSlZub1JxeDFTVHFpcHVJQm5Ja0duVVNEVm5YZzAzdXVUWjVPeXBwbU1OZmxucXhhMnpjaHFxaU9SbTlCRmk3ckdrQm5RM05DbTVEUEZSMkdQd2dJTjloUjhmQk1KenR5LUhz?oc=5",
-      "source": "Stockhouse",
-      "published": "2026-12-21T04:48:31+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Singulus Technologies"
-      ],
-      "categories": [
-        "原物料與價格"
-      ],
-      "score": 3.69,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "597632992bd4fb4a",
-      "title": "JX金属技術トップ、次の狙いは「航空宇宙」 他社協業で高機能材料を育成",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE05bGxtUVZURzBnYkZ4MlJRa0NkOVJXR3J0TWVta2t3bjh3U2hzWVAxTDNVTkRwU2J4UUNteGRYUnhac1BMenFvcHZtQWRfMFFaVEM4TElRcV9SYURROWtjdjdKUDAtTXZKdUx5YXdsRVdOVmtJbk9OcHQyb0VVcVU?oc=5",
-      "source": "日経クロステック",
-      "published": "2026-12-20T20:01:52+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "技術與新產品"
-      ],
-      "score": 3.64,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "5f7b833ed77cbf4a",
-      "title": "三星電子股價與1330億美元德州計畫：泰勒再建三座晶圓廠",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBqbzhzYWVFNVFjX2ZCdzV6c1k5RUxGTU1QNEN4R29td25YU0tXRVV5QVFKSDJ5SHN1bDdpaWptYUlFQnVFdmRLeE13UUNWZXlMaEZaMTJXS3RXTTFScFB3QkJhd011djlQZmo2ZjAzeHRMZw?oc=5",
-      "source": "FinanceFeeds",
-      "published": "2026-12-18T17:40:10+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "三星電子 (Samsung Electronics)"
-      ],
-      "categories": [
-        "客戶與供應鏈"
-      ],
-      "score": 3.54,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -535,10 +190,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "ING 預測市場消化 Fed 降息後,2027 年第四季金價將達每盎司 4,500 美元、銀價 54 美元;銀價走勢直接影響銀靶與含銀材料成本。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "ING:市場反映 Fed 寬鬆,2027 年第四季金價將達 4,500 美元/盎司、銀價 54 美元/盎司",
       "snippet_zh": ""
     },
     {
@@ -556,10 +211,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "升息押注推高殖利率,金價滑落至近三週低點;屬於金價行情消息。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "升息押注推高殖利率,金價滑落至近三週低點",
       "snippet_zh": ""
     },
     {
@@ -577,10 +232,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "USA Today 報導 12 月 21 日金價下跌 1.52%;屬於每日金價行情。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "今日金價:12 月 21 日下跌 1.52%",
       "snippet_zh": ""
     },
     {
@@ -595,34 +250,14 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.99,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子中證 ESG 評級獲 AA,在 A 股同業 7 家中排名第 1;屬於 ESG 評等消息。",
+      "importance": 2,
       "reason": "",
       "title_zh": "江豐電子中證指數ESG評級獲AA，位居A股同行業7家公司排名第1，與滬硅產業等同級、高於天嶽先進等",
-      "snippet_zh": ""
-    },
-    {
-      "id": "672b8fa3672e8bcd",
-      "title": "沪硅产业中证指数ESG评级较上年上升至AA，位居A股同行业7家公司排名第1，与江丰电子、立昂微同级、高于天岳先进等",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYzkwNW1SS3p2aXpzQ2pfSjkweWZKQnpHVHRXalo2X1JiQXFsS09YdEFJYUZJcWl1TnlSTkVXOGUtUnkzX0djN3JzSFBjRnlxTGQ0T0lmNHNMRUJWNVFUZ1lYMThjajNuNWdWSVY0a0xrTHJsNElSOU1OU09kNkgtY181aFRaampHOTZKUEln?oc=5",
-      "source": "新浪财经",
-      "published": "2026-12-21T22:06:00+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "江豐電子 (KFMI)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.99,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "滬硅產業中證指數ESG評級較上年上升至AA，位居A股同行業7家公司排名第1，與江豐電子、立昂微同級、高於天嶽先進等",
       "snippet_zh": ""
     },
     {
@@ -637,13 +272,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.97,
-      "summary": "",
-      "importance": 0,
+      "summary": "濺鍍設備商 Singulus 因 SpaceX 太陽能合作,股價今年大漲約 3,300%;屬於股價消息,營運面仍是先前的 SpaceX 訂單。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Singulus 因 SpaceX 太陽能合約股價飆漲 3,300%",
       "snippet_zh": ""
     },
     {
@@ -658,11 +294,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "有研新材公告副總經理辭職(龐欣、曹波);屬於人事異動,對營運影響不明。",
+      "importance": 2,
       "reason": "",
       "title_zh": "有研新材:有研新材料股份有限公司關於公司副總經理辭職的公告",
       "snippet_zh": ""
@@ -679,13 +316,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "Singulus 在董事會交接與持股變動之際獲兩家分析機構推薦;屬於股價與公司治理消息。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "董事會交接與持股變動之際,Singulus 獲兩家分析機構推薦",
       "snippet_zh": ""
     },
     {
@@ -700,55 +338,14 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "有研新材公告 2026 年第三次臨時股東會決議;屬於例行公司治理公告。",
+      "importance": 1,
       "reason": "",
       "title_zh": "有研新材(600206):有研新材料股份有限公司2026年第三次臨時股東會決議",
-      "snippet_zh": ""
-    },
-    {
-      "id": "3a047326d1952dfa",
-      "title": "有研新材(600206):北京市汉达律师事务所关于有研新材料股份有限公司2026年第三次临时股东大会的法律意见书",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1vNlFVajRPVFhYTDNOMlk5UzQxYXEwYXlzZzFrRmlBTWNROHpDdW1OTzF0WFdEZVJMSTJuelQzcEZtZFp0MkRkU3lidm0zNlNIZG5NMzNB?oc=5",
-      "source": "中财网",
-      "published": "2026-12-21T14:07:30+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "有研新材 (GRINM)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "有研新材(600206):北京市漢達律師事務所關於有研新材料股份有限公司2026年第三次臨時股東大會的法律意見書",
-      "snippet_zh": ""
-    },
-    {
-      "id": "9dd17ba37d781204",
-      "title": "有研新材(600206):有研新材料股份有限公司关于公司副总经理辞职",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5feUJNTTBSREQ2cGhSRk1GandGeXVJQ08yQ0dmbi04QV9KdUt0R1l0Qjh6OUdieUlFUU4wRHJpVEk0eU5mNlR1MjZQOUt4RWVCVU8wTzFR?oc=5",
-      "source": "中财网",
-      "published": "2026-12-21T14:07:25+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "有研新材 (GRINM)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "有研新材(600206):有研新材料股份有限公司關於公司副總經理辭職",
       "snippet_zh": ""
     },
     {
@@ -763,34 +360,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "Singulus 股價單週大漲 29% 後仍低於兩家分析機構的目標價;只是股價評論。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "7b1e45517d7852b6",
-      "title": "“Elon’s workshop”: Singulus shares soar 3,300% on SpaceX contract",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSktSN05HcWw4aWxqYTloamdNMmdER3NKb0VjS1AxbjJBWmlaWU5HWVp6dlM2OFgzaGllUUV6ejFtS3U2WERNS18yOXVJZjlSRGtYTWFTWHZqU29iU1JiSjFabmZCQ2ZaeVhNbi1kdzFoMXZ4RDlNZzdZdVhNaldNWm5oYnhiY0w1emdPZDlzU1A2ZGtNTWQwYg?oc=5",
-      "source": "Oninvest",
-      "published": "2026-12-21T13:02:42+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Singulus Technologies"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "單週大漲 29% 後,Singulus 股價仍低於兩家分析機構目標價",
       "snippet_zh": ""
     },
     {
@@ -805,55 +382,14 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創 12 月 21 日主力資金淨買入 111.23 萬元;只是單日資金流向。",
+      "importance": 1,
       "reason": "",
       "title_zh": "股票行情快報：阿石創（300706）12月21日主力資金淨買入111.23萬元_主力研究",
-      "snippet_zh": ""
-    },
-    {
-      "id": "63a74f1a2f1b33aa",
-      "title": "阿石创(300706):控股股东、实际控制人部分股份解除质押",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8tUzhSZmRQMFlZS1JjZXU0LThUVi16UFNjekkzVy1vTTM3eS1iaFBXWVJocGZUZGZ1ZjNHTGxZZm9idmtTc3ZLdnBjMXZSa0FXcWtKTGdn?oc=5",
-      "source": "中财网",
-      "published": "2026-12-21T11:57:00+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "阿石創 (Acetron)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.93,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "阿石創(300706):控股股東、實際控制人部分股份解除質押",
-      "snippet_zh": ""
-    },
-    {
-      "id": "c8e35678d79263ba",
-      "title": "阿石创：实控人之一陈钦忠解除质押100万股占其持股2.41%_公司新闻",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBfWXVLMHEyNXROS1FWQUhzTlIxakszazBOY3NUWER6VDJKUUpKdENNMDU5ZFV2SlpsWUZUZmV0V2ZjYXBGYWZHTGx2NXNvRlZ3NklpUUp2dEFjNHRyUDIyWGgzbzg?oc=5",
-      "source": "证券之星",
-      "published": "2026-12-21T11:47:11+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "阿石創 (Acetron)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.93,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "阿石創：實控人之一陳欽忠解除質押100萬股佔其持股2.41%_公司新聞",
       "snippet_zh": ""
     },
     {
@@ -868,11 +404,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創公告控股股東、實際控制人部分股份解除質押;屬於例行股權公告。",
+      "importance": 1,
       "reason": "",
       "title_zh": "阿石創:關於控股股東、實際控制人部分股份解除質押的公告",
       "snippet_zh": ""
@@ -889,55 +426,14 @@
         "精材 (XinTec)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "工研院產科國際所報導精材與台積電合作緊密,積極衝刺先進封裝;封裝廠擴大先進封裝與 PVD 製程用量相關。",
+      "importance": 3,
       "reason": "",
       "title_zh": "精材牽緊臺積 衝先進封裝",
-      "snippet_zh": ""
-    },
-    {
-      "id": "67b1243822c360f7",
-      "title": "有研新材(600206.SH)：副总经理庞欣、曹波辞职",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtNWZDaThOdTd0aWE3ZDIyTTNXVFl0UGdWRkZ5SFJWVm50OERCbG1JUkx3emdWV25QMlE0MXhISXBPSkZPa0t4ZEN5Z0FpOTI4aVRiMVg2alluZlotRGRyaldvQWJnbC00RWc?oc=5",
-      "source": "TradingView",
-      "published": "2026-12-21T09:27:34+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "有研新材 (GRINM)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.92,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "有研新材(600206.SH)：副總經理龐欣、曹波辭職",
-      "snippet_zh": ""
-    },
-    {
-      "id": "307ce66b8344fd76",
-      "title": "Singulus Stock Up 3,325% in 2026 on Musk Space Data Centres",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZzB6eExBc0ZOYUdod2RDOHphTjNoNlFkc3Fpd1FJZlR3aW1RRnFhbWJZOEJncHFzNENWNGhpTERUSEdyRXNmQmMtR1FvQ3RXUkUzSXVVZXdwVHFpaWNQb0hZbzBpT0NHWFBpZDAzSzFFY1BpcG5YWE1jWXQ4MmF5ZEdXZ0tJa3libkhNQnNR?oc=5",
-      "source": "FourWeekMBA",
-      "published": "2026-12-21T08:55:19+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Singulus Technologies"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.91,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -952,34 +448,14 @@
         "Amkor 艾克爾"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "Amkor 啟用韓國松島測試廠,與光州先進封裝廠搭配服務 AI 晶片;測試產能本身不用 PVD,但顯示先進封裝產線持續擴大。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "7f48521d15182790",
-      "title": "半導體早報／南亞科明年資本支出上看3,028億 伺服器DDR5模組現貨跌近四成 | 優分析",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02TVM3QkhpblZJc21OYjJMMWpwMlItSmJLMGZscEVXazZyRmptMmN5dEE1R2dYM2RlTlIxdTBQaXNJSHJTTk1SY2JBT3VKYm12eFBMOHpR?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-21T00:37:01+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.86,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "Amkor 啟用松島測試廠,與光州先進封裝廠搭配服務 AI 晶片",
       "snippet_zh": ""
     },
     {
@@ -994,55 +470,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 收盤報告:美債殖利率突破 5%、美股續漲,金價跌向 3,600 美元,白銀下跌近 2%;貴金屬短線轉弱。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "ca99dbb43fa43577",
-      "title": "江丰电子：公司完成第五届董事会换届选举",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1HSkk2b3pOR0w3VzlhcWdvaGYzRGNyNmkySHdiNm00Ym9SN2pyMkNQX2ZoSTF2VHRVQlZQV1FiTWNUTkZDbEtrdVpmUGM1RmhJNFg5WlVSTmdGbFF3TkE4Tg?oc=5",
-      "source": "东方财富",
-      "published": "2026-12-18T08:00:00+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "江豐電子 (KFMI)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.48,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "江豐電子：公司完成第五屆董事會換屆選舉",
-      "snippet_zh": ""
-    },
-    {
-      "id": "a43b4a0c44f236b5",
-      "title": "南亞科明年資本支出上看3028億、創新高 - 頭條新聞 - 新聞",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRW5pTGppNC1vX2hvTHVnTVE2UnI4akNjOWlJVWloUG5NazBWUFUzSVNmMlpfdVFoNHhLTExBSUM4VVF5QWE3Y0ZJRDRhcERtLWdzbVdraXhvZ2F5NFlBMFAxSXR1NkI1LTlGZWFEenN6d2hUWUFKVG5tLVE2cUhBNnl5bWVsUDRuaVhMSXhzVkhkdw?oc=5",
-      "source": "MoneyDJ理財網",
-      "published": "2026-12-18T07:22:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.48,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "美債殖利率突破 5%、華爾街續漲,金價跌向 3,600 美元、白銀跌近 2% – Kitco 收盤報告",
       "snippet_zh": ""
     },
     {
@@ -1057,12 +492,13 @@
         "南亞科 (Nanya Technology)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.47,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "南亞科上修資本支出,12 吋相關支出總額達 3,028 億元,並切入 10 奈米新世代製程;DRAM 新製程與擴產直接帶動 PVD 機台與靶材需求。",
+      "importance": 5,
+      "reason": "靶材需求:南亞科明年資本支出上限 3,028 億元",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -1078,34 +514,14 @@
         "設備綜合:スパッタ装置"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調報告指出全球半導體用 PVD 鍍膜設備市場預估年均成長 7.1%,並列出日本市場規模;屬於濺鍍設備市場的長期預測。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "fc6ed772f1c244de",
-      "title": "水素燃料電池・電解装置の生産拡大がけん引するPVDコーティング市場、2035年まで成長へ - ニュースと統計",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQU9zOVBKZHRQaTZycmpJS0FHc0tRY2JjbDdRTl8tLTlieDhIWHczNjRfSjNnSHp1Yi1yd1F0c2U3eXdGOHE0Z09OUVZseElEdVl3VjVSYzlQMzhqNmpPV1NrVXlUalRDaFhkY2dudTEzMmNzWFowWnJtSmRSSkVucG1oTE16Zms2ZjVLRGtxa0tKVnFhcTF1c0pobDFlM2hHLWVYdTA3UXk3RmZsODM5eUlYTnBFR3ljWE83d19ueUhHUnNBUzlUSGNn?oc=5",
-      "source": "IndexBox",
-      "published": "2026-12-19T13:46:14+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "產業綜合:スパッタリングターゲット"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.16,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "發行「半導體用 PVD 鍍膜設備全球市場」調查報告(含日本市場規模),預估年均成長 7.1%",
       "snippet_zh": ""
     }
   ],
