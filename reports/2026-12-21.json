@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T07:28:12.746859+08:00",
+  "generated": "2026-12-21T08:41:37.689860+08:00",
   "days": 7,
   "digest": {
     "overview": "日月光擴充 1,237 億元高階封測產能,先進封裝的凸塊與 RDL 都要用到 PVD,是今天對靶材需求最直接的利多。另一方面,摩根大通下修 CoWoS 需求預測,但台積電與聯電仍持續擴充先進封裝產能,後續拉貨力道需要觀察。靶材龍頭 JX金屬宣布投入 1,200 億日圓擴產 InP 基板、目標 2030 年產能增至 10 倍,旗下商社也因半導體材料成長而維持高獲利步調。記憶體方面,鎧俠社長談 5 兆日圓設備投資與 2027 年需求價格,台積電德州新廠、格芯紐約廠與南亞科加碼資本支出則多為前幾天消息的延續報導。貴金屬週末報價小漲,白銀上漲 1.7% 至 43.49 美元、鈀金上漲 3.2%。",
@@ -18,6 +18,112 @@
     "source": "claude"
   },
   "items": [
+    {
+      "id": "fbcf2a6d5f82ca2d",
+      "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5RYk9uSExJVGdGOGRFdGFtQmp5N1EwTWRaUFZ4enR5NTkzanhSb3NwTjBYSjhESWZqM09DOURMN1JaTnZyMEU2cEhaRURwYU1vOUVzeXM4NzNYd9IBX0FVX3lxTE5iRGE4SEtSNVVUTUwtd1NheTBWUmVFbFpiaFQ5T3BTQ3dYbXVtVW9mc1BYaDdhN08ycGU2cWMwRFBxOW5SbE4yT2F5dDJtR0VLancyMExJRTlEcU5sQU1v?oc=5",
+      "source": "經濟日報",
+      "published": "2026-12-19T08:00:00+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "台積電 (TSMC)"
+      ],
+      "categories": [
+        "擴產與投資",
+        "客戶與供應鏈"
+      ],
+      "score": 5.26,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "臺積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
+      "snippet_zh": ""
+    },
+    {
+      "id": "46a6d7dbeae7b8fa",
+      "title": "半導體早報／南亞科明年資本支出上看3,028億 伺服器DDR5模組現貨跌近四成",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1JMjJsTFgzeVluVWdwZ3Q1cHBpS3l3UGJKSThmLUJTd1dFb0Qxek1pY21yUlJSb3dHWXRCWWQ0SHZELThvQnZIdmgzNGxrcFByOG00ZGR3?oc=5",
+      "source": "優分析 UAnalyze",
+      "published": "2026-12-21T00:28:48+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "南亞科 (Nanya Technology)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 3.0,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "ffe35feda3c0aa85",
+      "title": "江丰电子1065万股限售股将解禁 上市流通日期为12月23日",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBSUXhCbVdMYm1pM0tVQ2RnMFM4bWlIc0lSQVVxRnlnOEFJV2N2SnF1NlVNeWU0cnZ6OUhqTllzdHNDRFl3c0N4b0JXNERsZDZVYjFqU05R?oc=5",
+      "source": "腾讯新闻",
+      "published": "2026-12-18T11:39:08+00:00",
+      "snippet": "",
+      "edition": "zh-CN",
+      "entities": [
+        "江豐電子 (KFMI)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.64,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "江豐電子1065萬股限售股將解禁 上市流通日期為12月23日",
+      "snippet_zh": ""
+    },
+    {
+      "id": "b1edadb9ec4b5b04",
+      "title": "金價較紀錄高點低近40%，邁入2027年：最糟糕的時期結束了嗎？",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSE4yRlFDX2Fld3VwWGdNdzloajNSR2lsVV8wWkZrZF9BSWtZVUNSeWdFN2NxZlp0dmNuVXVDVFFXNld3eklvUHhLdm5wMUZ1SHVvNW9mRzk3cXBaeEJId2dRdTY3RURVbmh1VHFBYkp3N2RRLV9EcGd1clpMSXZLTHk5REdLS2pQOS1iNzByU2wxdkJHdzZVaDBjcS04SDJmbmVkQkVrR0p2dE44NlRHMkxrWVMwb1BLb2RTdk5ZQmxDdlE?oc=5",
+      "source": "FXStreet",
+      "published": "2026-12-18T09:17:08+00:00",
+      "snippet": "",
+      "edition": "zh-TW",
+      "entities": [
+        "行情綜合:貴金屬"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.12,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "98358a04499ea980",
+      "title": "아바코, 국내외 MLCC 제조 장비 수주 확대…2027년 상반기까지 순차 납품",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9veWJfZjlCa2t1RkZrNnBtQWJsZW1MSDJ4SlRPU2tNZVdtV0VlYklOMmNrdGdRV2hEeUNCMFZxcHpoTjBhTTlMVHQ4TmQ3alJ3N1o4ak5ZZEM4ZllGTjhBdl9pM2E3a0lPRy1j?oc=5",
+      "source": "BBS불교방송",
+      "published": "2026-12-14T07:00:40+00:00",
+      "snippet": "",
+      "edition": "ko",
+      "entities": [
+        "아바코 (AVACO)"
+      ],
+      "categories": [
+        "產業動態"
+      ],
+      "score": 2.04,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
     {
       "id": "3aa9b14d87feb485",
       "title": "摩根大通調降CoWoS需求預測，聯電與台積電持續擴充先進封裝產能-財經焦點情報站",
@@ -303,44 +409,42 @@
     {
       "name": "黃金",
       "code": "Au",
-      "price": 3683.7,
+      "price": 3702.6,
       "prev": 3677.9,
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 0.16
+      "change_pct": 0.67
     },
     {
       "name": "白銀",
       "code": "Ag",
-      "price": 43.49,
+      "price": 43.67,
       "prev": 42.75,
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 1.73
+      "change_pct": 2.15
     },
     {
       "name": "鉑金",
       "code": "Pt",
-      "price": 1331.2,
+      "price": 1342.3,
       "prev": 1321.1,
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 0.76
+      "change_pct": 1.6
     },
     {
       "name": "鈀金",
       "code": "Pd",
-      "price": 937.0,
+      "price": 945.0,
       "prev": 908.1,
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 3.18
+      "change_pct": 4.06
     }
-  ],
-  "papers": [],
-  "research_days": 30
+  ]
 }
