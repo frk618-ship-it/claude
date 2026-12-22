@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-22T03:25:19+00:00",
+ "generated_at": "2026-12-22T23:29:06+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "recursive",
@@ -41,137 +41,137 @@
   ],
   "placeholder_factors": []
  },
- "base_date": "2026-12-21",
- "base_price": 42.09,
+ "base_date": "2026-12-22",
+ "base_price": 41.835,
  "live_quote": {
-  "price": 42.09,
-  "time": "2026-12-22T03:15:00+00:00",
+  "price": 41.835,
+  "time": "2026-12-22T23:18:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
   {
-   "date": "2026-12-22",
-   "price": 42.09,
-   "p_up": null
-  },
-  {
    "date": "2026-12-23",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2026-12-24",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2026-12-28",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2026-12-29",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2026-12-30",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2026-12-31",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-04",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-05",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-06",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-07",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-08",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-11",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-12",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-13",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-14",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-15",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-19",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-20",
-   "price": 42.09,
+   "price": 41.835,
    "p_up": null
   },
   {
    "date": "2027-01-21",
-   "price": 42.09,
+   "price": 41.835,
+   "p_up": null
+  },
+  {
+   "date": "2027-01-22",
+   "price": 41.835,
    "p_up": null
   }
  ],
  "drivers": [
   {
    "name": "短 / 長期實現波動比 (log rv5 / rv20)",
-   "effect": -160.0524
+   "effect": -179.9597
   },
   {
    "name": "隱含 / 實現波動比 (log silverIv / rv20)",
-   "effect": 100.3181
+   "effect": 112.9922
   },
   {
    "name": "VIX 恐慌指數",
-   "effect": 36.8926
+   "effect": 41.8733
   }
  ],
  "vol": {
   "horizon": 5,
-  "daily": 0.023631,
-  "annual_pct": 37.51,
-  "naive_daily": 0.030653,
-  "naive_annual_pct": 48.66,
-  "holdout_err": 45.6,
-  "holdout_naive_err": 64.7
+  "daily": 0.023893,
+  "annual_pct": 37.93,
+  "naive_daily": 0.028374,
+  "naive_annual_pct": 45.04,
+  "holdout_err": 45.3,
+  "holdout_naive_err": 64.5
  },
  "drivers_horizon": 1,
  "data_sources": {
