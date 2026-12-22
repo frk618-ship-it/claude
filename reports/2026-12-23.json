@@ -2,19 +2,20 @@
   "generated": "2026-12-23T07:28:31.947674+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 36 則,其中新聞與公司公告 25 則;報導最多的是 JX金屬(6 則)、有研新材(4 則)、台積電(3 則)、南亞科(2 則)。依主題:產業動態 14 則、擴產與投資 7 則、原物料與價格 2 則、併購與合作 1 則、客戶與供應鏈 1 則。",
+    "overview": "今天記憶體與封裝的資本動作最受關注:南亞科公告 152 億元設備採購、其中 134 億元向 ASML 購買,華邦電也公告向艾司摩爾購入約 13.5 億元設備,記憶體擴產步調未停。封裝方面,黃仁勳出席矽品新廠揭牌,先進封裝新產能陸續啟用,持續帶動 PVD 與靶材需求。原料端,靶材廠 Plansee 與 Manhattan Five 合資,為美國戰略儲備供應逾 2 萬噸氧化鎢,美國強化鎢供應鏈值得留意。政策面,美國晶片管制案可能阻礙中國 HBM 擴產。貴金屬持續走弱,金銀連跌三日,白銀收 41.81 美元,逼近一年低點。",
     "key_trends": [
-      "產業動態(14 則):SINGULUS TECHNOLOGIES AG Market Cap – XETR:SNG",
-      "擴產與投資(7 則):美晶片管制案誰受惠？中國HBM擴產恐受阻 三星、SK海力士有望穩固優勢",
-      "原物料與價格(2 則):華邦電:本公司訂購機器設備公告。",
-      "併購與合作(1 則):Manhattan Five Partners and Plansee Group Form Joint Venture to Supply 20,000+ Tons of Tungsten Oxide for U.S. Strategic Stockpile"
+      "記憶體廠設備採購持續(南亞科 152 億元、華邦電 13.5 億元)",
+      "先進封裝新產能啟用(矽品新廠揭牌)",
+      "美國強化鎢原料儲備,Plansee 合資供應氧化鎢",
+      "美國晶片管制可能壓抑中國 HBM 擴產",
+      "金銀價連跌,白銀逼近一年低點"
     ],
     "watch_points": [
-      "美晶片管制案誰受惠？中國HBM擴產恐受阻 三星、SK海力士有望穩固優勢(Yahoo股市)",
-      "臺積電斥資226億美元德州建廠 2奈米先進製程首度前進美國(Yahoo股市)",
-      "美國晶圓製造再擴張！繼臺積電、三星後格羅方德獲 210 億美元融資擴產(TechNews 科技新報)"
+      "美國鎢儲備採購對鎢原料與鎢靶價格的影響",
+      "晶片管制細節對中國記憶體廠及當地靶材需求的衝擊",
+      "PCE 數據公布後貴金屬走勢"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -29,61 +30,15 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "政策與貿易",
         "擴產與投資",
-        "客戶與供應鏈",
-        "政策與貿易"
+        "客戶與供應鏈"
       ],
       "score": 6.4,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析美國晶片管制案的受惠者,認為中國 HBM 擴產可能受阻,三星與 SK 海力士可望穩固優勢;管制若落實,將影響中國記憶體廠擴產與當地靶材需求。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "7fa248dfdd05f037",
-      "title": "台積電斥資226億美元德州建廠 2奈米先進製程首度前進美國",
-      "link": "https://news.google.com/rss/articles/CBMiggNBVV95cUxOUmlab2RITlFfOTZaM1ljcGlhSS1FTVNmRDQ2dFliRlFOMDd4ZVJiTXNPNUh1Njcya0tCZUpfelBjMzRjNDRfSk5LeTZLaWhFcmotVjBnRTdJNENJQmdXT2tKdjcyQVliVHJ5MmlqN0RoejB1UmtUbktPaF9ZUDR0TnF3eXo5MksyUUh0MV9WSDJULUpldzBfazZVS25vcTd6dERoeW5QRDR1RW1QQ1ZNQXU0VkhodXRNSUx5SzV5bW5MUEdQXzZwUFNIN2RtQXduM1hZUTR5TWFOR2w3V01Ncm1seWxxQXMwTm03aEMzWHpsSzJZQ283VFFtQk50VjJpeUhGTnpyQXFodjI3NFRNX3E2TzVqYUV5cE9LeVdDaE5uOU1idXkwekV1MW1VWXo0R0t4SjlUeVp4Y2gtakQ3aGxURmVQZTkyNkFpb1JwVE8xNWw2czNyZnBZMXdNTjNXQldUTWpVMzNSTHJzRk5JRHF2LVUzT1JzSEpfcDVNOHFjQQ?oc=5",
-      "source": "Yahoo股市",
-      "published": "2026-12-21T08:31:35+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "技術與新產品",
-        "客戶與供應鏈"
-      ],
-      "score": 6.07,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "臺積電斥資226億美元德州建廠 2奈米先進製程首度前進美國",
-      "snippet_zh": ""
-    },
-    {
-      "id": "0d6f4e4571560df7",
-      "title": "美國晶圓製造再擴張！繼台積電、三星後格羅方德獲 210 億美元融資擴產",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSnVKWV9udnY5MW53UXZLZHVyN0xaNERlemtiTV9sbGVvVEFIMGhsRHJOOFdjUmRvQ1pZUHFMbF9scW4wanp4aFlyXzdFQU4yNEZwdkRHSGhSVU15LXNSMmtUUU50Zl94c3Z3bnRQeDc2T0otVENvdUxaZDJkQlRkcF9rM0ZhaTU5Ym41WkQ0Z2UtWFY3Y3A3YnBtYUFJWlM2b2ZBRw?oc=5",
-      "source": "TechNews 科技新報",
-      "published": "2026-12-18T01:37:54+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)",
-        "格羅方德 (GlobalFoundries)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.8,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "美國晶圓製造再擴張！繼臺積電、三星後格羅方德獲 210 億美元融資擴產",
       "snippet_zh": ""
     },
     {
@@ -98,12 +53,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
+        "客戶與供應鏈",
+        "擴產與投資"
       ],
       "score": 5.26,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電前進德州建廠,太陽能廠也搭上新一波商機;屬於建廠周邊產業的延伸報導。",
+      "importance": 2,
       "reason": "",
       "title_zh": "臺積電前進德州蓋新廠 太陽能廠趕上新一波商機",
       "snippet_zh": ""
@@ -124,31 +79,10 @@
         "原物料與價格"
       ],
       "score": 5.25,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "6e061f08f6e09e66",
-      "title": "南亞科宣布砸3028億擴產！股價漲3.63%收299.5元，記憶體需求能撐多久？",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1JT3BZWFAzNUFrcTBScEdMaGNTUHVJMm1kV3I4OEc0aS1SNlZzNXRtREZEZEpUUkdmUEpmVWhMRFBrWlZyLXMxT3piUzM?oc=5",
-      "source": "JUKSY 街星",
-      "published": "2026-12-22T10:20:19+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "南亞科宣佈砸3028億擴產！股價漲3.63%收299.5元，記憶體需求能撐多久？",
+      "summary": "Manhattan Five Partners 與 Plansee 集團成立合資公司,將為美國戰略儲備供應超過 20,000 噸氧化鎢;靶材廠 Plansee 跨入鎢原料供應,可能影響美國鎢原料的取得與價格。",
+      "importance": 4,
+      "reason": "原料成本:Plansee合資供應美國鎢儲備",
+      "title_zh": "Manhattan Five Partners 與 Plansee 集團成立合資公司,為美國戰略儲備供應 20,000 噸以上氧化鎢",
       "snippet_zh": ""
     },
     {
@@ -166,30 +100,9 @@
         "擴產與投資"
       ],
       "score": 4.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "ea0a7fbc1e351997",
-      "title": "JX金属が光通信基板に1200億円投資 生産能力を約10倍へ増強",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UZDU4ejNPTU5nTWpkYmh5M19FLU9oeWZkRGRXNHBIb2UtRlBfRVBMR3NwT3ZDVndES3BNcnBLUHlVckt0MGduX3VZZUYyMlNKVFVUS1VhU1Rha2V0MkVZ?oc=5",
-      "source": "Plus Web3",
-      "published": "2026-12-22T04:20:00+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.39,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "黃仁勳出席矽品新廠揭牌,雙方合作已 27 年;矽品新產能啟用,先進封裝的 PVD 製程將帶動濺鍍機台與靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:矽品新廠揭牌啟用",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -205,11 +118,12 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "營收與財報",
         "客戶與供應鏈"
       ],
       "score": 3.88,
-      "summary": "",
-      "importance": 0,
+      "summary": "報導指出 00891 ETF 受惠 CoWoS 需求攀升,摩根大通維持台積電目標價 3,300 元,聯發科與日月光也入列;屬於投資評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "00891受惠CoWoS需求攀升！摩根大通維持臺積電3300元聯發科日月光入列| 存股族愛ETF | 股市",
       "snippet_zh": ""
@@ -226,12 +140,13 @@
         "華邦電 (Winbond)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格"
       ],
       "score": 3.71,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "華邦電公告向台灣艾司摩爾訂購營業用機器設備,累積交易總金額約 13.52 億元;記憶體廠持續添購設備,顯示擴產步調未停。",
+      "importance": 4,
+      "reason": "靶材需求:華邦電向ASML購約13.5億元設備",
       "title_zh": "",
       "snippet_zh": "1.標的物之名稱及性質（如坐落臺中市北區ＸＸ段ＸＸ小段土地）: 供營業用之機器設備。 2.事實發生日:114/12/28~115/12/22 3.董事會通過日期: 民國115年11月3日 4.其他核決日期: 不適用 5.交易單位數量（如ＸＸ平方公尺，摺合ＸＸ坪）、每單位價格及交易總金額: 機器設備一批；累積交易總金額為新臺幣 1,352,247,015元整。 6.交易相對人及其與公司之關係（交易相對人如屬自然人，且非公司之關 係人者，得免揭露其姓名）: 臺灣艾司摩爾科技股份有限公司；與公司關係：無。 7.交易相對人為關係人者，並應公告選定關係人為交易對象之原因及前次移轉之 所有人、前次移轉之所"
     },
@@ -247,13 +162,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "原物料與價格"
       ],
       "score": 3.53,
-      "summary": "",
-      "importance": 0,
+      "summary": "GuruFocus 的 Materion 股價預測與分析師目標價頁面,沒有營運消息。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion(BKK:MTRN03)股價預測、目標價與分析師預估",
       "snippet_zh": ""
     },
     {
@@ -271,10 +187,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "FXEmpire 指出金價修正加深,焦點轉向主要支撐位;屬於金價技術面評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金(XAU/USD)價格預測:修正加深,焦點轉向主要支撐",
       "snippet_zh": ""
     },
     {
@@ -292,10 +208,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 收盤報告:投資人等待關鍵 PCE 數據,金價與銀價連續第三個交易日下跌;銀價走弱可減輕銀靶原料成本。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "投資人靜待關鍵 PCE 數據,金銀價連跌三日 – Kitco 收盤報告",
       "snippet_zh": ""
     },
     {
@@ -313,10 +229,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 探討金銀價自歷史高點回落後,2027 年能否反彈;屬於貴金屬展望評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金銀價自歷史高點回落,2027 年會反彈嗎?",
       "snippet_zh": ""
     },
     {
@@ -334,10 +250,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "USA Today 的 12 月 22 日每日金價報導;屬於行情資訊。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2026 年 12 月 22 日今日金價",
       "snippet_zh": ""
     },
     {
@@ -355,8 +271,8 @@
         "原物料與價格"
       ],
       "score": 3.22,
-      "summary": "",
-      "importance": 0,
+      "summary": "TradingKey 黃金現貨報價頁,價格 3,592.75 美元、下跌 24.75 美元;只是即時報價。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -373,13 +289,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "原物料與價格"
       ],
       "score": 3.14,
-      "summary": "",
-      "importance": 0,
+      "summary": "sharewise 列出 Materion 目標價 203;只是股價評等資訊。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 股票目標價:203",
       "snippet_zh": ""
     },
     {
@@ -394,13 +311,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "TradingView 的 Singulus 市值頁面,沒有營運消息。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "SINGULUS TECHNOLOGIES AG 市值 – XETR:SNG",
       "snippet_zh": ""
     },
     {
@@ -415,13 +333,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "Singulus 與 Lieberwirth 續約至 2032 年,加上 SpaceX 訂單與可能的 17% 持股,改變市場對公司的看法;屬於濺鍍設備商的治理與股權消息。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Singulus 留任 Lieberwirth 至 2032 年,SpaceX 訂單與可能的 17% 持股改寫故事",
       "snippet_zh": ""
     },
     {
@@ -436,34 +355,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX金屬股價回落,收盤下跌 2.80% 至 1,912 日圓;只是單日股價變動。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "a205e56aa850e001",
-      "title": "일본 JX금속 주가 2.80% 하락… 1912엔에 장 마감",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5Nd0hrcW05SGRZWlptdUl1ajRVYVRFeTA3TnAtdEVsb0Y5YUNNNy1SY0llUmpfbGljLWpBQmV3MmRIdVoxLURIOHp6QQ?oc=5",
-      "source": "재경일보",
-      "published": "2026-12-22T12:17:05+00:00",
-      "snippet": "",
-      "edition": "ko",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.93,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "JX金屬股價回落,收盤下跌 2.80% 至 1,912 日圓",
       "snippet_zh": ""
     },
     {
@@ -478,12 +377,13 @@
         "南亞科 (Nanya Technology)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "南亞科公告 152 億元設備採購,其中向 ASML 採購 134 億元;DRAM 新製程設備陸續到位,後續 PVD 機台與靶材需求可期。",
+      "importance": 4,
+      "reason": "靶材需求:南亞科公告152億元設備採購",
       "title_zh": "南亞科公告152億元設備採購 ASML佔134億元",
       "snippet_zh": ""
     },
@@ -499,11 +399,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "12 月 22 日相關板塊下跌 1.72%,有研新材領跌,主力資金淨流出 6.79 億元;只是單日行情。",
+      "importance": 1,
       "reason": "",
       "title_zh": "口腔板塊12月22日跌1.72%，有研新材領跌，主力資金淨流出6.79億元",
       "snippet_zh": ""
@@ -520,55 +421,14 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "併購與合作",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "有研新材公告轉讓有研稀土 45% 股份及有研國晶輝 51% 股權已完成交割;集團調整稀土與光學材料業務,資源可能更聚焦於其他材料事業。",
+      "importance": 3,
       "reason": "",
       "title_zh": "有研新材(600206):有研新材料股份有限公司關於轉讓有研稀土新材料股份有限公司45%股份及有研國晶輝新材料有限公司51%股權交割完成",
-      "snippet_zh": ""
-    },
-    {
-      "id": "981d8c4b26667dbd",
-      "title": "有研新材转让稀土及国晶辉股权交割完成 补偿1796.04万元",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5LNHpFUWM0VEJfYzR6Q3RmRmxnc05walZCT3NEbm5JM2poOUhnUWdNLThxSHdhUVpJM1V4UGhlUDdPaklUS3BUcmlRRUw3dw?oc=5",
-      "source": "观点网",
-      "published": "2026-12-22T08:38:57+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "有研新材 (GRINM)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.91,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "有研新材轉讓稀土及國晶輝股權交割完成 補償1796.04萬元",
-      "snippet_zh": ""
-    },
-    {
-      "id": "8ad1e7e7c5c6678a",
-      "title": "有研新材(600206.SH)：转让有研稀土、有研国晶辉部分股权交割完成_公司新闻",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBhc2F4VHRKcVVVMTQyWmt4MWFyMWFEaWdmbERZMnBVUjhSR2JBaHprYTc2TFhLNG1Eakpsa3hXYlRvV012bkpuby15SkpGQ0FjaHFTNmEydWN5VUYzUFJySy1B?oc=5",
-      "source": "证券之星",
-      "published": "2026-12-22T08:37:25+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "有研新材 (GRINM)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.91,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "有研新材(600206.SH)：轉讓有研稀土、有研國晶輝部分股權交割完成_公司新聞",
       "snippet_zh": ""
     },
     {
@@ -583,34 +443,14 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "有研新材 12 月 22 日股價下跌 7.67%,稀土 ETF 重倉該股;只是股價變動。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12月22日有研新材跌7.67%，稀土ETF嘉實基金重倉該股",
-      "snippet_zh": ""
-    },
-    {
-      "id": "ac9d4650cc4e724d",
-      "title": "JX金属▲2.80％安、アドバンテスト▲3.64％安など「半導体・AI関連株7選」22日の終値・騰落まとめ（12月22日）",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1Nb1czYXBjT0NTUzg5dl9IVGxndGxpNktPVFJKMmp1MFBBSmoxZXFmYVdZbE9RcExveVVIMTN6NWt1UGk3ZUVSV0tBWFY?oc=5",
-      "source": "LIMO | くらしとお金の経済メディア",
-      "published": "2026-12-22T07:40:00+00:00",
-      "snippet": "",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.91,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -625,11 +465,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.89,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子 12 月 21 日融資買入 1.62 億元,融資融券餘額 15.49 億元;只是資金面數據。",
+      "importance": 1,
       "reason": "",
       "title_zh": "江豐電子：12月21日融資買入1.62億元，融資融券餘額15.49億元",
       "snippet_zh": ""
@@ -646,11 +487,12 @@
         "光洋科 (Solar Applied Materials)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.79,
-      "summary": "",
-      "importance": 0,
+      "summary": "股市社群討論光洋科量縮、套牢後的走勢;只是股價討論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -667,13 +509,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.79,
-      "summary": "",
-      "importance": 0,
+      "summary": "日本股市圖表分析,認為日經指數與 AI 半導體股年底開始大幅走高,並提到 JX金屬等個股的交易策略;屬於投資評論。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "【最新圖表分析】日經平均、SOX 指數、AI 半導體股年底前開始大漲!個股交易策略解說【Advantest、Lasertec、Fujikura、JX金屬、鎧俠】",
       "snippet_zh": ""
     },
     {
@@ -688,11 +531,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價回落帶動買氣回升,專家看好 2027 年上漲;屬於金價評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -709,11 +553,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.43,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價在 3,700 美元關口承壓,年底多空激烈拉鋸;屬於金價評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -730,11 +575,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.43,
-      "summary": "",
-      "importance": 0,
+      "summary": "高油價與美債殖利率雙重壓制,金價回落至近三週低點;屬於金價行情。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -751,13 +597,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "舊文:2026 年 7 月 17 日半導體股全面重挫,JX金屬盤中一度大跌逾 12%;只是過去的股價消息。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "半導體股全面重挫,JX金屬(5016)盤中一度大跌逾 12%(2026 年 7 月 17 日)",
       "snippet_zh": ""
     },
     {
@@ -772,11 +619,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.34,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材公告截至 12 月 18 日股東人數為 17,267 戶;只是股東結構資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材(688530.SH)：截至2026年12月18日，公司的股東人數為17267戶",
       "snippet_zh": ""
