@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import shutil
 from collections import Counter, OrderedDict
@@ -884,7 +885,7 @@ def render_page(
 <div class="hero-text"><p class="dateline">{icon("calendar")}<span>{esc(label)}{" 合併" if len(span) > 1 else ""}</span></p>
 <h1 id="h1">靶材產業新聞摘要</h1>
 <p class="lede{' long' if len(lede) > 60 else ''}">{esc(lede)}</p>
-<div class="actions"><a class="btn primary" href="#top">看重點新聞</a><a class="btn" href="#all">全部 {len(items)} 則</a><a class="btn" href="{home}weekly.html">上週週報</a></div></div>
+<div class="actions"><a class="btn primary" href="#top">看重點新聞</a><a class="btn" href="#all">全部 {len(items)} 則</a><a class="btn" href="{home}weekly.html">上週週報</a>{subscribe_button()}</div></div>
 {lead_story}</section>
 {_figures(figures)}
 <section aria-labelledby="sum" class="split"><div>{_h2("sum", "sparkle", "本期總結", span[0] if len(span) > 1 else "")}{span_note}{summary}</div>{f'<aside class="digest-aside">{aside}</aside>' if aside else ""}</section>
@@ -903,8 +904,49 @@ def render_page(
 <p>{icon("book")}<span><strong>技術文獻</strong>OpenAlex 學術索引、arXiv 預印本與期刊 RSS,每篇只出現一次。</span></p>
 <p>{icon("info")}<span><strong>類型標籤</strong>依標題與來源自動判斷;同一事件的多家報導合併為一張卡片,行情與股價、論壇、市場報告、資料頁與 AI 評為 1 分的報導收在「全部新聞」最後。</span></p>
 {visits_badge() if current == HOME_PAGE else ""}<p class="disclaimer">資料來源為公開新聞,摘要為改寫整理,不構成投資建議。</p></footer>
-</div><script>{SCRIPT}{CHART_SCRIPT}</script>{_fab("news", config)}</body></html>"""
+</div>{subscribe_dialog()}<script>{SCRIPT}{CHART_SCRIPT}</script>{_fab("news", config)}</body></html>"""
     )
+
+
+# Subscribing to the daily digest email. The page posts to the Apps Script in subscribe_backend/, whose address
+# comes from the SUBSCRIBE_URL secret at build time; without it the button is left out.
+SUBSCRIBE_RE = re.compile(r"^https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec$")
+
+
+def subscribe_url() -> str:
+    url = os.environ.get("SUBSCRIBE_URL", "").strip()
+    return url if SUBSCRIBE_RE.match(url) else ""
+
+
+def subscribe_button() -> str:
+    return '<button type="button" class="btn" id="sub-open">訂閱每日摘要</button>' if subscribe_url() else ""
+
+
+SUBSCRIBE_DIALOG = """<style>
+.actions button.btn{font-family:inherit;cursor:pointer}
+#sub{border:0;border-top:4px solid var(--accent);border-radius:6px;padding:var(--space-lg);width:min(calc(100vw - 32px),420px);background:var(--surface);color:var(--fg)}
+#sub::backdrop{background:rgb(0 0 0/.5)}#sub h2{margin:0 0 var(--space-xs);font-size:1.25rem}#sub p{margin:0 0 var(--space-sm);font-size:.9375rem;color:var(--muted)}
+#sub label{display:block;font-size:.875rem;margin-bottom:4px}#sub input[type=email]{box-sizing:border-box;width:100%;height:48px;font:inherit;padding:0 var(--space-sm);border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--fg)}
+#sub .hp{position:absolute;left:-9999px}#sub .row{display:flex;gap:var(--space-sm);margin-top:var(--space-md)}#sub .row .btn{min-height:44px;font:inherit;font-weight:600;cursor:pointer}#sub .btn:disabled{opacity:.5;cursor:not-allowed}
+#sub [role=status]{min-height:1.5em;margin:var(--space-sm) 0 0;color:var(--fg)}</style>
+<dialog id="sub" aria-labelledby="sub-h"><form id="sub-f"><h2 id="sub-h">訂閱每日摘要</h2>
+<p>每天早上把產業新聞摘要寄到您的信箱。送出後請到信箱點開確認信,才會開始寄送。</p>
+<label for="sub-e">Email</label><input type="email" id="sub-e" name="email" autocomplete="email" required maxlength="200">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row"><button class="btn primary" id="sub-go">訂閱</button><button type="button" class="btn" id="sub-x">關閉</button></div>
+<p role="status" id="sub-m"></p><p style="font-size:.8125rem;margin:0">Email 只用來寄送每日摘要,每封信都可以取消訂閱。</p></form></dialog>
+<script>(function(){const d=document.getElementById('sub'),f=document.getElementById('sub-f'),m=document.getElementById('sub-m'),go=document.getElementById('sub-go');
+document.getElementById('sub-open').onclick=()=>{m.textContent='';go.hidden=false;d.showModal();};
+document.getElementById('sub-x').onclick=()=>d.close();
+f.onsubmit=async e=>{e.preventDefault();go.disabled=true;m.textContent='送出中…';
+try{const b=new URLSearchParams(new FormData(f));b.set('action','subscribe');
+const r=await(await fetch(__URL__,{method:'POST',body:b})).json();m.textContent=r.message||'暫時無法處理,請稍後再試。';if(r.ok){f.reset();go.hidden=true;}}
+catch(x){m.textContent='暫時無法連線,請稍後再試。';}go.disabled=false;};})();</script>"""
+
+
+def subscribe_dialog() -> str:
+    url = subscribe_url()
+    return SUBSCRIBE_DIALOG.replace("__URL__", json.dumps(url)) if url else ""
 
 
 # Visitor badge (hits.sh): every homepage load fetches this image and counts one view; it shows

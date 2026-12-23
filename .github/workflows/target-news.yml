@@ -104,6 +104,8 @@ jobs:
           exit 1
 
       - name: Build site
+        env:
+          SUBSCRIBE_URL: ${{ secrets.SUBSCRIBE_URL }}   # 選填:每日摘要訂閱(subscribe_backend/README.md);沒設時不顯示訂閱按鈕
         run: python -m target_news_agent site -i reports -o site/news --root-redirect site
 
       - name: Add financial dashboard
