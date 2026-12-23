@@ -328,3 +328,12 @@ def test_engine_blends_a_short_ai_volatility_into_the_long_run(tmp_path):
     assert ag["vol_blend"]["ai_days"] == 5 and ag["vol_blend"]["long_run_annual_pct"] > 0
     assert ag["sigma_week_pct"] > 0.5 * math.sqrt(20)          # wider than the 5-day AI level held for 20 days
     assert "逐步回到過去一年的實際波動" in render_page(snap)
+
+
+def test_band_coverage_is_shown_only_for_the_model_it_was_measured_on():
+    from metal_alert.silver_ai import BAND_BACKTEST, model_info
+
+    ai = {"vol": {"daily": 0.02}, "model": {"pred_target": "vol", "trained_at": BAND_BACKTEST["trained_at"]}}
+    assert model_info(ai)["band_backtest"] == BAND_BACKTEST
+    ai["model"]["trained_at"] = "2027-01-01T00:00:00+00:00"
+    assert model_info(ai)["band_backtest"] is None

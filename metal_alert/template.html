@@ -504,6 +504,12 @@ function fmtDay(iso) { const [y, mo, d] = iso.split("-").map(Number); const w = 
 function signed(v, d = 2) { return v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(d) + "%"; }
 // price ranges are the calibrated part of the forecast; the direction is close to a coin flip
 function rangePct(f, v) { return signed((v / f.base_price - 1) * 100, 1); }
+function aiCoverage(f) { const b = f.model && f.model.band_backtest; return b ? b.coverage80[String(f.horizon_days)] ?? null : null; }
+function aiBandNote(f) {
+  const c = aiCoverage(f);
+  return c == null ? "這個區間使用 AI 波動預測,涵蓋率尚未回測,實際落在區間內的比例可能低於 80%。"
+    : `這個區間使用 AI 波動預測,近 ${f.model.band_backtest.years} 年回測只有約 ${c}% 的結果落在 80% 區間內:區間偏窄,請保守看待。`;
+}
 function rangeHead(m, f, dp) {
   const last = f.path[f.path.length - 1], bt = f.backtest, d = dp(f.base_price);
   const ai = f.model && f.model.kind === "silver-ai" ? f.model : null;
@@ -511,7 +517,7 @@ function rangeHead(m, f, dp) {
     : !!(bt && bt.skill_pct != null && bt.skill_pct > 2 && bt.hit_rate != null && bt.hit_rate > 53);
   // the backtest covers the statistical model's bands; a volatility model draws different ones
   const volAi = f.model && f.model.kind === "silver-ai-vol";
-  const cov = volAi ? (bt && bt.coverage80 != null ? "這個區間使用 AI 波動預測,涵蓋率尚未回測,實際落在區間內的比例可能低於 80%。" : "")
+  const cov = volAi ? (bt && bt.coverage80 != null ? aiBandNote(f) : "")
     : bt && bt.coverage80 != null ? `過去一年回測,80% 區間實際涵蓋 ${bt.coverage80}% 的結果${f.band_scale > 1 ? `(已依近期誤差放寬 ${f.band_scale.toFixed(2)} 倍)` : ""}。` : "";
   return `<div class="range-head">到 ${esc(fmtDay(last.date))}(${f.horizon_days} 個交易日後),${esc(m.name)}有 80% 機率落在
     <b>${fmtNum(last.p10, d)} – ${fmtNum(last.p90, d)}</b> ${esc(m.unit)}(${rangePct(f, last.p10)} ~ ${rangePct(f, last.p90)}),
@@ -559,7 +565,7 @@ function renderForecast() {
         ? `過去一年回測,方向命中率 ${hit}%,中位數預測誤差比「價格不變」低 ${skill}%,具有一定的方向參考性。`
         : `過去一年回測,方向命中率 ${hit == null ? "—" : hit + "%"},中位數預測的平均誤差 ${bt.mae_model_pct}%,與「價格不變」的 ${bt.mae_rw_pct}% 相當:<b>${f.horizon_days} 日漲跌方向接近隨機,請把重點放在價格區間</b>。`;
       verdict += volAi
-        ? ` 統計模型自己的 80% 區間(1 個標準差 ±${f.stat_sigma_pct.toFixed(2)}%)過去一年實際涵蓋 ${bt.coverage80}%;上方採用 AI 波動的區間寬度不同(±${f.sigma_week_pct.toFixed(2)}%),這個數字不適用,涵蓋率尚未回測。`
+        ? ` 統計模型自己的 80% 區間(1 個標準差 ±${f.stat_sigma_pct.toFixed(2)}%)過去一年實際涵蓋 ${bt.coverage80}%;上方採用 AI 波動的區間寬度不同(±${f.sigma_week_pct.toFixed(2)}%),這個數字不適用。${aiBandNote(f)}`
         : ` 80% 區間的實際涵蓋率為 ${bt.coverage80}%(理想值 80%)${f.band_scale > 1 ? `;依近期實際誤差,區間已放寬為原本的 ${f.band_scale.toFixed(2)} 倍` : ""}。`;
     }
     body = `${rangeHead(m, f, dp)}
@@ -573,7 +579,7 @@ function renderForecast() {
             <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
             <dt>${esc(fmtDay(last.date))} 50% 區間</dt><dd>${fmtNum(last.p25, dp(last.p50))} – ${fmtNum(last.p75, dp(last.p50))}</dd>
             <dt>${f.horizon_days} 日波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%${volAi ? `(AI 波動模型;統計模型為 ±${f.stat_sigma_pct.toFixed(2)}%)` : ""}</dd>
-            ${bt ? `<dt>80% 區間回測涵蓋率</dt><dd>${volAi ? "尚未回測(AI 波動區間)" : `${bt.coverage80}%(理想 80%)`}</dd>` : ""}
+            ${bt ? `<dt>80% 區間回測涵蓋率</dt><dd>${volAi ? aiCoverage(f) == null ? "尚未回測(AI 波動區間)" : `約 ${aiCoverage(f)}%(理想 80%,偏窄)` : `${bt.coverage80}%(理想 80%)`}</dd>` : ""}
             <dt>${f.horizon_days} 日預期漲跌(參考)</dt><dd>${fmtPct(f.expected_pct)}</dd>
             <dt>上漲機率(參考)</dt><dd>${f.p_up.toFixed(1)}%</dd>
           </dl>

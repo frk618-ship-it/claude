@@ -187,6 +187,12 @@ def center_for(ai: dict, days: list[str], last_date: str | None = None, base_pri
     return c if len(c) >= MIN_DAYS_COVERED and days[-1] in c else None
 
 
+# Measured coverage of the page's 80% band when its width comes from the AI volatility (forecast.blend_sigma).
+# Champion settings retrained on earlier data for each of the 4 rolling blocks, 3 seeds, 2022-12 to 2026-12.
+# Valid only for the champion it was measured on; any other model shows as not backtested.
+BAND_BACKTEST = {"trained_at": "2026-12-20T16:29:35+00:00", "years": 4, "coverage80": {"5": 67, "20": 72}}
+
+
 def model_info(ai: dict) -> dict:
     m = ai.get("model") or {}
     vol = is_vol(ai)
@@ -195,6 +201,7 @@ def model_info(ai: dict) -> dict:
         "kind": "silver-ai-vol" if vol else "silver-ai",
         "name": "白銀 AI 波動模型" if vol else "白銀 AI 冠軍模型",
         "vol": ai.get("vol") if vol else None,
+        "band_backtest": BAND_BACKTEST if vol and m.get("trained_at") == BAND_BACKTEST["trained_at"] else None,
         "app_url": ai.get("app_url"),
         "algorithm": m.get("algorithm"),
         "target": m.get("pred_target_name") or m.get("pred_target"),

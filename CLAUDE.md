@@ -59,5 +59,6 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 - **貴金屬報價**:每日報告取主力合約在 COMEX / NYMEX 結算時刻的價格(5 分線,`target_news_agent/metals.py`;時刻在 `config/watchlist.yaml` 的 `settle`)。不要直接用 Yahoo 的 `SI=F`、`PA=F` 日線:最新一根是盤後即時價,歷史則是快到期合約,價位和主力合約不同。週末與美國假日沿用前一交易日;`change_pct` 可能跨兩天比較。預測日期跳過週末與美國休市日(`metal_alert/market_days.py`,silver-ai-trader 有同一份)。
 - **白銀 AI 預測**是收盤日後 T+1…T+20(模型直接預測 20 個交易日,用 10 年資料與長期動能因子;白銀頁面預測 20 個交易日,其他金屬 5 個,見 `config/metal_alert.yaml` 的 `forecast_days`);頁面以相對漲跌套到最新價格之後(`metal_alert/silver_ai.py`)。基準日落後超過 2 個交易日、不是冠軍模型、沒有滾動回測紀錄(`model.rolling`,規則改版前的舊冠軍沒有)、有效樣本少於 30 筆,滾動回測的方向命中率沒有顯著贏過「猜多數方向」(p ≥ 0.05),或 AI 第 5 個交易日的漲跌超過 ±21%(`MAX_WEEK_MOVE`),就改用統計模型;單一保留集的命中率只顯示、不當門檻。
 - **Email**:寄件人必須和 SMTP 帳號同網域,否則會被 DMARC 判定冒名進垃圾信;`ALERT_EMAIL_FROM` 要填完整地址(secret 不能引用另一個 secret)。`python -m metal_alert test-email` 會印出網域一致性檢查。
+- **AI 波動區間偏窄**:2022-12~2026-12 滾動回測,白銀 80% 區間實際涵蓋 5 日 67%、20 日 72%(統計模型 82%、82%);數字在 `metal_alert/silver_ai.py` 的 `BAND_BACKTEST`,只對當時的冠軍有效,換冠軍要重測。
 - **發布網站**:`pages.yml`、`target-news.yml`、`metal-alert.yml` 都會整站覆蓋;新增頁面時三個都要加建置步驟(有測試檢查),否則頁面會被蓋掉。
 - 網站有 `SITE_PATH` / `SITE_PASSWORD` 保護;repo 是公開的,不要提交任何金鑰或個資。
