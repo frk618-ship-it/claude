@@ -2,7 +2,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 from target_news_agent.config import load_config
-from target_news_agent.excerpt import _Robots, headline, look_up, opening, page_fetch, paragraphs
+from target_news_agent.excerpt import _Robots, headline, look_up, opening, page_fetch, parse_page
 from target_news_agent.models import NewsItem
 from target_news_agent.processing import is_noise
 from target_news_agent.sources import http_fetch
@@ -28,9 +28,9 @@ def one(i):
         page = page_fetch(url)
     except Exception as e:
         return f"blurb, page {host} {e!r}"[:110]
-    ps = paragraphs(page)
-    t = opening(ps, blurb)
-    return f"PAGE {len(t)} {host}" if t else f"blurb, unmatched {host} bytes={len(page)} p={len(ps)} blurb={blurb[:40]!r} longest={max(ps, key=len, default='')[:60]!r}"
+    pg = parse_page(page); ps = pg.paras or pg.blocks
+    t = opening(pg, blurb, headline(i.title))
+    return f"PAGE {len(t)} {host} {t[:130]}" if t else f"blurb, unmatched {host} bytes={len(page)} p={len(ps)} blurb={blurb[:40]!r} longest={max(ps, key=len, default='')[:60]!r}"
 
 with ThreadPoolExecutor(3) as ex:
     for i, r in zip(N, ex.map(one, N)):

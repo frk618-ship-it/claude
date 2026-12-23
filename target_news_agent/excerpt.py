@@ -75,67 +75,104 @@ def look_up(item: NewsItem, edition: dict[str, str], fetch: Callable) -> tuple[s
     return "", ""
 
 
-class _Paragraphs(HTMLParser):
+class _Page(HTMLParser):
+    """Text of a page as <p> paragraphs, as blocks (for pages that use <br> or <div> instead), and its titles."""
+
     _SKIP = {"script", "style", "noscript", "nav", "footer", "aside", "form", "button", "figcaption"}
+    _BLOCK = {"p", "br", "div", "article", "section", "td", "li", "h1", "h2", "h3", "header", "main", "title"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.out: list[str] = []
-        self._buf: list[str] | None = None
+        self.paras: list[str] = []
+        self.blocks: list[str] = []
+        self.titles: list[str] = []
+        self._para: list[str] | None = None
+        self._block: list[str] = []
         self._skip = 0
+        self._title = False
 
-    def flush(self) -> None:
-        if self._buf is not None:
-            text = re.sub(r"\s+", " ", "".join(self._buf)).strip()
-            if text:
-                self.out.append(text)
-        self._buf = None
+    @staticmethod
+    def _add(buf: list[str] | None, out: list[str]) -> None:
+        text = re.sub(r"\s+", " ", "".join(buf or [])).strip()
+        if text:
+            out.append(text)
+
+    def end_para(self) -> None:
+        self._add(self._para, self.paras)
+        self._para = None
+
+    def end_block(self) -> None:
+        self._add(self._block, self.blocks)
+        self._block = []
 
     def handle_starttag(self, tag, attrs):
+        if tag in self._BLOCK:
+            self.end_block()
         if tag in self._SKIP:
             self._skip += 1
         elif tag == "p":
-            self.flush()
-            self._buf = []
-        elif tag == "br" and self._buf is not None:
-            self._buf.append(" ")
+            self.end_para()
+            self._para = []
+        elif tag == "br" and self._para is not None:
+            self._para.append(" ")
+        elif tag == "meta" and dict(attrs).get("property") == "og:title":
+            self.titles.append(dict(attrs).get("content") or "")
+        elif tag in ("title", "h1"):
+            self._title = True
 
     def handle_endtag(self, tag):
         if tag in self._SKIP:
             self._skip = max(0, self._skip - 1)
         elif tag in ("p", "div", "article", "section"):
-            self.flush()
+            self.end_para()
+        elif tag in ("title", "h1") and self._title:
+            self._title = False
+            self._add(self._block, self.titles)
+        if tag in self._BLOCK:
+            self.end_block()
 
     def handle_data(self, data):
-        if self._buf is not None and not self._skip:
-            self._buf.append(data)
+        if self._skip:
+            return
+        self._block.append(data)
+        if self._para is not None:
+            self._para.append(data)
 
 
-def paragraphs(page: bytes) -> list[str]:
+def parse_page(page: bytes) -> _Page:
     m = re.search(rb"""charset=["']?([\w-]+)""", page[:4096])
     try:
         text = page.decode(m.group(1).decode() if m else "utf-8", "replace")
     except LookupError:
         text = page.decode("utf-8", "replace")
-    parser = _Paragraphs()
+    parser = _Page()
     parser.feed(text)
-    parser.flush()
-    return parser.out
+    parser.end_para()
+    parser.end_block()
+    return parser
 
 
 def _key(text: str) -> str:
     return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", text)).lower()
 
 
-def opening(paras: list[str], blurb: str, limit: int = EXCERPT_CHARS) -> str:
-    """The text around the blurb, starting up to two paragraphs earlier; "" when the page does not contain it."""
+def opening(page: _Page, blurb: str, title: str, limit: int = EXCERPT_CHARS) -> str:
+    """The article's opening, or "" when the page is not clearly this story.
+
+    Normally the text around the blurb. When the blurb was written separately (a meta description), a page that
+    carries the same headline gives its first real paragraphs.
+    """
     k = _key(blurb)
     probes = [k[i:i + 16] for i in (0, len(k) // 3, len(k) // 2) if len(k[i:i + 16]) >= 12]
-    at = next((n for n, p in enumerate(paras) if any(q in _key(p) for q in probes)), None)
-    if at is None:
-        return ""
-    before = [p for p in paras[max(0, at - 2):at] if len(p) >= 40]
-    return cut(" ".join(before + paras[at:at + 6]), limit)
+    for texts, back in ((page.paras, 2), (page.blocks, 0)):
+        at = next((n for n, p in enumerate(texts) if any(q in _key(p) for q in probes)), None)
+        if at is not None:
+            before = [p for p in texts[max(0, at - back):at] if len(p) >= 40]
+            after = [p for p in texts[at + 1:at + 6] if back or len(p) >= 40]
+            return cut(" ".join(before + [texts[at]] + after), limit)
+    if any(same_story(title, t) or same_story(title, headline(t)) for t in page.titles):
+        return cut(" ".join([p for p in page.paras if len(p) >= 60][:4]), limit)
+    return ""
 
 
 def cut(text: str, limit: int = EXCERPT_CHARS) -> str:
@@ -211,7 +248,7 @@ def add_excerpts(items: list[NewsItem], editions: dict[str, dict[str, str]], *, 
     def read(job) -> bool:
         item, url, blurb = job
         try:
-            text = opening(paragraphs(fetch_page(url)), blurb) if robots.allows(url) else ""
+            text = opening(parse_page(fetch_page(url)), blurb, headline(item.title)) if robots.allows(url) else ""
         except Exception as exc:
             log.info("page not read (%s): %s", urlsplit(url).hostname, exc)
             return False

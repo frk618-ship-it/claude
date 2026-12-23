@@ -6,7 +6,7 @@ from urllib.error import HTTPError
 import pytest
 
 from target_news_agent.config import load_config
-from target_news_agent.excerpt import add_excerpts, cut, headline, opening, original_url, paragraphs, same_story
+from target_news_agent.excerpt import add_excerpts, cut, headline, opening, original_url, parse_page, same_story
 from target_news_agent.models import NewsItem
 from target_news_agent.processing import is_noise
 
@@ -104,10 +104,23 @@ def test_lookup_stops_when_refused():
 def test_helpers():
     assert original_url("http://www.bing.com/news/apiclick.aspx?url=http%3a%2f%2f127.0.0.1%2fx") == ""
     assert original_url("http://www.bing.com/news/apiclick.aspx?url=file%3a%2f%2f%2fetc%2fpasswd") == ""
-    assert opening(["cookie notice"], BLURB) == ""
-    assert paragraphs("<meta charset=gb2312><p>靶材</p>".encode("gb2312")) == ["靶材"]
+    assert opening(parse_page(b"<p>cookie notice</p>"), BLURB, "x" * 20) == ""
+    assert parse_page("<meta charset=gb2312><p>靶材</p>".encode("gb2312")).paras == ["靶材"]
     assert cut("一" * 400 + "。" + "二" * 200) == "一" * 400 + "。" and len(cut("x" * 900)) <= 501
 
 
 def test_excerpts_are_enabled():
     assert load_config("config/watchlist.yaml").settings.excerpts
+
+
+def test_pages_without_paragraph_tags():
+    page = f"<div>首頁</div><div>{BLURB}<br><br>短句<br>{'第二段說明新廠的設備採購與裝機時程,並提到先進製程的投資規模與供應商名單。' * 2}</div>".encode()
+    i = item()
+    assert run(i, fetch_page=pages(page=page)) == (1, 1)
+    assert "第二段" in i.snippet and "首頁" not in i.snippet and "短句" not in i.snippet
+
+
+@pytest.mark.parametrize("title,used", [("南亞科上修資本支出 今年12吋支出總額達3028億 - 經濟日報", 1), ("會員登入 - 經濟日報", 0)])
+def test_separately_written_blurb_needs_the_same_headline(title, used):
+    body = "本篇內文以完全不同的文字說明這項投資案的背景,包含新廠時程、設備交期、資金來源與未來幾年的產能規劃,並引述總經理在法說會上的談話與法人看法。" * 2
+    assert run(item(), fetch_page=pages(page=f"<title>{title}</title><p>訂閱</p><p>{body}</p>".encode())) == (1, used)
