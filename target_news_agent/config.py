@@ -168,7 +168,8 @@ def load_config(path: str | Path) -> Config:
     m = raw.get("metals") or {}
     metals = [
         MetalSpec(name=str(x["name"]), code=str(x["code"]), stooq=str(x.get("stooq", "") or ""),
-                  yahoo=str(x.get("yahoo", "") or ""), unit=str(x.get("unit", "USD/oz")))
+                  yahoo=str(x.get("yahoo", "") or ""), unit=str(x.get("unit", "USD/oz")),
+                  settle=str(x.get("settle", "") or ""))
         for x in (m.get("symbols") or [])
     ] if m.get("enabled", True) else []
     # Market forecasts: settings.forecasts_file (relative to this config), default forecasts.yaml next to it.

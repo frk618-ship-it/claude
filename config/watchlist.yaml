@@ -715,11 +715,12 @@ entities:
 # ---------- 貴金屬報價:每日收盤價與漲跌(Stooq,失敗時改用 Yahoo Finance;免金鑰) ----------
 metals:
   enabled: true
+  # settle:COMEX / NYMEX 結算時刻(紐約時間);報價取主力合約在結算時刻的價格,不是盤後即時價
   symbols:
-    - {name: 黃金, code: Au, stooq: xauusd, yahoo: GC=F}
-    - {name: 白銀, code: Ag, stooq: xagusd, yahoo: SI=F}
-    - {name: 鉑金, code: Pt, stooq: xptusd, yahoo: PL=F}
-    - {name: 鈀金, code: Pd, stooq: xpdusd, yahoo: PA=F}
+    - {name: 黃金, code: Au, stooq: xauusd, yahoo: GC=F, settle: "13:30"}
+    - {name: 白銀, code: Ag, stooq: xagusd, yahoo: SI=F, settle: "13:25"}
+    - {name: 鉑金, code: Pt, stooq: xptusd, yahoo: PL=F, settle: "13:05"}
+    - {name: 鈀金, code: Pd, stooq: xpdusd, yahoo: PA=F, settle: "13:00"}
 
 # ---------- 技術文獻:靶材製造技術相關期刊與研究 ----------
 # 來源:OpenAlex(學術文獻索引,免費)、arXiv 預印本、期刊 RSS。

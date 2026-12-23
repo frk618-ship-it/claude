@@ -135,6 +135,7 @@ jobs:
           fi
           python -m metal_alert site -o site/metals
           python -m lead_radar site -o site/leads || echo "尚無商機雷達報告,略過"
+          python -m tender_watch site -o site/tenders || echo "尚無標案資料,略過"
 
       - uses: actions/configure-pages@v5
         if: steps.flags.outputs.publish == 'true'

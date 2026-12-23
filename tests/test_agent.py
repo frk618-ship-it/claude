@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from types import SimpleNamespace
 
 import pytest
-from conftest import CONFIG, FIXTURES
+from conftest import CONFIG, FIXTURES, ROOT
 
 from target_news_agent.cli import main
 from target_news_agent.config import load_config
@@ -1682,3 +1682,31 @@ def test_opening_line_keeps_whole_sentences_and_numbers():
     lead = _lead_sentences(ov, 3)
     assert lead.startswith("本期焦點是日月光再砸 2,489 億元") and lead.endswith("江豐獲利倍增。") and "金價" not in lead
     assert _lead_sentences("只有一句沒有句號", 3) == "只有一句沒有句號"
+
+
+def test_metal_quote_is_the_settlement_not_the_evening_price():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from target_news_agent.metals import MetalSpec, fetch_quote, parse_settlements
+
+    def bars(rows):
+        ts = [int(datetime.fromisoformat(t).replace(tzinfo=ZoneInfo("America/New_York")).timestamp()) for t, _ in rows]
+        return json.dumps({"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"close": [c for _, c in rows]}]}}]}}).encode()
+
+    rows = [("2026-12-21T13:20", 42.305), ("2026-12-21T16:55", 42.285), ("2026-12-22T13:20", 41.335), ("2026-12-22T18:25", 41.83)]
+    q = fetch_quote(MetalSpec("白銀", "Ag", "xagusd", "SI=F", settle="13:25"), lambda url: bars(rows))
+    assert (q.date, q.price, q.prev, round(q.change_pct, 1)) == ("2026-12-22", 41.34, 42.3, -2.3)
+    # before today's settlement the quote stays at yesterday's
+    early = parse_settlements(bars(rows[:2] + [("2026-12-22T13:10", 41.5)]), "13:25")
+    assert [d for d, _ in early] == ["2026-12-21"]
+
+
+def test_every_deploying_workflow_builds_all_site_sections():
+    """Each deployment replaces the whole site, so a workflow that skips a section takes it offline."""
+    deploying = [p for p in (ROOT / ".github" / "workflows").glob("*.yml") if "actions/deploy-pages" in p.read_text(encoding="utf-8")]
+    assert len(deploying) >= 3
+    for p in deploying:
+        text = p.read_text(encoding="utf-8")
+        for out in ("site/news", "site/financials", "site/metals", "site/leads", "site/tenders"):
+            assert out in text, f"{p.name} does not build {out}"

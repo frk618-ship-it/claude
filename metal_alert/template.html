@@ -509,11 +509,14 @@ function rangeHead(m, f, dp) {
   const ai = f.model && f.model.kind === "silver-ai" ? f.model : null;
   const dirOk = ai ? !!(ai.rolling && ai.rolling.da_h != null)
     : !!(bt && bt.skill_pct != null && bt.skill_pct > 2 && bt.hit_rate != null && bt.hit_rate > 53);
-  const cov = bt && bt.coverage80 != null ? `過去一年回測,80% 區間實際涵蓋 ${bt.coverage80}% 的結果${f.band_scale > 1 ? `(已依近期誤差放寬 ${f.band_scale.toFixed(2)} 倍)` : ""}。` : "";
+  // the backtest covers the statistical model's bands; a volatility model draws different ones
+  const volAi = f.model && f.model.kind === "silver-ai-vol";
+  const cov = volAi ? (bt && bt.coverage80 != null ? "這個區間使用 AI 波動預測,涵蓋率尚未回測,實際落在區間內的比例可能低於 80%。" : "")
+    : bt && bt.coverage80 != null ? `過去一年回測,80% 區間實際涵蓋 ${bt.coverage80}% 的結果${f.band_scale > 1 ? `(已依近期誤差放寬 ${f.band_scale.toFixed(2)} 倍)` : ""}。` : "";
   return `<div class="range-head">到 ${esc(fmtDay(last.date))}(${f.horizon_days} 個交易日後),${esc(m.name)}有 80% 機率落在
     <b>${fmtNum(last.p10, d)} – ${fmtNum(last.p90, d)}</b> ${esc(m.unit)}(${rangePct(f, last.p10)} ~ ${rangePct(f, last.p90)}),
     50% 機率落在 <b>${fmtNum(last.p25, d)} – ${fmtNum(last.p75, d)}</b>(${rangePct(f, last.p25)} ~ ${rangePct(f, last.p75)})。
-    <div class="sub">以 ${esc(fmtDay(f.base_date))} 收盤 ${fmtNum(f.base_price, d)} 為基準。${cov}${dirOk ? "中位數與上漲機率有一定的方向參考性,仍請以區間判讀。" : "漲跌方向接近隨機,中位數與上漲機率僅供參考。"}</div></div>`;
+    <div class="sub">以 ${esc(fmtDay(f.base_date))} 最新價 ${fmtNum(f.base_price, d)} 為基準。${cov}${dirOk ? "中位數與上漲機率有一定的方向參考性,仍請以區間判讀。" : "漲跌方向接近隨機,中位數與上漲機率僅供參考。"}</div></div>`;
 }
 function renderForecast() {
   const metals = state.data.metals.filter((m) => m.forecast);
@@ -555,7 +558,9 @@ function renderForecast() {
       verdict += (skill != null && skill > 2 && hit != null && hit > 53)
         ? `過去一年回測,方向命中率 ${hit}%,中位數預測誤差比「價格不變」低 ${skill}%,具有一定的方向參考性。`
         : `過去一年回測,方向命中率 ${hit == null ? "—" : hit + "%"},中位數預測的平均誤差 ${bt.mae_model_pct}%,與「價格不變」的 ${bt.mae_rw_pct}% 相當:<b>${f.horizon_days} 日漲跌方向接近隨機,請把重點放在價格區間</b>。`;
-      verdict += ` 80% 區間的實際涵蓋率為 ${bt.coverage80}%(理想值 80%)${f.band_scale > 1 ? `;依近期實際誤差,區間已放寬為原本的 ${f.band_scale.toFixed(2)} 倍` : ""}。`;
+      verdict += volAi
+        ? ` 統計模型自己的 80% 區間(1 個標準差 ±${f.stat_sigma_pct.toFixed(2)}%)過去一年實際涵蓋 ${bt.coverage80}%;上方採用 AI 波動的區間寬度不同(±${f.sigma_week_pct.toFixed(2)}%),這個數字不適用,涵蓋率尚未回測。`
+        : ` 80% 區間的實際涵蓋率為 ${bt.coverage80}%(理想值 80%)${f.band_scale > 1 ? `;依近期實際誤差,區間已放寬為原本的 ${f.band_scale.toFixed(2)} 倍` : ""}。`;
     }
     body = `${rangeHead(m, f, dp)}
       <div class="chart" id="c-fc"></div>
@@ -568,15 +573,15 @@ function renderForecast() {
             <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
             <dt>${esc(fmtDay(last.date))} 50% 區間</dt><dd>${fmtNum(last.p25, dp(last.p50))} – ${fmtNum(last.p75, dp(last.p50))}</dd>
             <dt>${f.horizon_days} 日波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%${volAi ? `(AI 波動模型;統計模型為 ±${f.stat_sigma_pct.toFixed(2)}%)` : ""}</dd>
-            ${bt ? `<dt>80% 區間回測涵蓋率</dt><dd>${bt.coverage80}%(理想 80%)</dd>` : ""}
+            ${bt ? `<dt>80% 區間回測涵蓋率</dt><dd>${volAi ? "尚未回測(AI 波動區間)" : `${bt.coverage80}%(理想 80%)`}</dd>` : ""}
             <dt>${f.horizon_days} 日預期漲跌(參考)</dt><dd>${fmtPct(f.expected_pct)}</dd>
             <dt>上漲機率(參考)</dt><dd>${f.p_up.toFixed(1)}%</dd>
           </dl>
           <table style="margin-top:var(--space-sm)"><thead><tr><th>因子</th><th>目前值</th><th>對預測的影響</th></tr></thead><tbody>${drv}</tbody></table>
-          ${bt ? `<table style="margin-top:var(--space-sm)"><thead><tr><th>回測(近 ${bt.n} 個交易日)</th><th></th></tr></thead><tbody>
+          ${bt ? `<table style="margin-top:var(--space-sm)"><thead><tr><th>${volAi ? "統計模型回測" : "回測"}(近 ${bt.n} 個交易日)</th><th></th></tr></thead><tbody>
             <tr><td>方向命中率</td><td class="num">${bt.hit_rate == null ? "—" : bt.hit_rate + "%"}</td></tr>
             <tr><td>中位數預測平均誤差</td><td class="num">${bt.mae_model_pct}%(價格不變:${bt.mae_rw_pct}%)</td></tr>
-            <tr><td>80% 區間涵蓋率</td><td class="num">${bt.coverage80}%</td></tr></tbody></table>` : ""}
+            <tr><td>${volAi ? "統計模型 80% 區間涵蓋率" : "80% 區間涵蓋率"}</td><td class="num">${bt.coverage80}%</td></tr></tbody></table>` : ""}
         </div>
       </div>
       <div class="note">${f.model && f.model.fallback_reason ? `白銀 AI 冠軍模型的預測暫時無法使用(${esc(f.model.fallback_reason)}),這裡改用統計模型。 ` : ""}${verdict} 預測僅反映歷史價格的統計特性,無法預知政策、地緣政治或央行決策等突發事件;不構成投資建議。</div>`;

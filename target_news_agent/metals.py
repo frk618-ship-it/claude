@@ -1,7 +1,10 @@
 """Daily precious-metal quotes (gold, silver, platinum, palladium) for the report.
 
-Free sources, no API key: Stooq daily history CSV first, Yahoo Finance chart API as
-fallback. Each quote is the latest daily close and its change from the close before.
+Free sources, no API key. With a ``settle`` time (New York), the quote is the price of the
+active contract at the last COMEX / NYMEX settlement and its change from the settlement before,
+read from Yahoo's 5-minute bars. Yahoo's daily bars cannot give that: the newest one holds the
+live after-hours price until the next day, and older ones follow the expiring contract, which
+settles at a different level. Stooq and Yahoo daily closes are the fallbacks.
 A failure only leaves that metal out; it never stops the news run.
 """
 
@@ -12,12 +15,16 @@ import io
 import json
 import logging
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime, time, timedelta, timezone
 from typing import Callable
+from zoneinfo import ZoneInfo
 
 log = logging.getLogger(__name__)
 
 Fetcher = Callable[[str], bytes]
+NY = ZoneInfo("America/New_York")
+BAR = timedelta(minutes=5)
+SETTLE_WINDOW = timedelta(minutes=30)   # accept a slightly earlier bar when the last one has no trade
 
 
 @dataclass
@@ -27,6 +34,7 @@ class MetalSpec:
     stooq: str = ""      # Stooq 代號,例如 xauusd
     yahoo: str = ""      # Yahoo Finance 代號,例如 GC=F
     unit: str = "USD/oz"
+    settle: str = ""     # 結算時刻(紐約時間 HH:MM),例如 13:25;空白 = 用日線收盤
 
 
 @dataclass
@@ -76,8 +84,34 @@ def parse_yahoo(data: bytes) -> list[tuple[str, float]]:
     return out
 
 
+def yahoo_intraday_url(symbol: str) -> str:
+    return f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=10d&interval=5m"
+
+
+def parse_settlements(data: bytes, settle: str) -> list[tuple[str, float]]:
+    """5-minute bars -> [(New York date, price at the settlement time)] oldest first; a session that has
+    not settled yet is left out."""
+    result = json.loads(data)["chart"]["result"][0]
+    at = time.fromisoformat(settle)
+    out: dict[str, float] = {}
+    for ts, close in zip(result["timestamp"], result["indicators"]["quote"][0]["close"]):
+        if close is None:
+            continue
+        end = datetime.fromtimestamp(ts, tz=NY) + BAR
+        due = datetime.combine(end.date(), at, tzinfo=NY)
+        if due - SETTLE_WINDOW < end <= due:
+            out[end.date().isoformat()] = float(close)
+    # The newest bar may still be trading: it counts only once a later bar exists.
+    newest = datetime.fromtimestamp(result["timestamp"][-1], tz=NY) if result["timestamp"] else None
+    if newest and newest < datetime.combine(newest.date(), at, tzinfo=NY):
+        out.pop(newest.date().isoformat(), None)
+    return sorted(out.items())
+
+
 def fetch_quote(spec: MetalSpec, fetch: Fetcher) -> Quote | None:
     sources = []
+    if spec.settle and spec.yahoo:
+        sources.append(("Yahoo Finance", yahoo_intraday_url(spec.yahoo), lambda data: parse_settlements(data, spec.settle)))
     if spec.stooq:
         sources.append(("Stooq", stooq_url(spec.stooq), parse_stooq))
     if spec.yahoo:
