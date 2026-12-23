@@ -337,3 +337,34 @@ def test_band_coverage_is_shown_only_for_the_model_it_was_measured_on():
     assert model_info(ai)["band_backtest"] == BAND_BACKTEST
     ai["model"]["trained_at"] = "2027-01-01T00:00:00+00:00"
     assert model_info(ai)["band_backtest"] is None
+
+
+def test_past_misses_widen_the_ai_band_and_never_narrow_it():
+    daily = _daily()
+    dates = [datetime.fromtimestamp(b.ts, timezone.utc).astimezone(F.NY).date().isoformat() for b in daily]
+    sigma = F.blend_sigma(0.004, 5, 0.004, 20)
+    plain = F.forecast(daily, horizon=20, sigma=sigma, run_backtest=False)
+    low = F.forecast(daily, horizon=20, sigma=sigma, run_backtest=False, vol_history={d: 0.0005 for d in dates[-300:]})
+    high = F.forecast(daily, horizon=20, sigma=sigma, run_backtest=False, vol_history={d: 0.2 for d in dates[-300:]})
+    few = F.forecast(daily, horizon=20, sigma=sigma, run_backtest=False, vol_history={d: 0.0005 for d in dates[-60:]})
+    w = lambda f: f["range80"][1] - f["range80"][0]  # noqa: E731
+    assert plain["vol_scale"] is None and few["vol_scale"] is None and w(few) == w(plain)
+    assert low["vol_scale"] > 1 and w(low) > w(plain)
+    assert high["vol_scale"] >= 1 and w(high) >= w(plain)
+    # today's own forecast has no outcome yet, so it must not matter
+    assert F.forecast(daily, horizon=20, sigma=sigma, run_backtest=False, vol_history={dates[-1]: 0.0005})["vol_scale"] is None
+
+
+def test_volatility_history_follows_the_champion(tmp_path):
+    ai = {"base_date": "2026-12-23", "vol": {"daily": 0.024}, "model": {"pred_target": "vol", "trained_at": "A"}}
+    (tmp_path / silver_ai.FILE).write_text(json.dumps(ai), encoding="utf-8")
+    hist = tmp_path / silver_ai.HISTORY_FILE
+    assert silver_ai.vol_history(tmp_path, ai) is None
+    hist.write_text(json.dumps({"trained_at": "A", "preds": {"2026-12-22": 0.03}}), encoding="utf-8")
+    assert "recorded" in silver_ai.record_vol(tmp_path)
+    assert silver_ai.vol_history(tmp_path, ai) == {"2026-12-22": 0.03, "2026-12-23": 0.024}
+    ai["model"]["trained_at"] = "B"
+    (tmp_path / silver_ai.FILE).write_text(json.dumps(ai), encoding="utf-8")
+    before = hist.read_text(encoding="utf-8")
+    assert "champion changed" in silver_ai.record_vol(tmp_path) and hist.read_text(encoding="utf-8") == before
+    assert silver_ai.vol_history(tmp_path, ai) is None

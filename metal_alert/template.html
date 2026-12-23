@@ -504,11 +504,11 @@ function fmtDay(iso) { const [y, mo, d] = iso.split("-").map(Number); const w = 
 function signed(v, d = 2) { return v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(d) + "%"; }
 // price ranges are the calibrated part of the forecast; the direction is close to a coin flip
 function rangePct(f, v) { return signed((v / f.base_price - 1) * 100, 1); }
-function aiCoverage(f) { const b = f.model && f.model.band_backtest; return b ? b.coverage80[String(f.horizon_days)] ?? null : null; }
+function aiCoverage(f) { const b = f.model && f.model.band_backtest; return b && f.vol_scale != null ? b.coverage80[String(f.horizon_days)] ?? null : null; }
 function aiBandNote(f) {
   const c = aiCoverage(f);
   return c == null ? "這個區間使用 AI 波動預測,涵蓋率尚未回測,實際落在區間內的比例可能低於 80%。"
-    : `這個區間使用 AI 波動預測,近 ${f.model.band_backtest.years} 年回測只有約 ${c}% 的結果落在 80% 區間內:區間偏窄,請保守看待。`;
+    : `這個區間使用 AI 波動預測,並依它過去的實際誤差放寬 ${f.vol_scale.toFixed(2)} 倍;近 ${f.model.band_backtest.years} 年回測,80% 區間實際涵蓋約 ${c}% 的結果。`;
 }
 function rangeHead(m, f, dp) {
   const last = f.path[f.path.length - 1], bt = f.backtest, d = dp(f.base_price);
@@ -579,7 +579,7 @@ function renderForecast() {
             <dt>${esc(fmtDay(last.date))} 80% 區間</dt><dd>${fmtNum(last.p10, dp(last.p50))} – ${fmtNum(last.p90, dp(last.p50))}</dd>
             <dt>${esc(fmtDay(last.date))} 50% 區間</dt><dd>${fmtNum(last.p25, dp(last.p50))} – ${fmtNum(last.p75, dp(last.p50))}</dd>
             <dt>${f.horizon_days} 日波動(1 個標準差)</dt><dd>±${f.sigma_week_pct.toFixed(2)}%${volAi ? `(AI 波動模型;統計模型為 ±${f.stat_sigma_pct.toFixed(2)}%)` : ""}</dd>
-            ${bt ? `<dt>80% 區間回測涵蓋率</dt><dd>${volAi ? aiCoverage(f) == null ? "尚未回測(AI 波動區間)" : `約 ${aiCoverage(f)}%(理想 80%,偏窄)` : `${bt.coverage80}%(理想 80%)`}</dd>` : ""}
+            ${bt ? `<dt>80% 區間回測涵蓋率</dt><dd>${volAi ? aiCoverage(f) == null ? "尚未回測(AI 波動區間)" : `約 ${aiCoverage(f)}%(理想 80%)` : `${bt.coverage80}%(理想 80%)`}</dd>` : ""}
             <dt>${f.horizon_days} 日預期漲跌(參考)</dt><dd>${fmtPct(f.expected_pct)}</dd>
             <dt>上漲機率(參考)</dt><dd>${f.p_up.toFixed(1)}%</dd>
           </dl>

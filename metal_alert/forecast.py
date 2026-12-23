@@ -206,8 +206,41 @@ def blend_sigma(ai: float, ai_days: int, long_run: float | None, horizon: int,
     return out
 
 
+def _cal_level(k: int) -> float:
+    """80% for horizons up to 5 days, rising to CAL_LEVEL at 20: long, overlapping errors arrive late."""
+    return 0.80 + (CAL_LEVEL - 0.80) * min(max(k - 5, 0), 15) / 15
+
+
+def vol_scales(closes, sig, fits: dict[int, tuple[float, np.ndarray]], preds: dict[int, float], ai_days: int,
+               horizon: int, t: int) -> list[float] | None:
+    """Per-day factors (>= 1) that widen the band drawn from an outside volatility forecast.
+
+    ``preds``: row -> daily volatility predicted at that row's close, without looking ahead; ``fits``: row ->
+    (z, residuals) of the statistical model at that row. For each day k the band that would have been drawn at
+    each past row is compared with what happened k days later, using only outcomes known at t. None: too few."""
+    lc = np.log(closes)
+    past = []
+    for u in sorted(u for u in preds if u in fits and u < t):
+        z, resid = fits[u]
+        q10, q50, q90 = (float(np.quantile(resid, q)) for q in (0.10, 0.50, 0.90))
+        cum = np.sqrt(np.cumsum(np.square(blend_sigma(preds[u], ai_days, long_run_sigma(closes[:u + 1]), horizon))))
+        past.append((u, z * sig[u] * math.sqrt(horizon), q50 - q10, q90 - q50, cum))
+    out = []
+    for k in range(1, horizon + 1):
+        known = [r for r in past if r[0] + k <= t][-CAL_WINDOW:]
+        if len(known) < CAL_WINDOW // 2:
+            return None
+        need = []
+        for u, move, lo, hi, cum in known:
+            e = (lc[u + k] - lc[u] - move * k / horizon) / cum[k - 1]
+            need.append(max(-e / max(lo, 1e-9), e / max(hi, 1e-9)))
+        out.append(max(1.0, float(np.quantile(need, _cal_level(k)))))
+    return out
+
+
 def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None = None,
-             horizon: int = HORIZON, sigma: float | list[float] | None = None) -> dict | None:
+             horizon: int = HORIZON, sigma: float | list[float] | None = None,
+             vol_history: dict[str, float] | None = None, ai_days: int = HORIZON) -> dict | None:
     """Forecast ``horizon`` trading days ahead from daily bars (oldest first); None when the history is too short.
 
     ``center`` (date -> price) replaces the statistical centre line with an outside model's
@@ -219,6 +252,8 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
     forecast (the silver AI volatility model): the bands use it directly, without the calibration
     stretch that corrects the EWMA estimate, and the expected move stays the statistical one. A list gives
     one daily volatility per forecast day (see ``blend_sigma``); the band on day k uses their summed variance.
+    With ``vol_history`` (date -> the outside model's earlier forecasts, each made without looking ahead) the
+    band is widened by that model's own past misses (``vol_scales``); ``ai_days`` is its forecast horizon.
     """
     closes = np.array([b.close for b in daily], dtype=float)
     if len(closes) < MIN_TRAIN + 80:
@@ -241,12 +276,21 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
     days = next_weekdays(daily[-1].ts, H)
     stat_s, stat_scale = s, scale
     cum = [s * math.sqrt(k) for k in range(1, H + 1)]      # k-day sigma
+    scales = None
     if isinstance(sigma, (int, float)):
         sigma = [float(sigma)] * H if sigma > 0 else None
     if sigma and len(sigma) >= H and all(v > 0 for v in sigma[:H]):
         move = z * s * math.sqrt(H)              # expected H-day log move, kept as is
         cum = list(np.sqrt(np.cumsum(np.square(np.asarray(sigma[:H], dtype=float)))))
-        s, scale = cum[-1] / math.sqrt(H), 1.0   # s: the average daily sigma over the H days
+        rows = {datetime.fromtimestamp(b.ts, timezone.utc).astimezone(NY).date().isoformat(): i for i, b in enumerate(daily)}
+        preds = {rows[d]: float(v) for d, v in (vol_history or {}).items() if d in rows and rows[d] < t and v > 0}
+        preds = {u: preds[u] for u in sorted(preds)[-(CAL_WINDOW + H):]}
+        if preds:
+            fits = {u: (errors[u][1], errors[u][2]) if errors and u in errors else predict_z(X, y, u, H) for u in preds}
+            scales = vol_scales(closes, sig, {u: f[:1] + f[-1:] for u, f in fits.items() if f}, preds, ai_days, H, t)
+            if scales:
+                cum = [float(c) * k for c, k in zip(cum, scales)]
+        s, scale = cum[-1] / math.sqrt(H), 1.0   # s: the average daily sigma over the H days, widening included
         z = move / cum[-1]
     else:
         sigma = None
@@ -292,6 +336,8 @@ def forecast(daily, run_backtest: bool = True, center: dict[str, float] | None =
         # with an outside volatility: what the statistical model's (calibrated) H-day sigma would have been
         "stat_sigma_pct": round(stat_s * stat_scale * math.sqrt(H) * 100, 2) if sigma else None,
         "band_scale": round(scale, 2),
+        # widening of the outside volatility's band on the last day, from its past misses; None: not calibrated
+        "vol_scale": round(scales[-1], 2) if scales else None,
         "z": round(z, 3),
         "drivers": drivers,
         "history": [{"date": datetime.fromtimestamp(b.ts, timezone.utc).astimezone(NY).date().isoformat(), "close": round(b.close, 2)}

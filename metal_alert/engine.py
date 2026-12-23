@@ -59,7 +59,9 @@ def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
         else:
             model = {"kind": "stat", "fallback_reason": why}
             log.warning("silver AI forecast not used: %s", why)
-    f = forecast(daily, center=center, horizon=spec.forecast_days, sigma=sigma)
+    f = forecast(daily, center=center, horizon=spec.forecast_days, sigma=sigma,
+                 vol_history=silver_ai.vol_history(data_dir, ai) if sigma else None,
+                 ai_days=blend["ai_days"] if blend else 5)
     if f is not None and model:
         f["model"] = model
         if sigma and blend:

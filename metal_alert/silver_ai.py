@@ -187,10 +187,46 @@ def center_for(ai: dict, days: list[str], last_date: str | None = None, base_pri
     return c if len(c) >= MIN_DAYS_COVERED and days[-1] in c else None
 
 
-# Measured coverage of the page's 80% band when its width comes from the AI volatility (forecast.blend_sigma).
-# Champion settings retrained on earlier data for each of the 4 rolling blocks, 3 seeds, 2022-12 to 2026-12.
+# Measured coverage of the page's 80% band when its width comes from the AI volatility and is widened by past
+# misses (forecast.vol_scales). Champion settings retrained on earlier data for each rolling block, 3 seeds,
+# scored 2024-01 to 2026-12. Without the widening it was 67% (5 days) and 72% (20 days).
 # Valid only for the champion it was measured on; any other model shows as not backtested.
-BAND_BACKTEST = {"trained_at": "2026-12-20T16:29:35+00:00", "years": 4, "coverage80": {"5": 67, "20": 72}}
+BAND_BACKTEST = {"trained_at": "2026-12-20T16:29:35+00:00", "years": 3, "coverage80": {"5": 83, "20": 80}}
+
+HISTORY_FILE = "silver_ai_vol_history.json"   # base date -> daily volatility forecast, for the calibration
+HISTORY_KEEP = 600
+
+
+def _read_history(data_dir: Path) -> dict:
+    try:
+        h = json.loads((Path(data_dir) / HISTORY_FILE).read_text(encoding="utf-8"))
+        return h if isinstance(h.get("preds"), dict) else {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def vol_history(data_dir: Path | None, ai: dict) -> dict[str, float] | None:
+    """The champion's earlier volatility forecasts; None when the file belongs to another champion."""
+    h = _read_history(data_dir) if data_dir else {}
+    if not h or h.get("trained_at") != (ai.get("model") or {}).get("trained_at"):
+        return None
+    return {d: v for d, v in ((d, _num(v)) for d, v in h["preds"].items()) if v and v > 0}
+
+
+def record_vol(data_dir: Path) -> str:
+    """Add today's forecast to the history (run by the forecast workflow after each prediction)."""
+    ai = json.loads((Path(data_dir) / FILE).read_text(encoding="utf-8"))
+    if not is_vol(ai):
+        return "not a volatility model: nothing recorded"
+    daily, h = _num((ai.get("vol") or {}).get("daily")), _read_history(data_dir)
+    if h.get("trained_at") != (ai.get("model") or {}).get("trained_at"):
+        return "the champion changed: rebuild the history from its rolling backtest (band shown uncalibrated until then)"
+    if not daily or daily <= 0 or not ai.get("base_date"):
+        return "no valid forecast: nothing recorded"
+    h["preds"][ai["base_date"]] = round(daily, 6)
+    h["preds"] = dict(sorted(h["preds"].items())[-HISTORY_KEEP:])
+    (Path(data_dir) / HISTORY_FILE).write_text(json.dumps(h, indent=0) + "\n", encoding="utf-8")
+    return f"recorded {ai['base_date']}"
 
 
 def model_info(ai: dict) -> dict:
@@ -236,3 +272,9 @@ def model_info(ai: dict) -> dict:
         # 本週中心線以相對漲跌套用;lag_days = AI 基準日落後最新日 K 的交易日數
         "lag_days": ai.get("_lag_days"),
     }
+
+
+if __name__ == "__main__":     # python -m metal_alert.silver_ai <data dir>; standard library only
+    import sys
+
+    print(record_vol(Path(sys.argv[1] if len(sys.argv) > 1 else "data/metal_alert")))
