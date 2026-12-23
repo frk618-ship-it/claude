@@ -2,19 +2,20 @@
   "generated": "2026-12-24T07:28:18.814413+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 20 則,其中新聞與公司公告 11 則;報導最多的是 格羅方德(2 則)、Singulus Technologies(2 則)、聯電(1 則)、日月光投控(1 則)。依主題:產業動態 4 則、擴產與投資 3 則、原物料與價格 3 則、客戶與供應鏈 1 則。",
+    "overview": "今天的重點在封裝與記憶體的資本支出:日月光半導體公告約 9.77 億元廠務工程,美光預計 2027 財年下半年資本支出高於上半年,都有利 PVD 機台與靶材需求。聯電除了約 1,389 億元資本預算,也與 Silicon Box 合作跨入面板級封裝,為 RDL 用靶材帶來新應用。JX金屬等日本企業則受惠 AI 資料中心帶動的 HDD 復甦,全球 HDD 市場兩年成長至約 1.8 倍。力成與南茂也分別公告約 12.5 億元測試設備與 6.12 億元機器設備採購。貴金屬結算價止跌回升,黃金漲 0.3% 至 3,617.8 美元、白銀漲 1.16% 至 41.81 美元,但聯準會升息預期仍壓抑金價。",
     "key_trends": [
-      "產業動態(4 則):HDD市場「2年で1.8倍」にV字回復…JX金屬・TDK・東芝・HOYAが受ける「AI特需の中身」（ビジネス＋IT）",
-      "擴產與投資(3 則):聯電重訊記者會說什麼？豪砸近1400億攻AI晶片財，擴產、技術佈局三箭齊發",
-      "原物料與價格(3 則):日月光投控:代子公司日月光半導體製造(股)公司公告 向拓和工程股份有限公司取得供營業用之廠務工程",
-      "客戶與供應鏈(1 則):美光科技：預計2027財年下半年的資本支出將高於上半年。"
+      "封測廠持續添購設備與廠務工程(日月光、力成、南茂)",
+      "美光 2027 財年下半年資本支出將提高",
+      "聯電擴產並跨入面板級封裝",
+      "AI 資料中心帶動 HDD 復甦,JX金屬等日本材料廠受惠",
+      "升息預期壓抑金價,2026 年恐創 13 年來最差年度表現"
     ],
     "watch_points": [
-      "聯電重訊記者會說什麼？豪砸近1400億攻AI晶片財，擴產、技術佈局三箭齊發(遠見雜誌)",
-      "日月光投控:代子公司日月光半導體製造(股)公司公告 向拓和工程股份有限公司取得供營業用之廠務工程(公開資訊觀測站)",
-      "力成:代子公司晶兆成科技股份有限公司公告訂購機器設備(公開資訊觀測站)"
+      "聯電與 Silicon Box 面板級封裝的量產時程與靶材規格",
+      "HDD 需求回升是否帶動磁性與貴金屬靶材拉貨",
+      "聯準會升息步調對金銀等靶材原料價格的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -29,12 +30,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
-        "擴產與投資",
-        "原物料與價格"
+        "原物料與價格",
+        "擴產與投資"
       ],
       "score": 4.7,
-      "summary": "",
-      "importance": 0,
+      "summary": "EBC 整理 2027 年金價預測,討論金價能否重返每盎司 5,000 美元,各機構看法分歧。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -55,9 +56,9 @@
         "技術與新產品"
       ],
       "score": 4.33,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "聯電董事會 12/16 通過約 1,389 億元資本預算,同日宣布與 Silicon Box 合作搶攻面板級封裝,並以 300 萬美元向智原取得矽智財授權。面板級封裝的 RDL 製程使用 PVD,可望為靶材帶來新應用。",
+      "importance": 4,
+      "reason": "靶材需求:聯電擴產並跨入面板級封裝",
       "title_zh": "聯電重訊記者會說什麼？豪砸近1400億攻AI晶片財，擴產、技術佈局三箭齊發",
       "snippet_zh": "聯電擴產、技術佈局三箭齊發！聯電董事會16日通過1,389.26億元資本預算執行案，同日宣佈攜手Silicon Box搶攻面板級封裝商機，並斥資300萬美元向智原取得矽智財（IP）授權及技術服務。隨晶圓代工競爭從製程技術、產能規模延伸至矽智財及系統整合能力，聯電加速佈局高附加價值應用，拓展AI晶片商機。"
     },
@@ -73,11 +74,12 @@
         "聯電 (UMC)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資"
       ],
       "score": 4.25,
-      "summary": "",
-      "importance": 0,
+      "summary": "論壇文章認為,中國砸錢擴產成熟製程,台灣晶圓代工廠反而可能受惠;屬個人觀點。",
+      "importance": 1,
       "reason": "",
       "title_zh": "2303 聯電 - 中國砸錢擴產卻恐便宜了臺灣！ - 股市爆料同學會",
       "snippet_zh": ""
@@ -94,12 +96,13 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格"
       ],
       "score": 3.72,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "日月光半導體向拓和工程取得廠務工程,9 月至 12 月累計約 9.77 億元(未稅)。廠務工程持續進行,代表封測新產能仍在建置。",
+      "importance": 4,
+      "reason": "靶材需求:日月光廠務工程約9.77億元",
       "title_zh": "",
       "snippet_zh": "1.標的物之名稱及性質（如坐落臺中市北區ＸＸ段ＸＸ小段土地）: 供營業用之廠務工程 2.事實發生日:115/9/3~115/12/23 3.董事會通過日期: 不適用 4.其他核決日期: 核決層級:總經理核決 民國115年12月23日 5.交易單位數量（如ＸＸ平方公尺，摺合ＸＸ坪）、每單位價格及交易總金額: 交易數量：一批 每單位價格計：新臺幣977,100 仟元(未稅) 累計交易總金額計：新臺幣977,100仟元(未稅) 6.交易相對人及其與公司之關係（交易相對人如屬自然人，且非公司之關 係人者，得免揭露其姓名）: 交易相對人：拓和工程股份有限公司 與公司之關係：無 7.交易相對人為關係人者，"
     },
@@ -115,11 +118,12 @@
         "力成 (Powertech)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格"
       ],
       "score": 3.72,
-      "summary": "",
-      "importance": 0,
+      "summary": "力成子公司晶兆成向 Teradyne 訂購測試設備,10 月至 12 月累計約 12.5 億元。屬測試端擴產,與濺鍍製程沒有直接關聯。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": "1.標的物之名稱及性質（如坐落臺中市北區ＸＸ段ＸＸ小段土地）: 測試設備。 2.事實發生日:115/10/13~115/12/23 3.董事會通過日期: 不適用 4.其他核決日期: 核決層級:依公司核決權限 民國115年12月23日 5.交易單位數量（如ＸＸ平方公尺，摺合ＸＸ坪）、每單位價格及交易總金額: 一批；交易總金額：新臺幣1,250,017,467元。 6.交易相對人及其與公司之關係（交易相對人如屬自然人，且非公司之關 係人者，得免揭露其姓名）: TERADYNE (ASIA) PTE LTD；與公司關係：無。 7.交易相對人為關係人者，並應公告選定關係人為交易對象之原因及前次移轉之 "
@@ -136,56 +140,15 @@
         "南茂 (ChipMOS)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格"
       ],
       "score": 3.7,
-      "summary": "",
-      "importance": 0,
+      "summary": "南茂向 Kulicke & Soffa 取得一批機器設備與配件,2 月至 12 月累計約 6.12 億元,封測產能持續添購設備。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": "1.標的物之名稱及性質（如坐落臺中市北區ＸＸ段ＸＸ小段土地）: 取得機器設備及相關配件一批 2.事實發生日:115/2/2~115/12/23 3.董事會通過日期: 不適用 4.其他核決日期: 核決層級:總經理批准 民國115年12月23日 5.交易單位數量（如ＸＸ平方公尺，摺合ＸＸ坪）、每單位價格及交易總金額: 取得機器設備及相關配件一批,總計新臺幣612,315仟元 6.交易相對人及其與公司之關係（交易相對人如屬自然人，且非公司之關 係人者，得免揭露其姓名）: 交易相對人：Kulicke & Soffa Pte. Ltd. 與本公司之關係：無 7.交易相對人為關係人者，並應公告選定關係人為"
-    },
-    {
-      "id": "3883e2beb4b27d6e",
-      "title": "格芯紐約新廠傳獲美國兩大銀行參與融資| 優分析",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1yX1hMOTZfYU5FOHc0ZUcyd3l3NWpWVjJfOUFQdno5RVBGRFJZVnllODdhbjA3QnVEODR5LWtJMGtYY1lBSWhpR1AxUUo0blU1R3ByeENR?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-17T01:29:45+00:00",
-      "snippet": "格芯(GFS-US)在紐約州的晶圓廠擴建案傳出融資進展。《日本經濟新聞》報導，摩根大通與美國銀行將參與兩座晶圓廠的貸款。兩廠合計投資上限為210億美元。 據報導，兩家美國銀行預計與日本國際協力銀行（JBIC）共同承貸，美方銀行的貸款部分將由日本貿易保險（NEXI）提供擔保。日本銀行以日圓籌資為主，長期取得大量美元的成本較高，美方銀行參與可減輕美元籌資壓力。兩家美國銀行尚未公開證實。 這項計畫是日本在美日關稅協議下承諾赴美投資的項目之一。格芯10月宣布，兩座廠將設在紐約州馬耳他（Malta）原有園區，由格芯提供製程技術並營運，供應車用、工業及通訊等市場。 第一座12吋晶圓廠已於11月動工，預計2029年投產，全面運轉後年產能約90萬片。第二座規劃規模相近，投產時間尚未公布。",
-      "edition": "zh-TW",
-      "entities": [
-        "格羅方德 (GlobalFoundries)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 3.51,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": "格芯(GFS-US)在紐約州的晶圓廠擴建案傳出融資進展。《日本經濟新聞》報導，摩根大通與美國銀行將參與兩座晶圓廠的貸款。兩廠合計投資上限為210億美元。 據報導，兩家美國銀行預計與日本國際協力銀行（JBIC）共同承貸，美方銀行的貸款部分將由日本貿易保險（NEXI）提供擔保。日本銀行以日圓籌資為主，長期取得大量美元的成本較高，美方銀行參與可減輕美元籌資壓力。兩家美國銀行尚未公開證實。 這項計畫是日本在美日關稅協議下承諾赴美投資的項目之一。格芯10月宣佈，兩座廠將設在紐約州馬耳他（Malta）原有園區，由格芯提供製程技術並營運，供應車用、工業及通訊等市場。 第一座12吋晶圓廠已於11月動工，預計2029年投產，全面運轉後年產能約90萬片。第二座規劃規模相近，投產時間尚未公佈。"
-    },
-    {
-      "id": "dc04e6a482496b89",
-      "title": "討論牆 | 格芯紐約新廠傳獲美國兩大銀行參與融資",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9FZEowRjV0SE1BajIta3hGakczckJpRTRUSjJuUmt4VVIxTGtKUGVOcUN5OVlKLWdlWVR1MzZYTHd2cDZUZkdIa3lrS2xWUW16ZmdXNXI1VldFODdUWXppT3RIUDY?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-17T00:11:10+00:00",
-      "snippet": "格芯(GFS-US)在紐約州的晶圓廠擴建案傳出融資進展。《日本經濟新聞》報導，摩根大通與美國銀行將參與兩座晶圓廠的貸款。兩廠合計投資上限為210億美元。 據報導，兩家美國銀行預計與日本國際協力銀行（JBIC）共同承貸，美方銀行的貸款部分將由日本貿易保險（NEXI）提供擔保。日本銀行以日圓籌資為主，長期取得大量美元的成本較高，美方銀行參與可減輕美元籌資壓力。兩家美國銀行尚未公開證實。 這項計畫是日本在美日關稅協議下承諾赴美投資的項目之一。格芯10月宣布，兩座廠將設在紐約州馬耳他（Malta）原有園區，由格芯提供製程技術並營運，供應車用、工業及通訊等市場。 第一座12吋晶圓廠已於11月動工，預計2029年投產，全面運轉後年產能約90萬片。第二座規劃規模相近，投產時間尚未公布。",
-      "edition": "zh-TW",
-      "entities": [
-        "格羅方德 (GlobalFoundries)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 3.5,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": "格芯(GFS-US)在紐約州的晶圓廠擴建案傳出融資進展。《日本經濟新聞》報導，摩根大通與美國銀行將參與兩座晶圓廠的貸款。兩廠合計投資上限為210億美元。 據報導，兩家美國銀行預計與日本國際協力銀行（JBIC）共同承貸，美方銀行的貸款部分將由日本貿易保險（NEXI）提供擔保。日本銀行以日圓籌資為主，長期取得大量美元的成本較高，美方銀行參與可減輕美元籌資壓力。兩家美國銀行尚未公開證實。 這項計畫是日本在美日關稅協議下承諾赴美投資的項目之一。格芯10月宣佈，兩座廠將設在紐約州馬耳他（Malta）原有園區，由格芯提供製程技術並營運，供應車用、工業及通訊等市場。 第一座12吋晶圓廠已於11月動工，預計2029年投產，全面運轉後年產能約90萬片。第二座規劃規模相近，投產時間尚未公佈。"
     },
     {
       "id": "bba213f22cdf5192",
@@ -202,10 +165,10 @@
         "原物料與價格"
       ],
       "score": 3.3,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價週三一度觸及 3,568 美元的新低後反彈,在 61.8% 費波那契支撐附近整理,但 20 日均線仍壓抑反彈空間。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金(XAU/USD)價格預測:買方守住支撐,反彈在望",
       "snippet_zh": ""
     },
     {
@@ -223,10 +186,10 @@
         "原物料與價格"
       ],
       "score": 3.28,
-      "summary": "",
-      "importance": 0,
+      "summary": "Sprott 的 McIntyre 認為,貨幣貶值將推升金價,白銀表現可望更強,鉑族金屬則可能因供給減少而回升。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Sprott 的 McIntyre:貨幣貶值將帶動金價上漲,白銀可望表現更佳,鉑族金屬或因供給下滑反彈",
       "snippet_zh": ""
     },
     {
@@ -244,10 +207,10 @@
         "原物料與價格"
       ],
       "score": 3.26,
-      "summary": "",
-      "importance": 0,
+      "summary": "路透報導,美國通膨數據偏軟仍未能降低聯準會升息預期,金價週三連續第四個交易日下跌。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美國通膨數據偏軟,升息押注仍未消退,金價下跌",
       "snippet_zh": ""
     },
     {
@@ -262,12 +225,13 @@
         "美光 (Micron)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.24,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "美光預計 2027 財年下半年的資本支出將高於上半年,記憶體設備投資可望逐季增加,有利 PVD 機台與靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:美光下半財年資本支出將提高",
       "title_zh": "美光科技：預計2027財年下半年的資本支出將高於上半年。",
       "snippet_zh": ""
     },
@@ -283,13 +247,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.99,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "AI 資料中心帶動 HDD 需求,全球市場由 2023 年的 125 億美元增至 2025 年的 223 億美元,約為 1.8 倍;JX金屬、TDK、東芝與 HOYA 等日本企業正強化相關事業。",
+      "importance": 4,
+      "reason": "靶材需求:AI帶動HDD市場兩年成長1.8倍",
+      "title_zh": "HDD 市場「2 年成長至 1.8 倍」V 型復甦……JX金屬、TDK、東芝、HOYA 受惠「AI 特需」的內容(Business+IT)",
       "snippet_zh": ""
     },
     {
@@ -304,13 +269,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "投資評論點名 SpaceX、Singulus、Aixtron 與 First Hydrogen,討論 2027 年 AI、機器人與太空題材。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2027 年 AI、機器人與太空題材啟動!聚焦 SpaceX、Singulus、Aixtron 與 First Hydrogen",
       "snippet_zh": ""
     },
     {
@@ -325,34 +291,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.95,
-      "summary": "",
-      "importance": 0,
+      "summary": "美國財經節目主持人 Jim Cramer 看好 Materion,但對買進方式有特定策略;屬股市評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "785d0b807cd213db",
-      "title": "SINGULUS Technologies to Appoint Lars Lieberwirth CEO From Jan. 1, 2027; Term Extended Through Nov. 30, 2032",
-      "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxORzNDVWl4TGM2bFNDVW1yQ0VRVUpzbEd1dURscV9ZUkdfT0YxNm1UYlhvaUFHOWc2MVlILVZjazV3a01za0p6eU91Szd0Z2J6ZFVPTXUyVVhTbHNINk81M2VZUE1pVTdfSTNoT2lXMnNvY0pKMFFmRkFaNDNzdFNLZmJvWi1OaGJiZThCMmxhZTJIOUlRMnRybFQ2MFE5LVZ6V1JQRmd2RkdFS2hiX1JZSWpZSDFVUkJhZWp6c0REbVBCYm8zZlBMeDB4NjJWM2ZuVGRGUk9hRjBNUzRaX0c4RXh5YnExV2FaTl9vNzRBb2JaTDdBdy1fYnhFY3NQSjM5aTRzalNhTDhkTkZrLUlwY2tn?oc=5",
-      "source": "The Globe and Mail",
-      "published": "2026-12-23T13:28:04+00:00",
-      "snippet": "Singulus Technologies (DE:SNG) just unveiled an update. The Supervisory Board of SINGULUS TECHNOLOGIES AG extended Lars Lieberwirth’s appointment as an Executive Board member by five years, through ...",
-      "edition": "en",
-      "entities": [
-        "Singulus Technologies"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "Jim Cramer 看好 Materion,但有特定的買進策略",
       "snippet_zh": ""
     },
     {
@@ -367,11 +313,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.46,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析師指出,美國 PCE 通膨數據強化聯準會升息預期,金價因此回落。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -388,11 +335,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.45,
-      "summary": "",
-      "importance": 0,
+      "summary": "年末金價偏空、連續回落,報導認為 PCE 數據將決定短線轉折。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -409,11 +357,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.43,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價 2026 年以來累計下跌近 17%,將創 2013 年以來最差年度表現;1 月 29 日曾創每盎司 5,594 美元歷史新高,之後在聯準會兩度升息與美元走強下回落。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -430,10 +379,11 @@
         "光洋科 (Solar Applied Materials)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.39,
-      "summary": "",
+      "summary": "這是 2024 年 10 月就有的光洋科券商分點統計頁面重新出現,並非新聞。",
       "importance": 1,
       "reason": "",
       "rerun_of": "2024-10-17 CMoney",
