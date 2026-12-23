@@ -1,5 +1,6 @@
 """Noise filter and story excerpts (no network)."""
 
+import gzip
 from datetime import datetime, timezone
 from urllib.error import HTTPError
 
@@ -124,3 +125,10 @@ def test_pages_without_paragraph_tags():
 def test_separately_written_blurb_needs_the_same_headline(title, used):
     body = "本篇內文以完全不同的文字說明這項投資案的背景,包含新廠時程、設備交期、資金來源與未來幾年的產能規劃,並引述總經理在法說會上的談話與法人看法。" * 2
     assert run(item(), fetch_page=pages(page=f"<title>{title}</title><p>訂閱</p><p>{body}</p>".encode())) == (1, used)
+
+
+def test_compressed_pages_and_footers():
+    page = gzip.compress(PAGE.replace(b"</article>", "<p>關於我們 · 會員服務 · 隱私權政策</p></article>".encode()))
+    i = item()
+    assert run(i, fetch_page=pages(page=page)) == (1, 1)
+    assert "5A新廠" in i.snippet and "關於我們" not in i.snippet

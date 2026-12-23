@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+import zlib
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
@@ -31,6 +32,7 @@ EXCERPT_CHARS = 500
 MAX_PAGE_BYTES = 3_000_000
 MIN_SIMILARITY = 0.88
 _AGENT = "TargetNewsAgent"
+_FOOTER_RE = re.compile(r"關於我們|隱私權?政策|著作權|版權所有|All rights reserved|©|無断転載|무단\s?전재", re.I)
 
 
 def same_story(a: str, b: str) -> bool:
@@ -94,7 +96,7 @@ class _Page(HTMLParser):
     @staticmethod
     def _add(buf: list[str] | None, out: list[str]) -> None:
         text = re.sub(r"\s+", " ", "".join(buf or [])).strip()
-        if text:
+        if text and not _FOOTER_RE.search(text):
             out.append(text)
 
     def end_para(self) -> None:
@@ -140,6 +142,8 @@ class _Page(HTMLParser):
 
 
 def parse_page(page: bytes) -> _Page:
+    if page[:2] == b"\x1f\x8b":     # some sites compress whether asked to or not
+        page = zlib.decompressobj(31).decompress(page, MAX_PAGE_BYTES)
     m = re.search(rb"""charset=["']?([\w-]+)""", page[:4096])
     try:
         text = page.decode(m.group(1).decode() if m else "utf-8", "replace")
