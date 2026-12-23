@@ -311,6 +311,8 @@ def _news_summary(item: dict) -> str:
         return item["summary"]
     snippet = item.get("snippet_zh") or to_traditional(item.get("snippet") or "")
     titles = (item.get("title_zh") or "", to_traditional(item.get("title") or ""))
+    if len(snippet) > 120:
+        snippet = snippet[:120].rstrip() + "…"
     return snippet if snippet and not any(snippet in t for t in titles) else ""
 
 

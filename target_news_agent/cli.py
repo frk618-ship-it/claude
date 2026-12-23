@@ -24,6 +24,7 @@ from .sources import collect, http_fetch, iter_feed_urls
 from .store import SeenStore
 from .fallback import finalize_digest
 from .summarizer import PAPER_PROMPT, Digest, Summarizer, llm_available, news_system_prompt
+from .excerpt import add_excerpts
 from .translate import TRANSLATE_PROMPT, llm_translator, needs_translation, translate_records
 
 log = logging.getLogger("target_news_agent")
@@ -201,6 +202,8 @@ def main(argv: list[str] | None = None) -> int:
         log.warning("collected %d raw items -> %d relevant", len(raw), len(items))
         if not args.include_seen:
             items = store.filter_new(items)
+        if config.settings.excerpts:
+            add_excerpts(items, config.settings.editions)
         # A second run on the same day adds to that day's report instead of replacing it.
         same_day = Path(args.out) / f"{generated:%Y-%m-%d}.json"
         if same_day.exists():
@@ -278,10 +281,9 @@ def _pending(args, config) -> int:
     data = json.loads(path.read_text(encoding="utf-8"))
     digest = Digest(**(data.get("digest") or {}))
     news = [
-        {"id": d["id"], "title": d["title"], "snippet": (d.get("snippet") or "")[:400], "source": d.get("source", ""),
+        {"id": d["id"], "title": d["title"], "snippet": (d.get("snippet") or "")[:500], "source": d.get("source", ""),
          "date": (d.get("published") or "")[:10], "companies": d.get("entities", []), "rule_categories": d.get("categories", []),
-         "needs_title_zh": needs_translation(d["title"]) and not d.get("title_zh"),
-         "needs_snippet_zh": needs_translation(d.get("snippet") or "") and not d.get("snippet_zh")}
+         "needs_title_zh": needs_translation(d["title"]) and not d.get("title_zh")}   # the summary stands in for the snippet
         for d in data.get("items", []) if args.force or not d.get("summary")
     ]
     papers = [

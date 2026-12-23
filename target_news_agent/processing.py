@@ -21,6 +21,31 @@ GENERAL_CATEGORY = "產業動態"
 TITLE_SIMILARITY = 0.88
 _T2S = OpenCC("t2s")
 
+# Automated posts nobody acts on. Written against the November 2026 ratings and checked on December's: about half
+# of all 1-star stories match and almost nothing rated 3 or more. Check new patterns against reports/ the same way.
+# Matched on the Simplified form of the title, so Traditional reprints are caught too.
+_NOISE_RE = re.compile("|".join([
+    # A-share money flow, margin, block-trade, holder-count and price-move bots
+    r"主力(?:资金|研究)|股[东東](?:户|人)数|融资(?:买入|融券|净)|龙虎榜|大宗交易|重仓该股|股票行情快报|异动快报",
+    r"[早晚]评[::]|快速(?:上涨|下跌|回调|反弹)|触及[涨跌]停|热门股整理|券商[卖买]超|盘中[涨跌]幅",
+    # quote, chart and profile pages
+    r"seasonal returns|interactive (?:stock )?chart|options chain|stock price, news|research & ratings|company & people",
+    r"price to book|enterprise value to|short interest|ex-dividend|gf (?:value|score)|stock [–-] price target",
+    r"stock forecast, price|market cap [–-]|现货\|价格",
+    r"保有銘柄一覧|リアルタイム相場|graphique interactif|汇率, 走势图|尚未实施回购|即时行情$",
+    # Tokyo market round-ups that only name the stock
+    r"日経平均は|前日に動いた銘柄|寄り付き概況|マイナスカイ離率",
+    # daily retail gold / silver price posts
+    r"(?:gold|silver) (?:price|rate)s? today|(?:gold|silver) price update",
+]), re.I)
+_NOISE_SOURCES = {"财富号", "財富號", "雪球", "Laodong.vn", "Vietnam.vn", "ThinkPool"}
+
+
+def is_noise(item: NewsItem) -> bool:
+    if item.edition == "official":
+        return False
+    return item.source in _NOISE_SOURCES or any(_NOISE_RE.search(t) for t in (item.title, _T2S.convert(item.title)))
+
 
 def _contains(text_lower: str, term: str) -> bool:
     """Case-insensitive containment; ASCII words need word boundaries ("ITO" ≠ "Toyota")."""
@@ -167,7 +192,10 @@ def process(items: list[NewsItem], config: Config, now: datetime | None = None) 
                 if taken[name] > caps[name]:
                     drop.add(id(item))
         unique = [i for i in unique if id(i) not in drop]
-    return unique
+    noise = [i for i in unique if is_noise(i)]
+    if noise:
+        log.warning("noise filter: %d dropped  e.g. %s", len(noise), " | ".join(i.title[:40] for i in noise[:5]))
+    return [i for i in unique if not is_noise(i)]
 
 
 def hot_keywords(items: list[NewsItem], terms: list[str], top: int = 15) -> list[tuple[str, int]]:

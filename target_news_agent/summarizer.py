@@ -93,7 +93,7 @@ def _news_block(items: list[NewsItem]) -> str:
         {
             "id": i.id,
             "title": i.title,
-            "snippet": i.snippet[:400],
+            "snippet": i.snippet[:500],
             "source": i.source,
             "date": i.published.date().isoformat() if i.published else None,
             "companies": i.entities,
