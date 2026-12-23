@@ -33,6 +33,11 @@ _OPPOSITES = [("上げ", "下げ"), ("漲", "跌"), ("涨", "跌"), ("升", "降
               ("rise", "fall"), ("up", "down"), ("gain", "loss")]
 
 
+# Reporting periods: this quarter's results read just like last quarter's.
+_PERIOD_RE = re.compile(r"first|second|third|fourth|half|full.?year|annual|january|february|march|april|may|june|july|august|september"
+                        r"|october|november|december|[一二三四]季|[上下]半年|半年|前三季|年度|年報|年报|全年|[一二三四五六七八九十]+月")
+
+
 def _turned(a: str, b: str) -> bool:
     """One headline says up where the other says down."""
     return any((x in a) != (x in b) and (y in a) != (y in b) for x, y in _OPPOSITES)
@@ -44,7 +49,9 @@ def _old_copy(title: str, old: str, gap: timedelta) -> bool:
         return False
     if a == b:
         return True
-    if _turned(a, b) or not set(re.findall(r"\d+", a)) <= set(re.findall(r"\d+", b)):
+    if _turned(a, b) or set(_PERIOD_RE.findall(a)) != set(_PERIOD_RE.findall(b)):
+        return False
+    if not set(re.findall(r"\d+", a)) <= set(re.findall(r"\d+", b)):
         return False
     return SequenceMatcher(None, a, b).ratio() >= (SIMILAR if gap >= LONG_GAP else SAME)
 

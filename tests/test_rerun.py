@@ -35,6 +35,9 @@ def feed(*hits):
     ("銅建値、7万円上げ JX金属", [("銅建値、7万円下げ JX金属", "日経", 200)], ""),                              # the other direction
     ("銅建値、5万円上げ JX金属", [("銅建値5万円上げ JX金属", "日経", 234)], ""),                              # routine notice
     ("光洋科法說會重點整理與展望", [("光洋科法說會重點整理與展望", "UDN", 90), ("光洋科法說會重點整理與展望", "UDN", 270)], ""),  # recurring
+    ("Materion Corporation Reports Record Third-Quarter 2026 Financial Results and Raises Full-Year Outlook",
+     [("Materion Corporation Reports Record Second-Quarter 2026 Financial Results and Raises Full-Year Outlook", "BW", 92)], ""),
+    ("有研新材:有研新材料股份有限公司2026年第三季度报告", [("有研新材:有研新材料股份有限公司2026年半年度报告", "Moomoo", 72)], ""),
     ("日月光斥120億元買下兩處廠房擴產", [("日月光斥150億元買下兩處廠房擴產", "UDN", 400)], ""),                  # other figures
 ])
 def test_flags_only_old_copies(title, hits, expected):
