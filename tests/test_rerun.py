@@ -76,7 +76,7 @@ def test_reruns_command_demotes_and_a_digest_can_overrule(tmp_path, monkeypatch)
     path = tmp_path / "2026-12-22.json"
     path.write_text(json.dumps({"generated": "2026-12-22T08:00:00+08:00", "items": [item("合作27年 黃仁勳為矽品新廠揭牌", summary="s").to_dict()]}), encoding="utf-8")
 
-    def flag(items, editions):
+    def flag(items, editions, budget):
         items[0].rerun_of = "2025-01-16 中華日報"
         return 1
     monkeypatch.setattr(cli, "flag_reruns", flag)

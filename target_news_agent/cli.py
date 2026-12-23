@@ -401,7 +401,8 @@ def _reruns(args, config) -> int:
     for path in map(Path, args.reports):
         data = json.loads(path.read_text(encoding="utf-8"))
         items = [NewsItem.from_dict(d) for d in data.get("items", [])]
-        n = flag_reruns(items, config.settings.editions)
+        # Stories already rated 1 are out of the way; nobody is waiting, so a long report gets the time it needs.
+        n = flag_reruns([i for i in items if i.importance != 1], config.settings.editions, budget=1800)
         if n:
             papers = [Paper.from_dict(d) for d in data["papers"]] if "papers" in data else None
             if data.get("days"):
@@ -410,7 +411,7 @@ def _reruns(args, config) -> int:
                 config.research.days = data["research_days"]
             write_reports(items, config, Digest(**(data.get("digest") or {})), path.parent,
                           datetime.fromisoformat(data["generated"]), papers, data.get("metals"))
-        print(f"{path}: {n} reruns" + "".join(f"\n  {i.rerun_of} | {i.title}" for i in items if i.rerun_of))
+        print(f"{path}: {n} reruns" + "".join(f"\n  {i.rerun_of} | {i.title}" for i in items if i.rerun_of), flush=True)
     return 0
 
 
