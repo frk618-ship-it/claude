@@ -59,6 +59,7 @@ class Settings:
     gdelt: bool = False         # GDELT DOC 2.0 API (free, no key): multilingual global news
     announcements: bool = False  # company filings: MOPS 重大訊息 (TWSE/TPEx open data) and cninfo 公告
     excerpts: bool = False      # look up each story's opening lines (excerpt.py)
+    rerun_check: bool = False   # look for older copies of each headline (rerun.py)
     feeds: list[dict[str, str]] = field(default_factory=list)
     context_terms: list[str] = field(default_factory=list)
     query_context_terms: list[str] = field(default_factory=list)
@@ -115,6 +116,7 @@ def load_config(path: str | Path) -> Config:
         gdelt=bool(sources.get("gdelt", False)),
         announcements=bool(sources.get("announcements", False)),
         excerpts=bool(sources.get("excerpts", False)),
+        rerun_check=bool(sources.get("rerun_check", False)),
         feeds=list(sources.get("feeds", []) or []),
         context_terms=[str(t) for t in s.get("context_terms", [])],
         query_context_terms=[str(t) for t in s.get("query_context_terms") or s.get("context_terms", [])],

@@ -35,6 +35,7 @@ settings:
     announcements: true       # 公司公告:公開資訊觀測站重大訊息(上市 / 上櫃,有台股代號的公司)與巨潮資訊(A 股);
                               # 靶材廠保留重要公告,晶圓 / 封裝廠只保留資本支出、擴產、增資、併購相關公告
     excerpts: true            # 為每則新聞補上原文開頭(Bing 新聞 RSS 的媒體摘要 + 原文網頁前段,最多 500 字),供摘要使用
+    rerun_check: true         # 用標題回查 Google 新聞,標出一個月以前就登過、被媒體換日期重新上架的舊聞(自動降為 1 分)
     feeds: []                 # 自訂 RSS,例如公司新聞稿 RSS:
                               #  - {name: "Materion News", url: "https://..."}
 

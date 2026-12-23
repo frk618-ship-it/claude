@@ -25,6 +25,7 @@ from .store import SeenStore
 from .fallback import finalize_digest
 from .summarizer import PAPER_PROMPT, Digest, Summarizer, llm_available, news_system_prompt
 from .excerpt import add_excerpts
+from .rerun import flag_reruns
 from .translate import TRANSLATE_PROMPT, llm_translator, needs_translation, translate_records
 
 log = logging.getLogger("target_news_agent")
@@ -69,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("report", nargs="?", help="報告 JSON 路徑(預設 reports/ 中最新一份)")
     ap.add_argument("-c", "--config", default="config/watchlist.yaml")
     ap.add_argument("--reports-dir", default="reports")
+
+    rr = sub.add_parser("reruns", help="檢查既有報告中被媒體換日期重新上架的舊聞,標記並降為 1 分")
+    rr.add_argument("reports", nargs="+", help="報告 JSON 路徑")
+    rr.add_argument("-c", "--config", default="config/watchlist.yaml")
 
     ls = sub.add_parser("queries", help="列出將會抓取的 RSS 網址(不連網)")
     ls.add_argument("-c", "--config", default="config/watchlist.yaml")
@@ -150,6 +155,8 @@ def main(argv: list[str] | None = None) -> int:
         return _pending(args, config)
     if args.command == "apply-digest":
         return _apply(args, config)
+    if args.command == "reruns":
+        return _reruns(args, config)
     if args.command == "weekly-email":
         return _weekly_email(args, config)
 
@@ -202,8 +209,10 @@ def main(argv: list[str] | None = None) -> int:
         log.warning("collected %d raw items -> %d relevant", len(raw), len(items))
         if not args.include_seen:
             items = store.filter_new(items)
+        if config.settings.rerun_check:
+            flag_reruns(items, config.settings.editions)
         if config.settings.excerpts:
-            add_excerpts(items, config.settings.editions)
+            add_excerpts([i for i in items if not i.rerun_of], config.settings.editions)
         # A second run on the same day adds to that day's report instead of replacing it.
         same_day = Path(args.out) / f"{generated:%Y-%m-%d}.json"
         if same_day.exists():
@@ -283,6 +292,7 @@ def _pending(args, config) -> int:
     news = [
         {"id": d["id"], "title": d["title"], "snippet": (d.get("snippet") or "")[:500], "source": d.get("source", ""),
          "date": (d.get("published") or "")[:10], "companies": d.get("entities", []), "rule_categories": d.get("categories", []),
+         **({"rerun_of": d["rerun_of"]} if d.get("rerun_of") else {}),
          "needs_title_zh": needs_translation(d["title"]) and not d.get("title_zh")}   # the summary stands in for the snippet
         for d in data.get("items", []) if args.force or not d.get("summary")
     ]
@@ -340,6 +350,8 @@ def _apply(args, config) -> int:
                 continue
             if (e.get("summary") or "").strip():
                 r.summary, n = e["summary"].strip(), n + 1
+            if e.get("not_rerun") and hasattr(r, "rerun_of"):
+                r.rerun_of = ""     # checked by hand: genuinely new
             if e.get("importance"):
                 r.importance = min(max(int(e["importance"]), 1), 5)
             for key in ("title_zh", "snippet_zh", "abstract_zh", "reason"):
@@ -381,6 +393,24 @@ def _apply(args, config) -> int:
     write_reports(items, config, digest, path.parent, datetime.fromisoformat(data["generated"]), papers, data.get("metals"))
     print(f"{path}: {n_news} news, {n_papers} papers summarized, {len(dup_of)} reprints removed; overview: {digest.source or 'none'}; "
           f"{sum(bool(i.summary) for i in items)}/{len(items)} news now have summaries")
+    return 0
+
+
+def _reruns(args, config) -> int:
+    """Flag re-listed old stories in existing reports (new runs check their own items)."""
+    for path in map(Path, args.reports):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        items = [NewsItem.from_dict(d) for d in data.get("items", [])]
+        n = flag_reruns(items, config.settings.editions)
+        if n:
+            papers = [Paper.from_dict(d) for d in data["papers"]] if "papers" in data else None
+            if data.get("days"):
+                config.settings.days = data["days"]
+            if config.research and data.get("research_days"):
+                config.research.days = data["research_days"]
+            write_reports(items, config, Digest(**(data.get("digest") or {})), path.parent,
+                          datetime.fromisoformat(data["generated"]), papers, data.get("metals"))
+        print(f"{path}: {n} reruns" + "".join(f"\n  {i.rerun_of} | {i.title}" for i in items if i.rerun_of))
     return 0
 
 

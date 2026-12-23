@@ -73,7 +73,7 @@ def item_kind(item: dict) -> str:
 
 def is_low(item: dict) -> bool:
     """Little to act on: quotes, forums, reports and profile pages, or a story Claude rated 1 of 5."""
-    return item["kind"] not in SIGNAL_KINDS or item.get("importance") == 1
+    return item["kind"] not in SIGNAL_KINDS or item.get("importance") == 1 or bool(item.get("rerun_of"))
 
 
 KEY_IMPORTANCE = 4  # stories rated this or higher are pinned and carry a "why it matters" line
@@ -203,7 +203,7 @@ h2 .hic .ic{width:19px;height:19px}h2 .count{font-family:var(--font-body);font-v
 section[aria-labelledby="data"]{background:var(--surface);box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(0 -100vmax);padding-block:var(--space-xl)}
 .brand{display:flex;gap:var(--space-md);align-items:center}.brand .logo{width:56px;height:56px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);flex:none}
 .brand .logo .ic{width:34px;height:34px;stroke-width:1.6}.brand>div{display:grid;gap:var(--space-3xs);min-width:0}
-.meta{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-md);color:var(--muted);font-size:.88rem;align-items:center}.meta>*{display:inline-flex;gap:var(--space-xs);align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-md);color:var(--muted);font-size:.88rem;align-items:center}.meta>*{display:inline-flex;gap:var(--space-xs);align-items:center}.meta>.rerun{color:var(--fg);border:1px solid var(--line);border-radius:var(--radius-sm,6px);padding:0 .5em}
 .btn{display:inline-flex;gap:var(--space-xs);align-items:center;padding:var(--space-xs) var(--space-md);border:0;border-radius:6px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-size:.85rem;font-weight:500}
 .btn{transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out)}.btn:hover{background:var(--accent);color:var(--on-accent)}.btn:active{transform:translateY(1px)}.btn.primary{background:var(--accent);color:var(--on-accent)}.btn.primary:hover{background:var(--accent-2)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-sm)}
@@ -364,7 +364,8 @@ def source_name(source: str | None) -> str:
 
 def _news_meta(item: dict) -> str:
     ents = [short_name(e) for e in item.get("entities", [])]
-    return "".join(f'<span>{icon("building")}{esc(e)}</span>' for e in ents) + (
+    old = f'<span class="rerun">舊聞重新上架(原載 {esc(item["rerun_of"])})</span>' if item.get("rerun_of") else ""
+    return old + "".join(f'<span>{icon("building")}{esc(e)}</span>' for e in ents) + (
         f'<span>{icon("news")}{esc(source_name(item.get("source")))}</span>' if item.get("source") else ""
     )
 

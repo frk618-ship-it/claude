@@ -20,6 +20,7 @@ class NewsItem:
     # filled by the optional LLM digest
     summary: str = ""
     importance: int = 0
+    rerun_of: str = ""              # "2025-01-16 中華日報": an old story listed again under a new date (rerun.py)
     reason: str = ""                # why a 4-5 star story matters to the target business ("靶材需求:…")
     # Traditional Chinese display text (see translate.py); empty = original is already fine
     title_zh: str = ""
@@ -44,6 +45,7 @@ class NewsItem:
             "summary": self.summary,
             "importance": self.importance,
             "reason": self.reason,
+            **({"rerun_of": self.rerun_of} if self.rerun_of else {}),
             "title_zh": self.title_zh,
             "snippet_zh": self.snippet_zh,
         }
@@ -65,6 +67,7 @@ class NewsItem:
             summary=d.get("summary", ""),
             importance=int(d.get("importance", 0)),
             reason=d.get("reason", ""),
+            rerun_of=d.get("rerun_of", ""),
             title_zh=d.get("title_zh", ""),
             snippet_zh=d.get("snippet_zh", ""),
         )

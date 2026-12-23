@@ -25,7 +25,7 @@ def auto_digest(items: list[NewsItem], config: Config) -> Digest:
     if not items:
         return Digest(source=AUTO)
     dicts = [i.to_dict() for i in items]
-    signal = [i for i, d in zip(items, dicts) if item_kind(d) in SIGNAL_KINDS]
+    signal = [i for i, d in zip(items, dicts) if item_kind(d) in SIGNAL_KINDS and not i.rerun_of]
     topics = {e.name for e in config.entities if e.is_topic}
     companies = Counter(short_name(e) for i in signal for e in i.entities if e not in topics)
     cats = Counter(i.categories[0] for i in signal if i.categories)

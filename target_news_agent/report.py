@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .config import Config
 from .models import NewsItem
+from .rerun import demote
 from .processing import GENERAL_CATEGORY, hot_keywords
 from .research import GENERAL_TOPIC, Paper
 from .summarizer import Digest
@@ -22,6 +23,8 @@ def _item_line(item: NewsItem) -> str:
     date = item.published.strftime("%m/%d") if item.published else "--/--"
     stars = f" {'★' * item.importance}" if item.importance else ""
     line = f"- **[{_md_escape(item.title_zh or item.title)}]({item.link})**{stars}  \n  {date} · {item.source or '未知來源'} · {', '.join(item.entities)}"
+    if item.rerun_of:
+        line += f"  \n  > 舊聞重新上架(原載 {item.rerun_of})"
     if item.summary:
         line += f"  \n  > {item.summary}"
     if item.reason and item.importance >= 4:
@@ -139,6 +142,7 @@ def write_reports(
     papers: list[Paper] | None = None,
     metals: list[dict] | None = None,
 ) -> tuple[Path, Path]:
+    demote(items)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     stem = generated.strftime("%Y-%m-%d")

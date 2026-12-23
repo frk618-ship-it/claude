@@ -14,3 +14,4 @@ import pytest  # noqa: E402
 def _no_excerpt_lookups(monkeypatch):
     """`run` looks up story openings online; tests/test_excerpt.py calls that code with fake pages instead."""
     monkeypatch.setattr("target_news_agent.cli.add_excerpts", lambda items, editions: (0, 0))
+    monkeypatch.setattr("target_news_agent.cli.flag_reruns", lambda items, editions: 0)
