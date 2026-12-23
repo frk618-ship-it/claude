@@ -98,11 +98,6 @@ def main(argv: list[str] | None = None) -> int:
     wk.add_argument("--monday", help="週報那一週的週一(YYYY-MM-DD,預設為上週)")
     wk.add_argument("--dry-run", metavar="FILE", help="不寄出,把 HTML 寫到 FILE")
 
-    dm = sub.add_parser("daily-email", help="把今天的摘要寄給網站上的訂閱者(SMTP_*、SUBSCRIBE_URL、SUBSCRIBE_KEY)")
-    dm.add_argument("-c", "--config", default="config/watchlist.yaml")
-    dm.add_argument("-i", "--reports-dir", default="reports")
-    dm.add_argument("--dry-run", metavar="FILE", help="不寄出,把最新一份報告的信件 HTML 寫到 FILE")
-
     pr = sub.add_parser("protect", help="把建好的網站加密、放到秘密路徑下(SITE_PATH / SITE_PASSWORD 環境變數)")
     pr.add_argument("--src", default="site", help="建好的網站資料夾")
     pr.add_argument("--out", default="public", help="要發布的資料夾")
@@ -156,8 +151,6 @@ def main(argv: list[str] | None = None) -> int:
         return _apply(args, config)
     if args.command == "weekly-email":
         return _weekly_email(args, config)
-    if args.command == "daily-email":
-        return _daily_email(args, config)
 
     if args.command == "queries":
         for url in iter_feed_urls(config):
@@ -543,34 +536,6 @@ def _weekly_email(args, config) -> int:
     _send_email(env, subject, email_text(week, page), html=body)
     print(f"sent: {subject}")
     return 0
-
-
-def _daily_email(args, config) -> int:
-    from . import daily_email as dm
-
-    if args.dry_run:
-        path = _report_path(None, args.reports_dir)
-        report = json.loads(path.read_text(encoding="utf-8"))
-        Path(args.dry_run).write_text(dm.render_html(report, dm.stories(report, config), path.stem, "https://example.com/", "https://example.com/"), encoding="utf-8")
-        print(f"{dm.subject(path.stem)} -> {args.dry_run}")
-        return 0
-    env = os.environ
-    if not (env.get("SUBSCRIBE_URL", "").strip() and env.get("SUBSCRIBE_KEY", "").strip()):
-        print("SUBSCRIBE_URL / SUBSCRIBE_KEY not set: no subscriber mail")
-        return 0
-    if not env.get("SMTP_HOST", "").strip():
-        log.error("SMTP_HOST not set: daily digest not sent")
-        return 1
-    day = datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
-    path = Path(args.reports_dir) / f"{day}.json"
-    report = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if not dm.ready(report):
-        print(f"{day}: no Claude summary yet, nothing sent")
-        return 0
-    base = env.get("SITE_BASE_URL", "").strip().rstrip("/")
-    sent, failed = dm.send(report, config, day, env, f"{base}/news/{day}.html" if base else "")
-    print(f"{day}: sent {sent}, failed {failed}")
-    return 1 if failed else 0
 
 
 def _intranet(args) -> int:
