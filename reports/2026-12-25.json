@@ -2,19 +2,20 @@
   "generated": "2026-12-25T07:46:48.951638+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 32 則,其中新聞與公司公告 21 則;報導最多的是 南亞科(4 則)、JX金屬(3 則)、長電科技(2 則)、Singulus Technologies(2 則)。依主題:產業動態 11 則、擴產與投資 7 則、併購與合作 1 則、客戶與供應鏈 1 則、技術與新產品 1 則。",
+    "overview": "今天的焦點是記憶體與封裝新產能提早到位:報導指三星、SK海力士與美光競相擴產,龍仁晶圓廠時程提前兩年;英特爾檳城先進封裝新廠預計 2027 年 1 月啟用。材料端,AI 光通訊使 InP 基板供不應求,JX金屬等業者將大幅提高產能。政策面則有變數,Counterpoint 認為美國 MATCH Act 可能拖慢中芯國際與華為的擴產。貴金屬在平安夜縮短的交易日全面上漲,黃金漲 0.78% 至 3,646.1 美元、白銀漲 2.1% 至 42.69 美元、鉑金漲約 2.4% 至 1,375.5 美元,靶材原料成本略為回升。",
     "key_trends": [
-      "產業動態(11 則):資本支出暴增至1389億元！外資不買單狂甩「二哥」1.4萬張 南亞科、力積電也難逃大砍刀",
-      "擴產與投資(7 則):晶圓代工／聯電看好明年報價世界先進量產先扛新廠成本| 優分析",
-      "併購與合作(1 則):CITY ROAD WORKS: KCCA officials blame delay on failure to acquire vital materials",
-      "客戶與供應鏈(1 則):長電科技：公司高端先進封裝平臺XDFOI®系列工藝已導入生產並形成多路徑方案，客戶群穩步拓"
+      "記憶體大廠擴產競賽升溫,龍仁新廠時程提前",
+      "東南亞先進封裝產能陸續啟用",
+      "AI 光通訊帶動 InP 基板短缺,JX金屬等業者擴產",
+      "美國擬收緊對中國的設備管制,中國晶圓廠擴產添變數",
+      "貴金屬連兩日反彈,但升息預期仍壓抑金價"
     ],
     "watch_points": [
-      "晶圓代工／聯電看好明年報價世界先進量產先扛新廠成本| 優分析(LINE TODAY)",
-      "馬來西亞晶片出口年增143% 英特爾檳城封裝新廠下月投產 - 商傳媒 - SUN MEDIA(商傳媒 - SUN MEDIA)",
-      "US MATCH Act seen curbing SMIC, Huawei capacity expansion(헤럴드경제)"
+      "MATCH Act 的立法進度與對中國靶材需求的影響",
+      "英特爾檳城新廠啟用後的材料採購時程",
+      "聯準會 1 月是否升息,以及對金銀原料價格的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -34,36 +35,12 @@
         "客戶與供應鏈"
       ],
       "score": 6.38,
-      "summary": "",
+      "summary": "這是 2026 年 10 月的舊聞,由媒體重新上架:力積電評估在台灣、日本與新加坡擴產,並主攻 3D AI 晶圓代工。",
       "importance": 1,
       "reason": "",
       "rerun_of": "2026-10-21 鏡報",
       "title_zh": "討論牆 | 力積電啟動擴產評估臺、日、星 全力衝3D AI Foundry業務、客戶需循美光模式",
       "snippet_zh": ""
-    },
-    {
-      "id": "2f6adc0465e41e54",
-      "title": "晶圓代工／聯電看好明年報價世界先進量產先扛新廠成本| 優分析",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE53a2VRSUJhWTBBRWh2N290MzQ1Uzd2Z1Nlc1hsdU1GZVdKNHZYdWFOS2lMV3VINnhmaldhaF90ZjlQeDV2SjlJUnQ0Y04xVnBydERXX1ZR?oc=5",
-      "source": "LINE TODAY",
-      "published": "2026-12-18T02:24:16+00:00",
-      "snippet": "聯電面對的情況不同。第三季晶圓出貨季增7.3%，超過120萬片12吋約當晶圓，創歷史新高。部分製程的客戶需求已超過可供應產能，公司看好8吋與12吋業務明年都有價格改善機會。不過，平均售價提高也可能來自高單價產品出貨占比增加，並非所有製程一律漲價。",
-      "edition": "zh-TW",
-      "entities": [
-        "聯電 (UMC)",
-        "世界先進 (VIS)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "原物料與價格",
-        "技術與新產品"
-      ],
-      "score": 6.12,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": "聯電面對的情況不同。第三季晶圓出貨季增7.3%，超過120萬片12吋約當晶圓，創歷史新高。部分製程的客戶需求已超過可供應產能，公司看好8吋與12吋業務明年都有價格改善機會。不過，平均售價提高也可能來自高單價產品出貨佔比增加，並非所有製程一律漲價。"
     },
     {
       "id": "a8b721a03e689623",
@@ -81,9 +58,9 @@
         "客戶與供應鏈"
       ],
       "score": 5.48,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "馬來西亞 11 月半導體出口年增 143.6%;英特爾檳城先進封裝新廠預計 2027 年 1 月啟用,英飛凌也持續擴建碳化矽功率半導體廠。東南亞封裝產能增加,可望帶動當地濺鍍材料需求。",
+      "importance": 4,
+      "reason": "靶材需求:英特爾檳城封裝廠下月啟用",
       "title_zh": "",
       "snippet_zh": ""
     },
@@ -99,14 +76,15 @@
         "中芯國際 (SMIC)"
       ],
       "categories": [
+        "政策與貿易",
         "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 5.37,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "Counterpoint 分析,美國 MATCH Act 若收緊對中國的半導體設備出口管制,可能拖慢中芯國際與華為的擴產,設備維修也是變數;中國設備商則可能受惠。",
+      "importance": 4,
+      "reason": "政策風險:MATCH Act恐拖慢中芯與華為擴產",
+      "title_zh": "美國 MATCH Act 恐抑制中芯國際、華為擴產",
       "snippet_zh": ""
     },
     {
@@ -125,8 +103,8 @@
         "技術與新產品"
       ],
       "score": 5.21,
-      "summary": "",
-      "importance": 0,
+      "summary": "長電科技表示 2026 年固定資產投資預算約 173 億元人民幣,重點投向先進封裝產線與技術研發;金額與先前公布的計畫相同。",
+      "importance": 3,
       "reason": "",
       "title_zh": "長電科技(600584.SH)：2026年公司固定資產投資預算約173億元，重點投向先進封裝產線建設與技術研發",
       "snippet_zh": ""
@@ -147,10 +125,10 @@
         "客戶與供應鏈"
       ],
       "score": 4.77,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "三星、SK海力士與美光競相擴充記憶體產能,龍仁晶圓廠時程提前兩年。記憶體新廠提早投產,PVD 機台與靶材需求也可能提前出現。",
+      "importance": 4,
+      "reason": "靶材需求:龍仁記憶體廠時程提前兩年",
+      "title_zh": "三星、SK海力士、美光展開記憶體擴產競賽,龍仁晶圓廠時程提前兩年",
       "snippet_zh": ""
     },
     {
@@ -168,29 +146,8 @@
         "擴產與投資"
       ],
       "score": 4.38,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "dd48569d2405e14e",
-      "title": "【即時新聞】南亞科最新砸18億擴產，外資狂砍萬張還能逢低卡位嗎？",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZFJ3NGh4VU56Q2drNkVrN2JwNi1qWE9feFBUeGc5ZHdKT3dsMkxiM0FaUjNCeG5fUUY4cGhwT19IUTBwbXNCTHJVUmxIXzJGQVdIZWMtZFpseXA2TldKakh6bXI4SzNIQWlkd0hyTEU5clpFSHVZVE5vOFRiVGlhZkwwN1pZNkwydEVRU3NnOUE?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-24T02:33:56+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "CMoney 報導南亞科再投入 18 億元擴產,並指部分記憶體概念股遭大戶調節;內容以股市籌碼為主。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -207,13 +164,14 @@
         "先導稀材 (Vital Materials)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "併購與合作"
       ],
       "score": 4.33,
-      "summary": "",
-      "importance": 0,
+      "summary": "烏干達坎帕拉市道路工程因缺乏關鍵材料而延誤,與先導稀材及靶材產業無關。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "城市道路工程:坎帕拉市府官員稱延誤是因未能取得關鍵材料",
       "snippet_zh": ""
     },
     {
@@ -229,11 +187,12 @@
         "南亞科 (Nanya Technology)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 3.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "台股 12/24 上漲 2.06%,外資仍賣超聯電近 1.4 萬張、南亞科 9,940 張;聯電資本預算總額已調升至 1,389.26 億元。屬籌碼面消息。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": "臺股今（24）日回漲768.8點，終場加權指數重新站上38040.02點，漲幅2.06%。據證交所盤後籌碼動向，外資今日合計買超252.99億元，另觀察今日外資賣超前十名，晶圓二哥聯電（2303）近期頻頻傳出好消息，董事會日前宣佈，增加361.45億元的資本預算，總額調升至1389.26億元，增幅達35.2%。多家內外資相繼出具報告，看好聯電後市動能，更有老牌投顧喊出166元的目標價，以聯電最新收盤價82.3元計算，潛在漲幅逾1倍；投信更連續5天掃貨，今日買超逾萬張，輸血8.73億元。不過外資持續賣超，今日再砍近1.4萬張，位居賣超張數第二名，僅次於臺塑化（6505），提款11.5億元。 據證交所資料顯示，今日外資賣超張數前十名依序為，第一名臺塑化（6505）、賣超2萬4,194張；第二名聯電（2303）、賣超1萬3,936張；第三名大聯大（3702）、賣超1萬2,347張；第四名南亞科（2408）、賣超9,940張；第五名華航（2610）、賣超9,317張。"
@@ -250,11 +209,12 @@
         "產業綜合:濺鍍靶材"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資"
       ],
       "score": 3.93,
-      "summary": "",
-      "importance": 0,
+      "summary": "IndexBox 發布全球氧化鋁濺鍍靶材市場報告,認為半導體擴產將帶動成長,並展望至 2035 年。屬市場研究報告推廣。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -271,11 +231,12 @@
         "長電科技 (JCET)"
       ],
       "categories": [
+        "技術與新產品",
         "客戶與供應鏈"
       ],
       "score": 3.81,
-      "summary": "",
-      "importance": 0,
+      "summary": "長電科技表示,高階先進封裝平台 XDFOI 系列製程已導入生產並形成多種技術方案,客戶群持續擴大。",
+      "importance": 3,
       "reason": "",
       "title_zh": "長電科技：公司高端先進封裝平臺XDFOI®系列工藝已導入生產並形成多路徑方案，客戶群穩步拓",
       "snippet_zh": ""
@@ -295,10 +256,10 @@
         "客戶與供應鏈"
       ],
       "score": 3.42,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調機構發布濺鍍靶材用高純度金屬市場報告,涵蓋採購策略、供應商比較與至 2032 年的展望。屬研究報告推廣。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "濺鍍靶材用高純度金屬市場:策略採購、供應商評比與 2032 年成長展望",
       "snippet_zh": ""
     },
     {
@@ -316,8 +277,8 @@
         "原物料與價格"
       ],
       "score": 3.22,
-      "summary": "",
-      "importance": 0,
+      "summary": "貴金屬反彈,鉑金價格逼近每盎司 1,400 美元;鉑價走高會墊高含鉑靶材的原料成本。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -334,34 +295,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 2.98,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "90d35f3a725e0fa8",
-      "title": "SpaceX deal sends German solar firm Singulus up over 3,300%",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9WeWdBWnV3SHhHSGFYUTJmNkxQaVUtbUt3RWRDY2MyX2R2emw5N2RxYjVjZ2hhemR0YTJaNHBuUzYzRW92d3VHcVI5aHFPcnlqSHladGl6R3lVVV9EejFLQVdaSnB0QnVnR3l5d0V2TUxsa00wVXdF?oc=5",
-      "source": "Bandwidth Blog",
-      "published": "2026-12-24T10:02:17+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "Singulus Technologies"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.92,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "AI 光通訊需求使 InP 基板供不應求,採用 InP 基板的光元件市場 2026 年估為前一年的 4.5 倍;JX金屬、住友電工與 AXT 將把產能提高數倍,其中 JX金屬目標為 10 倍。",
+      "importance": 4,
+      "reason": "技術趨勢:光電融合使InP基板供不應求",
+      "title_zh": "InP 基板供不應求,圖解產業結構;JX金屬產能將增至 10 倍",
       "snippet_zh": ""
     },
     {
@@ -376,11 +317,12 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.88,
-      "summary": "",
-      "importance": 0,
+      "summary": "投資社群貼文,只提到三井金屬與 JX金屬的股票代號,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "$三井金屬 (5706.JP)$ 北斗百裂拳👊 $JX金屬 (5016.JP)$$日経225先物(2703) (NK225main.JP)$",
       "snippet_zh": ""
@@ -397,97 +339,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "Yahoo Finance 的 Singulus 股票討論區頁面,沒有營運消息。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "f0a7a5d209766d09",
-      "title": "Nanya Technology Board Approves 2027 Capex Plan Of Up To T$302.8 Billion",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQaTExUkFHbWxzdWhmX1VsY1NoNjFfRTNYeFFZSHdINWdvNU9mdndoc09VMG91MEV0aUwxNnItb2QxMjN1aGZWTkIyQWFKNHEwaExZTWVkUm04elpqS1hySXhHMEU0TGFBMVUtc005ZkV6NEpNbTJoRG5jcGtUOWd5WUk0UXRTMmhLYkFxWGVtUWRQSWdRWXBLeGllV1Jtam94SE5LVHZnTXY2LWJoYmhfSzJhWXJVNWgyM0R0TnNlYWd3NVpfR1MzcjdQU0hZY0tmVlBPd2pncW8?oc=5",
-      "source": "TradingView",
-      "published": "2026-12-18T08:14:52+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "技術與新產品"
-      ],
-      "score": 2.85,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "f2fd7c71f58cb00d",
-      "title": "HDD市場「2年で1.8倍」にV字回復…JX金属・TDK・東芝・HOYAが受ける「AI特需の中身」 ｜Seizo Trend",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBjQ2ZWbmd1QmV3d21aX2tyMlhPcm43TzVrZFQ3cTl4OFhaSUxSVlJsRlFvTUlmMUJJMi1ld2xuaUhCMlNTeVlVUDN0MmZKNlk?oc=5",
-      "source": "ビジネス+IT",
-      "published": "2026-12-23T21:50:00+00:00",
-      "snippet": "SSDの普及によって、縮小の一途をたどってきたHDD（ハードディスクドライブ）市場に異変が起きている。2023年に125億ドルまで落ち込んだ世界市場は、2025年には223億ドルと、わずか2年で約1.8倍に拡大した。その背景にあるのが、生成AIの普及に伴うデータセンターの需要拡大だ。この恩恵を受け、JX金属、TDK、東芝、HOYAといった日本企業も事業強化に動いている。なぜ今、HDDなのか。日本企 ...",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.85,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "374d26f988ded3fd",
-      "title": "有研新材完成出售两家子公司",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUC1fdUkwRV82S2JzV2RSd21Gbkd0R2tXdnIwdGdJa1VhaXo5Z2hmS0NnRGZrQXBmX1k2d2dnSmM3Wm1OX21BWDVueFJvNlBKWlI0YUVOSm96SmtCaUw3WUdaNjhXaEJtQnFiYW4zcTJfMkctZmhGQWR2RUJZTno1OFhaQ2hESGFwUHhfdGJfRFkya3BaWFRXQXhSNG51cXlrZFVTQ3FUc0t4QXVfMk9HTg?oc=5",
-      "source": "Moomoo",
-      "published": "2026-12-23T09:28:28+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "有研新材 (GRINM)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.77,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "有研新材完成出售兩家子公司",
-      "snippet_zh": ""
-    },
-    {
-      "id": "558341ffdf15a40e",
-      "title": "有研新材(600206.SH)：转让有研稀土、有研国晶辉部分股权交割完成",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE43OVdERUNLSzRocG5TV3JvbEx4VXNJaDltM2o1NHBZN1ZpMjcySnVrcS1TbVkyRmd6d1NUYmloal9OaU5kbkdRNGFqTHdYeTgyZmJHZlAxT1JMTlVFdkx6NTcybWNWNjg2emc?oc=5",
-      "source": "TradingView",
-      "published": "2026-12-22T08:37:25+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "有研新材 (GRINM)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.62,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "有研新材(600206.SH)：轉讓有研稀土、有研國晶輝部分股權交割完成",
+      "title_zh": "Singulus Technologies AG(SNGA.SG)股票討論區 - Yahoo Finance",
       "snippet_zh": ""
     },
     {
@@ -502,34 +361,14 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.61,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子股價技術分析文章,認為股價創新高但成交量萎縮;屬個股評論。",
+      "importance": 1,
       "reason": "",
       "title_zh": "股價新高成交量卻縮了，這種標準頂背離別硬扛|江豐電子|賣出信號|頂背離_新浪新聞",
-      "snippet_zh": ""
-    },
-    {
-      "id": "142d5518e7d8a065",
-      "title": "阿石创：控股股东、实际控制人解除质押100万股",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE85Q1hob0NiRTY1T0Z1OFlfRHRPOWljWEpCSHJrOW1ybmhYYV85SVZGbEVjV21kLWl4WHhWbXJKMEl6eUhScXRXNml1NThPTHNIVkZHLXZwcEUycGRVem1MSnFiLWtLLVJkUm5z?oc=5",
-      "source": "证券日报",
-      "published": "2026-12-21T13:04:00+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "阿石創 (Acetron)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.51,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "阿石創：控股股東、實際控制人解除質押100萬股",
       "snippet_zh": ""
     },
     {
@@ -544,13 +383,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 調查顯示,散戶看好黃金成為 2027 年表現最佳的金屬,華爾街專家則認為白銀有潛力,鉑金與銅可能承壓。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "散戶看好黃金居 2027 年金屬之冠,華爾街專家看好白銀潛力,鉑金與銅承壓",
       "snippet_zh": ""
     },
     {
@@ -565,13 +405,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 收盤報告:平安夜美元走軟、股市上漲,金價與銀價同步走高。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "平安夜交易:美元走軟、股市上漲,金銀價走高 – Kitco 收盤報告",
       "snippet_zh": ""
     },
     {
@@ -586,13 +427,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.48,
-      "summary": "",
-      "importance": 0,
+      "summary": "假期縮短的交易週中,金價等待聯準會會議紀錄與初領失業金數據指引方向。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "假期縮短的一週,金價等待聯準會會議紀錄與初領失業金數據指引",
       "snippet_zh": ""
     },
     {
@@ -607,11 +449,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.43,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價回升至每盎司 3,600 美元以上,但聯準會的鷹派預期仍壓抑反彈空間。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -628,13 +471,14 @@
         "產業綜合:スパッタリングターゲット"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.43,
-      "summary": "",
-      "importance": 0,
+      "summary": "IndexBox 發布鉭濺鍍靶材市場報告,認為先進半導體需求將帶動市場成長至 2035 年。屬市場研究報告推廣。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "受先進半導體需求帶動,鉭濺鍍靶材市場將擴大至 2035 年 - 新聞與統計",
       "snippet_zh": ""
     },
     {
@@ -649,13 +493,14 @@
         "產業綜合:Sputtering Target"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.42,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調機構預測濺鍍靶材市場規模將達 88 億美元。屬市場研究報告推廣。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "濺鍍靶材市場預測將達 88 億美元",
       "snippet_zh": ""
     },
     {
@@ -670,34 +515,14 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "金價全年表現可能是 2013 年以來最差,文章討論高利率下持有黃金的機會成本如何持續壓抑價格。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "9d8a354776ff9147",
-      "title": "江丰电子：国泰海通证券股份有限公司关于宁波江丰电子材料股份有限公司向特定对象发行股票解除限售并上市流通的核查意见",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeS1aQWpibFZyN2c5X1hiNXM0N0U1YkZWWTBOM2JBRzBoc1NEbVpwRmNDeEdzRmlQbjJEV0FQMzUtZ1hBd1BZV2luelJnRDFMd2dSejJBdk0xWGRBaVd0U3h6R2FIQmJfdGJRUXRTWGFBSXhoUmliN3doNWpZbmx6U1RzZmxabXhOU3RSYS14dGtpZUFfQnlvRjZGMjRMQV9uZU01bnN4YVRKdVBDUzRreEwtV1FndV80NnBpcnlpQlljZw?oc=5",
-      "source": "Moomoo",
-      "published": "2026-12-18T10:26:11+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "江豐電子 (KFMI)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.06,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "江豐電子：國泰海通證券股份有限公司關於寧波江豐電子材料股份有限公司向特定對象發行股票解除限售並上市流通的核查意見",
       "snippet_zh": ""
     }
   ],
@@ -705,32 +530,32 @@
     {
       "name": "黃金",
       "code": "Au",
-      "price": 3617.8,
-      "prev": 3607.0,
-      "date": "2026-12-23",
+      "price": 3646.1,
+      "prev": 3617.8,
+      "date": "2026-12-24",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 0.3
+      "change_pct": 0.78
     },
     {
       "name": "白銀",
       "code": "Ag",
-      "price": 41.81,
-      "prev": 41.33,
-      "date": "2026-12-23",
+      "price": 42.69,
+      "prev": 41.81,
+      "date": "2026-12-24",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 1.16
+      "change_pct": 2.1
     },
     {
       "name": "鉑金",
       "code": "Pt",
-      "price": 1342.6,
-      "prev": 1303.3,
-      "date": "2026-12-23",
+      "price": 1375.5,
+      "prev": 1342.6,
+      "date": "2026-12-24",
       "unit": "USD/oz",
       "source": "Yahoo Finance",
-      "change_pct": 3.02
+      "change_pct": 2.45
     },
     {
       "name": "鈀金",
