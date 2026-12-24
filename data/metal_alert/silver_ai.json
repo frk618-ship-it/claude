@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-23T23:28:56+00:00",
+ "generated_at": "2026-12-24T02:50:43+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "recursive",
@@ -44,8 +44,8 @@
  "base_date": "2026-12-23",
  "base_price": 41.4429,
  "live_quote": {
-  "price": 42.395,
-  "time": "2026-12-23T23:18:00+00:00",
+  "price": 42.255,
+  "time": "2026-12-24T02:40:00+00:00",
   "source": "Yahoo Finance"
  },
  "path": [
@@ -153,15 +153,15 @@
  "drivers": [
   {
    "name": "短 / 長期實現波動比 (log rv5 / rv20)",
-   "effect": -187.467
+   "effect": -187.4817
   },
   {
    "name": "隱含 / 實現波動比 (log silverIv / rv20)",
-   "effect": 118.2521
+   "effect": 118.2987
   },
   {
    "name": "VIX 恐慌指數",
-   "effect": 44.1193
+   "effect": 44.136
   }
  ],
  "vol": {
