@@ -1700,6 +1700,10 @@ def test_metal_quote_is_the_settlement_not_the_evening_price():
     # before today's settlement the quote stays at yesterday's
     early = parse_settlements(bars(rows[:2] + [("2026-12-22T13:10", 41.5)]), "13:25")
     assert [d for d, _ in early] == ["2026-12-21"]
+    # Christmas Eve: the bars stop at 13:00, but the last trade came after the settlement time
+    data = json.loads(bars(rows + [("2026-12-23T13:20", 41.8), ("2026-12-24T13:00", 42.685)]))
+    data["chart"]["result"][0]["meta"] = {"regularMarketTime": int(datetime(2026, 12, 24, 13, 45, tzinfo=ZoneInfo("America/New_York")).timestamp())}
+    assert parse_settlements(json.dumps(data).encode(), "13:25")[-1] == ("2026-12-24", 42.685)
 
 
 def test_every_deploying_workflow_builds_all_site_sections():

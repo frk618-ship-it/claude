@@ -101,8 +101,10 @@ def parse_settlements(data: bytes, settle: str) -> list[tuple[str, float]]:
         due = datetime.combine(end.date(), at, tzinfo=NY)
         if due - SETTLE_WINDOW < end <= due:
             out[end.date().isoformat()] = float(close)
-    # The newest bar may still be trading: it counts only once a later bar exists.
-    newest = datetime.fromtimestamp(result["timestamp"][-1], tz=NY) if result["timestamp"] else None
+    # The newest bar may still be trading: it counts only once the market has traded past the settlement.
+    # On half days (Christmas Eve) the bars stop at 13:00 while the last trade, in ``meta``, comes later.
+    last = max(result["timestamp"][-1], result.get("meta", {}).get("regularMarketTime") or 0) if result["timestamp"] else None
+    newest = datetime.fromtimestamp(last, tz=NY) if last else None
     if newest and newest < datetime.combine(newest.date(), at, tzinfo=NY):
         out.pop(newest.date().isoformat(), None)
     return sorted(out.items())
