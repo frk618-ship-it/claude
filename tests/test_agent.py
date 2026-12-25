@@ -154,6 +154,56 @@ def test_summarizer_with_fake_client(config):
     assert "<news>" in call["messages"][0]["content"]
 
 
+def _http_error(code):
+    import urllib.error
+
+    return urllib.error.HTTPError("https://news.google.com/", code, "refused", None, None)
+
+
+def test_collect_stops_early_when_google_blocks_the_machine(config):
+    from target_news_agent.sources import BLOCK_LIMIT, SourceBlocked
+
+    calls = []
+
+    def refuse(code):
+        def fetch(url):
+            calls.append(url)
+            raise _http_error(code)
+        return fetch
+
+    for code in (503, 429):
+        calls.clear()
+        with pytest.raises(SourceBlocked):
+            collect(config, refuse(code), sleep=lambda s: None)
+        assert len(calls) == BLOCK_LIMIT
+
+
+def test_collect_survives_scattered_refusals(config):
+    calls = []
+
+    def fetch(url):         # four refusals, one answer, and so on: slow, but not a block
+        calls.append(url)
+        if len(calls) % 5:
+            raise _http_error(503)
+        return SAMPLE
+
+    config.settings.gdelt = config.settings.announcements = False
+    assert collect(config, fetch, sleep=lambda s: None)
+    assert len(calls) > 20
+
+
+def test_cli_blocked_run_writes_nothing(tmp_path, monkeypatch):
+    def fetch(url):
+        raise _http_error(503)
+
+    monkeypatch.setattr("target_news_agent.cli.collect", lambda cfg: collect(cfg, fetch, sleep=lambda s: None))
+    assert main(["run", "-c", str(CONFIG), "-o", str(tmp_path / "out"), "--db", str(tmp_path / "seen.db")]) == 75
+    assert not list(tmp_path.glob("out/*"))
+    # The workflow recognises that exit code and starts over, a limited number of times.
+    text = (ROOT / ".github" / "workflows" / "target-news.yml").read_text(encoding="utf-8")
+    assert '"$RC" = 75' in text and "MAX_RETRIES" in text and "actions: write" in text
+
+
 def test_cli_end_to_end(tmp_path, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)

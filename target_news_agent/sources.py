@@ -6,6 +6,7 @@ import html
 import logging
 import re
 import time
+import urllib.error
 import urllib.request
 from calendar import timegm
 from datetime import datetime, timezone
@@ -23,6 +24,12 @@ Fetcher = Callable[[str], bytes]
 
 USER_AGENT = "Mozilla/5.0 (compatible; TargetNewsAgent/1.0)"
 _TAG_RE = re.compile(r"<[^>]+>")
+BLOCK_CODES = (429, 503)
+BLOCK_LIMIT = 5             # this many refusals in a row mean Google blocks this machine, not one bad query
+
+
+class SourceBlocked(RuntimeError):
+    """Google News refuses this machine's address; only a run from another machine helps."""
 
 
 def http_fetch(url: str, timeout: float = 20.0) -> bytes:
@@ -130,6 +137,7 @@ def collect(config: Config, fetch: Fetcher = http_fetch, *, sleep: Callable[[flo
 
     items: list[NewsItem] = []
     failures = 0
+    blocked = 0             # Google News refusals in a row
     for i, (url, ed, entity_name, label) in enumerate(jobs):
         if i and s.request_delay:
             sleep(s.request_delay)
@@ -138,7 +146,13 @@ def collect(config: Config, fetch: Fetcher = http_fetch, *, sleep: Callable[[flo
         except Exception as exc:  # network errors must not abort the whole run
             failures += 1
             log.warning("fetch failed (%s, %s, %s): %s", label, entity_name or url, ed, exc)
+            if label == "Google News":
+                blocked = blocked + 1 if isinstance(exc, urllib.error.HTTPError) and exc.code in BLOCK_CODES else 0
+                if blocked >= BLOCK_LIMIT:
+                    raise SourceBlocked(f"Google News refused {blocked} queries in a row (HTTP {exc.code})") from exc
             continue
+        if label == "Google News":
+            blocked = 0
         got = parse_feed(data, edition=ed, query_entity=entity_name, default_source=label)
         log.info("%-12s %-30s %-6s %3d items", label, entity_name or url, ed, len(got))
         items.extend(got)

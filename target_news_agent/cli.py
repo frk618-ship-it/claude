@@ -20,7 +20,7 @@ from .report import prune_reports, write_reports
 from .research import Paper, collect_papers, is_relevant
 from .site import build_site, update_paper_archive, write_redirect
 from .metals import fetch_quotes
-from .sources import collect, http_fetch, iter_feed_urls
+from .sources import SourceBlocked, collect, http_fetch, iter_feed_urls
 from .store import SeenStore
 from .fallback import finalize_digest
 from .summarizer import PAPER_PROMPT, Digest, Summarizer, llm_available, news_system_prompt
@@ -29,6 +29,8 @@ from .rerun import flag_reruns
 from .translate import TRANSLATE_PROMPT, llm_translator, needs_translation, translate_records
 
 log = logging.getLogger("target_news_agent")
+
+EXIT_BLOCKED = 75      # "try again later": target-news.yml starts a new run on another machine
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -204,7 +206,12 @@ def main(argv: list[str] | None = None) -> int:
             # Re-check with the current filter, so a rerun also cleans out papers that no longer qualify.
             existing_papers = [p for p in (Paper.from_dict(d) for d in data.get("papers") or []) if is_relevant(p)]
     else:
-        raw = collect(config)
+        try:
+            raw = collect(config)
+        except SourceBlocked as exc:
+            # Nothing has been written yet, so another run can start over (target-news.yml does so by itself).
+            log.error("%s; stopping early, no report written", exc)
+            return EXIT_BLOCKED
         items = process(raw, config)
         log.warning("collected %d raw items -> %d relevant", len(raw), len(items))
         if not args.include_seen:

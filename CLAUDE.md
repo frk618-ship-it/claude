@@ -44,7 +44,7 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 
 ## 主要 workflows(`.github/workflows/`)
 
-- `target-news.yml`:蒐集新聞並發布網站;排程時若今天報告已存在,只補抓晚到新聞(`--no-papers`)。
+- `target-news.yml`:蒐集新聞並發布網站;排程時若今天報告已存在,只補抓晚到新聞(`--no-papers`)。Google 新聞連續 5 次回 503/429 就提早停止(結束碼 75、不寫報告),workflow 自動換主機重跑,最多 3 次;被擋的那次顯示失敗是正常的。
 - `pages.yml`:main 上 `reports/*.json`、`reports/dashboard/**`、`config/forecasts.yaml`、`config/quiz.yaml` 等變動時重建網站;其他 workflow 也會呼叫它。
 - `metal-alert.yml`:每小時預警 + 發布 `/metals/`;`test_email=true` 只寄測試信。
 - `silver-ai-forecast.yml`:從私人 repo `silver-ai-data` 還原白銀 AI 冠軍模型並預測(需 `SILVER_DATA_TOKEN`),寫入 `data/metal_alert/silver_ai.json`。

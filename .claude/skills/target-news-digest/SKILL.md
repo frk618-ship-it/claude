@@ -106,7 +106,7 @@ gh api -X POST repos/frk618-ship-it/claude/actions/workflows/target-news.yml/dis
 gh api -X POST repos/frk618-ship-it/claude/actions/workflows/silver-ai-forecast.yml/dispatches -f ref=main
 ```
 
-用 `gh api repos/frk618-ship-it/claude/actions/workflows/target-news.yml/runs?per_page=1` 看狀態,完成後 `git pull` 再從步驟 1 開始。只能用 `gh api`(REST),`gh run`、`gh pr` 等指令在這裡不能用。
+用 `gh api repos/frk618-ship-it/claude/actions/workflows/target-news.yml/runs?per_page=1` 看狀態,完成後 `git pull` 再從步驟 1 開始。若這次失敗、紀錄寫「已自動觸發第 N 次重跑」(Google 新聞回 503/429 擋下那台主機),改等最新一次執行,不要自己再觸發;連續 4 次都被擋才會停下,這時回報使用者並隔一段時間再手動觸發。只能用 `gh api`(REST),`gh run`、`gh pr` 等指令在這裡不能用。
 
 ## 完成時回報
 

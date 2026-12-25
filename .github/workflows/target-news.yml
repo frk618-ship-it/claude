@@ -27,8 +27,18 @@ on:
         type: boolean
         required: false
         default: false
+      late_only:
+        description: "只補抓晚到的新聞,併入今天的報告(自動重跑備援排程時使用)"
+        type: boolean
+        required: false
+        default: false
+      retry:
+        description: "自動重跑次數(由系統填寫,手動執行請留 0)"
+        required: false
+        default: "0"
 
 permissions:
+  actions: write      # 被 Google 新聞擋下時,自動觸發下一次執行
   contents: write
   pages: write
   id-token: write
@@ -59,6 +69,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Collect news and build report
+        id: collect
         env:
           # 選填:設定後會用 Claude 產生中文摘要、重要度與本期總覽
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -70,24 +81,54 @@ jobs:
           DAYS_INPUT: ${{ github.event.inputs.days }}
           PAPERS_ONLY: ${{ github.event.inputs.papers_only }}
           RESUMMARIZE: ${{ github.event.inputs.resummarize }}
+          LATE_ONLY: ${{ github.event.inputs.late_only }}
         run: |
           DAYS=7
           if [[ "$DAYS_INPUT" =~ ^[0-9]+$ ]]; then DAYS="$DAYS_INPUT"; fi
           PAPERS_DAYS=""
           if [[ "$PAPERS_DAYS_INPUT" =~ ^[0-9]+$ ]]; then PAPERS_DAYS="--papers-days $PAPERS_DAYS_INPUT"; fi
           TODAY_REPORT="reports/$(TZ=Asia/Taipei date +%F).json"
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ -f "$TODAY_REPORT" ]; then
+          RC=0
+          if { [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$LATE_ONLY" = "true" ]; } && [ -f "$TODAY_REPORT" ]; then
             # 今天已手動執行過:只把晚到的新聞併入既有報告,已寫好的摘要保留
             echo "::notice::$TODAY_REPORT 已存在(今天已執行過),這次排程只補抓晚到的新聞"
-            python -m target_news_agent -v run --days "$DAYS" --no-papers
+            python -m target_news_agent -v run --days "$DAYS" --no-papers || RC=$?
           elif [ "$PAPERS_ONLY" = "true" ]; then
-            python -m target_news_agent -v run --papers-only $PAPERS_DAYS
+            python -m target_news_agent -v run --papers-only $PAPERS_DAYS || RC=$?
           else
-            python -m target_news_agent -v run --days "$DAYS" $PAPERS_DAYS
+            python -m target_news_agent -v run --days "$DAYS" $PAPERS_DAYS || RC=$?
           fi
+          if [ "$RC" = 75 ]; then echo "blocked=true" >> "$GITHUB_OUTPUT"; fi   # 75 = Google 新聞擋下這台主機
+          if [ "$RC" != 0 ]; then exit "$RC"; fi
           if [ "$RESUMMARIZE" = "true" ]; then
             python -m target_news_agent -v resummarize
           fi
+
+      # 每次執行都會分到新的主機(通常也換 IP),所以被擋時重新觸發一次執行,而不是在同一台重試。
+      # 這次執行維持失敗狀態,不會寫入報告或發布;新的執行排在 concurrency 佇列,等這次結束才開始。
+      - name: Start over on another machine when Google News blocks this one
+        if: failure() && steps.collect.outputs.blocked == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_RETRIES: "3"
+          RETRY_INPUT: ${{ github.event.inputs.retry }}
+          DAYS_INPUT: ${{ github.event.inputs.days }}
+          PAPERS_DAYS_INPUT: ${{ github.event.inputs.papers_days }}
+          RESUMMARIZE: ${{ github.event.inputs.resummarize }}
+          LATE_ONLY: ${{ github.event.inputs.late_only }}
+        run: |
+          RETRY=0
+          if [[ "$RETRY_INPUT" =~ ^[0-9]$ ]]; then RETRY="$RETRY_INPUT"; fi
+          if [ "$RETRY" -ge "$MAX_RETRIES" ]; then
+            echo "::error::Google 新聞連續擋下 $((RETRY + 1)) 台主機,已停止自動重跑,請稍後再手動執行"
+            exit 1
+          fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then LATE_ONLY=true; fi
+          sleep $((RETRY * 60))
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/target-news.yml/dispatches" -f ref="${GITHUB_REF_NAME}" \
+            -f "inputs[days]=${DAYS_INPUT:-7}" -f "inputs[papers_days]=${PAPERS_DAYS_INPUT}" \
+            -f "inputs[resummarize]=${RESUMMARIZE:-false}" -f "inputs[late_only]=${LATE_ONLY:-false}" -f "inputs[retry]=$((RETRY + 1))"
+          echo "::warning::Google 新聞擋下這台主機,已自動觸發第 $((RETRY + 1)) 次重跑"
 
       - name: Commit report
         run: |
