@@ -33,8 +33,6 @@ class SourceBlocked(RuntimeError):
 
 
 def http_fetch(url: str, timeout: float = 20.0) -> bytes:
-    if "news.google.com" in url:   # TEMPORARY test of the automatic retry
-        raise urllib.error.HTTPError(url, 503, "Service Unavailable (simulated)", None, None)
     # urllib honours HTTPS_PROXY / HTTP_PROXY from the environment.
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
