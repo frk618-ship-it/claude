@@ -2,17 +2,20 @@
   "generated": "2026-12-26T07:28:21.696154+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 24 則,其中新聞與公司公告 12 則;報導最多的是 SK海力士(2 則)、江豐電子(2 則)、長電科技(2 則)、南亞科(2 則)。依主題:擴產與投資 6 則、產業動態 6 則。",
+    "overview": "今天的重點是記憶體擴產進入執行階段:三星電子與 SK海力士年底加快設備發包,南亞科泰山新廠預計明年第一季開始裝機,2028 年底月投片目標 3 萬片。封測端,長電科技江陰廠區屋頂起火,公司表示已撲滅且未直接波及主要生產區域,後續影響仍待確認。整體需求面,WSTS 預估 2027 年全球半導體市場成長 44.1%,但 AI 泡沫疑慮與 HBM 探針卡交期仍是變數。美國市場 12/25 休市,貴金屬沿用 12/24 價格,黃金 3,646.1 美元、白銀 42.69 美元;倫敦白銀定盤價一年來已跌 41.3%,銀靶原料成本大幅低於去年同期。",
     "key_trends": [
-      "擴產與投資(6 則):삼성전자·SK하이닉스, 연말 장비 발주 속도…내년 메모리 증설 본격화",
-      "產業動態(6 則):廠房突發火情，先進封裝大牛股長電科技凌晨發聲！"
+      "韓國記憶體廠加快設備發包,2027 年增產正式展開",
+      "南亞科泰山新廠裝機與投片時程明朗",
+      "HBM 擴產遇到探針卡等零組件交期瓶頸",
+      "WSTS 看好 2027 年半導體市場續增,但 AI 泡沫疑慮未消",
+      "貴金屬價格較去年同期大跌,機構多看好 2027 年回升"
     ],
     "watch_points": [
-      "삼성전자·SK하이닉스, 연말 장비 발주 속도…내년 메모리 증설 본격화(녹색경제신문)",
-      "HBM擴產遇探針卡交期瓶頸 SK海力士推國產化降低8成美廠依賴(DIGITIMES)",
-      "【27年のAI半導體業界】巨大テック160兆円設備投資に潛む「AIバブル崩壊リスク」の正體とは？エヌビディア一強は揺らぐも、TSMCは増産投資を加速…東エレク・キオクシアには商機も | 総予測2027(ダイヤモンド・オンライン)"
+      "長電科技江陰廠區火災對產能與車用晶片擴產的實際影響",
+      "南亞科泰山新廠明年第一季的裝機進度與靶材認證時程",
+      "阿石創控股股東持股質押比例的後續變化"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -32,10 +35,10 @@
         "客戶與供應鏈"
       ],
       "score": 6.25,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "三星電子與 SK海力士年底加快設備發包:三星以既有產線增設的基礎設施為主,SK海力士則著重新廠啟用準備與 HBM 檢測製程。明年記憶體增產將正式展開,有利 PVD 機台與靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:韓國兩大記憶體廠加快設備發包",
+      "title_zh": "三星電子、SK海力士年底加快設備發包……明年記憶體增產正式展開",
       "snippet_zh": ""
     },
     {
@@ -50,13 +53,13 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資",
-        "技術與新產品",
-        "客戶與供應鏈"
+        "技術與新產品"
       ],
       "score": 5.98,
-      "summary": "",
-      "importance": 0,
+      "summary": "HBM 擴產使探針卡交期拉長,供應又過度集中於特定業者,SK海力士傳出正加速推動國產化以降低風險。零組件交期可能影響 HBM 增產進度。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -74,14 +77,14 @@
         "鎧俠 (Kioxia)"
       ],
       "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
+        "客戶與供應鏈",
+        "擴產與投資"
       ],
       "score": 5.76,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "鑽石週刊展望 2027 年半導體業:WSTS 預估全球市場成長 44.1% 至約 2.6 兆美元,台積電將進一步加速增產投資;但美國四大科技公司財務結構出現變化,AI 泡沫疑慮仍在。",
+      "importance": 4,
+      "reason": "靶材需求:WSTS估2027年市場成長44%",
+      "title_zh": "【2027 年 AI 半導體業界】科技巨頭 160 兆日圓設備投資潛藏「AI 泡沫破裂風險」的真相?輝達獨強地位動搖,台積電加速增產投資……東京威力科創、鎧俠也有商機|總預測 2027",
       "snippet_zh": ""
     },
     {
@@ -96,11 +99,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資"
       ],
       "score": 4.33,
-      "summary": "",
-      "importance": 0,
+      "summary": "律師事務所就中證中小投資者服務中心公開徵集江豐電子股東表決權一事出具法律意見書;屬公司治理文件。",
+      "importance": 2,
       "reason": "",
       "title_zh": "江豐電子：北京市中倫（上海）律師事務所關於中證中小投資者服務中心有限責任公司公開徵集寧波江豐電子材料股份有限公司表決權的法律意見書",
       "snippet_zh": ""
@@ -117,12 +121,13 @@
         "長電科技 (JCET)"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資"
       ],
       "score": 4.28,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "長電科技江陰廠區廠房屋頂起火,報導關注是否影響 18.32 億元人民幣的車用晶片擴產。公司表示火勢已撲滅、無人傷亡,未直接波及主要生產區域;短期對封裝材料需求的影響看來有限,仍待後續公告。",
+      "importance": 4,
+      "reason": "靶材需求:長電江陰廠起火,影響待確認",
       "title_zh": "長電科技江陰廠區起火，涉18.32億車載芯片擴產",
       "snippet_zh": ""
     },
@@ -141,7 +146,7 @@
         "擴產與投資"
       ],
       "score": 3.87,
-      "summary": "",
+      "summary": "這是 2022 年 6 月的舊聞,由媒體重新上架:南亞科新廠動土典禮。",
       "importance": 1,
       "reason": "",
       "rerun_of": "2022-06-23 三立新聞",
@@ -163,9 +168,9 @@
         "擴產與投資"
       ],
       "score": 3.8,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "南亞科 2027 年資本支出上限 3,028 億元,較今年預算大增 334%;泰山新廠預計明年第一季開始裝機,規劃 2028 年底月投片 3 萬片、2030 年底增至 5 萬片。投片時程有助估算 DRAM 靶材需求的放量時點。",
+      "importance": 4,
+      "reason": "靶材需求:南亞科泰山新廠明年首季裝機",
       "title_zh": "",
       "snippet_zh": "【記者呂承哲／臺北報導】臺股今（21）日早盤走揚，記憶體族群反彈力道卻相對有限，南亞科（2408）上週五拍板明年資本支出預算案上限3028億元，創歷史新高。群益投顧指出，全球記憶體巨頭SK海力士、美光（Micron）前瞻本益比分別僅剩2倍出頭及4倍多，若12月下旬至明年1月費半進一步下探，可望迎來晶片股短中期反彈機會。 隨著上週記憶體普遍下跌，南亞科（2408）早盤上漲3.46%，華邦電（2344）上漲2.46%，旺宏（2337）仍面臨賣壓下跌逾2%，記憶體模組及控制晶片廠走勢分歧，創見（2451）表現相對強勢，威剛（3260）、群聯（8299）、十銓（4967）、宇瞻（8271）則是漲跌互見。 南亞科上週五董事會通過2027年資本支出預算案，上限達3028億元，較今年預算上限697億元大增334%，主要投入泰山5A新廠設備、屏東先進封裝廠營建、10奈米級製程建置與升級及研發等，資金來源包括自有資金、中長期銀行借款或其他籌資方式。 南亞科泰山新廠預計明年第一季開始裝機，規劃2028年底月投片量達3萬片、2030年底增至5萬片。"
     },
@@ -181,11 +186,12 @@
         "產業綜合:濺鍍靶材"
       ],
       "categories": [
+        "客戶與供應鏈",
         "擴產與投資"
       ],
       "score": 3.8,
-      "summary": "",
-      "importance": 0,
+      "summary": "IndexBox 發布全球銅靶材市場展望至 2035 年的報告,認為晶圓廠擴產將支撐濺鍍需求。屬市場研究報告推廣。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -205,10 +211,10 @@
         "原物料與價格"
       ],
       "score": 3.3,
-      "summary": "",
-      "importance": 0,
+      "summary": "FXEmpire 認為 2027 年金價在下一波上漲前仍有下跌風險,並以標普 500 與黃金的比值接近長期壓力區,說明黃金可能相對股市轉強。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2027 年金價預測:下一波漲勢前仍有下行風險",
       "snippet_zh": ""
     },
     {
@@ -226,10 +232,10 @@
         "原物料與價格"
       ],
       "score": 3.23,
-      "summary": "",
-      "importance": 0,
+      "summary": "技術分析文章討論金價出現偏空的十字線後,是否可能跳空開低。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "金價預測:偏空十字線是否預告跳空開低?",
       "snippet_zh": ""
     },
     {
@@ -247,8 +253,8 @@
         "原物料與價格"
       ],
       "score": 3.21,
-      "summary": "",
-      "importance": 0,
+      "summary": "報導整理 2027 年金價展望,華爾街多家機構看向每盎司 5,000 美元,最高目標為 5,500 美元。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -268,52 +274,10 @@
         "原物料與價格"
       ],
       "score": 3.21,
-      "summary": "",
-      "importance": 0,
+      "summary": "Livemint 認為,2027 年政府債務與貨幣貶值對金價的影響可能大於聯準會利率;白銀市場規模小、供給成長有限,表現可能優於黃金。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "bbcd98b94f75c34c",
-      "title": "厂房突发火情，先进封装大牛股长电科技凌晨发声！",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVVB5d2JpRW81Y2xNMUVRV1VMVnJ2TzR5S25SMnNDZ0J4bjdoQlRUcU5BMy1KUnJCVmU0V0k4M3NwNWllejVfVUQ1dHdHV3JpeVptdjFsQWxCT3l5RUlUQXVlcC0zUEVxVHR2U2I5d2xyR0VRcTdCUFBuVjltbFNQWHEzWmlTV0RQ?oc=5",
-      "source": "搜狐网",
-      "published": "2026-12-25T09:30:30+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "長電科技 (JCET)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.92,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "廠房突發火情，先進封裝大牛股長電科技凌晨發聲！",
-      "snippet_zh": ""
-    },
-    {
-      "id": "596f0ca46aa64dbc",
-      "title": "InP基板が足りない、業界構造を図解 JX金属は生産10倍へ - 日経テックフォーサイト",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNNi03SUVzN0tZdncxTHJtWmRtWFZyMmlGUEpqYklCWEVqZnRPMWZEd1dIN0pCQUJEUEJNVnV3Z2hfVUtwSzJDMzcyRVFDd1NxdWZ5WjZINktPd25sbDlOell4SVRSWnJpb0RTUGx1T0xTQXVvU1VUU3owVmQyY2NLY3BRNWRBSzQ?oc=5",
-      "source": "日本経済新聞",
-      "published": "2026-12-24T20:00:00+00:00",
-      "snippet": "AI（人工知能）などの演算に光通信を使う光電融合に欠かせない半導体材料、インジウムリン（InP）基板の需給が逼迫している。2025年ごろから需要が急増しており、InP基板を使う光部品（レーザー）の市場規模は2026年に前年比4.5倍へ増える見込みだ。InP基板大手のJX金属、住友電気工業、米AXTは生産能力を数倍に引き上げる。欧州や中国の基板メーカーも参入するなど、競争が激化している。 「基板が足りていない」。フィンランドNokia（ノキア）日本法人、ノキアソリューションズ&ネットワークスIP製品部門の統括本部長である鹿志村康生氏はこう嘆く。InPなどの基板不足は光通信の最終製品の生産を直撃する。米Lumentum Holdings（ルメンタム・ホールディングス）や米Coherent（コヒレント）など、光通信部品の有力メーカーからも同様の悲鳴が聞こえてくる。",
-      "edition": "ja",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.84,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "2027 年金銀展望:政府債務可能比聯準會利率更影響金價",
       "snippet_zh": ""
     },
     {
@@ -328,11 +292,12 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.73,
-      "summary": "",
-      "importance": 0,
+      "summary": "12 月 24 日封測類股漲幅收斂,日月光投控相對強勢,反映市場看好 AI 先進封裝需求;屬股價評論。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -349,11 +314,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.61,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子發布向特定對象發行股票並在創業板上市的公告書;屬股本變動的例行文件。",
+      "importance": 2,
       "reason": "",
       "title_zh": "江豐電子：寧波江豐電子材料股份有限公司向特定對象發行股票並在創業板上市上市公告書",
       "snippet_zh": ""
@@ -370,11 +336,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.46,
-      "summary": "",
-      "importance": 0,
+      "summary": "倫敦平安夜定盤價:黃金約每盎司 3,643 美元,較前一年平安夜下跌 20.0%;白銀約 42.40 美元,年跌 41.3%。銀價大幅回落,銀靶原料成本明顯低於去年同期。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -391,13 +358,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "華爾街銀行預期,金價在年底重挫後將於 2027 年回升,動力來自美國貨幣政策放寬,以及央行與 ETF 的持續需求。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "華爾街銀行:金價歷經年底重挫後,2027 年將回升",
       "snippet_zh": ""
     },
     {
@@ -412,11 +380,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "Crescat Capital 執行長認為貴金屬已出現本世紀第三次「極度超賣」訊號,並預期聯準會會提早放棄緊縮立場;屬單一業者的看多觀點。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -433,14 +402,15 @@
         "產業綜合:スパッタリングターゲット"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.4,
-      "summary": "",
+      "summary": "這是 2026 年 10 月的舊聞,重新發布:高純度鎢鈦合金靶材全球市場報告(2026～2032 年)的推廣稿。",
       "importance": 1,
       "reason": "",
       "rerun_of": "2026-10-29 Newscast.jp",
-      "title_zh": "",
+      "title_zh": "發布高純度鎢鈦合金靶材全球市場(2026～2032 年)、市場規模(純度 3N、4N)分析報告",
       "snippet_zh": ""
     },
     {
@@ -455,11 +425,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.36,
-      "summary": "",
-      "importance": 0,
+      "summary": "聖誕假期交投清淡,金價週線連三跌;以色列傳出籌劃對伊朗的軍事行動,油價的地緣風險溢價再起。",
+      "importance": 3,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -476,34 +447,14 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.34,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創控股股東陳欽忠及一致行動人累計近半持股遭質押;股權質押比例偏高,是評估這家靶材廠財務風險時值得留意的訊號。",
+      "importance": 3,
       "reason": "",
       "title_zh": "阿石創：控股股東陳欽忠及一致行動人累計近半持股被質押",
-      "snippet_zh": ""
-    },
-    {
-      "id": "8f93855b9d16422b",
-      "title": "南亞科明年資本支出上限3,028億元 涵蓋廠房與10奈米級製程",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBhRXRDN2t2RkVLejBVOVBaSmpBcGo1UElBUk4zQ18yN3h2S2J5bG9ITHFyWDd6eXU5YmRSM0RHQVVEUDZmWGZxMW5UZXNjd081U1k0aGphREVOczBJdUE?oc=5",
-      "source": "鉅聞天下",
-      "published": "2026-12-19T08:00:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南亞科 (Nanya Technology)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.05,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -518,13 +469,14 @@
         "產業綜合:スパッタリングターゲット"
       ],
       "categories": [
+        "技術與新產品",
         "產業動態"
       ],
       "score": 1.98,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調機構發布高熵合金靶材全球市場報告(2026～2032 年),依熱均壓與放電電漿燒結等製程分析。屬研究報告推廣。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "發布高熵合金靶材全球市場(2026～2032 年)、市場規模(熱均壓 HIP、放電電漿燒結 SPS)分析報告",
       "snippet_zh": ""
     }
   ],
