@@ -14,6 +14,8 @@ from pathlib import Path
 KEY = 4             # importance of the day's key stories; each has a reason "影響面:原因"
 MATTERS = 3         # fills up a day with few key stories
 FEW = 6
+QUIET = 3
+LONG_TITLE = 34
 SHORT_TITLE = 21    # a filler has no reason to stand for it, so its title must fit a phone row
 MAX_NEWS = 20
 _REASON_RE = re.compile(r"^([^:：]{2,6})[:：]\s*(.+)$")
@@ -34,7 +36,10 @@ def widget_feed(report: dict, day: str) -> dict:
     news.sort(key=lambda i: -i["importance"])
     stories = [_story(i) for i in news]
     key = [n for n in stories if n["importance"] >= KEY]
-    fillers = [n for n in stories if n["importance"] < KEY and len(n["head"]) <= SHORT_TITLE]
+    rest = [n for n in stories if n["importance"] < KEY]
+    fillers = [n for n in rest if len(n["head"]) <= SHORT_TITLE]
+    if len(key) + len(fillers) < QUIET:     # a quiet weekend: longer titles beat an empty widget
+        fillers = [n for n in rest if len(n["head"]) <= LONG_TITLE]
     return {
         "date": day,
         "news": (key + fillers[:max(0, FEW - len(key))])[:MAX_NEWS],
