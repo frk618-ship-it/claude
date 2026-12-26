@@ -3,7 +3,7 @@
  "source": "silver-ai-trader",
  "app_url": "https://silver-ai.streamlit.app/",
  "symbol": "SI=F",
- "generated_at": "2026-12-26T02:29:18+00:00",
+ "generated_at": "2026-12-26T23:29:13+00:00",
  "model": {
   "source": "冠軍模型",
   "method": "recursive",
@@ -153,7 +153,7 @@
  "drivers": [
   {
    "name": "短 / 長期實現波動比 (log rv5 / rv20)",
-   "effect": -260.2201
+   "effect": -260.22
   },
   {
    "name": "隱含 / 實現波動比 (log silverIv / rv20)",
