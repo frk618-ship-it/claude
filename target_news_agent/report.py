@@ -13,6 +13,7 @@ from .rerun import demote
 from .processing import GENERAL_CATEGORY, hot_keywords
 from .research import GENERAL_TOPIC, Paper
 from .summarizer import Digest
+from .widget_feed import write_widget_feed
 
 
 def _md_escape(text: str) -> str:
@@ -168,6 +169,7 @@ def write_reports(
         ),
         encoding="utf-8",
     )
+    write_widget_feed(out)
     return md_path, json_path
 
 

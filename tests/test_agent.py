@@ -1823,3 +1823,17 @@ def test_every_deploying_workflow_builds_all_site_sections():
         text = p.read_text(encoding="utf-8")
         for out in ("site/news", "site/financials", "site/metals", "site/leads", "site/tenders"):
             assert out in text, f"{p.name} does not build {out}"
+
+
+def test_widget_feed_keeps_the_last_rated_report(tmp_path):
+    from target_news_agent.widget_feed import write_widget_feed
+
+    def report(day, *ratings):
+        items = [{"id": str(n), "title": f"T{n}", "title_zh": "", "importance": r, "reason": "靶材需求:新廠裝機" if r > 3 else "", "source": "S", "link": "https://a/"} for n, r in enumerate(ratings)]
+        (tmp_path / f"{day}.json").write_text(json.dumps({"items": items, "digest": {"key_trends": ["x"]}, "metals": []}), encoding="utf-8")
+
+    assert write_widget_feed(tmp_path) is None
+    report("2026-12-25", 2, 3, 5)
+    report("2026-12-26", 0, 0)          # collected this morning, not rated yet
+    feed = json.loads(write_widget_feed(tmp_path).read_text(encoding="utf-8"))
+    assert feed["date"] == "2026-12-25" and [(n["head"], n["side"]) for n in feed["news"]] == [("新廠裝機", "靶材需求"), ("T1", "")]

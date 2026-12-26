@@ -62,6 +62,7 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 - **白銀 AI 預測**是收盤日後 T+1…T+20(模型直接預測 20 個交易日,用 10 年資料與長期動能因子;白銀頁面預測 20 個交易日,其他金屬 5 個,見 `config/metal_alert.yaml` 的 `forecast_days`);頁面以相對漲跌套到最新價格之後(`metal_alert/silver_ai.py`)。基準日落後超過 2 個交易日、不是冠軍模型、沒有滾動回測紀錄(`model.rolling`,規則改版前的舊冠軍沒有)、有效樣本少於 30 筆,滾動回測的方向命中率沒有顯著贏過「猜多數方向」(p ≥ 0.05),或 AI 第 5 個交易日的漲跌超過 ±21%(`MAX_WEEK_MOVE`),就改用統計模型;單一保留集的命中率只顯示、不當門檻。
 - **Email**:寄件人必須和 SMTP 帳號同網域,否則會被 DMARC 判定冒名進垃圾信;`ALERT_EMAIL_FROM` 要填完整地址(secret 不能引用另一個 secret)。`python -m metal_alert test-email` 會印出網域一致性檢查。
 - **AI 波動區間校準**:AI 波動直接畫的 80% 區間偏窄(實際涵蓋 5 日 67%、20 日 72%),所以依它過去約 250 筆預測的實際誤差放寬(`forecast.py` 的 `vol_scales`),回測涵蓋 5 日 83%、20 日 80%。過去預測在 `data/metal_alert/silver_ai_vol_history.json`,`silver-ai-forecast.yml` 每次預測後自動追加。**換冠軍後要用新模型的滾動回測重建這個檔並更新 `silver_ai.py` 的 `BAND_BACKTEST`**;在那之前頁面顯示未校準、尚未回測。
+- **Android 桌面小工具**讀 `reports/widget/latest.json`(`target_news_agent/widget_feed.py`,每次 `write_reports` 自動更新,只取最新一份已評分的報告)。網址與欄位(date、news 的 id/head/side/source/url、metals、trends)不要改名或刪除,否則手機上的小工具會失效;短標題取自 `reason` 冒號後的文字,所以 `reason` 要能單獨看懂。
 - **發布網站**:`pages.yml`、`target-news.yml`、`metal-alert.yml` 都會整站覆蓋;新增頁面時三個都要加建置步驟(有測試檢查),否則頁面會被蓋掉。
 - **內網版**:`deploy/intranet/collector/build-site.sh` 是每日排程與「打包內網版」共用的建站腳本,新增頁面時也要加在這裡;沒產生的頁面會自動從選單移除。
 - **首頁新功能提示**:上線讀者看得到的新功能時,在 `config/updates.yaml` 加一筆(新的 `id`),新聞首頁會顯示提示條 30 天。
