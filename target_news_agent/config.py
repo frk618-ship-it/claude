@@ -95,6 +95,7 @@ class Config:
     forecasts: list[dict] = field(default_factory=list)  # market forecasts (forecasts.yaml) for the site and the digest
     quiz: list[dict] = field(default_factory=list)  # fixed questions for the knowledge game (quiz.yaml)
     makers: list[dict] = field(default_factory=list)  # listed target makers (target_makers.yaml) for game questions
+    updates: list[dict] = field(default_factory=list)  # new site features announced on the homepage (updates.yaml)
 
     @property
     def market_context(self) -> str:
@@ -181,8 +182,9 @@ def load_config(path: str | Path) -> Config:
     # Knowledge game: fixed questions, and the listed makers from the financial dashboard's config.
     quiz = _sibling(path, s.get("quiz_file", "quiz.yaml"), "questions")
     makers = _sibling(path, s.get("makers_file", "target_makers.yaml"), "companies")
+    updates = _sibling(path, s.get("updates_file", "updates.yaml"), "updates")
     return Config(settings=settings, entities=entities, research=research, metals=metals, forecasts=forecasts,
-                  quiz=quiz, makers=makers)
+                  quiz=quiz, makers=makers, updates=updates)
 
 
 def _sibling(config_path: str | Path, name: str, key: str) -> list:

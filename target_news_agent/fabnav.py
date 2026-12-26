@@ -19,7 +19,7 @@ PAGES = [
     ("news", "新聞摘要", "news/index.html", "news"),
     ("papers", "技術文獻庫", "news/papers.html", "book"),
     ("forecast", "商情預測", "news/forecast.html", "chart"),
-    ("quiz", "靶材產業島", "news/quiz.html", "island"),
+    ("quiz", "靶材小遊戲", "news/quiz.html", "island"),
     ("financials", "財務儀表板", "financials/", "bars"),
     ("metals", "貴金屬預警", "metals/", "bell"),
     ("leads", "商機雷達", "leads/", "radar"),

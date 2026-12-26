@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
@@ -1365,6 +1366,45 @@ def test_quiz_bank_and_page(tmp_path, config):
     page = (tmp_path / "out" / "quiz.html").read_text(encoding="utf-8")
     assert '<script type="application/json" id="bank">' in page and "<script>x</script>" not in page
     assert 'href="../news/quiz.html"' in (tmp_path / "out" / "index.html").read_text(encoding="utf-8")  # floating page switcher
+
+
+def test_games_page_has_the_sputter_game(tmp_path, config):
+    from target_news_agent.protect import protect
+    from target_news_agent.site import build_site
+
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "2026-12-26.json").write_text(json.dumps({"generated": "2026-12-26T08:30:00+08:00", "items": []}), encoding="utf-8")
+    news = tmp_path / "site" / "news"
+    build_site(reports, news, config)
+    page = (news / "quiz.html").read_text(encoding="utf-8")
+    assert "<title>靶材小遊戲</title>" in page and page.count('role="tab"') == 3 and "靶材產業島" in page
+    assert 'data-src="sputter/3d.html"' in page and 'data-src="sputter/2d.html"' in page
+    assert "靶材小遊戲" in (news / "index.html").read_text(encoding="utf-8")  # the switcher's label
+    # everything the 3D game loads is on the site and survives protection (.json files would be dropped)
+    game = (news / "sputter" / "game.js").read_text(encoding="utf-8")
+    assert "http" not in game and not (news / "sputter" / "blender").exists()
+    protect(tmp_path / "site", tmp_path / "public", "a" * 20, "pw")
+    out = tmp_path / "public" / ("a" * 20) / "news"
+    for name in re.findall(r"import\('\.\./(vendor/[^']+)'\)", game) + ["sputter/game.js", "sputter/models.glb", "vendor/BufferGeometryUtils.js"]:
+        assert (out / name).exists(), name
+    assert "鍍膜工坊" not in (out / "sputter" / "3d.html").read_text(encoding="utf-8")  # encrypted like every page
+
+
+def test_homepage_announces_the_newest_feature(config):
+    from types import SimpleNamespace
+
+    from target_news_agent.site import _update_tip
+
+    cfg = SimpleNamespace(updates=[
+        {"id": "old", "date": "2026-11-01", "title": "舊功能"},
+        {"id": "new", "date": "2026-12-01", "title": "新功能 <b>", "text": "說明", "link": "quiz.html#sputter", "action": "去玩"},
+        {"id": "later", "date": "2027-01-15", "title": "還沒上線"}])
+    tip = _update_tip(cfg, "2026-12-26")
+    assert 'data-id="new"' in tip and "&lt;b&gt;" in tip and 'href="quiz.html#sputter"' in tip and "舊功能" not in tip
+    assert _update_tip(cfg, "2026-12-31") and not _update_tip(cfg, "2027-01-01")  # shown for 30 days
+    assert _update_tip(SimpleNamespace(updates=[]), "2026-12-26") == "" and _update_tip(cfg, "尚無報告") == ""
+    assert config.updates and all(u["id"] and u["date"] and u["title"] for u in config.updates)
 
 
 def test_quiz_fixed_default_island_and_crowded_headline(config):

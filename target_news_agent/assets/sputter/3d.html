@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>鍍膜工坊 3D</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4b720,#3a2206);--ink:light-dark(#2b1405,#ffe7b0);--card:light-dark(#ffe09a,#543410);--line:light-dark(#b97d08,#80541a);--hot:#d81e62}
+#bk{color:inherit;font-size:15px;justify-self:start;padding:6px 0;display:inline-block}#bk[hidden]{display:none}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+main{height:100%;max-width:1240px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 264px}
+#ch{position:relative;min-height:0}
+#view{position:absolute;inset:-6px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:move}
+#fl{position:absolute;inset:0;overflow:hidden;pointer-events:none}#fl span{position:absolute;translate:-50% -50%;font-weight:900;font-size:22px;white-space:nowrap;-webkit-text-stroke:5px #2c0b2e;paint-order:stroke fill;animation:up 1s forwards}#fl .big{font-size:26px;animation-duration:1.7s}@keyframes up{70%{opacity:1}to{opacity:0;margin-top:-56px}}
+#cb{position:absolute;top:10px;inset-inline:0;text-align:center;font-weight:900;font-size:20px;color:#fff;-webkit-text-stroke:5px #2c0b2e;paint-order:stroke fill;pointer-events:none}
+#ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:20px;background:#22061fd9;color:#fff;overflow:auto;border-radius:28px;margin:6px}
+#ov[hidden]{display:none}
+h1{font-size:clamp(36px,7vw,52px);font-weight:900;line-height:1.05;margin:0}
+#ov p{margin:0;max-width:26em;white-space:pre-line;text-wrap:balance}
+button{font-family:inherit;font-weight:900;font-size:17px;line-height:1;min-height:48px;padding:0 20px;border:0;border-radius:14px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#ov button:focus-visible{outline-color:#fff}
+button:disabled{opacity:.7;cursor:progress}#go,#mag{background:var(--hot);color:#fff;box-shadow:0 4px 0 #8c0d3c}#go{font-size:20px;padding:0 36px;min-height:56px}
+aside{display:flex;flex-direction:column;gap:14px;min-height:0}
+#score{font-size:48px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+#ord{background:var(--card);border-radius:20px;padding:16px;flex:1;min-height:0;overflow:auto}
+h2{font-size:20px;line-height:1.25;margin:0 0 10px;font-weight:900}
+#lay{display:flex;flex-direction:column-reverse;gap:6px}
+.l{position:relative;border-radius:8px;overflow:hidden;background:#0002;padding:7px 10px;display:flex;justify-content:space-between;opacity:.6}
+.l.on{opacity:1;outline:3px solid var(--hot)}.l.ok{opacity:1}
+.l i{position:absolute;inset:0 auto 0 0;opacity:.75}.l span{position:relative}
+.l.ok span,.l.on span{font-weight:900}
+.m{display:grid;gap:4px}.m div{height:14px;border-radius:7px;background:#0003;overflow:hidden}.m b{display:block;height:100%;background:var(--ink)}
+#mb{background:var(--hot)}.low #pb{background:var(--hot)}
+.btn{display:flex;gap:10px}.btn button{flex:1;padding:0 8px}#mag{min-height:60px}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:10px;gap:10px}
+aside{display:contents}#ov{border-radius:20px}#top{order:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px}#best{display:none}#score{font-size:34px}
+#ord{order:1;padding:10px 12px;grid-row:2;overflow:visible}h2{font-size:16px;margin-bottom:6px}#lay{flex-direction:row}.l{flex:1;padding:4px 8px;font-size:14px}
+main{grid-template-rows:auto auto minmax(0,1fr) auto}#ch{order:2;grid-row:3}
+#ctl{order:3;grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}#ctl .m{font-size:14px}}
+@media(min-width:641px){#ctl{display:grid;gap:14px}}
+</style>
+</head><body>
+<main>
+<div id="ch"><div id="view"><canvas id="c" aria-label="真空腔體遊戲畫面"></canvas>
+<div id="fl"></div><div id="cb"></div>
+<div id="ov"><h1 id="ot">鍍膜工坊 3D</h1><p id="om">接住訂單指定的金屬原子,一層層鍍好膜。
+地板的亮圈是落點,移動晶圓去等它。
+接錯金屬或沾到灰塵會扣純度,歸零就報廢。
+用滑鼠、手指或方向鍵移動。
+按住空白鍵或磁場鈕,把原子吸過來。</p><button id="go" disabled>載入模型中</button></div></div></div>
+<aside><div id="top"><div id="score">0</div><div id="best"></div><a id="bk" href="../quiz.html" hidden>回靶材小遊戲</a></div>
+<div id="ord"><h2 id="on"></h2><div id="lay"></div></div>
+<div id="ctl"><div class="m" id="pm"><span id="pt">純度</span><div><b id="pb"></b></div></div>
+<div class="m"><span>磁場電力</span><div><b id="mb"></b></div></div>
+<button id="mag">按住開磁場</button><div class="btn"><button id="ps">暫停</button><button id="mu">靜音</button></div></div></aside>
+</main>
+<script type="module" src="game.js"></script><script>if(self===top)document.getElementById("bk").hidden=false</script></body></html>

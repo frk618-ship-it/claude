@@ -1,4 +1,9 @@
-"""靶材產業島: the site's knowledge game (quiz.html).
+"""靶材小遊戲 (quiz.html): the knowledge game 靶材產業島, and tabs for the catching game 鍍膜工坊.
+
+鍍膜工坊 (3D and 2D) lives in assets/sputter/ as pages of its own; each is shown in a frame that
+loads the first time its tab is opened.
+
+靶材產業島, the knowledge game:
 
 An explorable map of six hexagonal islands around a plaza, one per theme. Each building on an
 island is a question; answering it lights the building, and an island whose buildings are all
@@ -557,7 +562,8 @@ function init3d(THREE) {
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('pointerleave', () => { hovered = null; });
 
-  const resize = () => { const w = stage.clientWidth, h = Math.round(Math.max(380, Math.min(640, w * .68)));
+  const resize = () => { const w = stage.clientWidth; if (!w) return;  // another game's tab is open
+    const h = Math.round(Math.max(380, Math.min(640, w * .68)));
     renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
   new ResizeObserver(resize).observe(stage); resize();
 
@@ -614,7 +620,7 @@ function init3d(THREE) {
     camera.lookAt(cam.x, 0, cam.z);
     guide.tick(dt, t);
     if (!bubble.classList.contains('off')) place(bubble, G.position.clone().setY(G.position.y + 2.7));
-    renderer.render(scene, camera);
+    if (stage.clientWidth) renderer.render(scene, camera);
     requestAnimationFrame(loop);
   };
   render(); guide.home();
@@ -844,6 +850,41 @@ else { panel(); setTimeout(() => guide.say('嗨!我是嚮導靶靶。點一座�
 })();
 """
 
+GAMES = [  # id (also the page's #hash), tab label, page in sputter/ ("" = the island map on this page), icon
+    ("island", "靶材產業島", "", "globe"),
+    ("sputter", "鍍膜工坊 3D", "3d.html", "cube"),
+    ("sputter-2d", "鍍膜工坊 2D", "2d.html", "layers"),
+]
+TABS_STYLE = """
+.gtabs{display:flex;flex-wrap:wrap;gap:var(--space-xs)}.gtabs .g-btn{min-height:44px}.gtabs .g-btn[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+.games{display:grid;gap:var(--space-md)}.games [role=tabpanel]{display:grid;gap:var(--space-sm);min-width:0}
+.gframe{width:100%;height:clamp(560px,calc(100svh - 120px),820px);border:0;border-radius:8px;display:block;background:#f4b720}
+@media (max-width:640px){.gframe{height:clamp(540px,calc(100svh - 205px),820px)}}/* ends above the floating switcher */
+@media (prefers-color-scheme:dark){.gframe{background:#3a2206}}
+"""
+TABS_SCRIPT = """
+(function () {
+  const tabs = [...document.querySelectorAll('.gtabs [role=tab]')];
+  function open(id, focus) {
+    const tab = tabs.find(t => t.dataset.game === id) || tabs[0];
+    for (const t of tabs) {
+      const on = t === tab, p = document.getElementById(t.getAttribute('aria-controls')), f = p.querySelector('iframe');
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on;
+      if (on && f && !f.src) f.src = f.dataset.src;
+      if (!on && f && f.src) try { f.contentWindow.game.pause(); } catch (e) {}
+    }
+    if (focus) tab.focus();
+  }
+  const pick = (id, focus) => { open(id, focus); history.replaceState(null, '', location.pathname + location.search + '#' + id); };
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(t.dataset.game);
+    t.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length].dataset.game, true); } };
+  });
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+  open(location.hash.slice(1));
+})();
+"""
+
 
 def render_quiz(config: Config, items: list[dict], generated: str, seed: str = "") -> str:
     from .site import _fab, _head, _mast, esc, icon
@@ -852,18 +893,27 @@ def render_quiz(config: Config, items: list[dict], generated: str, seed: str = "
     payload = json.dumps(bank, ensure_ascii=False).replace("</", "<\\/")
     buildings = sum(len(i["questions"]) for i in bank["islands"])
     script = GAME_SCRIPT.replace("__PAIRS__", str(PAIRS))
+    tabs = "".join(f'<button type="button" class="g-btn" role="tab" id="tab-{g}" data-game="{g}" aria-controls="game-{g}" aria-selected="{str(not page).lower()}">{icon(ic)}{esc(label)}</button>'
+                   for g, label, page, ic in GAMES)
+    frames = "".join(f'<div role="tabpanel" id="game-{g}" aria-labelledby="tab-{g}" hidden><iframe class="gframe" title="{esc(label)}" data-src="sputter/{page}"></iframe>'
+                     f'<p class="sub"><a href="sputter/{page}">單獨開啟,用整個畫面玩</a></p></div>'
+                     for g, label, page, _ in GAMES if page)
     return (
-        _head("靶材產業島", "跟著嚮導靶靶探索六座靶材產業島:每座島是一個主題、每棟建築是一道題,答對點亮建築、征服島嶼。題目取自本站新聞、商情預測與財報素材。",
+        _head("靶材小遊戲", "兩款靶材主題小遊戲。鍍膜工坊:移動晶圓接住指定的金屬原子,一層層鍍膜。靶材產業島:跟著嚮導靶靶探索六座靶材產業島:每座島是一個主題、每棟建築是一道題,答對點亮建築、征服島嶼。題目取自本站新聞、商情預測與財報素材。",
               config.settings.site_url, "quiz.html")
-        + f"""<style>{GAME_STYLE}</style><div class="wrap" style="max-width:1180px">
+        + f"""<style>{GAME_STYLE}{TABS_STYLE}</style><div class="wrap" style="max-width:1180px">
 {_mast("", [])}
 <section class="hero hero-plain" data-enter aria-labelledby="h1"><div class="hero-text">
 <p class="dateline">{icon("calendar")}<span>題庫更新於 <span class="mono">{esc(generated)}</span></span></p>
-<h1 id="h1">靶材產業島</h1>
-<p class="lede">{len(bank["islands"])} 座島、{buildings} 棟建築(題目)。點選島嶼,嚮導靶靶會帶你過去;答對點亮建築,進度只存在你的瀏覽器。</p></div></section>
+<h1 id="h1">靶材小遊戲</h1>
+<p class="lede">在產業島答題認識靶材,或到鍍膜工坊動手鍍一片晶圓。進度與最高分只存在你的瀏覽器。</p></div></section>
+<div class="games"><div class="gtabs" role="tablist" aria-label="選擇遊戲">{tabs}</div>
+<div role="tabpanel" id="game-island" aria-labelledby="tab-island">
+<p class="sub">{len(bank["islands"])} 座島、{buildings} 棟建築(題目)。點選島嶼,嚮導靶靶會帶你過去;答對點亮建築。</p>
 <section class="isle" aria-label="靶材產業島"><div class="stage" id="stage"><div class="hud2" id="hud2"></div>
 <div class="tools"><button type="button" class="g-btn sm" id="home">{icon("globe")}全島</button><button type="button" class="g-btn sm" id="reset">重來</button></div></div>
-<aside class="side" id="side" aria-live="polite"></aside><p id="guide-live" class="sr" aria-live="polite"></p></section>
+<aside class="side" id="side" aria-live="polite"></aside><p id="guide-live" class="sr" aria-live="polite"></p></section></div>
+{frames}</div>
 <footer>題目與解說由網站素材整理;市場數字出自富士キメラ総研報告摘要,以原報告為準。公司 logo 取自財務儀表板。</footer>
-</div><script type="application/json" id="bank">{payload}</script><script>{script}</script>{_fab("quiz", config)}</body></html>"""
+</div><script type="application/json" id="bank">{payload}</script><script>{script}</script><script>{TABS_SCRIPT}</script>{_fab("quiz", config)}</body></html>"""
     )

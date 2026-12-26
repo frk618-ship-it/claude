@@ -13,6 +13,7 @@ import json
 import re
 import shutil
 from collections import Counter, OrderedDict
+from datetime import date
 from pathlib import Path
 
 from .config import Config
@@ -25,8 +26,9 @@ from .thumbs import pick as pick_thumb
 from .events import group_events
 from .translate import to_traditional
 
-OG_IMAGE = Path(__file__).with_name("assets") / "og.png"
-VENDOR = Path(__file__).with_name("assets") / "vendor"  # 1200x630 share-preview image
+OG_IMAGE = Path(__file__).with_name("assets") / "og.png"  # 1200x630 share-preview image
+VENDOR = Path(__file__).with_name("assets") / "vendor"
+SPUTTER = Path(__file__).with_name("assets") / "sputter"  # 鍍膜工坊: the catching game shown in a tab of quiz.html
 HOME_PAGE = "home"  # `current` value for the combined homepage
 REPORT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
@@ -269,6 +271,10 @@ h3.topic .mono{font-size:.8rem;color:var(--muted);font-weight:400}
 .note p{display:flex;gap:var(--space-sm);align-items:flex-start}.note .ic{margin-top:.25em;color:var(--accent)}.note strong{color:var(--fg)}
 footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:var(--space-md)}
 .sub{font-size:.88rem;color:var(--muted)}
+/* what's new: one slim, dismissible line under the masthead */
+.tip{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs) var(--space-md);margin-top:calc(var(--space-md) - var(--space-3xl));padding:var(--space-sm) var(--space-md);background:var(--accent-soft);border-radius:var(--radius);font-size:.9375rem}
+.tip>.ic{color:var(--brand-orange-ink);width:20px;height:20px}.tip p{flex:1 1 22em;min-width:0}.tip strong{margin-right:var(--space-xs)}.tip .acts{display:flex;gap:var(--space-xs)}
+.tip .btn{min-height:44px;padding-inline:var(--space-md);font:inherit;font-size:.9rem;font-weight:600;white-space:nowrap;cursor:pointer}.tip button.btn{background:transparent}.tip button.btn:hover{background:var(--accent)}
 @media (max-width:900px){.hero,.split,.pair{grid-template-columns:1fr}.hero-text,.hero-plain .hero-text,.lead-story{grid-column:1/-1}.figures>div{padding-inline:var(--space-md)}}
 @media (max-width:520px){.figures{grid-template-columns:1fr 1fr}.figures dd{font-size:1.75rem}.stat{padding:var(--space-sm);gap:var(--space-sm)}.stat .sic{width:36px;height:36px}.stat b{font-size:1.25rem}.card{padding:var(--space-sm) var(--space-md)}.card.has-thumb{grid-template-columns:56px minmax(0,1fr);column-gap:var(--space-sm)}.thumb{width:56px;height:56px;border-radius:6px}.thumb .ic{width:24px;height:24px}.thumb .cap{display:none}.brand .logo{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -609,6 +615,30 @@ def _mast(home: str, links: list[tuple[str, str]]) -> str:
             f'靶材產業新聞</a>{nav_html}</header>')
 
 
+TIP_DAYS = 30  # a new feature is announced on the homepage for this long
+
+
+def _update_tip(config: Config, today: str) -> str:
+    """The newest entry of updates.yaml as a dismissible line, until TIP_DAYS after its date; future entries wait."""
+    try:
+        now = date.fromisoformat(today)
+    except ValueError:
+        return ""
+    live = [u for u in config.updates if 0 <= (now - date.fromisoformat(str(u["date"]))).days <= TIP_DAYS]
+    if not live:
+        return ""
+    u = max(live, key=lambda x: str(x["date"]))
+    link = (f'<a class="btn primary" href="{esc(u["link"])}">{esc(u.get("action") or "看看新功能")}</a>' if u.get("link") else "")
+    return (
+        f'<aside class="tip" id="tip" data-id="{esc(u["id"])}" aria-label="網站新功能">{icon("sparkle")}'
+        f'<p><strong>{esc(u["title"])}</strong>{esc(u.get("text", ""))}</p>'
+        f'<div class="acts">{link}<button type="button" class="btn">知道了</button></div></aside>'
+        "<script>(function(){var t=document.getElementById('tip'),k='tip-seen',s='';try{s=localStorage.getItem(k)}catch(e){}"
+        "if(s===t.dataset.id){t.hidden=true;return}t.addEventListener('click',function(e){var b=e.target.closest('.btn');if(!b)return;"
+        "try{localStorage.setItem(k,t.dataset.id)}catch(x){}if(b.tagName==='BUTTON')t.hidden=true})})()</script>"
+    )
+
+
 def _figures(rows: list[tuple[str, str]]) -> str:
     """Sibling figures parted by hairlines: the number large, its label beneath."""
     return '<dl class="figures">' + "".join(f'<div><dt>{esc(k)}</dt><dd>{v}</dd></div>' for v, k in rows) + "</dl>"
@@ -883,6 +913,7 @@ def render_page(
               "" if current == HOME_PAGE else f"{current}.html")
         + f"""<div class="wrap">
 {_mast(home, links)}
+{_update_tip(config, span[0]) if current == HOME_PAGE and span else ""}
 <section class="hero" data-enter aria-labelledby="h1">
 <div class="hero-text"><p class="dateline">{icon("calendar")}<span>{esc(label)}{" 合併" if len(span) > 1 else ""}</span></p>
 <h1 id="h1">靶材產業新聞摘要</h1>
@@ -985,9 +1016,14 @@ def build_site(reports_dir: str | Path, out_dir: str | Path, config: Config, pap
         written.append(out / "quiz.html")
         vendor = out / "vendor"  # three.js served from the site itself: no third-party script runs on a decrypted page
         vendor.mkdir(exist_ok=True)
-        for name in ("three.module.min.js", "three.LICENSE"):
-            shutil.copyfile(VENDOR / name, vendor / name)
-            written.append(vendor / name)
+        for f in sorted(VENDOR.iterdir()):
+            shutil.copyfile(f, vendor / f.name)
+            written.append(vendor / f.name)
+        game = out / "sputter"
+        game.mkdir(exist_ok=True)
+        for f in sorted(p for p in SPUTTER.iterdir() if p.is_file()):  # not blender/, the models' source
+            shutil.copyfile(f, game / f.name)
+            written.append(game / f.name)
     if reports:
         from .explore import build_explore  # explore and weekly import this module
         from .weekly import build_weekly_pages
