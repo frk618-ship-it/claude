@@ -63,5 +63,6 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 - **Email**:寄件人必須和 SMTP 帳號同網域,否則會被 DMARC 判定冒名進垃圾信;`ALERT_EMAIL_FROM` 要填完整地址(secret 不能引用另一個 secret)。`python -m metal_alert test-email` 會印出網域一致性檢查。
 - **AI 波動區間校準**:AI 波動直接畫的 80% 區間偏窄(實際涵蓋 5 日 67%、20 日 72%),所以依它過去約 250 筆預測的實際誤差放寬(`forecast.py` 的 `vol_scales`),回測涵蓋 5 日 83%、20 日 80%。過去預測在 `data/metal_alert/silver_ai_vol_history.json`,`silver-ai-forecast.yml` 每次預測後自動追加。**換冠軍後要用新模型的滾動回測重建這個檔並更新 `silver_ai.py` 的 `BAND_BACKTEST`**;在那之前頁面顯示未校準、尚未回測。
 - **發布網站**:`pages.yml`、`target-news.yml`、`metal-alert.yml` 都會整站覆蓋;新增頁面時三個都要加建置步驟(有測試檢查),否則頁面會被蓋掉。
+- **內網版**:`deploy/intranet/collector/build-site.sh` 是每日排程與「打包內網版」共用的建站腳本,新增頁面時也要加在這裡;沒產生的頁面會自動從選單移除。
 - **首頁新功能提示**:上線讀者看得到的新功能時,在 `config/updates.yaml` 加一筆(新的 `id`),新聞首頁會顯示提示條 30 天。
 - 網站有 `SITE_PATH` / `SITE_PASSWORD` 保護;repo 是公開的,不要提交任何金鑰或個資。

@@ -1530,7 +1530,26 @@ def test_intranet_package_has_no_outside_loads(tmp_path):
     assert 'href="../news/index.html"' in (tmp_path / "out" / "site" / "financials" / "index.html").read_text(encoding="utf-8")
     assert (tmp_path / "out" / "site" / "news" / "vendor" / "three.module.min.js").stat().st_size > 100_000
     assert (tmp_path / "out" / "nginx" / "target-news.conf").exists() and (tmp_path / "out" / "collector" / "daily-update.sh").exists()
-    assert result == {"pages": 2, "external": {}}
+    assert result["pages"] == 2 and result["external"] == {}
+
+
+def test_intranet_package_has_every_section_or_no_link_to_it(tmp_path):
+    from target_news_agent.fabnav import PAGES, fab_nav
+    from target_news_agent.intranet import package
+
+    src = tmp_path / "src"
+    for _, _, path, _ in PAGES:
+        if path != "leads/":  # this page failed to build
+            f = src / (path + "index.html" if path.endswith("/") else path)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(fab_nav("news", "../"), encoding="utf-8")
+    result = package(src, tmp_path / "out")
+    page = (tmp_path / "out" / "site" / "metals" / "index.html").read_text(encoding="utf-8")
+    assert result["missing"] == ["leads/"] and "../leads/" not in page and page.count("<li><a ") == len(PAGES) - 1
+    package(src, tmp_path / "part", partial=True)
+    assert "../leads/" in (tmp_path / "part" / "site" / "metals" / "index.html").read_text(encoding="utf-8")
+    script = (ROOT / "deploy" / "intranet" / "collector" / "build-site.sh").read_text(encoding="utf-8")
+    assert all(f"/site/{d}" in script for d in ("news", "financials", "metals", "leads", "tenders"))
 
 
 def test_every_page_carries_the_corner_logo():

@@ -83,6 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     it = sub.add_parser("intranet", help="把建好的網站打包成企業內網版(不連外部 CDN、無頁面加密,附部署設定)")
     it.add_argument("--src", default="site", help="建好的網站資料夾")
     it.add_argument("--out", default="build/intranet", help="輸出資料夾")
+    it.add_argument("--partial", action="store_true", help="來源只有部分頁面(每小時更新貴金屬頁用):保留選單的所有連結")
     it.add_argument("-c", "--config", default="config/watchlist.yaml", help="由其中的 site_url 推得公開網站根網址,改寫成相對網址")
     it.add_argument("--zip", action="store_true", help="另外壓縮成 <out>.zip")
     it.add_argument("--with-source", action="store_true", help="在 source/ 附上目前 git HEAD 的程式碼與報告(git archive)")
@@ -586,7 +587,7 @@ def _intranet(args) -> int:
 
     site_url = load_config(args.config).settings.site_url if Path(args.config).exists() else ""
     public_base = site_url.rstrip("/").rsplit("/", 1)[0] + "/" if site_url else ""
-    result = package(args.src, args.out, public_base)
+    result = package(args.src, args.out, public_base, args.partial)
     print(f"{result['pages']} pages -> {args.out}/site")
     if args.with_source:
         src = Path(args.out) / "source"
@@ -597,6 +598,8 @@ def _intranet(args) -> int:
     if args.zip:
         archive = shutil.make_archive(str(Path(args.out)), "zip", root_dir=Path(args.out).parent, base_dir=Path(args.out).name)
         print(f"zip -> {archive}")
+    if result["missing"]:
+        print(f"WARNING not built, removed from the page switcher: {', '.join(result['missing'])}")
     for page, urls in result["external"].items():
         print(f"WARNING {page} still loads from outside: {', '.join(urls)}")
     return 1 if result["external"] else 0

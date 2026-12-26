@@ -21,16 +21,11 @@ if [ "${FIN_REFRESH:-1}" = "daily" ] || [ "$(date +%u)" = "${FIN_REFRESH:-1}" ];
   python3 -m fin_analyzer dashboard || echo "dashboard build failed; keeping the previous dashboard"
 fi
 
-# 3) 產生網站並打包成內網版(不連外部 CDN、無頁面加密,由 SSO 控管存取)
-rm -rf "$BUILD/site"
-python3 -m target_news_agent site -i reports -o "$BUILD/site/news" --root-redirect "$BUILD/site"
-if [ -f reports/dashboard/index.html ]; then
-  mkdir -p "$BUILD/site/financials"
-  cp reports/dashboard/index.html reports/dashboard/dashboard.json reports/dashboard/comparison.csv fin_analyzer/assets/og.png "$BUILD/site/financials/"
-  python3 -m fin_analyzer switcher "$BUILD/site/financials/index.html"
-fi
-python3 -m target_news_agent intranet --src "$BUILD/site" --out "$BUILD/intranet"
+# 3) 產生網站並打包成內網版
+deploy/intranet/collector/build-site.sh "$BUILD"
 
 # 4) 單向推送到網頁主機(只同步網站目錄)
-rsync -a --delete "$BUILD/intranet/site/" "${WEB_HOST:?WEB_HOST not set}:${WEB_ROOT:-/srv/target-news/site}/"
+KEEP=()   # 這次沒產生的頁面不要從主機刪掉,保留上一版
+for d in financials metals leads tenders; do [ -d "$BUILD/intranet/site/$d" ] || KEEP+=(--exclude="/$d/"); done
+rsync -a --delete ${KEEP[@]+"${KEEP[@]}"} "$BUILD/intranet/site/" "${WEB_HOST:?WEB_HOST not set}:${WEB_ROOT:-/srv/target-news/site}/"
 echo "== $(date '+%F %T') done"
