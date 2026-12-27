@@ -823,6 +823,7 @@ def render_page(
     library: list[dict] | None = None,
     is_latest: bool = False,
     daily: list[tuple[str, int]] | None = None,
+    market_html: str = "",
 ) -> str:
     library = library or []
     items = report.get("items", [])
@@ -923,7 +924,7 @@ def render_page(
 {_figures(figures)}
 <section aria-labelledby="sum" class="split"><div>{_h2("sum", "sparkle", "本期總結", span[0] if len(span) > 1 else "")}{span_note}{summary}</div>{f'<aside class="digest-aside">{aside}</aside>' if aside else ""}</section>
 <section aria-labelledby="top" class="top">{_h2("top", "star", "重點新聞", f"評分最高的 {len(top)} 則,每家最多 2 則;第一則在頁首")}{top_html}</section>
-{_data_section(items, config, daily or [], current)}
+{market_html}{_data_section(items, config, daily or [], current)}
 {_recycling_section(events, config)}
 {_papers_section(report, library, is_latest, home)}
 <section aria-labelledby="all">{_h2("all", "list", "全部新聞", all_count)}
@@ -1026,12 +1027,14 @@ def build_site(reports_dir: str | Path, out_dir: str | Path, config: Config, pap
             written.append(game / f.name)
     if reports:
         from .explore import build_explore  # explore and weekly import this module
+        from .market import section_from
         from .weekly import build_weekly_pages
 
         written += build_explore(reports, config, out, generated)
         written += build_weekly_pages(reports, config, out, generated)
         home = merge_recent(reports)
-        page = render_page(home, config, archive, HOME_PAGE, library=library, is_latest=True, daily=daily)
+        page = render_page(home, config, archive, HOME_PAGE, library=library, is_latest=True, daily=daily,
+                           market_html=section_from(reports_dir, reports[0][0]))
         (out / "index.html").write_text(page, encoding="utf-8")
         written.append(out / "index.html")
     if not reports:

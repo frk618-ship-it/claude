@@ -6,7 +6,7 @@
 
 | 目錄 | 用途 | 主要指令 |
 |---|---|---|
-| `target_news_agent/` | 靶材產業新聞蒐集、Claude 摘要、網站(`site/news`)、週報、靶材小遊戲(`quiz.html`:題目島 + 鍍膜工坊,後者的程式、模型與 Blender 建模程式在 `assets/sputter/`) | `python -m target_news_agent run / pending / apply-digest / site` |
+| `target_news_agent/` | 靶材產業新聞蒐集、Claude 摘要、網站(`site/news`)、週報、靶材小遊戲(`quiz.html`:題目島 + 鍍膜工坊,後者的程式、模型與 Blender 建模程式在 `assets/sputter/`) | `python -m target_news_agent run / pending / apply-digest / market-fetch / market-apply / site` |
 | `fin_analyzer/` | 靶材廠財務指標儀表板(台股 FinMind + MOPS,其他 Yahoo) | `python -m fin_analyzer fetch / mops-trade / dashboard / items` |
 | `metal_alert/` | 金銀鉑鈀每小時技術指標預警、一週價格預測、白銀 AI 冠軍模型中心線、email 通知 | `python -m metal_alert run / site --fetch / test-email` |
 | `lead_radar/` | 商機雷達(客群熱點、開發名單) | `python -m lead_radar run / site / demo` |
@@ -65,5 +65,6 @@ set -o pipefail; python -m pytest -q     # 約 230 個測試、30 秒
 - **Android 桌面小工具**讀 `reports/widget/latest.json`(`target_news_agent/widget_feed.py`,每次 `write_reports` 自動更新,只取最新一份已評分的報告)。網址與欄位(date、news 的 id/head/side/source/url、metals、trends)不要改名或刪除,否則手機上的小工具會失效;短標題取自 `reason` 冒號後的文字,所以 `reason` 要能單獨看懂。
 - **發布網站**:`pages.yml`、`target-news.yml`、`metal-alert.yml` 都會整站覆蓋;新增頁面時三個都要加建置步驟(有測試檢查),否則頁面會被蓋掉。
 - **內網版**:`deploy/intranet/collector/build-site.sh` 是每日排程與「打包內網版」共用的建站腳本,新增頁面時也要加在這裡;沒產生的頁面會自動從選單移除。
+- **首頁「原料、產能與廠商動向」**:資料在 `reports/market/market.json`,程式在 `target_news_agent/market.py`,只出現在首頁。LME 銅、鋁由 `target-news.yml` 的 `market-fetch` 抓 Westmetall;其他金屬報價、擴產、廠商動向與晶圓廠投資由每日摘要任務查原文後用 `market-apply` 併入(規則在 `target-news-digest` 技能)。每個數字都要有日期與來源連結,不放營收、毛利、股價;資料檔壞掉時首頁只會少這個區塊,不會中斷建站。
 - **首頁新功能提示**:上線讀者看得到的新功能時,在 `config/updates.yaml` 加一筆(新的 `id`),新聞首頁會顯示提示條 30 天。
 - 網站有 `SITE_PATH` / `SITE_PASSWORD` 保護;repo 是公開的,不要提交任何金鑰或個資。

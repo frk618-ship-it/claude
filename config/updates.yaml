@@ -4,6 +4,12 @@
 # 每筆:id 英文代號、date 上線日期、title 標題、text 一句說明、link 連結(相對於 news/)、action 連結文字
 
 updates:
+  - id: market-section
+    date: 2026-12-27
+    title: 首頁新增「原料、產能與廠商動向」
+    text: 靶材金屬價格走勢、靶材廠擴產時程、廠商動向與晶圓廠投資,每天和新聞一起更新,每個數字都附來源。
+    link: "#market"
+    action: 看看新區塊
   - id: sputter-game
     date: 2026-12-26
     title: 「靶材小遊戲」新增鍍膜工坊

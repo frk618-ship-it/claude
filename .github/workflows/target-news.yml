@@ -130,6 +130,11 @@ jobs:
             -f "inputs[resummarize]=${RESUMMARIZE:-false}" -f "inputs[late_only]=${LATE_ONLY:-false}" -f "inputs[retry]=$((RETRY + 1))"
           echo "::warning::Google 新聞擋下這台主機,已自動觸發第 $((RETRY + 1)) 次重跑"
 
+      # 首頁「原料、產能與廠商動向」的銅鋁價;其他金屬與產能動態由每日摘要任務用 market-apply 更新
+      - name: Update LME copper and aluminium prices
+        continue-on-error: true   # Westmetall 暫時無法連線時保留舊報價,不影響新聞
+        run: python -m target_news_agent -v market-fetch
+
       - name: Commit report
         run: |
           git config user.name "github-actions[bot]"

@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import notion
+from . import market, notion
 from .config import load_config
 from .models import NewsItem
 from .processing import process
@@ -101,6 +101,13 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--papers-archive", default="data/papers.json", help="永久保存的技術文獻庫(每日報告只保存 keep_days 天)")
     st.add_argument("--root-redirect", metavar="DIR", help="在 DIR/index.html 放一個轉址到新聞網站的首頁(GitHub Pages 根目錄用)")
 
+    mf = sub.add_parser("market-fetch", help="更新首頁「原料、產能與廠商動向」的 LME 銅、鋁現貨結算價(Westmetall)")
+    ma = sub.add_parser("market-apply", help="把排程任務的 Claude 寫好的原料 / 產能 / 廠商更新 JSON 併入首頁區塊的資料")
+    ma.add_argument("update", help="更新 JSON(prices / capacity / fabs / events,格式見 target-news-digest 技能)")
+    for q in (mf, ma):
+        q.add_argument("-c", "--config", default="config/watchlist.yaml")
+        q.add_argument("--file", default=str(Path("reports") / market.MARKET_FILE), help="區塊的資料檔")
+
     wk = sub.add_parser("weekly-email", help="把上週(週一至週日)的週報寄給貴金屬預警的 email 群組(SMTP_* 與 ALERT_EMAIL_TO)")
     wk.add_argument("-c", "--config", default="config/watchlist.yaml")
     wk.add_argument("-i", "--reports-dir", default="reports")
@@ -162,6 +169,9 @@ def main(argv: list[str] | None = None) -> int:
         return _reruns(args, config)
     if args.command == "weekly-email":
         return _weekly_email(args, config)
+
+    if args.command in ("market-fetch", "market-apply"):
+        return _market(args)
 
     if args.command == "queries":
         for url in iter_feed_urls(config):
@@ -338,6 +348,25 @@ def _earlier_ids(path: Path, days: int = 7) -> set[str]:
         if prev.exists():
             out |= {d.get("id", "") for d in json.loads(prev.read_text(encoding="utf-8")).get("items", [])}
     return out
+
+
+def _market(args) -> int:
+    """Update the data behind the homepage section 原料、產能與廠商動向."""
+    data = market.load(args.file)
+    if args.command == "market-fetch":
+        changed = market.fetch_lme(data, http_fetch)
+        errors = market.validate(data)
+    else:
+        merged, errors = market.merge_update(data, json.loads(Path(args.update).read_text(encoding="utf-8")))
+        changed = [k for k in ("prices", "capacity", "fabs", "events") if merged.get(k) != data.get(k)]
+        data = merged
+    if errors:
+        print("nothing saved:\n" + "\n".join(f"- {e}" for e in errors))
+        return 1
+    if changed:
+        market.save(args.file, data)
+    print(f"updated: {', '.join(changed)} -> {args.file}" if changed else "no change")
+    return 0
 
 
 def _apply(args, config) -> int:
