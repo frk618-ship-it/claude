@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T08:42+08:00",
- "since": "2023-12-22",
+ "generated_at": "2026-12-28T07:29+08:00",
+ "since": "2023-12-29",
  "source": "政府電子採購網(經 g0v 標案 API,pcc-api.openfun.app)",
  "config": [
   {
@@ -81,16 +81,16 @@
    {
     "key": "ti",
     "label": "純鈦",
-    "count": 25,
-    "open": 1,
-    "awarded": 15,
-    "award_total": 172467076
+    "count": 24,
+    "open": 0,
+    "awarded": 16,
+    "award_total": 221512716
    },
    {
     "key": "ti_alloy",
     "label": "鈦合金",
     "count": 44,
-    "open": 1,
+    "open": 0,
     "awarded": 37,
     "award_total": 291174122
    },
@@ -99,8 +99,8 @@
     "label": "鎳基合金",
     "count": 29,
     "open": 0,
-    "awarded": 15,
-    "award_total": 677047324
+    "awarded": 16,
+    "award_total": 680135324
    },
    {
     "key": "silver",
@@ -133,11 +133,11 @@
     "count": 5
    },
    {
-    "name": "國立臺灣大學醫學院附設醫院",
-    "count": 5
+    "name": "國立成功大學醫學院附設醫院",
+    "count": 4
    },
    {
-    "name": "國立成功大學醫學院附設醫院",
+    "name": "國立臺灣大學醫學院附設醫院",
     "count": 4
    },
    {
@@ -364,6 +364,175 @@
  },
  "tenders": [
   {
+   "id": "3.47.2|115129114",
+   "title": "白銀2,500公斤",
+   "unit_id": "3.47.2",
+   "unit_name": "中央造幣廠",
+   "job_number": "115129114",
+   "categories": [
+    "silver"
+   ],
+   "subject": "財物類413-基本貴金屬及包覆貴金屬之金屬",
+   "status": "招標中",
+   "first_date": "2026-11-11",
+   "latest_date": "2026-12-28",
+   "deadline": "2027-01-05 13:00",
+   "budget": null,
+   "award": null,
+   "winners": [],
+   "bidders": [],
+   "notices": [
+    {
+     "date": "2026-12-28",
+     "type": "公開招標更正公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzY5NDM"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzY5NDM"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "無法決標公告",
+     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&fn=NAI-1-71377893.xml"
+    },
+    {
+     "date": "2026-12-16",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjgwNDg"
+    },
+    {
+     "date": "2026-12-16",
+     "type": "無法決標公告",
+     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261216&fn=NAI-1-71367797.xml"
+    },
+    {
+     "date": "2026-12-09",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTc1MDA"
+    },
+    {
+     "date": "2026-12-09",
+     "type": "無法決標公告",
+     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261209&fn=NAI-1-71358366.xml"
+    },
+    {
+     "date": "2026-11-11",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzNzU5MzQ"
+    }
+   ],
+   "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzY5NDM",
+   "supplement_of": null
+  },
+  {
+   "id": "3.5.48|PD16392P042",
+   "title": "銅鎳合金管等57項",
+   "unit_id": "3.5.48",
+   "unit_name": "國防部海軍司令部",
+   "job_number": "PD16392P042",
+   "categories": [
+    "ni_alloy"
+   ],
+   "subject": "財物類421-結構金屬產品及其零件",
+   "status": "已決標",
+   "first_date": "2026-11-05",
+   "latest_date": "2026-12-23",
+   "deadline": "2026-12-17 17:00",
+   "budget": 3121998,
+   "award": 3088000,
+   "winners": [
+    "兆隆五金實業有限公司"
+   ],
+   "bidders": [
+    "兆隆五金實業有限公司"
+   ],
+   "notices": [
+    {
+     "date": "2026-12-23",
+     "type": "決標公告",
+     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&fn=BDM-1-71377957.xml"
+    },
+    {
+     "date": "2026-12-11",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTYxODQ"
+    },
+    {
+     "date": "2026-12-07",
+     "type": "無法決標公告",
+     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261207&fn=NAI-1-71355253.xml"
+    },
+    {
+     "date": "2026-11-27",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDAzODk"
+    },
+    {
+     "date": "2026-11-24",
+     "type": "無法決標公告",
+     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261124&fn=NAI-1-71339869.xml"
+    },
+    {
+     "date": "2026-11-05",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzNzA1Nzk"
+    }
+   ],
+   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&fn=BDM-1-71377957.xml",
+   "supplement_of": null
+  },
+  {
+   "id": "3.32.80|1150757J",
+   "title": "腹膜透析無菌鈦金屬等2項3年單價開口契約",
+   "unit_id": "3.32.80",
+   "unit_name": "臺北榮民總醫院",
+   "job_number": "1150757J",
+   "categories": [
+    "ti"
+   ],
+   "subject": "財物類352-醫藥產品",
+   "status": "已決標",
+   "first_date": "2026-11-16",
+   "latest_date": "2026-12-23",
+   "deadline": "2026-12-21 17:00",
+   "budget": 49720640,
+   "award": 49720640,
+   "winners": [
+    "萬益特醫療用品股份有限公司 (Vantive Healthcare Ltd.)",
+    "Vantive Healthcare Ltd."
+   ],
+   "bidders": [
+    "萬益特醫療用品股份有限公司 (Vantive Healthcare Ltd.)",
+    "Vantive Healthcare Ltd."
+   ],
+   "notices": [
+    {
+     "date": "2026-12-23",
+     "type": "決標公告",
+     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&fn=BDM-1-71377962.xml"
+    },
+    {
+     "date": "2026-12-16",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0Mjc2NjE"
+    },
+    {
+     "date": "2026-12-16",
+     "type": "無法決標公告",
+     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261216&fn=NAI-1-71367335.xml"
+    },
+    {
+     "date": "2026-11-16",
+     "type": "公開招標公告",
+     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzODU3NTM"
+    }
+   ],
+   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&fn=BDM-1-71377962.xml",
+   "supplement_of": null
+  },
+  {
    "id": "A.21.100.37|CHH115207",
    "title": "中空骨釘系統-鈦合金加壓骨釘醫療器材採購案",
    "unit_id": "A.21.100.37",
@@ -373,7 +542,7 @@
     "ti_alloy"
    ],
    "subject": "財物類352-醫藥產品",
-   "status": "招標中",
+   "status": "無法決標",
    "first_date": "2026-11-10",
    "latest_date": "2026-12-18",
    "deadline": "2026-12-23 17:00",
@@ -468,140 +637,6 @@
     }
    ],
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261216&fn=BDM-1-71368289.xml",
-   "supplement_of": null
-  },
-  {
-   "id": "3.32.80|1150757J",
-   "title": "腹膜透析無菌鈦金屬等2項3年單價開口契約",
-   "unit_id": "3.32.80",
-   "unit_name": "臺北榮民總醫院",
-   "job_number": "1150757J",
-   "categories": [
-    "ti"
-   ],
-   "subject": "財物類352-醫藥產品",
-   "status": "招標中",
-   "first_date": "2026-11-16",
-   "latest_date": "2026-12-16",
-   "deadline": "2026-12-21 17:00",
-   "budget": 49720640,
-   "award": null,
-   "winners": [],
-   "bidders": [],
-   "notices": [
-    {
-     "date": "2026-12-16",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0Mjc2NjE"
-    },
-    {
-     "date": "2026-12-16",
-     "type": "無法決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261216&fn=NAI-1-71367335.xml"
-    },
-    {
-     "date": "2026-11-16",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzODU3NTM"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0Mjc2NjE",
-   "supplement_of": null
-  },
-  {
-   "id": "3.47.2|115129114",
-   "title": "白銀2,500公斤",
-   "unit_id": "3.47.2",
-   "unit_name": "中央造幣廠",
-   "job_number": "115129114",
-   "categories": [
-    "silver"
-   ],
-   "subject": "財物類413-基本貴金屬及包覆貴金屬之金屬",
-   "status": "招標中",
-   "first_date": "2026-11-11",
-   "latest_date": "2026-12-16",
-   "deadline": "2026-12-22 13:00",
-   "budget": null,
-   "award": null,
-   "winners": [],
-   "bidders": [],
-   "notices": [
-    {
-     "date": "2026-12-16",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjgwNDg"
-    },
-    {
-     "date": "2026-12-16",
-     "type": "無法決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261216&fn=NAI-1-71367797.xml"
-    },
-    {
-     "date": "2026-12-09",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTc1MDA"
-    },
-    {
-     "date": "2026-12-09",
-     "type": "無法決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261209&fn=NAI-1-71358366.xml"
-    },
-    {
-     "date": "2026-11-11",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzNzU5MzQ"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjgwNDg",
-   "supplement_of": null
-  },
-  {
-   "id": "3.5.48|PD16392P042",
-   "title": "銅鎳合金管等57項",
-   "unit_id": "3.5.48",
-   "unit_name": "國防部海軍司令部",
-   "job_number": "PD16392P042",
-   "categories": [
-    "ni_alloy"
-   ],
-   "subject": "財物類421-結構金屬產品及其零件",
-   "status": "無法決標",
-   "first_date": "2026-11-05",
-   "latest_date": "2026-12-11",
-   "deadline": "2026-12-17 17:00",
-   "budget": 3121998,
-   "award": null,
-   "winners": [],
-   "bidders": [],
-   "notices": [
-    {
-     "date": "2026-12-11",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTYxODQ"
-    },
-    {
-     "date": "2026-12-07",
-     "type": "無法決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261207&fn=NAI-1-71355253.xml"
-    },
-    {
-     "date": "2026-11-27",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MDAzODk"
-    },
-    {
-     "date": "2026-11-24",
-     "type": "無法決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261124&fn=NAI-1-71339869.xml"
-    },
-    {
-     "date": "2026-11-05",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzEzNzA1Nzk"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MTYxODQ",
    "supplement_of": null
   },
   {
@@ -4323,20 +4358,18 @@
    ],
    "subject": "財物類481-醫療,外科及矯形設備",
    "status": "已決標",
-   "first_date": "2023-12-27",
+   "first_date": "2024-01-22",
    "latest_date": "2024-08-19",
    "deadline": "2024-07-08 12:00",
    "budget": 37740000,
    "award": null,
    "winners": [
+    "億澤醫材股份有限公司",
     "冠亞生技股份有限公司",
     "寶楠生技股份有限公司",
-    "和進生技有限公司",
-    "寶億生技股份有限公司",
-    "台灣微創醫療器材股份有限公司 (null)",
-    "億澤醫材股份有限公司",
     "博得瑞恩股份有限公司",
     "增元有限公司",
+    "和進生技有限公司",
     "詠翰生技有限公司"
    ],
    "bidders": [
@@ -4346,15 +4379,14 @@
     "博得瑞恩股份有限公司",
     "冠亞生技股份有限公司",
     "寶楠生技股份有限公司",
+    "台灣微創醫療器材股份有限公司",
     "和進生技有限公司",
     "凱寶生技股份有限公司",
     "增元有限公司",
-    "寶億生技股份有限公司",
-    "詠翰生技有限公司",
-    "台灣微創醫療器材股份有限公司 (null)",
-    "台灣微創醫療器材股份有限公司",
     "宏緯醫療儀器有限公司",
-    "世邦有限公司"
+    "詠翰生技有限公司",
+    "世邦有限公司",
+    "台灣微創醫療器材股份有限公司 (null)"
    ],
    "notices": [
     {
@@ -4411,16 +4443,6 @@
      "date": "2024-01-22",
      "type": "無法決標公告",
      "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20240122&fn=NAI-1-70496434.xml"
-    },
-    {
-     "date": "2023-12-27",
-     "type": "公開招標公告",
-     "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzA0NzgxNTM"
-    },
-    {
-     "date": "2023-12-27",
-     "type": "決標公告",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20231227&fn=BDM-1-70468269.xml"
     }
    ],
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20240819&fn=BDM-1-70651266.xml",
@@ -5687,38 +5709,6 @@
     }
    ],
    "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20231229&fn=BDM-1-70472334.xml",
-   "supplement_of": null
-  },
-  {
-   "id": "3.9.20.1|TM120780",
-   "title": "112-114年窄接合鈦金屬套筒單價合約招標案",
-   "unit_id": "3.9.20.1",
-   "unit_name": "國立臺灣大學醫學院附設醫院",
-   "job_number": "TM120780",
-   "categories": [
-    "ti"
-   ],
-   "subject": null,
-   "status": "未見決標",
-   "first_date": "2023-12-28",
-   "latest_date": "2023-12-28",
-   "deadline": null,
-   "budget": null,
-   "award": 675000,
-   "winners": [
-    "台灣士卓曼醫療器械有限公司"
-   ],
-   "bidders": [
-    "台灣士卓曼醫療器械有限公司"
-   ],
-   "notices": [
-    {
-     "date": "2023-12-28",
-     "type": "定期彙送",
-     "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20231228&fn=BDM-3-70471590.xml"
-    }
-   ],
-   "url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20231228&fn=BDM-3-70471590.xml",
    "supplement_of": null
   }
  ],
@@ -8624,139 +8614,6 @@
     "companies": {
      "names": [],
      "name_key": {}
-    }
-   },
-   "detail": {
-    "採購資料:預算金額": null,
-    "決標資料:總決標金額": null,
-    "領投開標:截止投標": null
-   }
-  },
-  {
-   "date": 20231228,
-   "filename": "BDM-3-70471590",
-   "job_number": "TM120780",
-   "unit_id": "3.9.20.1",
-   "unit_name": "國立臺灣大學醫學院附設醫院",
-   "source_url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20231228&fn=BDM-3-70471590.xml",
-   "url": "/index/case/3.9.20.1/TM120780/20231228/BDM-3-70471590",
-   "brief": {
-    "type": "定期彙送",
-    "title": "112-114年窄接合鈦金屬套筒單價合約招標案",
-    "category": null,
-    "companies": {
-     "names": [
-      "台灣士卓曼醫療器械有限公司"
-     ],
-     "name_key": {
-      "台灣士卓曼醫療器械有限公司": [
-       "投標廠商:投標廠商1:廠商名稱",
-       "決標品項:第1品項:得標廠商1:得標廠商"
-      ]
-     }
-    }
-   },
-   "detail": {
-    "採購資料:預算金額": null,
-    "決標資料:總決標金額": "675,000元",
-    "領投開標:截止投標": null
-   }
-  },
-  {
-   "date": 20231227,
-   "filename": "TIQ-1-70403133",
-   "job_number": "112FD09",
-   "unit_id": "3.79.14.14",
-   "unit_name": "臺北市立聯合醫院",
-   "source_url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzA0NzgxNTM",
-   "url": "/index/case/3.79.14.14/112FD09/20231227/TIQ-1-70403133",
-   "brief": {
-    "type": "公開招標公告",
-    "title": "鈦金屬交鎖式大骨髓內釘系統等",
-    "category": "財物類481-醫療,外科及矯形設備",
-    "companies": {
-     "names": [],
-     "name_key": {}
-    }
-   },
-   "detail": {
-    "採購資料:預算金額": "64,566,792元",
-    "決標資料:總決標金額": null,
-    "領投開標:截止投標": "113/01/08 12:00"
-   }
-  },
-  {
-   "date": 20231227,
-   "filename": "BDM-1-70468269",
-   "job_number": "112FD09",
-   "unit_id": "3.79.14.14",
-   "unit_name": "臺北市立聯合醫院",
-   "source_url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20231227&fn=BDM-1-70468269.xml",
-   "url": "/index/case/3.79.14.14/112FD09/20231227/BDM-1-70468269",
-   "brief": {
-    "type": "決標公告",
-    "title": "鈦金屬交鎖式大骨髓內釘系統等",
-    "category": null,
-    "companies": {
-     "names": [
-      "英荷生醫科技有限公司",
-      "億澤醫材股份有限公司",
-      "恩納德生技有限公司",
-      "博得瑞恩股份有限公司",
-      "冠亞生技股份有限公司",
-      "寶楠生技股份有限公司",
-      "和進生技有限公司",
-      "凱寶生技股份有限公司",
-      "增元有限公司",
-      "寶億生技股份有限公司",
-      "詠翰生技有限公司",
-      "台灣微創醫療器材股份有限公司 (null)"
-     ],
-     "name_key": {
-      "增元有限公司": [
-       "投標廠商:投標廠商9:廠商名稱"
-      ],
-      "和進生技有限公司": [
-       "投標廠商:投標廠商7:廠商名稱",
-       "決標品項:第1品項:得標廠商2:得標廠商"
-      ],
-      "詠翰生技有限公司": [
-       "投標廠商:投標廠商11:廠商名稱"
-      ],
-      "恩納德生技有限公司": [
-       "投標廠商:投標廠商3:廠商名稱"
-      ],
-      "億澤醫材股份有限公司": [
-       "投標廠商:投標廠商2:廠商名稱"
-      ],
-      "冠亞生技股份有限公司": [
-       "投標廠商:投標廠商5:廠商名稱",
-       "決標品項:第1品項:得標廠商1:得標廠商",
-       "決標品項:第2品項:得標廠商2:得標廠商"
-      ],
-      "凱寶生技股份有限公司": [
-       "投標廠商:投標廠商8:廠商名稱"
-      ],
-      "博得瑞恩股份有限公司": [
-       "投標廠商:投標廠商4:廠商名稱"
-      ],
-      "寶億生技股份有限公司": [
-       "投標廠商:投標廠商10:廠商名稱",
-       "決標品項:第1品項:得標廠商3:得標廠商",
-       "決標品項:第2品項:得標廠商4:得標廠商"
-      ],
-      "寶楠生技股份有限公司": [
-       "投標廠商:投標廠商6:廠商名稱",
-       "決標品項:第2品項:得標廠商3:得標廠商"
-      ],
-      "英荷生醫科技有限公司": [
-       "投標廠商:投標廠商1:廠商名稱"
-      ],
-      "台灣微創醫療器材股份有限公司 (null)": [
-       "投標廠商:投標廠商12:廠商名稱",
-       "決標品項:第2品項:得標廠商1:得標廠商"
-      ]
-     }
     }
    },
    "detail": {
@@ -17195,6 +17052,140 @@
     "決標資料:總決標金額": null,
     "領投開標:截止投標": "113/01/17 17:00"
    }
+  },
+  {
+   "date": 20261223,
+   "filename": "BDM-1-71377962",
+   "job_number": "1150757J",
+   "unit_id": "3.32.80",
+   "unit_name": "臺北榮民總醫院",
+   "source_url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&fn=BDM-1-71377962.xml",
+   "url": "/index/case/3.32.80/1150757J/20261223/BDM-1-71377962",
+   "brief": {
+    "type": "決標公告",
+    "title": "腹膜透析無菌鈦金屬等2項3年單價開口契約",
+    "category": null,
+    "companies": {
+     "names": [
+      "萬益特醫療用品股份有限公司 (Vantive Healthcare Ltd.)",
+      "Vantive Healthcare Ltd."
+     ],
+     "name_key": {
+      "Vantive Healthcare Ltd.": [
+       "英文公告:得標廠商1:廠商名稱"
+      ],
+      "萬益特醫療用品股份有限公司 (Vantive Healthcare Ltd.)": [
+       "投標廠商:投標廠商1:廠商名稱",
+       "決標品項:第1品項:得標廠商1:得標廠商",
+       "決標品項:第2品項:得標廠商1:得標廠商"
+      ]
+     }
+    }
+   },
+   "detail": {
+    "採購資料:預算金額": null,
+    "決標資料:總決標金額": "49,720,640元",
+    "領投開標:截止投標": null
+   }
+  },
+  {
+   "date": 20261223,
+   "filename": "BDM-1-71377957",
+   "job_number": "PD16392P042",
+   "unit_id": "3.5.48",
+   "unit_name": "國防部海軍司令部",
+   "source_url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&fn=BDM-1-71377957.xml",
+   "url": "/index/case/3.5.48/PD16392P042/20261223/BDM-1-71377957",
+   "brief": {
+    "type": "決標公告",
+    "title": "銅鎳合金管等57項",
+    "category": null,
+    "companies": {
+     "names": [
+      "兆隆五金實業有限公司"
+     ],
+     "name_key": {
+      "兆隆五金實業有限公司": [
+       "投標廠商:投標廠商1:廠商名稱",
+       "決標品項:第1品項:得標廠商1:得標廠商"
+      ]
+     }
+    }
+   },
+   "detail": {
+    "採購資料:預算金額": null,
+    "決標資料:總決標金額": "3,088,000元",
+    "領投開標:截止投標": null
+   }
+  },
+  {
+   "date": 20261228,
+   "filename": "TIQ-2-71206256",
+   "job_number": "115129114",
+   "unit_id": "3.47.2",
+   "unit_name": "中央造幣廠",
+   "source_url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzY5NDM",
+   "url": "/index/case/3.47.2/115129114/20261228/TIQ-2-71206256",
+   "brief": {
+    "type": "公開招標更正公告",
+    "title": "白銀2,500公斤",
+    "category": "財物類413-基本貴金屬及包覆貴金屬之金屬",
+    "companies": {
+     "names": [],
+     "name_key": {}
+    }
+   },
+   "detail": {
+    "採購資料:預算金額": null,
+    "決標資料:總決標金額": null,
+    "領投開標:截止投標": "116/01/05 13:00"
+   }
+  },
+  {
+   "date": 20261223,
+   "filename": "NAI-1-71377893",
+   "job_number": "115129114",
+   "unit_id": "3.47.2",
+   "unit_name": "中央造幣廠",
+   "source_url": "https://web.pcc.gov.tw/prkms/tender/common/noticeDate/redirectPublic?ds=20261223&fn=NAI-1-71377893.xml",
+   "url": "/index/case/3.47.2/115129114/20261223/NAI-1-71377893",
+   "brief": {
+    "type": "無法決標公告",
+    "title": "白銀2,500公斤",
+    "category": null,
+    "companies": {
+     "names": [],
+     "name_key": {}
+    }
+   },
+   "detail": {
+    "採購資料:預算金額": null,
+    "決標資料:總決標金額": null,
+    "領投開標:截止投標": null
+   }
+  },
+  {
+   "date": 20261223,
+   "filename": "TIQ-1-71206256",
+   "job_number": "115129114",
+   "unit_id": "3.47.2",
+   "unit_name": "中央造幣廠",
+   "source_url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzY5NDM",
+   "url": "/index/case/3.47.2/115129114/20261223/TIQ-1-71206256",
+   "brief": {
+    "type": "公開招標公告",
+    "title": "白銀2,500公斤",
+    "category": "財物類413-基本貴金屬及包覆貴金屬之金屬",
+    "companies": {
+     "names": [],
+     "name_key": {}
+    }
+   },
+   "detail": {
+    "採購資料:預算金額": null,
+    "決標資料:總決標金額": null,
+    "領投開標:截止投標": "115/12/29 13:00"
+   }
   }
  ],
  "mint_silver": {
@@ -17303,30 +17294,30 @@
     "job_number": "115129114",
     "title": "白銀2,500公斤",
     "kg": 2500.0,
-    "deadline": "2026-12-22 13:00",
-    "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MjgwNDg",
-    "market_at": "2026-12-18 13:00",
-    "market_per_kg": 45705,
-    "market_total": 114261447,
+    "deadline": "2027-01-05 13:00",
+    "url": "https://web.pcc.gov.tw/tps/QueryTender/query/searchTenderDetail?pkPmsMain=NzE0MzY5NDM",
+    "market_at": "2026-12-24 13:00",
+    "market_per_kg": 45124,
+    "market_total": 112809428,
     "trial": {
      "low": {
       "premium_pct": 4.7,
-      "per_kg": 47853,
-      "total": 119631735
+      "per_kg": 47245,
+      "total": 118111471
      },
      "avg": {
       "premium_pct": 6.3,
-      "per_kg": 48607,
-      "total": 121517048
+      "per_kg": 47989,
+      "total": 119972827
      },
      "high": {
       "premium_pct": 7.9,
-      "per_kg": 49315,
-      "total": 123288101
+      "per_kg": 48689,
+      "total": 121721373
      }
     }
    }
   ],
-  "computed_at": "2026-12-21T08:42+08:00"
+  "computed_at": "2026-12-28T07:29+08:00"
  }
 }
