@@ -985,11 +985,11 @@
    "id": "samsung_tx",
    "name": "三星 德州(再建 3 座 2 奈米以下廠)",
    "usd_bn": 133,
-   "note": "德州累計總投資上調後的上限,不是這 3 座廠的金額",
+   "note": "德州累計總投資上調後的上限;這 3 座廠約 750 億美元",
    "status": "新宣布",
    "date": "2026-12-17",
-   "url": "https://www.techspot.com/news/115010-samsung-build-three-more-texas-fabs-2nm-chips.html",
-   "source": "TechSpot(引 CNBC)",
+   "url": "https://technews.tw/2026/12/17/samsung-to-increase-chips-investment-in-texas-to-133-billion/",
+   "source": "科技新報(引路透社)",
    "basis": "total"
   },
   {
@@ -998,9 +998,9 @@
    "usd_bn": 45,
    "note": "放棄計畫",
    "status": "取消",
-   "date": "2026-12-04",
-   "url": "https://www.techspot.com/news/114852-sk-hynix-solidigm-scraps-45-billion-new-york.html",
-   "source": "TechSpot(引 Reuters)"
+   "date": "2026-12-07",
+   "url": "https://technews.tw/2026/12/07/sk-hynix-drops-plans-for-45-billion-chip-factory-in-new-york/",
+   "source": "科技新報(引路透社)"
   },
   {
    "id": "tsmc_tx",
@@ -1016,11 +1016,11 @@
    "id": "micron_va",
    "name": "美光+蘋果 維吉尼亞 DRAM",
    "usd_bn": 8.5,
-   "note": "雙方合計承諾,2028 年投產",
+   "note": "協議涉及的財務承諾,預計 2028 年量產",
    "status": "新宣布",
    "date": "2026-12-17",
-   "url": "https://www.techspot.com/news/115016-apple-micron-investing-85-billion-make-memory-chips.html",
-   "source": "TechSpot(引 Apple)"
+   "url": "https://finance.technews.tw/2026/12/17/apple-micron-5g-modem/",
+   "source": "科技新報"
   },
   {
    "id": "gf_ny",
@@ -1135,17 +1135,17 @@
    "date": "2026-12-17",
    "cat": "下游需求",
    "title": "三星德州再建 3 座 2 奈米以下晶圓廠,投資上調至最高 1,330 億美元",
-   "detail": "第 2 座廠建設中,預計 2030 年前出貨。",
-   "source": "TechSpot(引 CNBC)",
-   "url": "https://www.techspot.com/news/115010-samsung-build-three-more-texas-fabs-2nm-chips.html"
+   "detail": "3 座新廠約 750 億美元;泰勒第 2 座廠興建中,目標 2030 年投產。",
+   "source": "科技新報(引路透社)",
+   "url": "https://technews.tw/2026/12/17/samsung-to-increase-chips-investment-in-texas-to-133-billion/"
   },
   {
    "date": "2026-12-17",
    "cat": "下游需求",
-   "title": "美光與蘋果在維吉尼亞擴產低功耗 DRAM,承諾 85 億美元",
-   "detail": "2028 年起生產,用於蘋果自研數據機。",
-   "source": "TechSpot(引 Apple)",
-   "url": "https://www.techspot.com/news/115016-apple-micron-investing-85-billion-make-memory-chips.html"
+   "title": "美光與蘋果合作在維吉尼亞生產低功耗 DRAM,涉及約 85 億美元",
+   "detail": "預計 2028 年量產,用於蘋果自研數據機;美光另投入逾 10 億美元擴充馬納薩斯廠。",
+   "source": "科技新報",
+   "url": "https://finance.technews.tw/2026/12/17/apple-micron-5g-modem/"
   },
   {
    "date": "2026-12-16",
@@ -1190,20 +1190,12 @@
    "maker": "JX 金屬"
   },
   {
-   "date": "2026-12-09",
-   "cat": "下游需求",
-   "title": "NAND 11 月約跌 8%,近兩年首見合約價下跌",
-   "detail": "TrendForce 預估 2027 Q1 NAND 合約價持平至跌 5%。",
-   "source": "TechSpot(引 DRAMeXchange)",
-   "url": "https://www.techspot.com/news/114889-memory-chip-prices-begin-fall-questions-mount-over.html"
-  },
-  {
    "date": "2026-12-08",
    "cat": "下游需求",
-   "title": "美光退出手機 NAND,轉攻資料中心 SSD",
-   "detail": "仍會供應手機 DRAM。",
-   "source": "TechSpot",
-   "url": "https://www.techspot.com/news/114861-micron-exits-mobile-nand-market-focus-ai-data.html"
+   "title": "美光幾乎退出手機 NAND,轉攻資料中心 SSD",
+   "detail": "執行長 12/1 在瑞銀大會表示;仍供應手機 DRAM。",
+   "source": "鉅亨網(Yahoo 股市)",
+   "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%85%89%E8%AD%89%E5%AF%A6%E6%B7%A1%E5%87%BA%E6%89%8B%E6%A9%9Fnand%E5%B8%82%E5%A0%B4-%E6%9C%AA%E4%BE%86%E9%87%8D%E9%BB%9E%E7%99%BC%E5%B1%95ssd-001003580.html"
   },
   {
    "date": "2026-12-08",
@@ -1223,12 +1215,12 @@
    "maker": "ULVAC"
   },
   {
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "cat": "下游需求",
    "title": "Solidigm 放棄紐約 450 億美元 NAND 廠計畫",
-   "detail": "原因包括設備出口許可未獲批及 NAND 市況轉弱。",
-   "source": "TechSpot(引 Reuters)",
-   "url": "https://www.techspot.com/news/114852-sk-hynix-solidigm-scraps-45-billion-new-york.html"
+   "detail": "原因包括美國未核准大連廠的設備出口許可,以及 NAND 市況降溫。",
+   "source": "科技新報(引路透社)",
+   "url": "https://technews.tw/2026/12/07/sk-hynix-drops-plans-for-45-billion-chip-factory-in-new-york/"
   },
   {
    "date": "2026-12-04",
@@ -1237,6 +1229,14 @@
    "detail": "追加投資用於 2 奈米及以下晶圓廠與先進封裝。",
    "source": "經濟日報",
    "url": "https://udn.com/news/story/7240/9919733"
+  },
+  {
+   "date": "2026-12-03",
+   "cat": "下游需求",
+   "title": "通用型 NAND 11 月合約價月減 8%,近兩年首度下跌",
+   "detail": "128Gb MLC 產品;手機與 PC 需求受壓抑,中國雲端業者也減少企業級 SSD 訂單。",
+   "source": "科技新報(引 DRAMeXchange)",
+   "url": "https://technews.tw/2026/12/03/memory-market/"
   },
   {
    "date": "2026-12-01",
