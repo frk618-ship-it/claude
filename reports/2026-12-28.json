@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T07:28:26.864181+08:00",
+  "generated": "2026-12-28T09:39:30.609708+08:00",
   "days": 7,
   "digest": {
     "overview": "今天沒有直接影響靶材供需的重大新聞,焦點集中在年底的貴金屬行情。聯準會官員立場偏鷹、美元走強,金價在每盎司 3,600 美元上下震盪,市場預估 2027 年 1 月再升息 1 碼的機率約 85%。報導統計 2026 年迄今黃金下跌 15.9%、白銀下跌 40.4%,市場多認為 2027 年金價可望回升,但太陽能需求疲弱可能壓抑白銀,銀靶原料成本回升力道或弱於金靶。貴金屬沿用 12/24 結算價:黃金 3,646.2 美元、白銀 42.69 美元、鉑金 1,375.5 美元、鈀金 926.5 美元。",
@@ -16,6 +16,48 @@
     "source": "claude"
   },
   "items": [
+    {
+      "id": "715ca0aaeee85b9c",
+      "title": "Gold Price Forecast: Could Gold Reach $5,000 in 2027?",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWXh2TExGUkxWS3FydW1ObXBMejFMV2NvVG9Hd0xiSFZ1RWJnaXNLWXRpNDhZWXBkbk5Bdm5lRk5VRXhZcWlPdm1fdGpDY1dnTGs3NktNaXVFb2t5ZE00WWhpQU8zcFhIb1g5VnlhazJzRXZTdGpmMnVEa1l2dER4STlHWXM?oc=5",
+      "source": "Coinpaper",
+      "published": "2026-12-27T23:39:47+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.29,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
+    {
+      "id": "c3eec960113be1da",
+      "title": "Gold price prediction: Bullion experts project rates for New Year, 2027",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOR3B3b2d4TzJrOEowYnNHdUxhZTF0NHNpQnVENG5fRWtVV1pLM3hwN1o0U2J3Nm81UjZlNk9idkFpRG5Ja0xaU3NyMFgtTXZVWGk3cnhOUHc0cVJMYjBqNnVOeUtXczB1ZUZGcGtJTVBINFdvUG96Zm5OUndUWDZtY0M5X3pUSTNwZDdSX1JaUWxrZTdIUmpmbUl2aDhYd2txNExxcjRCRDViMGpybkZpcHFXbWxBYm92M0FxWVd4OElaQk1NN1hDaDhZSXBTcWhCVzZLcQ?oc=5",
+      "source": "The Economic Times",
+      "published": "2026-12-27T14:30:37+00:00",
+      "snippet": "Gold price will continue to undergo volatility as key factors will test investors' sentiments, bullion analysts said. In international markets, Comex gold futures for February delivery fell USD 31.2, or nearly 1 per cent, to end the truncated week at USD 3,646.7 per ounce, while silver fell 1 per cent to USD 42.75 per ounce. Overall, prices remained under selling pressure, with international gold falling to around USD 3,640 per ounce, experts said.",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.23,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
     {
       "id": "9720dd1634a97301",
       "title": "【即時新聞】台積電資本支出指引牽動台股！投信揭第四季回檔逾20%後反彈契機！",
@@ -298,7 +340,5 @@
       "source": "Yahoo Finance",
       "change_pct": 0.93
     }
-  ],
-  "papers": [],
-  "research_days": 30
+  ]
 }
