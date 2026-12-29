@@ -19,7 +19,7 @@ from .processing import process
 from .report import prune_reports, write_reports
 from .research import Paper, collect_papers, is_relevant
 from .site import build_site, update_paper_archive, write_redirect
-from .metals import fetch_quotes
+from .metals import fetch_quotes, load_settlements, record_settlements
 from .sources import SourceBlocked, collect, http_fetch, iter_feed_urls
 from .store import SeenStore
 from .fallback import finalize_digest
@@ -242,7 +242,9 @@ def main(argv: list[str] | None = None) -> int:
             metals = data.get("metals") or []
         if config.metals:
             # Keep the earlier quotes when a source is down.
-            metals = [q.to_dict() for q in fetch_quotes(config.metals, http_fetch)] or metals
+            quotes = fetch_quotes(config.metals, http_fetch)
+            metals = [q.to_dict() for q in quotes] or metals
+            record_settlements(args.out, quotes)
 
     if items and not args.no_llm and not args.papers_only:
         if llm_available():
@@ -585,7 +587,7 @@ def _weekly_email(args, config) -> int:
     from .weekly import build_week, email_html, email_subject, email_text, last_week, load_reports
 
     monday = date.fromisoformat(args.monday) if args.monday else last_week(datetime.now(ZoneInfo("Asia/Taipei")).date())
-    week = build_week(load_reports(args.reports_dir), config, monday)
+    week = build_week(load_reports(args.reports_dir), config, monday, load_settlements(args.reports_dir))
     if not week["reports"]:
         log.error("no daily reports for the week of %s", monday)
         return 1

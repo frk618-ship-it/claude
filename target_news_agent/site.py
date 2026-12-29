@@ -1028,10 +1028,11 @@ def build_site(reports_dir: str | Path, out_dir: str | Path, config: Config, pap
     if reports:
         from .explore import build_explore  # explore and weekly import this module
         from .market import section_from
+        from .metals import load_settlements
         from .weekly import build_weekly_pages
 
         written += build_explore(reports, config, out, generated)
-        written += build_weekly_pages(reports, config, out, generated)
+        written += build_weekly_pages(reports, config, out, generated, load_settlements(reports_dir))
         home = merge_recent(reports)
         page = render_page(home, config, archive, HOME_PAGE, library=library, is_latest=True, daily=daily,
                            market_html=section_from(reports_dir, reports[0][0]))

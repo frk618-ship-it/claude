@@ -14,7 +14,8 @@ import csv
 import io
 import json
 import logging
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from datetime import datetime, time, timedelta, timezone
 from typing import Callable
 from zoneinfo import ZoneInfo
@@ -48,13 +49,16 @@ class Quote:
     date: str           # YYYY-MM-DD of the latest close
     unit: str
     source: str
+    contract: str = ""  # dated futures contract the price belongs to, when known
+    settlements: list[tuple[str, float]] = field(default_factory=list, repr=False)  # that contract's recent ones
 
     @property
     def change_pct(self) -> float | None:
         return (self.price / self.prev - 1) * 100 if self.prev else None
 
     def to_dict(self) -> dict:
-        return {**asdict(self), "change_pct": None if self.change_pct is None else round(self.change_pct, 2)}
+        base = {k: v for k, v in asdict(self).items() if k not in ("contract", "settlements")}
+        return {**base, "change_pct": None if self.change_pct is None else round(self.change_pct, 2)}
 
 
 def stooq_url(symbol: str) -> str:
@@ -112,20 +116,20 @@ def parse_settlements(data: bytes, settle: str) -> list[tuple[str, float]]:
     return sorted(out.items())
 
 
-def same_contract_prev(spec: MetalSpec, data: bytes, series: list[tuple[str, float]], fetch: Fetcher) -> float:
-    """The settlement before the newest one, read from the contract the newest one belongs to.
+def own_settlements(spec: MetalSpec, data: bytes, series: list[tuple[str, float]],
+                    fetch: Fetcher) -> tuple[str, list[tuple[str, float]]]:
+    """(contract, its settlements up to the newest one) for the contract the newest settlement belongs to.
 
     On the day the continuous symbol rolls, its previous settlement is still the old contract's.
     """
-    (prev_day, prev), (day, _) = series[-2:]
+    day = series[-1][0]
     due = datetime.combine(datetime.fromisoformat(day), time.fromisoformat(spec.settle), tzinfo=NY)
     until = {t: c for t, c in closes(data).items() if datetime.fromtimestamp(t, tz=NY) + BAR <= due}
     found = followed_contract(spec.yahoo, until, "5m", "10d", fetch)
-    own = dict(parse_settlements(found[1], spec.settle)).get(prev_day) if found else None
-    if own is None:
+    if not found:
         log.warning("metal quote %s: contract of %s unknown, change may cross a roll", spec.name, spec.yahoo)
-        return prev
-    return own
+        return "", []
+    return found[0].split(".")[0], [(d, p) for d, p in parse_settlements(found[1], spec.settle) if d <= day]
 
 
 def fetch_quote(spec: MetalSpec, fetch: Fetcher) -> Quote | None:
@@ -148,12 +152,14 @@ def fetch_quote(spec: MetalSpec, fetch: Fetcher) -> Quote | None:
             continue
         date, price = series[-1]
         prev = series[-2][1] if len(series) > 1 else None
+        contract, own = "", []
         if prev and spec.settle and "interval=5m" in url:
             try:
-                prev = same_contract_prev(spec, data, series, fetch)
+                contract, own = own_settlements(spec, data, series, fetch)
+                prev = dict(own).get(series[-2][0], prev)
             except Exception as exc:  # keep the continuous symbol's own settlement
                 log.warning("metal quote %s: contract lookup failed: %s", spec.name, exc)
-        return Quote(spec.name, spec.code, round(price, 2), prev and round(prev, 2), date, spec.unit, label)
+        return Quote(spec.name, spec.code, round(price, 2), prev and round(prev, 2), date, spec.unit, label, contract, own)
     return None
 
 
@@ -165,3 +171,37 @@ def fetch_quotes(specs: list[MetalSpec], fetch: Fetcher) -> list[Quote]:
             log.info("metal %-4s %10.2f %s (%s, %s)", spec.code, q.price, spec.unit, q.date, q.source)
             quotes.append(q)
     return quotes
+
+
+def settlements_file(reports_dir: str | Path) -> Path:
+    return Path(reports_dir) / "market" / "settlements.json"
+
+
+def load_settlements(reports_dir: str | Path) -> dict[str, dict[str, dict]]:
+    """{metal code: {date: {contract, price, prev, prev_date}}}, where ``prev`` is the same contract's
+    settlement before, so chaining price / prev gives a change that no contract roll distorts."""
+    try:
+        data = json.loads(settlements_file(reports_dir).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as exc:
+        log.warning("settlement history unreadable: %s", exc)
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def record_settlements(reports_dir: str | Path, quotes: list[Quote]) -> None:
+    """Add the sessions not recorded yet; the ten-day window also fills days a run missed."""
+    data = load_settlements(reports_dir)
+    added = 0
+    for q in quotes:
+        days = data.setdefault(q.code, {}) if q.contract else {}
+        for (prev_date, prev), (day, price) in zip(q.settlements, q.settlements[1:]):
+            if day not in days:
+                days[day] = {"contract": q.contract, "price": round(price, 2), "prev": round(prev, 2), "prev_date": prev_date}
+                added += 1
+    if added:
+        path = settlements_file(reports_dir)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        body = {code: dict(sorted(days.items())) for code, days in data.items()}
+        path.write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

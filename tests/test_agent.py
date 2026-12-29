@@ -1865,3 +1865,28 @@ def test_metal_change_on_a_roll_day_stays_on_one_contract():
     assert (q.price, q.prev, q.date, q.to_dict()["change_pct"]) == (1365.0, 1380.2, "2026-12-28", -1.1)
     del charts["PLJ27"]                       # contract unavailable: the continuous symbol's own figure
     assert fetch_quote(spec, fetch).prev == 1375.5
+
+
+def test_weekly_metal_change_ignores_contract_rolls(tmp_path):
+    from datetime import date
+
+    from target_news_agent.metals import Quote, load_settlements, record_settlements
+    from target_news_agent.weekly import _metals
+
+    def quote(contract, rows):
+        return Quote("黃金", "Au", rows[-1][1], rows[-2][1], rows[-1][0], "USD/oz", "Yahoo Finance", contract, rows)
+
+    # December until Tuesday 11/24, February (1% higher) from Wednesday; the market itself went 100 -> 102 -> 99.
+    record_settlements(tmp_path, [quote("GCZ26", [("2026-11-19", 101.0), ("2026-11-20", 100.0), ("2026-11-23", 102.0), ("2026-11-24", 100.0)])])
+    record_settlements(tmp_path, [quote("GCG27", [("2026-11-23", 103.02), ("2026-11-24", 101.0), ("2026-11-25", 99.99)])])
+    days = load_settlements(tmp_path)
+    assert days["Au"]["2026-11-24"]["contract"] == "GCZ26" and days["Au"]["2026-11-25"]["prev"] == 101.0
+    assert "contract" not in quote("GCZ26", [("2026-11-19", 1.0), ("2026-11-20", 1.0)]).to_dict()
+
+    reports = [(d, {"metals": [{"name": "黃金", "code": "Au", "unit": "USD/oz", "price": p, "date": d}]})
+               for d, p in [("2026-11-21", 100.0), ("2026-11-24", 100.0), ("2026-11-25", 99.99)]]
+    au = _metals(reports, date(2026, 11, 23), days)[0]
+    assert (au["price"], au["change_pct"]) == (99.99, -1.0)                       # not -0.01%, which mixes contracts
+    assert (au["high"], au["low"]) == (103.02, 99.99)                             # Monday restated to February
+    del days["Au"]["2026-11-24"]                                                  # a session is missing: use the reports
+    assert _metals(reports, date(2026, 11, 23), days)[0]["change_pct"] == -0.01
