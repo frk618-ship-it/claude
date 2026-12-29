@@ -169,6 +169,7 @@ def _metal_rows(week: dict) -> str:
 WEEK_STYLE = """
 .mt{width:100%;border-collapse:collapse;font-size:.92rem}.mt th,.mt td{padding:var(--space-xs) var(--space-sm);border-bottom:1px solid var(--line);text-align:left}
 .mt thead th{font-size:.78rem;color:var(--muted);font-weight:500}.mt .num{font-family:var(--font-data);text-align:right;white-space:nowrap}
+.mt tbody th{white-space:nowrap}@media (max-width:600px){.mt{font-size:.82rem}.mt th,.mt td{padding:var(--space-xs) 4px}.mt th:last-child,.mt td:last-child{display:none}.mt td:nth-child(4){white-space:normal}}
 .mt .up{color:var(--up)}.mt .down{color:var(--down)}.daily{margin:0;padding-left:1.2em;display:grid;gap:var(--space-xs)}.daily time{font-family:var(--font-data);color:var(--muted);margin-right:var(--space-xs)}
 .weeks{display:flex;flex-wrap:wrap;gap:var(--space-xs)}.weeks a{font-family:var(--font-data);font-size:.85rem}
 """
