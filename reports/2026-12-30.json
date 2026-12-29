@@ -2,19 +2,21 @@
   "generated": "2026-12-30T07:28:16.227372+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 44 則,其中新聞與公司公告 33 則;報導最多的是 歐萊新材(9 則)、SK海力士(4 則)、江豐電子(4 則)、三星電子(2 則)。依主題:產業動態 22 則、擴產與投資 8 則、客戶與供應鏈 1 則、原物料與價格 1 則、技術與新產品 1 則。",
+    "overview": "記憶體與封測的投資方向出現分化:三星與 SK 海力士 2027 年 NAND 投資將以既有產線製程升級為主,不以擴產為重點,靶材增量將來自製程升級。封測端南茂通過 240 億元聯貸為擴產備資,台積電支出預估創新高,AI 帶動的投資仍強。中國匯成真空擬募資不超過 9.55 億元擴產 PVD 鍍膜設備,包含玻璃基板用的 TGV 微孔鍍膜機。貴金屬方面,12/29 黃金結算價跌 1.07% 至 3,564.3 美元,白銀跌 1.07% 至 41.47 美元,鉑金則漲 1.68% 至 1,388.0 美元。",
     "key_trends": [
-      "產業動態(22 則):Materion (NYSE:MTRN) Swings Wildly After A Huge Year For Advanced Materials",
-      "擴產與投資(8 則):NAND行情將迎轉折點？三星電子、SK海力士轉向製程升級非擴產- 國際",
-      "客戶與供應鏈(1 則):Record TSMC spending estimate signals the $1.4 trillion AI capex bonanza will continue in 2027",
-      "原物料與價格(1 則):日月光投控:代子公司臺灣福雷電子(股)公司公告 向帆宣系統科技股份有限公司取得供營業用之廠務工程"
+      "NAND 投資由擴產轉向 V9、V10 製程升級",
+      "南茂聯貸 240 億元,封測擴產資金到位",
+      "台積電支出預估創高,AI 投資延續至 2027 年",
+      "中國 PVD 設備商募資擴產,切入 TGV 鍍膜",
+      "金銀走低,鉑金逆勢上漲"
     ],
     "watch_points": [
-      "NAND行情將迎轉折點？三星電子、SK海力士轉向製程升級非擴產- 國際(工商時報)",
-      "韓國三星電子、SK海力士明年NAND「不擴產、轉換投資」 押注AI高附加價值產品(BigGo 財經)",
-      "\"SK하이닉스, 中 데이터센터 증설 차질 영향…목표가 190만원으로 하향\"-신한(한국경제)"
+      "NAND 合約價明年首季是否如預期反轉下跌",
+      "台積電法說會公布的 2027 年資本支出",
+      "中國資料中心擴建受阻是否拖累記憶體需求",
+      "聯準會會議紀錄對金銀價格的影響"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
     {
@@ -34,34 +36,11 @@
         "客戶與供應鏈"
       ],
       "score": 6.44,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "三星與 SK 海力士 2027 年 NAND 投資將以既有產線製程升級為主,不以擴大產能為重點:三星在平澤廠轉進第九代 V9,SK 海力士計畫把清州 M15 廠升級至第十代 V10。市場預期 NAND 合約價可能已在第四季見頂,明年首季跌幅約 5% 或以下。NAND 用靶材的增量將來自製程升級,而非新增晶圓產能。",
+      "importance": 4,
+      "reason": "靶材需求:三星、SK 海力士 NAND 不擴產,轉向製程升級",
       "title_zh": "",
       "snippet_zh": "市場預期NAND價格走高行情可能接近轉折點，因為隨著供需緊張逐漸緩解，其合約價可能已今年第四季見頂，明年首季反轉下跌，跌幅可能在5％或以下。三星電子與SK海力士開始改變經營策略來因應。 這兩家韓國記憶體製造商在2027年度NAND快閃記憶體投資上，將重心放在把既有生產線升級至最新製程而非擴大產能。因為NAND供需瓶頸已大致緩解，這兩家晶片巨頭選擇拉高AI伺服器使用高附加價值產品比重以極大化獲利。 業界人士指出，三星與海力士正與設備合作夥伴協調細節條件，準備明年以韓國廠為主要執行轉換最新NAND製程的投資，旨在減少大規模增產，要透過提高先進製程產品比重來維持獲利能力。 據瞭解，三星計畫在國內的平澤廠，推進第九代V9 NAND製程轉換。海力士計畫將清州M15廠升級至第十代V10 NAND製程。 摩根士丹利供應鏈調查顯示，兩家記憶體大廠的投資策略正轉趨保守，將資源集中在既有設備升級，而非大幅增加晶圓產能。 隨著AI伺服器與資料中心需求持續增加，企業級固態硬碟（SSD）已成為記憶體大廠的重要獲利來源。"
-    },
-    {
-      "id": "55d33aeb2e7988cb",
-      "title": "韓國三星電子、SK海力士明年NAND「不擴產、轉換投資」 押注AI高附加價值產品",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5Ca2gxX1B6UkN2ODNUaW84SmdkemFCZnluUUVrU2U2V3p0ZUVnNm9KOG55dXVNVklZUFJwMGZXOU13ZU1qOHloRE5HOGt4Y3pxOXRLbEdYWVo3SEgxbEVINkwxX3ZWUXctOU5GZ1NCZ2l5MUxfY2FMTzJn?oc=5",
-      "source": "BigGo 財經",
-      "published": "2026-12-29T06:08:53+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "三星電子 (Samsung Electronics)",
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 6.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
     },
     {
       "id": "f59c2a4c6bff9402",
@@ -75,36 +54,15 @@
         "SK海力士 (SK hynix)"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 5.5,
-      "summary": "",
-      "importance": 0,
+      "summary": "新韓投資證券認為中國雲端業者資料中心擴建受阻,下修 SK 海力士記憶體出貨預估,目標價由 300 萬韓元降至 190 萬韓元,仍維持買進。若需求真的放緩,記憶體用靶材的拉貨也可能受影響。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "100188daa83d1270",
-      "title": "Samsung, SK Hynix to Skip NAND Capacity Expansion Next Year, Focus on Conversion Investment in AI High-Value Products",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1zckkzdG5WR3JxaWtBamZBSE5FbnF5aGJuMGwyUE9iaHlrVzdoTzhzTXlxLWg3N3h0ZGQ2M0dCWEMzV0JSVEVOcUZpOWRMVjJUWjVNai1HZTV5SHc3aVhxTlVJU0FNZllvZEg0d1FuMlFNZ3ZEQ1E?oc=5",
-      "source": "BigGo Finance",
-      "published": "2026-12-29T05:35:00+00:00",
-      "snippet": "",
-      "edition": "en",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.39,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "新韓:中國資料中心擴建受阻影響 SK 海力士,目標價下修至 190 萬韓元",
       "snippet_zh": ""
     },
     {
@@ -119,12 +77,13 @@
         "產業綜合:溅射靶材"
       ],
       "categories": [
+        "技術與新產品",
         "擴產與投資",
         "原物料與價格"
       ],
       "score": 4.73,
-      "summary": "",
-      "importance": 0,
+      "summary": "文章比較兩種晶圓材料:靶材約占晶圓材料 4%,門檻在 5N 純度;矽晶圓則因 157 億元擴產陷入價格戰。為媒體的產業分析,沒有新的廠商消息。",
+      "importance": 3,
       "reason": "",
       "title_zh": "靶材只佔晶圓材料百分之四卻卡在5N純度而硅片正被157億擴產拖入價格戰",
       "snippet_zh": ""
@@ -141,11 +100,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "擴產與投資"
       ],
       "score": 4.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "律師事務所就中證投服中心公開徵集歐萊新材股東投票權出具法律意見書,屬公司治理程序文件,與靶材營運無關。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材(688530):北京市中倫（上海）律師事務所關於中證中小投資者服務中心有限責任公司公開徵集廣東歐萊高新材料股份有限公司投票權的法律意見書- CFi.CN 中財網",
       "snippet_zh": ""
@@ -165,9 +125,9 @@
         "擴產與投資"
       ],
       "score": 4.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "封測廠南茂董事會通過 240 億元聯貸案,為中長期擴產備資,並投入 16.8 億元建自動倉儲大樓、以 2.278 億元取得捷創科技約 7.74% 股權。公司表示記憶體客戶擴廠帶動測試產能需求;封測擴產有助凸塊等製程的靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:南茂聯貸 240 億元,為封測擴產備資",
       "title_zh": "",
       "snippet_zh": "【時報記者葉時安臺北報導】封測廠南茂(8150)擴產、策略投資雙管齊下，受惠於記憶體客戶晶圓廠擴廠，帶動強勁測試產能需求，加上混合訊號高階測試及未來光通訊測試商機，南茂週二董事會通過斥資2.278億元參與捷創科技(7810)私募增資案，預計取得7.74%股權，強化半導體測試設備維修量能與智慧製造佈局。南茂同時通過240億元聯貸案，為中長期擴產備妥銀彈，另砸16.8億元建置自動倉儲大樓。 南茂董事會週二決議通過策略投資捷創科技，以每股134元，取得捷創私募現金增資普通股170萬股，交易總金額2.278億元，持股比重將達7.74%，深化雙方在半導體測試設備技術服務、維修量能與智慧製造系統整合領域的策略夥伴關係。 南茂董事長鄭世傑表示，受惠於記憶體客戶晶圓廠擴廠帶動強勁測試產能需求，加上混合訊號產線持續導入高階測試方案，以及未來光通訊相關測試商機開展，半導體封測產業對於設備維修量能與高階專業技術人力需求日益殷切。"
     },
@@ -183,13 +143,14 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.95,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "Fortune 報導台積電支出預估創新高,顯示 AI 資本支出熱潮將延續至 2027 年;高盛的 David Mericle 也認為 AI 仍是明年企業投資成長的主要動力。標題與摘要未列台積電的預估金額,先進製程靶材需求的方向仍偏多。",
+      "importance": 4,
+      "reason": "靶材需求:台積電支出預估創高,AI 投資熱潮延續",
+      "title_zh": "台積電支出預估創新高,1.4 兆美元 AI 資本支出熱潮將延續至 2027 年",
       "snippet_zh": ""
     },
     {
@@ -204,11 +165,12 @@
         "日月光投控 (ASE)"
       ],
       "categories": [
+        "擴產與投資",
         "原物料與價格"
       ],
       "score": 3.71,
-      "summary": "",
-      "importance": 0,
+      "summary": "日月光投控子公司台灣福雷電子向帆宣系統取得一批廠務工程,11/26 至 12/29 累計約 3.01 億元(未稅),顯示封測廠持續添購廠務設施。",
+      "importance": 3,
       "reason": "",
       "title_zh": "日月光投控:代子公司臺灣福雷電子(股)公司公告 向帆宣系統科技股份有限公司取得供營業用之廠務工程",
       "snippet_zh": "1.標的物之名稱及性質（如坐落臺中市北區ＸＸ段ＸＸ小段土地）: 供營業用之廠務工程 2.事實發生日:115/11/26~115/12/29 3.董事會通過日期: 不適用 4.其他核決日期: 核決層級:總經理核決 民國115年12月29日 5.交易單位數量（如ＸＸ平方公尺，摺合ＸＸ坪）、每單位價格及交易總金額: 交易數量：一批 每單位價格計：新臺幣300,750仟元(未稅) 累計交易總金額計：新臺幣300,750仟元(未稅) 6.交易相對人及其與公司之關係（交易相對人如屬自然人，且非公司之關 係人者，得免揭露其姓名）: 交易相對人：帆宣系統科技股份有限公司 與公司之關係：無 7.交易相對人為關係"
@@ -228,8 +190,8 @@
         "技術與新產品"
       ],
       "score": 3.7,
-      "summary": "",
-      "importance": 0,
+      "summary": "華天科技表示持續加快先進封裝技術的研發與量產,重點推進 2.5D 技術平台規模化量產;有助先進封裝用靶材需求,但沒有提供產能數字。",
+      "importance": 3,
       "reason": "",
       "title_zh": "華天科技：持續加快先進封裝技術研發與量產工作，重點推進2.5D技術平臺規模化量產",
       "snippet_zh": ""
@@ -249,8 +211,8 @@
         "擴產與投資"
       ],
       "score": 3.69,
-      "summary": "",
-      "importance": 0,
+      "summary": "股市論壇討論南亞科 3,028 億元擴產案的看法;擴產本身已於先前報導,此為個人觀點。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -270,9 +232,9 @@
         "擴產與投資"
       ],
       "score": 3.57,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "匯成真空公告定向增發募資不超過 9.55 億元,用於超精密半導體與連續式 PVD 設備產業化及補充營運資金。達產後年產 30 台超精密光學鍍膜、10 台 TGV 微孔鍍膜與 10 台連續式鍍膜設備;中國 PVD 設備供給增加,玻璃基板鍍膜也有望帶動靶材需求。",
+      "importance": 4,
+      "reason": "競爭格局:中國匯成真空募資擴產 PVD 鍍膜設備",
       "title_zh": "匯成真空公告稱，公司本次向特定對象發行股票募集資金總額不超過9.55億元，淨額擬全部用於超精密半導體及連續式PVD設備產業化項目和補充流動資金。募投項目達產後將形成年產30臺超精密光學鍍膜設備、10臺TGV微孔鍍膜設備、10臺連續式鍍膜設備的生產能",
       "snippet_zh": ""
     },
@@ -291,10 +253,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 報導,聯準會會議紀錄公布前金價跌至五週低點;金靶原料成本持續走低。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "聯準會會議紀錄公布前,金價跌至五週低點",
       "snippet_zh": ""
     },
     {
@@ -312,10 +274,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 指 2027 年各國貨幣政策方向分歧,將左右金價走勢;屬年度行情展望。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "2027 年貨幣政策分歧,金價前景不一",
       "snippet_zh": ""
     },
     {
@@ -330,13 +292,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.98,
-      "summary": "",
-      "importance": 0,
+      "summary": "Materion 股價在大漲一年後劇烈波動,12/29 盤中約 209.39 美元;晶片與國防用先進材料受關注,但估值模型顯示股價偏高。屬股市評論。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "先進材料大漲一年後,Materion 股價劇烈波動",
       "snippet_zh": ""
     },
     {
@@ -351,11 +314,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材公告聘任新的董事會秘書,另有報導指為文雅;屬人事公告,與靶材營運無直接關係。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材:歐萊新材關於聘任董事會秘書的公告",
       "snippet_zh": ""
@@ -372,11 +336,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "太平洋證券給予江豐電子買入評級;屬券商評等,標題未提供新的營運資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "太平洋：給予江豐電子買入評級",
       "snippet_zh": ""
@@ -393,34 +358,14 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材完成董事會換屆選舉,並聘任高階主管與證券事務代表;濺鍍靶廠經營團隊有變動,標題未提及策略調整。",
+      "importance": 2,
       "reason": "",
       "title_zh": "歐萊新材(688530):歐萊新材關於完成董事會換屆選舉及聘任高級管理人員、證券事務代表",
-      "snippet_zh": ""
-    },
-    {
-      "id": "8f3d182797b4ebe3",
-      "title": "欧莱新材(688530):欧莱新材关于聘任董事会秘书",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBfTDhkZktOa0llUHFMbl9wX0VJRi1wTVJmT2g2ZDJ0a2puRkdHeGFtTDVvUjc1ZmFjeEtiNmd4U2dRSEZFYWY5MFkwZEVVVVdwQ1FpLTBR?oc=5",
-      "source": "中财网",
-      "published": "2026-12-29T13:17:01+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "歐萊新材"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.94,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "歐萊新材(688530):歐萊新材關於聘任董事會秘書",
       "snippet_zh": ""
     },
     {
@@ -435,55 +380,14 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.94,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材公布 2026 年第三次臨時股東會決議,標題未說明議案內容;屬例行公司治理公告。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材(688530):歐萊新材2026年第三次臨時股東會決議",
-      "snippet_zh": ""
-    },
-    {
-      "id": "fdbd07a00bc217ea",
-      "title": "欧莱新材：聘任文雅为公司董事会秘书",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80RS03WmQyaS1PNk1aS3Z1dlR0Q3Rva3RHXzBkY2ZXVmhCZ2VTOHFUbExaV3c0RXFoc043QWFfZWdZV2U3YWM4bXEzcUh0cmZoRFhRVVFva0RHRENNbU5fU1h6Y3lhZw?oc=5",
-      "source": "东方财富",
-      "published": "2026-12-29T11:16:11+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "歐萊新材"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.93,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "歐萊新材：聘任文雅為公司董事會秘書",
-      "snippet_zh": ""
-    },
-    {
-      "id": "b2d4c7f283c12d6e",
-      "title": "欧莱新材(688530.SH)：聘任文雅为公司董事会秘书",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5qUzVmQldUR2RGdWZnVkpydV90d2V6OXBFM3FzZ0Y3S1dsU2JrNC02THdBdGVyMVQ4V1J6UlJWb1d1MUJLOEdEV2NqT2VvLUoxTVNvVm4yTS1BalhMaDRvRi1LdC1ERC12aEE?oc=5",
-      "source": "TradingView",
-      "published": "2026-12-29T11:13:34+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "歐萊新材"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.93,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "歐萊新材(688530.SH)：聘任文雅為公司董事會秘書",
       "snippet_zh": ""
     },
     {
@@ -498,11 +402,12 @@
         "隆華科技"
       ],
       "categories": [
+        "併購與合作",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "隆華科技公布對外增資涉及的部分資產與負債評估報告;屬集團內資產重整的程序文件,標題未說明是否涉及靶材業務。",
+      "importance": 2,
       "reason": "",
       "title_zh": "隆華科技:隆華科技集團（洛陽）股份有限公司擬對外增資所涉及的部分資產及負債項目資產評估報告",
       "snippet_zh": ""
@@ -519,35 +424,15 @@
         "隆華科技"
       ],
       "categories": [
+        "併購與合作",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "隆華科技公告向全資子公司劃轉資產並增資;屬集團內部的資產調整,標題未說明是否涉及靶材業務。",
+      "importance": 2,
       "reason": "",
       "title_zh": "隆華科技:關於向全資子公司劃轉資產暨增資的公告",
       "snippet_zh": ""
-    },
-    {
-      "id": "0c66947951ec513e",
-      "title": "南茂:公告本公司以租地委建方式取得不動產",
-      "link": "https://mopsov.twse.com.tw/mops/web/t05st01?co_id=8150&date=1151229&time=162459",
-      "source": "公開資訊觀測站",
-      "published": "2026-12-29T16:24:59+08:00",
-      "snippet": "1.契約種類:租地委建 2.事實發生日:115/12/29~115/12/29 3.董事會通過日期: 民國115年12月29日 4.其他核決日期: 不適用 5.契約相對人及其與公司之關係: 交易相對人：豐澤工程股份有限公司 與本公司之關係：無 6.契約主要內容（含契約總金額、預計參與投入之金額及契約起迄日期） 、限制條款及其他重要約定事項: 契約總金額：新台幣 16.8 億元(未稅)； 預計參與投入金額新台幣 16.8 億元(未稅)； 契約起迄日期依合約約定辦理；無限制條款 7.專業估價者事務所或公司名稱及其估價結果: 不適用 8.不動產估價師姓名: 不適用 9.不動產估價師開業證書字號: 不",
-      "edition": "official",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.91,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": "1.契約種類:租地委建 2.事實發生日:115/12/29~115/12/29 3.董事會通過日期: 民國115年12月29日 4.其他核決日期: 不適用 5.契約相對人及其與公司之關係: 交易相對人：豐澤工程股份有限公司 與本公司之關係：無 6.契約主要內容（含契約總金額、預計參與投入之金額及契約起迄日期） 、限制條款及其他重要約定事項: 契約總金額：新臺幣 16.8 億元(未稅)； 預計參與投入金額新臺幣 16.8 億元(未稅)； 契約起迄日期依合約約定辦理；無限制條款 7.專業估價者事務所或公司名稱及其估價結果: 不適用 8.不動產估價師姓名: 不適用 9.不動產估價師開業證書字號: 不"
     },
     {
       "id": "ddd9801084696451",
@@ -561,11 +446,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "國泰海通證券提出江豐電子 2026 年度持續督導培訓情況報告;屬例行法規文件,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "江豐電子:國泰海通證券股份有限公司關於寧波江豐電子材料股份有限公司2026年度持續督導培訓情況報告",
       "snippet_zh": ""
@@ -582,13 +468,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX 金屬 12/29 股價上漲 4.51%,收在 1,994 日圓,近一個月仍下跌 3.79%;僅為股價資訊,沒有靶材業務新消息。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬大幅反彈,收盤上漲 4.51% 至 1,994 日圓",
       "snippet_zh": ""
     },
     {
@@ -603,11 +490,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.9,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子 11 月 23 日股價上漲 2.10%;屬自動產生的股價走勢分析,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11月23日，江豐電子上漲2.10%，解碼當前機構狀態",
       "snippet_zh": ""
@@ -624,11 +512,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.86,
-      "summary": "",
-      "importance": 0,
+      "summary": "江豐電子 11 月 4 日股價上漲 20%;屬自動產生的股價走勢分析,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "江豐電子11月4日上漲20%，主力寶解析未來趨勢",
       "snippet_zh": ""
@@ -645,11 +534,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創 11 月 18 日股價上漲 6.64%;屬自動產生的股價走勢分析,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "阿石創11月18日上漲6.64%，主力寶解析未來趨勢",
       "snippet_zh": ""
@@ -666,11 +556,12 @@
         "有研新材 (GRINM)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "有研新材 11 月 4 日股價上漲 9.99%;屬自動產生的股價走勢分析,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11月4日，有研新材上漲9.99%，解碼當前機構狀態",
       "snippet_zh": ""
@@ -687,11 +578,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材 11 月 20 日股價下跌 7.82%;屬自動產生的股價走勢分析,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "11月20日，歐萊新材下跌7.82%，解碼當前機構狀態",
       "snippet_zh": ""
@@ -708,13 +600,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "原物料與價格"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "Business Insider 的 JX 金屬 ADR 股價資料頁,沒有營運消息。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬 ADR(JXAMY)股價與資料",
       "snippet_zh": ""
     },
     {
@@ -729,11 +622,12 @@
         "歐萊新材"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.85,
-      "summary": "",
-      "importance": 0,
+      "summary": "歐萊新材 11 月 24 日股價上漲 0.15%;屬自動產生的股價走勢分析,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "歐萊新材11月24日上漲0.15%，主力寶解析未來趨勢",
       "snippet_zh": ""
@@ -750,11 +644,12 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.78,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創 12 月 4 日股價下跌 5.15%;屬自動產生的股價走勢分析,沒有營運消息。",
+      "importance": 1,
       "reason": "",
       "title_zh": "12月4日，阿石創下跌5.15%，解碼當前機構狀態",
       "snippet_zh": ""
@@ -771,13 +666,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "Kitco 收盤報告指,美元走強、美國公債殖利率攀升,金價跌向 3,540 美元,白銀也回吐漲幅;金銀靶原料成本同步走低。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "美元走強、美債殖利率攀升,金價跌向 3,540 美元,白銀回吐漲幅 – Kitco 收盤報告",
       "snippet_zh": ""
     },
     {
@@ -792,13 +688,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "BCA Research 認為 2027 年金價將呈上下半年兩樣情,並以 3,300 美元為值得留意的底部。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "BCA Research:2027 年金價上下半年兩樣情,留意 3,300 美元底部",
       "snippet_zh": ""
     },
     {
@@ -813,11 +710,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.45,
-      "summary": "",
-      "importance": 0,
+      "summary": "分析師預估美元與美國經濟轉弱,看好資金流向白銀;屬行情觀點,對銀靶成本為潛在上行因素。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -834,13 +732,14 @@
         "產業綜合:スパッタリングターゲット"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.42,
-      "summary": "",
-      "importance": 0,
+      "summary": "市調業者發表 2026~2032 年高純度稀土元素全球市場報告,分為輕稀土與重稀土;摘要未提供市場規模數字。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "高純度稀土元素(HPRE)全球市場(2026~2032 年)、市場規模(輕稀土、重稀土)分析報告發布",
       "snippet_zh": ""
     },
     {
@@ -855,11 +754,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.39,
-      "summary": "",
-      "importance": 0,
+      "summary": "以 FXStreet 數據換算的印度當地金價上漲,其餘為黃金的一般介紹;沒有新的市場資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -876,34 +776,14 @@
         "設備綜合:溅射设备"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.38,
-      "summary": "",
-      "importance": 0,
+      "summary": "微博消息指株洲中車時代半導體的 PVD 設備採購案已公布中標結果,標題未列出得標廠商與金額;功率半導體廠添購 PVD 設備,後續將帶來靶材用量。",
+      "importance": 3,
       "reason": "",
       "title_zh": "株洲中車時代半導體PVD設備採購項目中標結果公佈",
-      "snippet_zh": ""
-    },
-    {
-      "id": "c79c55a4fbdc698e",
-      "title": "聯準會升息空間逐漸受限 黃金或重啟多頭行情 - 頭條新聞 - 新聞",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNXzNadWRkaUROQ2ZrdVc4cVFoSDM1MC1Yejk2SExlOWNsdFFSM0w3RWxGdkxPbDQxYzFPdnh1UjMzNWdPbzRpR0F3LXRJTXpsYnpoS2sxbmRBQ3FIeWEtV1ZaUW1wQ2ZkX19RR2JmT0ZocFJiM0JuNXluREhfOEhPbXRWTFdWNXRfbFBYbUppa3VnQQ?oc=5",
-      "source": "MoneyDJ理財網",
-      "published": "2026-12-29T02:17:00+00:00",
-      "snippet": "金拓新聞報導，GraniteShares執行長威爾·萊因德（Will Rhind）認為，2027年黃金市場可能呈現先整理、後上漲的格局。由於聯準會仍維持緊縮政策傾向，預期2027年初金價將在每盎司3,600美元以下震盪，但隨著美國進一步升息的空間逐漸受限，加上能源價格回落可能緩和通膨壓力，貨幣政策有機會在年內轉向，為黃金重新展開多頭行情創造條件。 萊因德表示：「在聯準會政策環境出現新的變化之前，黃金價格將持續在目前這些價位附近震盪。」他預期聯準會至少會在新的一年初再升息一次，但聯準會進一步延長緊縮週期的空間已經不大。目前債券殖利率接近過去20年來的最高水準，加上政府債務規模居高不下，都使聯準會在對抗通膨時面臨重大限制。 萊因德指出，2026年黃金價格劇烈反轉，主要受到伊朗戰爭引發能源供應衝擊的影響。今年初市場原本預期聯準會將積極降息，美元走弱，黃金則受惠於低利率環境而持續上漲。然而，伊朗戰爭推升能源價格，重新引發通膨疑慮，迫使聯準會改變原先政策方向，使黃金失去原本預期的貨幣政策支撐。",
-      "edition": "zh-TW",
-      "entities": [
-        "行情綜合:貴金屬"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.37,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -918,11 +798,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.37,
-      "summary": "",
-      "importance": 0,
+      "summary": "Moomoo 文章預期 2027 年貴金屬上半年承壓、下半年回升,白銀的上漲彈性大於黃金;屬行情展望。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -939,13 +820,14 @@
         "Materion"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.34,
-      "summary": "",
-      "importance": 0,
+      "summary": "Barron's 的 Materion 存託憑證(MTRN03)報價概覽頁,沒有營運消息。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion Corp. TDR 概覽(MTRN03)",
       "snippet_zh": ""
     }
   ],
