@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-mode="demo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumi 視訊交友</title>
+<meta name="claude:search" content="Lumi 是極簡風格的一對一視訊交友網站示範。可以瀏覽虛構主播、註冊會員、模擬視訊與送禮、申請儲值,並以管理員身分進入後台管理會員、主播與訂單。">
 <meta name="description" content="Lumi:極簡風格的一對一視訊交友示範網站">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,7 +13,7 @@
   <div class="age-card">
     <div class="logo big"><span class="dot"></span>Lumi</div>
     <h2>本站僅限 18 歲以上使用</h2>
-    <p class="muted">此為介面示範網站,所有主播資料皆為虛構。</p>
+    <p class="muted">主播資料皆為虛構,視訊畫面為模擬。</p>
     <div class="row gap">
       <button class="btn ghost" id="ageNo">離開</button>
       <button class="btn primary" id="ageYes">我已滿 18 歲</button>
@@ -20,6 +21,7 @@
   </div>
 </div>
 
+<p class="demo-bar demo-only" hidden>示範模式:資料只存在這個瀏覽器,請勿填寫真實個資</p>
 <header class="topbar">
   <div class="wrap bar">
     <a class="logo" href="#" data-view="home"><span class="dot"></span>Lumi</a>
@@ -32,8 +34,9 @@
     <div class="bar-right">
       <label class="search"><input id="search" type="search" placeholder="搜尋暱稱 / 標籤"></label>
       <button class="icon-btn" id="themeBtn" title="切換深淺色" aria-label="切換深淺色">◐</button>
-      <button class="points" id="pointsBtn" title="儲值"><span id="points">0</span> 點</button>
-      <button class="btn primary sm" id="loginBtn">登入</button>
+      <button class="points" id="pointsBtn" title="儲值" hidden><span id="points">0</span> 點</button>
+      <a class="btn ghost sm" id="adminLink" href="admin.html" hidden>後台</a>
+      <button class="btn primary sm" id="loginBtn">登入 / 註冊</button>
       <button class="icon-btn menu" id="menuBtn" aria-label="選單">☰</button>
     </div>
   </div>
@@ -92,9 +95,9 @@
   <section class="view" id="view-events" hidden>
     <div class="section-head"><h2>活動</h2></div>
     <div class="events">
-      <article class="event"><span class="tag">進行中</span><h3>新人首儲加贈 50%</h3><p class="muted">首次儲值任一方案,加贈點數立即入帳。</p></article>
-      <article class="event"><span class="tag">每週</span><h3>週末人氣王</h3><p class="muted">週六、日收到最多禮物的主播登上首頁推薦。</p></article>
-      <article class="event"><span class="tag">每日</span><h3>每日簽到</h3><p class="muted">每天登入領 5 點,連續 7 天再送 30 點。</p><button class="btn ghost sm" id="checkinBtn">簽到</button></article>
+      <article class="event"><span class="tag">進行中</span><h3>新會員送 100 點</h3><p class="muted">完成註冊立即入帳,可以直接開始第一通視訊。</p></article>
+      <article class="event"><span class="tag">每週</span><h3>週末人氣王</h3><p class="muted">收到最多點數的主播會登上週榜第一名。</p></article>
+      <article class="event"><span class="tag">每日</span><h3>每日簽到</h3><p class="muted">每天可領 5 點。</p><button class="btn ghost sm" id="checkinBtn">簽到</button></article>
     </div>
   </section>
 
@@ -115,7 +118,7 @@
       <a href="#" data-info="help">常見問題</a>
       <a href="#" data-info="host">成為主播</a>
     </nav>
-    <p class="muted small">18+ · 介面示範網站,主播資料與交易皆為虛構,不會收集任何個人資料或付款資訊。</p>
+    <p class="muted small">18+ · 主播資料皆為虛構,視訊畫面為模擬。</p>
   </div>
 </footer>
 
@@ -150,27 +153,73 @@
   </aside>
 </div>
 
-<!-- 登入 -->
-<dialog class="modal small-modal" id="loginModal">
-  <form method="dialog" class="form" id="loginForm">
-    <h3>歡迎來到 Lumi</h3>
-    <p class="muted small">示範用:只需取個暱稱,資料只存在你的瀏覽器。</p>
-    <label>暱稱<input id="nickInput" required maxlength="16" placeholder="例如:小明"></label>
-    <div class="seg" id="genderSeg">
-      <button type="button" class="active" data-g="m">男</button>
-      <button type="button" data-g="f">女</button>
-      <button type="button" data-g="x">不透露</button>
+<!-- 登入 / 註冊 -->
+<dialog class="modal small-modal" id="authModal">
+  <div class="form">
+    <div class="seg" id="authTabs">
+      <button type="button" class="active" data-auth="login">登入</button>
+      <button type="button" data-auth="register">註冊會員</button>
     </div>
-    <button class="btn primary block" value="ok">進入</button>
-    <button class="btn ghost block" value="cancel" formnovalidate>取消</button>
-  </form>
+    <form class="stack live-only" id="loginForm" hidden>
+      <label>Email<input name="email" type="email" required maxlength="120" autocomplete="username"></label>
+      <label>密碼<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+      <p class="err" role="alert"></p>
+      <button class="btn primary block">登入</button>
+    </form>
+    <div class="stack demo-only" id="demoLogin" hidden>
+      <p class="muted small">預覽頁不需要密碼,選一個身分就能試用。</p>
+      <button class="btn primary block" data-demo="member">以示範會員登入</button>
+      <button class="btn block" data-demo="admin">以示範管理員登入</button>
+    </div>
+    <form class="stack" id="registerForm" hidden>
+      <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label class="live-only">密碼(至少 8 個字元)<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+      <label>暱稱<input name="nick" required maxlength="16" autocomplete="nickname"></label>
+      <div class="two">
+        <label>生日<input name="birth" type="date" required autocomplete="bday"></label>
+        <label>性別<select name="gender"><option value="x">不透露</option><option value="m">男</option><option value="f">女</option></select></label>
+      </div>
+      <label class="check"><input name="agree" type="checkbox" required><span>我已滿 18 歲,並同意<a href="#" data-info="terms">服務條款</a>與<a href="#" data-info="privacy">隱私權政策</a></span></label>
+      <p class="err" role="alert"></p>
+      <button class="btn primary block">註冊並領取 100 點</button>
+    </form>
+    <button class="btn ghost block" data-close>取消</button>
+  </div>
+</dialog>
+
+<!-- 會員中心 -->
+<dialog class="modal account" id="accountModal">
+  <div class="form">
+    <div class="acc-head"><div><h3 id="accNick"></h3><p class="muted small" id="accMail"></p></div><button class="btn sm" id="logoutBtn">登出</button></div>
+    <div class="tabs" id="accTabs">
+      <button class="tab active" data-acc="profile">個人資料</button>
+      <button class="tab" data-acc="ledger">點數紀錄</button>
+      <button class="tab" data-acc="orders">儲值申請</button>
+      <button class="tab live-only" data-acc="password">修改密碼</button>
+    </div>
+    <form class="stack acc" id="acc-profile">
+      <label>暱稱<input name="nick" required maxlength="16"></label>
+      <label>性別<select name="gender"><option value="x">不透露</option><option value="m">男</option><option value="f">女</option></select></label>
+      <p class="err" role="alert"></p>
+      <button class="btn primary block">儲存</button>
+    </form>
+    <div class="acc list" id="acc-ledger" hidden></div>
+    <div class="acc list" id="acc-orders" hidden></div>
+    <form class="stack acc" id="acc-password" hidden>
+      <label>目前的密碼<input name="old" type="password" required maxlength="128" autocomplete="current-password"></label>
+      <label>新密碼(至少 8 個字元)<input name="new" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+      <p class="err" role="alert"></p>
+      <button class="btn primary block">更新密碼</button>
+    </form>
+    <button class="btn ghost block" data-close>關閉</button>
+  </div>
 </dialog>
 
 <!-- 儲值 -->
 <dialog class="modal small-modal" id="topupModal">
   <div class="form">
     <h3>儲值點數</h3>
-    <p class="muted small">示範用,不會真的扣款。</p>
+    <p class="muted small">選擇方案後會送出申請,管理員確認收款後點數才會入帳。本站尚未串接金流,不會扣款。</p>
     <div class="plans" id="plans"></div>
     <button class="btn ghost block" data-close>關閉</button>
   </div>
@@ -182,6 +231,8 @@
 </dialog>
 
 <div class="toast" id="toast"></div>
+<script src="common.js"></script>
+<script src="demo-api.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

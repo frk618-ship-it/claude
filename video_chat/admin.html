@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant" data-mode="demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lumi 管理後台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo-bar demo-only" hidden>示範模式:會員與訂單皆為虛構,變更只存在這個瀏覽器</p>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><span class="dot"></span>Lumi 後台</a>
+    <div class="bar-right">
+      <span class="muted small" id="who"></span>
+      <button class="icon-btn" id="themeBtn" aria-label="切換深淺色">◐</button>
+      <a class="btn ghost sm" href="index.html">回前台</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="gate" id="gate" hidden>
+    <h2>需要管理員權限</h2>
+    <p class="muted" id="gateMsg"></p>
+    <button class="btn primary demo-only" id="demoAdmin" hidden>以示範管理員登入</button>
+    <a class="btn primary live-only" href="index.html" hidden>到前台登入</a>
+  </div>
+  <div id="panel" hidden>
+    <div class="section-head"><h2 id="title">總覽</h2>
+      <div class="tabs admin-nav" id="tabs">
+        <button class="tab active" data-tab="stats">總覽</button>
+        <button class="tab" data-tab="users">會員</button>
+        <button class="tab" data-tab="orders">儲值審核</button>
+        <button class="tab" data-tab="hosts">主播</button>
+        <button class="tab" data-tab="log">操作紀錄</button>
+      </div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="body"></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</main>
+
+<dialog class="modal account" id="userModal"><div class="form" id="userBody"></div></dialog>
+
+<dialog class="modal account" id="hostModal">
+  <form class="form" id="hostForm">
+    <h3 id="hostTitle"></h3>
+    <div class="two">
+      <label>暱稱<input name="name" required maxlength="16"></label>
+      <label>年齡(18 以上)<input name="age" type="number" required min="18" max="99"></label>
+      <label>地區<input name="city" required maxlength="10"></label>
+      <label>分類<select name="cat"></select></label>
+      <label>每分鐘點數<input name="price" type="number" required min="1" max="10000"></label>
+      <label>狀態<select name="status"><option value="online">在線</option><option value="offline">離線</option></select></label>
+    </div>
+    <label>標籤(以逗號分隔,最多 5 個)<input name="tags" maxlength="60"></label>
+    <label>自我介紹<textarea name="bio" rows="3" required maxlength="200"></textarea></label>
+    <label class="check"><input name="is_new" type="checkbox"><span>標示為新人</span></label>
+    <label class="check"><input name="visible" type="checkbox"><span>在前台顯示(取消即下架)</span></label>
+    <p class="err" role="alert"></p>
+    <button class="btn primary block">儲存</button>
+    <button type="button" class="btn ghost block" data-close>取消</button>
+  </form>
+</dialog>
+
+<dialog class="modal small-modal" id="askModal">
+  <form class="form" id="askForm">
+    <h3 id="askTitle"></h3><p class="muted" id="askText"></p>
+    <p class="err" role="alert"></p>
+    <button class="btn primary block">確定</button>
+    <button type="button" class="btn ghost block" data-close>取消</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="common.js"></script>
+<script src="demo-api.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

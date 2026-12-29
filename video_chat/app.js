@@ -1,305 +1,243 @@
-// Lumi 視訊交友:純前端示範。主播資料為隨機產生的虛構資料,狀態存在 localStorage。
-(() => {
+// Lumi 前台。會員、點數與計費以伺服器回傳為準,這裡只負責畫面。
+(async () => {
   "use strict";
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-
-  // ---------- storage ----------
-  const store = {
-    get(k, d) { try { const v = localStorage.getItem("lumi:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem("lumi:" + k, JSON.stringify(v)); } catch {} },
-  };
-  const state = {
-    user: store.get("user", null),
-    points: store.get("points", 100),
-    favs: new Set(store.get("favs", [])),
-    cat: "全部", onlineOnly: false, sort: "hot", q: "",
-  };
-  const save = () => { store.set("user", state.user); store.set("points", state.points); store.set("favs", [...state.favs]); };
-
-  // ---------- data ----------
-  let seed = 520;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const pick = a => a[Math.floor(rnd() * a.length)];
-  const NAMES = ["小雨", "Mia", "安安", "Yuki", "晴晴", "Coco", "糖糖", "Luna", "小鹿", "Nana", "米米", "Ivy", "朵朵", "Rina", "苡晴", "Hana", "柚子", "Zoe", "芊芊", "Momo", "可可", "Sora", "語彤", "Lily"];
-  const CITIES = ["台北", "新北", "桃園", "台中", "台南", "高雄", "新竹", "宜蘭"];
-  const CATS = ["全部", "熱門", "新人", "聊天", "唱歌", "才藝", "遊戲", "旅行"];
-  const TAGS = { 聊天: ["傾聽", "幽默", "知性"], 唱歌: ["KTV", "抒情", "吉他"], 才藝: ["舞蹈", "繪畫", "鋼琴"], 遊戲: ["手遊", "Switch", "桌遊"], 旅行: ["攝影", "美食", "露營"] };
-  const BIOS = ["喜歡下班後喝杯熱可可,聽你說說今天發生的事。", "週末常去爬山拍照,可以聊旅行和美食。", "會一點吉他,心情好就唱給你聽。", "貓派,也喜歡看電影,最近在追推理劇。", "安靜的人,但打開話匣子就停不下來。"];
-  const HUES = [[350, 20], [280, 320], [200, 240], [20, 45], [160, 190], [330, 260]];
-  const STATUS = ["online", "online", "online", "busy", "offline"];
-  const hosts = NAMES.map((name, i) => {
-    const cat = pick(CATS.slice(3));
-    const h = pick(HUES);
-    return {
-      id: i + 1, name, cat, age: 20 + Math.floor(rnd() * 10), city: pick(CITIES),
-      tags: [cat, ...TAGS[cat].filter(() => rnd() > .4)].slice(0, 3),
-      status: pick(STATUS), isNew: rnd() > .78, viewers: Math.floor(rnd() * 900) + 20,
-      price: [20, 30, 40, 50, 60][Math.floor(rnd() * 5)], hot: Math.floor(rnd() * 100000),
-      joined: Math.floor(rnd() * 400), bio: pick(BIOS),
-      bg: `linear-gradient(160deg, hsl(${h[0]} 75% 70%), hsl(${h[1]} 70% 50%))`,
-    };
-  });
-  const byId = id => hosts.find(h => h.id === id);
+  const state = { user: null, hosts: [], cfg: { plans: [], gifts: [], cats: [] }, cat: "全部", onlineOnly: false, sort: "hot", q: "" };
   const STATUS_TXT = { online: "在線", busy: "通話中", offline: "離線" };
   const SILHOUETTE = '<svg viewBox="0 0 100 80" fill="#fff"><circle cx="50" cy="28" r="18"/><path d="M10 80c0-22 18-36 40-36s40 14 40 36z"/></svg>';
+  const byId = id => state.hosts.find(h => h.id === id);
+  const isFav = id => !!state.user?.favs.includes(id);
+  const attempt = async fn => { try { return await fn(); } catch (e) { toast(e.message); if (e.code === 401) setUser(null); } };
 
-  // ---------- ui helpers ----------
-  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2200); };
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const renderPoints = () => { $("#points").textContent = state.points; };
-  const renderUser = () => { $("#loginBtn").textContent = state.user ? state.user.nick : "登入"; };
+  // ---------- 會員狀態 ----------
+  function setUser(u) {
+    state.user = u;
+    $("#loginBtn").textContent = u ? u.nick : "登入 / 註冊";
+    $("#pointsBtn").hidden = !u; $("#adminLink").hidden = u?.role !== "admin";
+    if (u) setPoints(u.points);
+    $("#checkinBtn").disabled = !!u?.checked_in; $("#checkinBtn").textContent = u?.checked_in ? "今天已簽到" : "簽到";
+    renderGrid(); renderFav();
+  }
+  function setPoints(n) { if (state.user) state.user.points = n; $("#points").textContent = num(n); }
+  function needLogin() { if (state.user) return false; openAuth("login"); return true; }
+  function openAuth(tab) {
+    $$("#authTabs button").forEach(b => b.classList.toggle("active", b.dataset.auth === tab));
+    $("#registerForm").hidden = tab !== "register";
+    $("#loginForm").hidden = tab !== "login" || !LIVE;
+    $("#demoLogin").hidden = tab !== "login" || LIVE;
+    if (!$("#authModal").open) $("#authModal").showModal();
+  }
+  function signedIn({ user }, msg) { $("#authModal").close(); $("#loginForm").reset(); $("#registerForm").reset(); setUser(user); toast(msg); }
+  onSubmit($("#loginForm"), async f => { const r = await api("login", f); signedIn(r, `歡迎回來,${r.user.nick}`); });
+  onSubmit($("#registerForm"), async f => { const r = await api("register", { ...f, agree: f.agree === "on" }); signedIn(r, `歡迎,${r.user.nick}!已送出 100 點`); });
+  $$("[data-demo]").forEach(b => b.addEventListener("click", () => attempt(async () => { const r = await api("demo-login", { role: b.dataset.demo }); signedIn(r, `歡迎,${r.user.nick}`); })));
 
+  // ---------- 會員中心 ----------
+  function openAccount() {
+    const u = state.user, f = $("#acc-profile");
+    $("#accNick").textContent = u.nick; $("#accMail").textContent = `${u.email} · ${num(u.points)} 點`;
+    f.nick.value = u.nick; f.gender.value = u.gender; $(".err", f).textContent = "";
+    accTab("profile"); $("#accountModal").showModal();
+  }
+  async function accTab(name) {
+    $$("#accTabs .tab").forEach(t => t.classList.toggle("active", t.dataset.acc === name));
+    $$(".acc").forEach(p => (p.hidden = p.id !== "acc-" + name));
+    if (name !== "ledger" && name !== "orders") return;
+    const h = await attempt(() => api("history")); if (!h) return;
+    const none = '<p class="muted small">還沒有紀錄。</p>';
+    $("#acc-ledger").innerHTML = h.ledger.map(l => `<div class="item"><span>${esc(l.note)}<br><span class="muted small">${when(l.at)} · 餘額 ${num(l.balance)}</span></span><b class="${l.delta > 0 ? "plus" : ""}">${l.delta > 0 ? "+" : ""}${num(l.delta)}</b></div>`).join("") || none;
+    $("#acc-orders").innerHTML = h.orders.map(o => `<div class="item"><span>#${o.id} · ${num(o.points)} 點<br><span class="muted small">NT$ ${num(o.nt)} · ${when(o.at)}</span></span><span>${ORDER_TXT[o.status]}</span></div>`).join("") || none;
+  }
+  onSubmit($("#acc-profile"), async f => { setUser((await api("profile", f)).user); $("#accNick").textContent = state.user.nick; toast("已儲存"); });
+  onSubmit($("#acc-password"), async (f, el) => { await api("password", f); el.reset(); toast("密碼已更新,其他裝置已登出"); });
+  $("#logoutBtn").addEventListener("click", () => attempt(async () => { await api("logout", {}); $("#accountModal").close(); setUser(null); toast("已登出"); }));
+
+  // ---------- 主播列表 ----------
   function card(h) {
-    return `<article class="card" data-id="${h.id}">
-      <div class="thumb" style="background:${h.bg}">
-        <span class="initial">${esc(h.name[0])}</span>${SILHOUETTE}
+    return `<article class="card" data-id="${h.id}" tabindex="0">
+      <div class="thumb" style="background:${bg(h)}">
+        <span class="initial">${esc([...h.name][0])}</span>${SILHOUETTE}
         <span class="status ${h.status}"><i></i>${STATUS_TXT[h.status]}</span>
-        <button class="fav ${state.favs.has(h.id) ? "on" : ""}" data-fav="${h.id}" aria-label="收藏">${state.favs.has(h.id) ? "♥" : "♡"}</button>
-        ${h.isNew ? '<span class="badge-new">新人</span>' : ""}
-        ${h.status !== "offline" ? `<span class="viewers">${h.viewers} 人氣</span>` : ""}
+        <button class="fav ${isFav(h.id) ? "on" : ""}" data-fav="${h.id}" aria-label="收藏">${isFav(h.id) ? "♥" : "♡"}</button>
+        ${h.is_new ? '<span class="badge-new">新人</span>' : ""}
       </div>
       <div class="info">
-        <div class="name"><b>${esc(h.name)}</b><span class="price">${h.price} 點/分</span></div>
-        <div class="meta">${h.age} 歲 · ${h.city}</div>
-        <div class="tags">${h.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="name"><b>${esc(h.name)}</b><span class="price">${num(h.price)} 點/分</span></div>
+        <div class="meta">${h.age} 歲 · ${esc(h.city)}</div>
+        <div class="tags">${[h.cat, ...h.tags].slice(0, 3).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       </div>
     </article>`;
   }
-
-  function filtered() {
-    let list = hosts.filter(h => {
-      if (state.cat === "熱門" && h.hot < 50000) return false;
-      if (state.cat === "新人" && !h.isNew) return false;
-      if (!["全部", "熱門", "新人"].includes(state.cat) && h.cat !== state.cat) return false;
-      if (state.onlineOnly && h.status === "offline") return false;
-      if (state.q && !(h.name + h.tags.join("") + h.city).toLowerCase().includes(state.q.toLowerCase())) return false;
-      return true;
-    });
-    const order = { online: 0, busy: 1, offline: 2 };
-    const cmp = { hot: (a, b) => b.hot - a.hot, new: (a, b) => a.joined - b.joined, price: (a, b) => a.price - b.price }[state.sort];
-    return list.sort((a, b) => order[a.status] - order[b.status] || cmp(a, b));
-  }
-
   function renderGrid() {
-    const list = filtered();
-    $("#grid").innerHTML = list.map(card).join("");
-    $("#empty").hidden = list.length > 0;
-    $("#statOnline").textContent = hosts.filter(h => h.status === "online").length;
+    const q = state.q.toLowerCase(), order = { online: 0, busy: 1, offline: 2 };
+    const cmp = { hot: (a, b) => b.rank.month - a.rank.month, new: (a, b) => b.created - a.created, price: (a, b) => a.price - b.price }[state.sort];
+    const list = state.hosts.filter(h =>
+      (state.cat === "全部" || (state.cat === "新人" ? h.is_new : h.cat === state.cat)) &&
+      (!state.onlineOnly || h.status !== "offline") &&
+      (!q || [h.name, h.cat, h.city, ...h.tags].join(" ").toLowerCase().includes(q)))
+      .sort((a, b) => order[a.status] - order[b.status] || cmp(a, b));
+    $("#grid").innerHTML = list.map(card).join(""); $("#empty").hidden = list.length > 0;
+    $("#statOnline").textContent = state.hosts.filter(h => h.status === "online").length;
   }
   function renderFav() {
-    const list = hosts.filter(h => state.favs.has(h.id));
-    $("#favGrid").innerHTML = list.map(card).join("");
-    $("#favEmpty").hidden = list.length > 0;
+    const list = state.hosts.filter(h => isFav(h.id));
+    $("#favGrid").innerHTML = list.map(card).join(""); $("#favEmpty").hidden = list.length > 0;
   }
-  function renderTabs() {
-    $("#tabs").innerHTML = CATS.map(c => `<button class="tab ${c === state.cat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+  const renderTabs = () => { $("#tabs").innerHTML = ["全部", "新人", ...state.cfg.cats].map(c => `<button class="tab ${c === state.cat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join(""); };
+  function renderRank() {
+    const k = $("#rankTabs .active").dataset.r;
+    $("#rankList").innerHTML = [...state.hosts].sort((a, b) => b.rank[k] - a.rank[k] || a.id - b.id).slice(0, 15).map((h, i) => `<li data-id="${h.id}" tabindex="0">
+      <span class="no">${i + 1}</span><span class="avatar" style="background:${bg(h)}">${esc([...h.name][0])}</span>
+      <span><b>${esc(h.name)}</b><br><span class="muted small">${esc(h.city)} · ${esc([h.cat, ...h.tags].join(" / "))}</span></span>
+      <span class="tag hide-sm">${STATUS_TXT[h.status]}</span><span class="score">${num(h.rank[k])} 點</span></li>`).join("");
   }
-  function renderRank(kind = "day") {
-    const mult = { day: 1, week: 6.3, month: 24.8 }[kind];
-    const salt = { day: 0, week: 7, month: 13 }[kind];
-    const list = [...hosts].map(h => ({ h, s: Math.round(((h.hot * (1 + ((h.id * salt) % 5) / 10)) * mult) / 10) })).sort((a, b) => b.s - a.s).slice(0, 15);
-    $("#rankList").innerHTML = list.map(({ h, s }, i) => `<li data-id="${h.id}">
-      <span class="no">${i + 1}</span>
-      <span class="avatar" style="background:${h.bg}">${esc(h.name[0])}</span>
-      <span><b>${esc(h.name)}</b><br><span class="muted small">${h.city} · ${h.tags.join(" / ")}</span></span>
-      <span class="tag hide-sm">${STATUS_TXT[h.status]}</span>
-      <span class="score">${s.toLocaleString()} ♥</span></li>`).join("");
-  }
+  async function loadHosts() { state.hosts = (await api("hosts")).hosts; renderGrid(); renderFav(); renderRank(); }
 
-  // ---------- views ----------
   function show(view) {
     $$(".view").forEach(v => (v.hidden = v.id !== "view-" + view));
     $$("#nav a").forEach(a => a.classList.toggle("active", a.dataset.view === view));
-    $("#nav").classList.remove("open");
-    if (view === "fav") renderFav();
-    if (view === "rank") renderRank($("#rankTabs .active").dataset.r);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("#nav").classList.remove("open"); window.scrollTo({ top: 0 });
   }
 
-  // ---------- profile ----------
+  // ---------- 主播資料 ----------
   function openProfile(id) {
-    const h = byId(id);
+    const h = byId(id); if (!h) return;
+    const on = h.status === "online";
     $("#profileBody").innerHTML = `<button class="close" data-close aria-label="關閉">✕</button>
-      <div class="thumb" style="background:${h.bg}"><span class="initial">${esc(h.name[0])}</span>${SILHOUETTE}
+      <div class="thumb" style="background:${bg(h)}"><span class="initial">${esc([...h.name][0])}</span>${SILHOUETTE}
         <span class="status ${h.status}"><i></i>${STATUS_TXT[h.status]}</span></div>
-      <div class="body">
-        <div><h2>${esc(h.name)}</h2><p class="muted small">ID ${String(h.id).padStart(5, "0")}</p></div>
-        <p>${esc(h.bio)}</p>
-        <dl><dt>年齡</dt><dd>${h.age}</dd><dt>地區</dt><dd>${h.city}</dd><dt>專長</dt><dd>${h.tags.join("、")}</dd>
-          <dt>人氣</dt><dd>${h.hot.toLocaleString()}</dd><dt>費用</dt><dd>${h.price} 點 / 分鐘</dd></dl>
-        <div class="actions">
-          <button class="btn primary" data-call="${h.id}" ${h.status !== "online" ? "disabled" : ""}>${h.status === "online" ? "開始視訊" : STATUS_TXT[h.status] + ",稍後再試"}</button>
-          <button class="btn ghost" data-fav="${h.id}">${state.favs.has(h.id) ? "♥ 已收藏" : "♡ 收藏"}</button>
-        </div>
-      </div>`;
-    $("#profileModal").showModal();
+      <div class="body"><h2>${esc(h.name)}</h2><p>${esc(h.bio)}</p>
+        <dl><dt>年齡</dt><dd>${h.age}</dd><dt>地區</dt><dd>${esc(h.city)}</dd><dt>專長</dt><dd>${esc([h.cat, ...h.tags].join("、"))}</dd><dt>費用</dt><dd>${num(h.price)} 點 / 分鐘</dd></dl>
+        <div class="actions"><button class="btn primary" data-call="${h.id}" ${on ? "" : "disabled"}>${on ? "開始視訊" : STATUS_TXT[h.status] + ",稍後再試"}</button>
+          <button class="btn ghost" data-fav="${h.id}">${isFav(h.id) ? "♥ 已收藏" : "♡ 收藏"}</button></div></div>`;
+    if (!$("#profileModal").open) $("#profileModal").showModal();
+  }
+  async function toggleFav(id) {
+    if (needLogin()) return;
+    const on = !isFav(id), r = await attempt(() => api("fav", { id, on })); if (!r) return;
+    setUser(r.user); toast(on ? "已加入收藏" : "已取消收藏"); if ($("#profileModal").open) openProfile(id);
   }
 
-  // ---------- room ----------
-  const GIFTS = [["🌹", "玫瑰", 10], ["☕", "咖啡", 30], ["🧸", "熊熊", 88], ["💎", "鑽石", 520]];
+  // ---------- 視訊房間(對方畫面為模擬)----------
   const REPLIES = ["哈哈真的嗎?", "今天過得怎麼樣?", "我也這麼覺得耶", "你好有趣 😄", "再多說一點嘛", "謝謝你陪我聊天"];
-  let room = null;
-
-  function needLogin() {
-    if (state.user) return false;
-    toast("請先登入"); $("#loginModal").showModal(); return true;
-  }
+  let room = null, calling = false;
   function addMsg(text, cls = "") {
     const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text;
     $("#chat").append(d); $("#chat").scrollTop = $("#chat").scrollHeight;
   }
-  function spend(n) {
-    if (state.points < n) { toast("點數不足,請儲值"); openTopup(); return false; }
-    state.points -= n; save(); renderPoints(); return true;
-  }
-
-  async function startCall(id) {
-    if (needLogin()) return;
-    const h = byId(id);
-    if (state.points < h.price) { toast("點數不足一分鐘,請先儲值"); openTopup(); return; }
-    $("#profileModal").close();
-    room = { h, sec: 0, stream: null, timer: null };
-    $("#room").hidden = false; document.body.style.overflow = "hidden";
-    $("#remote").style.background = h.bg; $("#remote").className = "remote";
-    $("#remote").innerHTML = `<span class="initial">${esc(h.name[0])}</span><span class="connecting">連線中…</span>`;
-    $("#roomHost").innerHTML = `<span class="avatar" style="background:${h.bg}">${esc(h.name[0])}</span><span><b>${esc(h.name)}</b><br><small>${h.price} 點/分</small></span>`;
-    $("#timer").textContent = "00:00";
-    $("#chat").innerHTML = "";
-    addMsg(`正在與 ${h.name} 建立連線,每分鐘 ${h.price} 點`, "sys");
-    $("#camBtn").classList.remove("off"); $("#micBtn").classList.remove("off");
-    try {
-      room.stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-      $("#selfVideo").srcObject = room.stream;
-    } catch { addMsg("未開啟鏡頭,對方只會聽到 / 看到虛擬畫面", "sys"); }
-    setTimeout(() => {
-      if (!room) return;
-      $("#remote").classList.add("live"); $(".connecting", $("#remote"))?.remove();
-      addMsg(`嗨 ${state.user.nick}!很高興認識你 👋`);
-      spend(h.price);
-      room.timer = setInterval(tick, 1000);
-    }, 1400);
-  }
-  function tick() {
-    room.sec++;
-    const m = String(Math.floor(room.sec / 60)).padStart(2, "0"), s = String(room.sec % 60).padStart(2, "0");
-    $("#timer").textContent = `${m}:${s}`;
-    if (room.sec % 60 === 0 && !spend(room.h.price)) endCall();
-  }
-  function endCall() {
-    if (!room) return;
-    clearInterval(room.timer);
-    room.stream?.getTracks().forEach(t => t.stop());
-    $("#selfVideo").srcObject = null;
-    const mins = Math.ceil(room.sec / 60) || 1;
-    toast(`通話結束,共 ${$("#timer").textContent},花費約 ${mins * room.h.price} 點`);
-    room = null; $("#room").hidden = true; document.body.style.overflow = "";
-  }
-  function sendGift([icon, name, cost]) {
-    if (!room || !spend(cost)) return;
-    const d = document.createElement("div"); d.textContent = `${icon} 送出 ${name}`;
-    $("#giftFly").append(d); setTimeout(() => d.remove(), 3000);
-    addMsg(`你送出了 ${icon} ${name}(${cost} 點)`, "sys");
-    setTimeout(() => room && addMsg(`哇,謝謝你的${name}!${icon}`), 800);
-    room.h.hot += cost * 10;
-  }
-
-  // ---------- topup ----------
-  const PLANS = [[150, 150, ""], [300, 330, "+10%"], [990, 1150, "熱門"], [2990, 3600, "+20%"]];
   function openTopup() {
-    $("#plans").innerHTML = PLANS.map(([nt, pts, tag], i) => `<button class="plan" data-plan="${i}">${tag ? `<em>${tag}</em>` : ""}<b>${pts.toLocaleString()} 點</b><small>NT$ ${nt.toLocaleString()}</small></button>`).join("");
-    $("#topupModal").showModal();
+    $("#plans").innerHTML = state.cfg.plans.map((p, i) => `<button class="plan" data-plan="${i}"><b>${num(p.points)} 點</b><small>NT$ ${num(p.nt)}</small></button>`).join("");
+    if (!$("#topupModal").open) $("#topupModal").showModal();
+  }
+  async function spend(fn) {
+    try { return await fn(); } catch (e) { if (e.code === 402) openTopup(); toast(e.code === 402 ? "點數不足,請先儲值" : e.message); if (e.code === 401) setUser(null); }
+  }
+  async function startCall(id) {
+    if (calling || room || needLogin()) return;
+    calling = true;
+    const h = byId(id), r = await spend(() => api("call/start", { id })); calling = false;
+    if (!r) return;
+    setPoints(r.points); $("#profileModal").close();
+    const my = room = { h, start: Date.now(), stream: null };
+    $("#room").hidden = false; document.body.style.overflow = "hidden";
+    $("#remote").style.background = bg(h); $("#remote").className = "remote live";
+    $("#remote").innerHTML = `<span class="initial">${esc([...h.name][0])}</span>`;
+    $("#roomHost").innerHTML = `<span class="avatar" style="background:${bg(h)}">${esc([...h.name][0])}</span><span><b>${esc(h.name)}</b><br><small>${num(h.price)} 點/分</small></span>`;
+    $("#timer").textContent = "00:00"; $("#chat").innerHTML = ""; $("#camBtn").classList.remove("off"); $("#micBtn").classList.remove("off");
+    addMsg(`已接通 ${h.name},每分鐘 ${num(h.price)} 點`, "sys"); addMsg(`嗨 ${state.user.nick}!很高興認識你 👋`);
+    let beatAt = 0;
+    room.timer = setInterval(async () => {
+      const s = Math.floor((Date.now() - my.start) / 1000);
+      $("#timer").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      const slot = Math.floor(s / 15); if (slot === beatAt) return; beatAt = slot;
+      try {
+        const b = await api("call/beat", {}); if (room !== my) return;
+        setPoints(b.points); if (!b.active) { closeRoom(); toast("點數用完或連線中斷,通話已結束"); }
+      } catch (e) { if (room === my && e.code) { closeRoom(); toast(e.message); } }
+    }, 1000);
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      if (room !== my) return st.getTracks().forEach(t => t.stop()); // 授權前就掛斷
+      my.stream = st; $("#selfVideo").srcObject = st;
+    } catch { if (room === my) addMsg("未開啟鏡頭", "sys"); }
+  }
+  function closeRoom() {
+    if (!room) return;
+    clearInterval(room.timer); room.stream?.getTracks().forEach(t => t.stop()); $("#selfVideo").srcObject = null;
+    room = null; $("#room").hidden = true; document.body.style.overflow = ""; attempt(loadHosts);
+  }
+  async function endCall() {
+    if (!room) return;
+    const time = $("#timer").textContent, r = attempt(() => api("call/end", {}));
+    room.ending = true; const res = await r; closeRoom();
+    if (res) { setPoints(res.points); toast(`通話結束 ${time}` + (res.cost ? `,視訊花費 ${num(res.cost)} 點` : "")); }
+  }
+  async function sendGift(i) {
+    if (!room) return;
+    const [icon, name, cost] = state.cfg.gifts[i], r = await spend(() => api("gift", { gift: i })); if (!r || !room) return;
+    setPoints(r.points);
+    const d = document.createElement("div"); d.textContent = `${icon} 送出 ${name}`; $("#giftFly").append(d); setTimeout(() => d.remove(), 3000);
+    addMsg(`你送出了 ${icon} ${name}(${cost} 點)`, "sys"); setTimeout(() => room && addMsg(`哇,謝謝你的${name}!${icon}`), 800);
   }
 
   const INFO = {
-    terms: ["服務條款", "本站為介面示範,不提供真實的視訊或交易服務。使用者需年滿 18 歲,並應尊重每一位聊天對象。"],
-    privacy: ["隱私權政策", "本示範不會上傳任何資料。暱稱、點數與收藏只存在你的瀏覽器(localStorage);鏡頭畫面只在本機預覽,不會傳送到任何地方。"],
-    help: ["常見問題", "Q:如何開始視訊?<br>A:登入後點選在線主播,按「開始視訊」。<br><br>Q:點數如何計算?<br>A:接通時先扣第一分鐘,之後每滿一分鐘扣一次。"],
-    host: ["成為主播", "示範網站暫不開放主播申請。"],
+    terms: ["服務條款", "使用者需年滿 18 歲,並應尊重每一位聊天對象。違反規範的帳號可能被停權。點數僅供站內使用。"],
+    privacy: ["隱私權政策", LIVE ? "註冊時會儲存 Email、暱稱、性別、生日,以及加密雜湊後的密碼;使用時會記錄點數異動、儲值申請與通話時間。管理員可以查看上述資料,但看不到密碼。鏡頭畫面只在你的裝置預覽,不會上傳。"
+      : "目前是示範模式,所有資料只存在你的瀏覽器,不會上傳。"],
+    help: ["常見問題", "如何開始視訊?<br>登入後點選在線主播,按「開始視訊」。<br><br>點數如何計算?<br>接通時先扣第一分鐘,之後每滿一分鐘扣一次。<br><br>忘記密碼?<br>請聯絡管理員重設。"],
+    host: ["成為主播", "主播資料由管理員在後台建立,請聯絡管理員申請。"],
   };
 
-  // ---------- events ----------
+  // ---------- 事件 ----------
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-view],[data-fav],[data-call],[data-cat],[data-close],[data-plan],[data-info],[data-r],.card,.rank li");
-    if (!t) return;
-    if (t.matches("[data-view]")) { e.preventDefault(); show(t.dataset.view); return; }
-    if (t.matches("[data-fav]")) {
-      e.stopPropagation();
-      const id = +t.dataset.fav;
-      state.favs.has(id) ? state.favs.delete(id) : state.favs.add(id); save();
-      toast(state.favs.has(id) ? "已加入收藏" : "已取消收藏");
-      renderGrid(); if (!$("#view-fav").hidden) renderFav();
-      if ($("#profileModal").open) openProfile(id);
-      return;
-    }
-    if (t.matches("[data-call]")) { startCall(+t.dataset.call); return; }
-    if (t.matches("[data-cat]")) { state.cat = t.dataset.cat; renderTabs(); renderGrid(); return; }
-    if (t.matches("[data-close]")) { t.closest("dialog").close(); return; }
-    if (t.matches("[data-plan]")) {
-      const [, pts] = PLANS[+t.dataset.plan]; state.points += pts; save(); renderPoints();
-      $("#topupModal").close(); toast(`已儲值 ${pts} 點(示範)`); return;
-    }
-    if (t.matches("[data-info]")) { e.preventDefault(); const [h, b] = INFO[t.dataset.info]; $("#infoBody").innerHTML = `<h3>${h}</h3><p class="muted">${b}</p>`; $("#infoModal").showModal(); return; }
-    if (t.matches("[data-r]")) { $$("#rankTabs .tab").forEach(x => x.classList.toggle("active", x === t)); renderRank(t.dataset.r); return; }
-    if (t.matches(".card, .rank li")) openProfile(+t.dataset.id);
+    const t = e.target.closest("[data-view],[data-fav],[data-call],[data-cat],[data-plan],[data-info],[data-r],[data-acc],[data-auth],[data-gift],.card,.rank li"); if (!t) return;
+    const d = t.dataset;
+    if (d.view) { e.preventDefault(); show(d.view); }
+    else if (d.fav) toggleFav(+d.fav);
+    else if (d.call) startCall(+d.call);
+    else if (d.cat) { state.cat = d.cat; renderTabs(); renderGrid(); }
+    else if (d.plan) attempt(async () => { await api("topup", { plan: +d.plan }); $("#topupModal").close(); toast("已送出儲值申請,等待管理員確認"); });
+    else if (d.info) { e.preventDefault(); const [h, b] = INFO[d.info]; $("#infoBody").innerHTML = `<h3>${h}</h3><p class="muted">${b}</p>`; $("#infoModal").showModal(); }
+    else if (d.r) { $$("#rankTabs .tab").forEach(x => x.classList.toggle("active", x === t)); renderRank(); }
+    else if (d.acc) accTab(d.acc);
+    else if (d.auth) openAuth(d.auth);
+    else if (d.gift) sendGift(+d.gift);
+    else if (d.id) openProfile(+d.id);
   });
-  $$("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
-
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches(".card, .rank li")) openProfile(+e.target.dataset.id);
+    if (e.key === "Escape" && room && !$("dialog[open]")) endCall();
+  });
   $("#search").addEventListener("input", e => { state.q = e.target.value.trim(); renderGrid(); if ($("#view-home").hidden) show("home"); });
   $("#onlineOnly").addEventListener("change", e => { state.onlineOnly = e.target.checked; renderGrid(); });
   $("#sort").addEventListener("change", e => { state.sort = e.target.value; renderGrid(); });
   $("#menuBtn").addEventListener("click", () => $("#nav").classList.toggle("open"));
   $("#pointsBtn").addEventListener("click", openTopup);
+  $("#loginBtn").addEventListener("click", () => (state.user ? openAccount() : openAuth("login")));
   $("#randomBtn").addEventListener("click", () => {
-    const on = hosts.filter(h => h.status === "online");
-    if (on.length) openProfile(on[Math.floor(Math.random() * on.length)].id);
+    const on = state.hosts.filter(h => h.status === "online");
+    if (on.length) openProfile(on[Math.floor(Math.random() * on.length)].id); else toast("目前沒有在線主播");
   });
-  $("#loginBtn").addEventListener("click", () => {
-    if (state.user) { if (confirm(`登出 ${state.user.nick}?`)) { state.user = null; save(); renderUser(); } return; }
-    $("#loginModal").showModal();
-  });
-  $$("#genderSeg button").forEach(b => b.addEventListener("click", () => $$("#genderSeg button").forEach(x => x.classList.toggle("active", x === b))));
-  $("#loginModal").addEventListener("close", () => {
-    if ($("#loginModal").returnValue !== "ok") return;
-    const nick = $("#nickInput").value.trim(); if (!nick) return;
-    state.user = { nick, g: $("#genderSeg .active").dataset.g }; save(); renderUser();
-    toast(`歡迎,${nick}!送你 100 點體驗金已在帳戶中`);
-  });
-  $("#checkinBtn").addEventListener("click", () => {
-    if (needLogin()) return;
-    const today = new Date().toDateString();
-    if (store.get("checkin") === today) return toast("今天已經簽到過了");
-    store.set("checkin", today); state.points += 5; save(); renderPoints(); toast("簽到成功 +5 點");
-  });
-  $("#themeBtn").addEventListener("click", () => {
-    const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = dark ? "light" : "dark"; store.set("theme", document.documentElement.dataset.theme);
-  });
-
-  // room controls
+  $("#checkinBtn").addEventListener("click", () => { if (!needLogin()) attempt(async () => { setUser((await api("checkin", {})).user); toast("簽到成功 +5 點"); }); });
   $("#hangBtn").addEventListener("click", endCall);
-  $("#camBtn").addEventListener("click", e => { const v = room?.stream?.getVideoTracks()[0]; if (v) { v.enabled = !v.enabled; e.currentTarget.classList.toggle("off", !v.enabled); } });
-  $("#micBtn").addEventListener("click", e => { const a = room?.stream?.getAudioTracks()[0]; if (a) { a.enabled = !a.enabled; e.currentTarget.classList.toggle("off", !a.enabled); } });
-  $("#gifts").innerHTML = GIFTS.map((g, i) => `<button class="gift" data-gift="${i}"><span>${g[0]}</span>${g[1]}<small>${g[2]}</small></button>`).join("");
-  $("#gifts").addEventListener("click", e => { const b = e.target.closest("[data-gift]"); if (b) sendGift(GIFTS[+b.dataset.gift]); });
+  const toggleTrack = (btn, kind) => $(btn).addEventListener("click", () => {
+    const t = room?.stream?.getTracks().find(x => x.kind === kind); if (!t) return toast("鏡頭或麥克風未開啟");
+    t.enabled = !t.enabled; $(btn).classList.toggle("off", !t.enabled);
+  });
+  toggleTrack("#camBtn", "video"); toggleTrack("#micBtn", "audio");
   $("#chatForm").addEventListener("submit", e => {
     e.preventDefault(); const v = $("#chatInput").value.trim(); if (!v || !room) return;
     addMsg(v, "me"); $("#chatInput").value = "";
     setTimeout(() => room && addMsg(REPLIES[Math.floor(Math.random() * REPLIES.length)]), 900 + Math.random() * 1200);
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && room) endCall(); });
 
-  // simulate status changes
-  setInterval(() => {
-    const h = hosts[Math.floor(Math.random() * hosts.length)];
-    h.status = pick(STATUS); h.viewers = Math.max(10, h.viewers + Math.floor(Math.random() * 60 - 30));
-    if (!$("#view-home").hidden && !room) renderGrid();
-  }, 8000);
-
-  // age gate + init
-  const theme = store.get("theme"); if (theme) document.documentElement.dataset.theme = theme;
+  // ---------- 啟動 ----------
   if (!store.get("adult")) $("#ageGate").hidden = false;
   $("#ageYes").addEventListener("click", () => { store.set("adult", true); $("#ageGate").hidden = true; });
   $("#ageNo").addEventListener("click", () => { location.href = "about:blank"; });
-  renderTabs(); renderGrid(); renderPoints(); renderUser();
+  await attempt(async () => {
+    state.cfg = await api("config"); renderTabs();
+    $("#gifts").innerHTML = state.cfg.gifts.map((g, i) => `<button class="gift" data-gift="${i}"><span>${esc(g[0])}</span>${esc(g[1])}<small>${g[2]}</small></button>`).join("");
+    const { user } = await api("me"); await loadHosts(); setUser(user);
+  });
+  setInterval(() => { if (!room && !document.hidden) loadHosts().catch(() => {}); }, 20000);
 })();
