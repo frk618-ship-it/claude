@@ -19,6 +19,8 @@ from datetime import datetime, time, timedelta, timezone
 from typing import Callable
 from zoneinfo import ZoneInfo
 
+from .futures import closes, followed_contract
+
 log = logging.getLogger(__name__)
 
 Fetcher = Callable[[str], bytes]
@@ -110,6 +112,22 @@ def parse_settlements(data: bytes, settle: str) -> list[tuple[str, float]]:
     return sorted(out.items())
 
 
+def same_contract_prev(spec: MetalSpec, data: bytes, series: list[tuple[str, float]], fetch: Fetcher) -> float:
+    """The settlement before the newest one, read from the contract the newest one belongs to.
+
+    On the day the continuous symbol rolls, its previous settlement is still the old contract's.
+    """
+    (prev_day, prev), (day, _) = series[-2:]
+    due = datetime.combine(datetime.fromisoformat(day), time.fromisoformat(spec.settle), tzinfo=NY)
+    until = {t: c for t, c in closes(data).items() if datetime.fromtimestamp(t, tz=NY) + BAR <= due}
+    found = followed_contract(spec.yahoo, until, "5m", "10d", fetch)
+    own = dict(parse_settlements(found[1], spec.settle)).get(prev_day) if found else None
+    if own is None:
+        log.warning("metal quote %s: contract of %s unknown, change may cross a roll", spec.name, spec.yahoo)
+        return prev
+    return own
+
+
 def fetch_quote(spec: MetalSpec, fetch: Fetcher) -> Quote | None:
     sources = []
     if spec.settle and spec.yahoo:
@@ -120,7 +138,8 @@ def fetch_quote(spec: MetalSpec, fetch: Fetcher) -> Quote | None:
         sources.append(("Yahoo Finance", yahoo_url(spec.yahoo), parse_yahoo))
     for label, url, parse in sources:
         try:
-            series = parse(fetch(url))
+            data = fetch(url)
+            series = parse(data)
         except Exception as exc:  # try the next source
             log.warning("metal quote %s from %s failed: %s", spec.name, label, exc)
             continue
@@ -129,6 +148,11 @@ def fetch_quote(spec: MetalSpec, fetch: Fetcher) -> Quote | None:
             continue
         date, price = series[-1]
         prev = series[-2][1] if len(series) > 1 else None
+        if prev and spec.settle and "interval=5m" in url:
+            try:
+                prev = same_contract_prev(spec, data, series, fetch)
+            except Exception as exc:  # keep the continuous symbol's own settlement
+                log.warning("metal quote %s: contract lookup failed: %s", spec.name, exc)
         return Quote(spec.name, spec.code, round(price, 2), prev and round(prev, 2), date, spec.unit, label)
     return None
 

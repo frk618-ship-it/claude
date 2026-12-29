@@ -341,3 +341,27 @@ def test_sender_falls_back_to_smtp_user_when_from_is_not_an_address():
     assert resolve_sender({**env, "ALERT_EMAIL_FROM": "靶材預警 <SMTP_USER>"}) == "靶材預警 <bot@gmail.com>"
     assert resolve_sender({**env, "ALERT_EMAIL_FROM": "預警 <a@corp.com>"}) == "預警 <a@corp.com>"
     assert resolve_sender(env) == "bot@gmail.com"
+
+
+def test_daily_change_stays_on_one_contract():
+    """SI=F: live price of the March contract, daily history of the expiring December one."""
+    from metal_alert.engine import previous_close
+
+    hour = [Bar(T0 + 3600 * k, c, c, c, c) for k, c in enumerate([42.0, 42.1, 42.2, 42.4])]
+    december = [Bar(b.ts, *[b.close * 0.99] * 4) for b in hour]
+    days = lambda *cs: [Bar(T0 - 86400 * (len(cs) - 1 - i), c, c, c, c) for i, c in enumerate(cs)]
+
+    def fetch(url):
+        if "interval=1d" in url:
+            assert "SIH" in url
+            return chart_json(days(42.75, 41.89, 42.4))
+        if "SIH" in url:
+            return chart_json(hour[:-1] + [Bar(hour[-1].ts, 42.5, 42.5, 42.5, 42.5)])   # the live bar moved on
+        if "SIZ" in url:
+            return chart_json(december)
+        raise OSError("404")
+
+    stitched = days(42.42, 41.55, 42.4)
+    assert previous_close("SI=F", hour, stitched, fetch) == 41.89             # not 41.55, a false +0.8%
+    assert previous_close("SI=F", hour, stitched, lambda url: chart_json(december)) is None
+    assert previous_close("OTHER", hour, stitched, fetch) == 41.55

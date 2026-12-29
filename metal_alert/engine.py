@@ -10,12 +10,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from target_news_agent.futures import CONTRACTS, followed_contract
+
 from . import alerts as al
 from . import silver_ai
 from .config import Config
 from .forecast import NY, VOL_HALF_LIFE, blend_sigma, forecast, long_run_sigma, next_weekdays
 from .signals import analyse
-from .yahoo import Fetcher, fetch_bars, http_fetch
+from .yahoo import Bar, Fetcher, fetch_bars, http_fetch
 
 log = logging.getLogger(__name__)
 
@@ -69,6 +71,26 @@ def _forecast(spec, daily, data_dir: Path | None) -> dict | None:
     return f
 
 
+def previous_close(symbol: str, bars: list[Bar], daily: list[Bar], fetch: Fetcher) -> float | None:
+    """Close of the session before the newest daily bar, from the contract the newest price belongs to.
+
+    The daily history of ``SI=F`` style symbols is the expiring contract, about 1% away from the live
+    price, so for those an unknown contract gives None (no daily change) rather than a false move.
+    """
+    if len(daily) < 2:
+        return None
+    if symbol not in CONTRACTS:
+        return daily[-2].close
+    found = followed_contract(symbol, {b.ts: b.close for b in bars}, "1h", "5d", fetch)
+    if not found:
+        log.warning("%s: contract unknown, daily change left out", symbol)
+        return None
+    own, _ = fetch_bars(found[0], "1d", "1mo", fetch, 1)
+    day = lambda ts: datetime.fromtimestamp(ts, timezone.utc).astimezone(NY).date()
+    before = [b.close for b in own if day(b.ts) == day(daily[-2].ts)]
+    return before[-1] if before else None
+
+
 def collect(cfg: Config, fetch: Fetcher = http_fetch, retries: int = 2,
             data_dir: Path | None = None) -> tuple[list[dict], list[str]]:
     metals, errors = [], []
@@ -81,6 +103,12 @@ def collect(cfg: Config, fetch: Fetcher = http_fetch, retries: int = 2,
                 log.warning("%s daily bars unavailable: %s", spec.symbol, exc)
                 daily = []
             a = analyse(spec, bars, daily, cfg)
+            try:
+                prev = previous_close(spec.symbol, bars, daily, fetch)
+            except Exception as exc:
+                log.warning("%s daily change unavailable: %s", spec.symbol, exc)
+                prev = None
+            a["change_day"] = round((a["price"] / prev - 1) * 100, 2) if prev else None
             try:
                 a["forecast"] = _forecast(spec, daily, data_dir)
             except Exception as exc:  # the alert itself does not depend on the forecast

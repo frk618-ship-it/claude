@@ -1837,3 +1837,31 @@ def test_widget_feed_keeps_the_last_rated_report(tmp_path):
     report("2026-12-26", 0, 0)          # collected this morning, not rated yet
     feed = json.loads(write_widget_feed(tmp_path).read_text(encoding="utf-8"))
     assert feed["date"] == "2026-12-25" and [(n["head"], n["side"]) for n in feed["news"]] == [("新廠裝機", "靶材需求"), ("T1", "")]
+
+
+def test_metal_change_on_a_roll_day_stays_on_one_contract():
+    """PL=F moved from January to April on 12/28: compare April with April."""
+    from zoneinfo import ZoneInfo
+
+    from target_news_agent.metals import MetalSpec, fetch_quote
+
+    def bars(closes):
+        times = ["2026-12-24T12:55", "2026-12-24T13:00", "2026-12-28T12:50", "2026-12-28T12:55", "2026-12-28T13:00", "2026-12-28T17:00"]
+        ts = [int(datetime.fromisoformat(t).replace(tzinfo=ZoneInfo("America/New_York")).timestamp()) for t in times]
+        return json.dumps({"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"close": closes}]}}]}}).encode()
+
+    january = [1375.0, 1375.5, 1366.0, 1366.5, 1366.9, 1370.0]
+    april = [1379.9, 1380.2, 1364.0, 1364.5, 1365.0, 1368.0]
+    charts = {"PL=F": january[:2] + april[2:], "PLF27": january, "PLJ27": april}
+
+    def fetch(url):
+        for name, closes in charts.items():
+            if name in url:
+                return bars(closes)
+        raise OSError("404")
+
+    spec = MetalSpec("鉑金", "Pt", yahoo="PL=F", settle="13:05")
+    q = fetch_quote(spec, fetch)
+    assert (q.price, q.prev, q.date, q.to_dict()["change_pct"]) == (1365.0, 1380.2, "2026-12-28", -1.1)
+    del charts["PLJ27"]                       # contract unavailable: the continuous symbol's own figure
+    assert fetch_quote(spec, fetch).prev == 1375.5
