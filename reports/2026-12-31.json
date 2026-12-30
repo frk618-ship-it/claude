@@ -2,87 +2,22 @@
   "generated": "2026-12-31T07:28:29.954092+08:00",
   "days": 7,
   "digest": {
-    "overview": "本期蒐集 41 則,其中新聞與公司公告 32 則;報導最多的是 南茂(10 則)、台積電(6 則)、SK海力士(3 則)、JX金屬(3 則)。依主題:擴產與投資 16 則、產業動態 9 則、客戶與供應鏈 4 則、營收與財報 2 則、原物料與價格 1 則。",
+    "overview": "記憶體與封測的擴產腳步仍在加快。SK 海力士公告向 ASML 採購 9.3135 兆韓元的 DUV 設備,未來兩年陸續進廠;南茂簽下 240 億元聯貸,前三季資本支出年增 60.6%。台積電 2027 年資本支出傳上看 800 億美元,但外資也提醒設備短缺可能限制產能,1/14 法說會將是關鍵。貴金屬方面,聯準會會議紀錄偏鷹派,12/30 結算價全面下跌:黃金跌 0.84% 至 3,534.3 美元,白銀跌 2.15% 至 40.58 美元,鉑金跌 1.40%,鈀金跌 3.36%。",
     "key_trends": [
-      "擴產與投資(16 則):【即時新聞】南茂科技(IMOS)獲240億元聯貸案，資金挹注擴充產能與收購廠房！-川爺講美股",
-      "產業動態(9 則):通富微電:關於使用募集資金置換預先已投入募投項目自籌資金的公告",
-      "客戶與供應鏈(4 則):【即時新聞】臺積電獲大摩喊出3088元目標價，預期明年資本支出達850億美元！",
-      "營收與財報(2 則):臺積電法說2027開年登場！外資：資本支出不變、營收恐低預期"
+      "SK 海力士大舉採購 DUV,為記憶體擴產備機",
+      "南茂聯貸到位,封測擴產加速並布局矽光子",
+      "台積電 2027 年資本支出預估集中在 800 億美元以上",
+      "聯準會偏鷹,貴金屬全面走低"
     ],
     "watch_points": [
-      "【即時新聞】南茂科技(IMOS)獲240億元聯貸案，資金挹注擴充產能與收購廠房！-川爺講美股(CMoney投資網誌)",
-      "不拚擴產、拚升級 三星與SK海力士擬聚焦NAND製程轉換(DIGITIMES)",
-      "【即時新聞】SK海力士砸70億美元向艾司摩爾(ASML)買曝光機，擴充AI晶片產能抗衡三星(CMoney投資網誌)"
+      "台積電 1/14 法說會的 2027 年資本支出指引",
+      "設備交期是否拖慢晶圓廠放量",
+      "美光新加坡新廠統包工程是否證實",
+      "白銀能否守住每盎司 40 美元"
     ],
-    "source": "auto"
+    "source": "claude"
   },
   "items": [
-    {
-      "id": "693c627d8e771d37",
-      "title": "【即時新聞】南茂科技(IMOS)獲240億元聯貸案，資金挹注擴充產能與收購廠房！-川爺講美股",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdE1NMGpmVWtqVGZHTzQxakhXclotMXRBa0V2WGJQYVhjTkNhQUZnZElTSGlSUm5vdGh1NHA0SU9wU2txdGxOdnpmWDhZT21zZzk1ZXVDTXlyaUFaNWgwcmRsLVQzS0lhWTRVdFVlamVid04wajJEMUYydU5DZ3hpWFM1cw?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-30T11:53:39+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "併購與合作"
-      ],
-      "score": 5.93,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "1cbd9a7e1ce94724",
-      "title": "不拚擴產、拚升級 三星與SK海力士擬聚焦NAND製程轉換",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSnVleHFlYWlXVzJuX2U2SzhnZEdITUdYeGQ4cm05ZFhjTkNfT09RZ2llMy0wSFQ0THhUWEhNR2hYdDljU2NoeVNWRnctOGpKdkVqak5JcnBlbEJISkJRNkNHMHdKakVtbUZWaE9aU3hCeDd5akEyVlVwYUtuTDIzYm9RMTZCaXJKX2lxMEhR?oc=5",
-      "source": "DIGITIMES",
-      "published": "2026-12-30T18:43:00+00:00",
-      "snippet": "即將邁入2027年，三星電子（Samsung Electronics）與SK海力士（SK Hynix）預計將延續2026年的NAND製程轉換投資策略，而非以擴產為重心。分析認為，隨著NAND供需瓶頸逐漸緩解，兩家公司希望透過提高AI用高附加價值產品比重，... ■ 中文简体版 ■ English",
-      "edition": "zh-TW",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.47,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": "即將邁入2027年，三星電子（Samsung Electronics）與SK海力士（SK Hynix）預計將延續2026年的NAND製程轉換投資策略，而非以擴產為重心。分析認為，隨著NAND供需瓶頸逐漸緩解，兩家公司希望透過提高AI用高附加價值產品比重，... ■ 中文簡體版 ■ English"
-    },
-    {
-      "id": "45e7ba5cf8a9e5c8",
-      "title": "【即時新聞】SK海力士砸70億美元向艾司摩爾(ASML)買曝光機，擴充AI晶片產能抗衡三星",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWkFuZmV2VmRxZFRJV01memhuRzJodHhnM2dvYVo5a1g5V01NQkQ2eno3SFcwVHV1Y3VIRTdwbXUxZmNrRmtFQzNUQTM5T2NnOE45NURLdEg5blcxRzVfbkFlTGJIeHM4UldUdmhvNTNzT3hxUHc2NDJLUWJ0b0ZZWGViS2pVZXFBQ2ppQWV0QkE?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-30T17:11:52+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "SK海力士 (SK hynix)"
-      ],
-      "categories": [
-        "擴產與投資",
-        "客戶與供應鏈"
-      ],
-      "score": 5.46,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
     {
       "id": "c48bfd4bb5df3a1f",
       "title": "美光據報找亞翔統包新加坡新廠，我估占亞翔未施工工程36% 到 60%｜不預測漲跌",
@@ -99,8 +34,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.44,
-      "summary": "",
-      "importance": 0,
+      "summary": "部落格文章轉述,美光據報找亞翔統包新加坡新廠,作者自行估算約占亞翔未施工工程的 36% 到 60%。美光新加坡建廠若推進,將增加當地記憶體靶材需求;來源為個人分析,仍待證實。",
+      "importance": 3,
       "reason": "",
       "title_zh": "美光據報找亞翔統包新加坡新廠，我估佔亞翔未施工工程36% 到 60%｜不預測漲跌",
       "snippet_zh": ""
@@ -121,10 +56,10 @@
         "客戶與供應鏈"
       ],
       "score": 5.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "summary": "SK 海力士公告向 ASML 採購 9.3135 兆韓元的 DUV 曝光設備,交易期間到 2028 年底,設備將在未來兩年依生產計畫陸續進廠。這是為中長期記憶體需求預先備機,後續新增產能將帶動記憶體用靶材需求。",
+      "importance": 4,
+      "reason": "靶材需求:SK 海力士砸 9.3 兆韓元購 DUV,備戰擴產",
+      "title_zh": "SK 海力士向 ASML 採購 9.3 兆韓元 DUV 設備,為記憶體擴產備戰",
       "snippet_zh": ""
     },
     {
@@ -143,8 +78,8 @@
         "客戶與供應鏈"
       ],
       "score": 5.33,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電德州 226 億美元的 2 奈米晶圓廠預計 2027 年動工、2031 年商轉。報導引述本國投顧看法,2027 年成長動能來自 2 奈米與 CoWoS,其中 2 奈米產能預計翻倍;建廠案先前已公布,屬後續分析。",
+      "importance": 3,
       "reason": "",
       "title_zh": "臺積電鉅資德州建廠- 日報",
       "snippet_zh": "臺積電（2330）宣佈斥資226億美元於美國德州興建2奈米先進晶圓廠，預計2027年動工、2031年商轉，並申請為期10年的學區稅減免，資本支出配置相對審慎，短期尚無新增折舊壓力。 不過海外廠高營運成本仍是隱憂，公司預估2026年海外廠將稀釋毛利率近2個百分點，未來數年恐擴大至3至4個百分點，推估每年毛利恐減少約50至60億美元。因此，美國製造的差異化定價能否有效轉嫁成本，將成為維繫長期獲利能力的關鍵。 展望未來，本國投顧表示，臺積電2027年成長動能主要來自2奈米製程及CoWoS先進封裝，其中2奈米產能預計翻倍，並貢獻完整年度營收。後續聚焦12月營收及第四季法說會，觀察全年財測、資本支出及先進製程擴產進度。 ＊【權證投資必有風險，本專區資訊僅供參考，並不構成邀約、招攬或其他任何建議與推薦，請讀者審慎為之】 相關新聞 您可能感興趣的話題"
@@ -161,12 +96,13 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "營收與財報",
         "客戶與供應鏈"
       ],
       "score": 4.88,
-      "summary": "",
-      "importance": 0,
+      "summary": "台積電 2027/1/14 舉行法說會。美系外資預期明年資本支出不變,但設備短缺恐限制晶圓產能,營收年增 34% 將低於市場共識;設備交期可能成為先進製程靶材放量的限制。",
+      "importance": 3,
       "reason": "",
       "title_zh": "臺積電法說2027開年登場！外資：資本支出不變、營收恐低預期",
       "snippet_zh": "晶圓代工龍頭臺積電（2330）即將於2027年1月14日舉行法說會，面對AI產業雜音不斷、地緣政治等風險，法說會釋出的產業展望、業績等備受關注，美系外資指出，重申臺積電明年資本支出不變、毛利率仍在60%以上，不過，因設備短缺恐限制晶圓產能，明年營收年增34%低於市場共識。"
@@ -186,9 +122,9 @@
         "擴產與投資"
       ],
       "score": 4.43,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "南茂前三季資本支出 46.9 億元、年增 60.6%,9 月底已簽約未認列的資本支出達 34.43 億元,為去年底的 2.6 倍。新增產能主要配合客戶需求預估與長期供貨協議,擴產有訂單基礎,有助凸塊等封測製程的靶材用量。",
+      "importance": 4,
+      "reason": "靶材需求:南茂前三季資本支出年增六成,封測擴產加速",
       "title_zh": "",
       "snippet_zh": "南茂今年已加快資本支出。財報顯示，前三季購置不動產、廠房及設備的現金支出46.9億元，較去年同期的29.21億元增加60.6%。截至9月底，已簽約但尚未認列的資本支出達34.43億元，較去年底13.21億元增加逾1.6倍。 擴產背後是記憶體與高階測試需求。南茂第三季營收84.01億元，年增36.7%，創歷史新高，毛利率升至21.7%。公司指出，新增產能主要配合客戶需求預估及長期供貨協議。29日另宣佈擬斥資2.28億元入股捷創科技(7810-TW)，並透過長期服務合約優先取得測試設備維修服務，縮短停機時間。 今年前三季南茂營業現金流入27.18億元，已低於同期購置廠房設備的現金支出。9月底現金及約當現金約99.26億元，較去年底減少49.33億元。新聯貸可增加後續擴產的資金彈性，實際動撥金額及各項投資配置尚未公佈。"
     },
@@ -207,94 +143,10 @@
         "擴產與投資"
       ],
       "score": 4.43,
-      "summary": "",
-      "importance": 0,
+      "summary": "文章指通富微電先以自有資金投入 4.4 億元,再以募資補上,三條封測擴產線的進度受 AMD 與記憶體客戶帳期影響;中國封測擴產持續,但資金週轉是變數。",
+      "importance": 3,
       "reason": "",
       "title_zh": "通富微電先花四億四再補票 封測三線擴產卡在AMD與存儲的賬期上",
-      "snippet_zh": ""
-    },
-    {
-      "id": "a1296cc729401bd0",
-      "title": "南茂完成240億元聯貸案簽署，擴充產能並布局矽光子-財經焦點情報站",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQV96bURaQkVxNE41MlhIYUp3VURBUTk2RWM0RFJ1dno4Mm10YVRGNmxqeUxET1dxS2c1b3V3b3NwUEQyTS1LRU5aRkMyczEyOHg4SkN2ZUhNak9qSWpGVWx1WEtpTkpKbXRLZERFSXF0Y1FpTmM2UlN1eUNhdEFSeVRn?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-30T10:07:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "南茂完成240億元聯貸案簽署，擴充產能並佈局矽光子-財經焦點情報站",
-      "snippet_zh": ""
-    },
-    {
-      "id": "0780d8093ae787ba",
-      "title": "TWA00 加權指數- 南茂獲銀行團240億聯貸擴產布局矽光子- 股市爆料同學會",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5vWmFvT01kYlR3VXhOV2FKMkhBVmllQlNzd3FRcFRvVElEekZ6Z3ZoYjlVZHo2YkFzTWJNT1g4dzRMeE93ZXk2TndDREVaUDBDNF9NRERXbGg?oc=5",
-      "source": "CMoney",
-      "published": "2026-12-30T10:02:45+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "TWA00 加權指數- 南茂獲銀行團240億聯貸擴產佈局矽光子- 股市爆料同學會",
-      "snippet_zh": ""
-    },
-    {
-      "id": "2fea6197724d8818",
-      "title": "8銀行助攻封測大廠！ 南茂240億元聯貸超額募集擴產搶攻AI與矽光子應用商機| 金融",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0ySk02NEtidzNiR21qN2lwMElhVmFBTDIzallXRDdYSkJXWVh1bi01anVHZ29lWkVzTTJMeHFwRkV3RnhZcGtyUWZDZy1yRU12V3F5OFlwYXZwZFV5?oc=5",
-      "source": "太報 TaiSounds",
-      "published": "2026-12-30T09:27:47+00:00",
-      "snippet": "由合作金庫銀行領軍，8家銀行共同投入半導體封測大廠南茂科技240億元聯貸案，並於今日（12/30）正式簽約。合庫銀指出，南茂科技除長期深耕記憶體及驅動IC兩大核心封測業務，近年也積極擴展邏輯混合訊號產品，並布局光通訊、矽光子等AI應用相關領域，持續擴大資本支出及技術布局。 合庫銀表示，南茂科技股份有限公司新臺幣240億元聯貸案於今（30）日舉行聯合授信簽約典禮儀式，由合庫銀董事長林衍茂代表授信銀行團與南茂科技董事長鄭世杰共同完成聯貸合約簽署。合庫銀表示，該聯貸案由合庫銀（兼管理銀行）、臺銀、彰銀、華南銀、國泰世華銀共同擔任主辦銀行，且獲得台新銀、北富銀，及元大銀等金融機構踴躍參貸，最終超額募集完成。 合庫銀指出，南茂科技股份有限公司成立於86年，深耕半導體封裝測試產業近30年，憑藉卓越的技術實力與穩健的經營成果，在國際市場占有重要地位。除長期深耕記憶體與驅動IC兩大核心封測業務外，近年更積極擴展邏輯混合訊號產品範疇與佈局光通訊及矽光子等AI應用相關領域，持續擴大資本支出與技術布局，展現前瞻視野與強勁的成長動能。",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.42,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": "由合作金庫銀行領軍，8家銀行共同投入半導體封測大廠南茂科技240億元聯貸案，並於今日（12/30）正式簽約。合庫銀指出，南茂科技除長期深耕記憶體及驅動IC兩大核心封測業務，近年也積極擴展邏輯混合訊號產品，並佈局光通訊、矽光子等AI應用相關領域，持續擴大資本支出及技術佈局。 合庫銀表示，南茂科技股份有限公司新臺幣240億元聯貸案於今（30）日舉行聯合授信簽約典禮儀式，由合庫銀董事長林衍茂代表授信銀行團與南茂科技董事長鄭世傑共同完成聯貸合約簽署。合庫銀表示，該聯貸案由合庫銀（兼管理銀行）、臺銀、彰銀、華南銀、國泰世華銀共同擔任主辦銀行，且獲得臺新銀、北富銀，及元大銀等金融機構踴躍參貸，最終超額募集完成。 合庫銀指出，南茂科技股份有限公司成立於86年，深耕半導體封裝測試產業近30年，憑藉卓越的技術實力與穩健的經營成果，在國際市場佔有重要地位。除長期深耕記憶體與驅動IC兩大核心封測業務外，近年更積極擴展邏輯混合訊號產品範疇與佈局光通訊及矽光子等AI應用相關領域，持續擴大資本支出與技術佈局，展現前瞻視野與強勁的成長動能。"
-    },
-    {
-      "id": "67560e9c0f13abe0",
-      "title": "南茂獲銀行團240億元聯貸 支應產能擴充 (圖)",
-      "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOZkFoelprVG1jT2dmNzg3eW5LWmZXdldFWFRuN1g0OGdZQmNGQWlnRk5RZnZZa2cxcXByS2NHYW9pUjY4SmRvZWNQYVhNZTZmY1FMWXMteV9QV3MyeXlKX2V2Ty1kMWlzRDQyOFFzZGdCNHpveHBKaDRaN2RmYkttUXI3ZUtsZ081YkNHaVlHamlkSlZpTjJ5Qkc4RDBMV29kaUhhOW85MXRVdmRoSUU5XzYwcEhMOXMtWlBfcDZLSHJNN19kSnlacWxSUTZnZ3cxOFh5aEtCV0hyRXpObU0zLUU0YXozYnlrQ05zeWhpQWxyY3I3NGllQ3U5S1BhNzlMU3Y0OXhGTDh1WmFCR1J3eFpMWmQxV2pONmZfVFVrQjJyX3NwWUE?oc=5",
-      "source": "Yahoo新聞",
-      "published": "2026-12-30T09:09:25+00:00",
-      "snippet": "將 Yahoo 設為首選來源，在 Google 上查看更多我們的精彩報導 南茂30日宣布，與合作金庫商業銀行等8家金融機構完成為期7年、總金額新台幣240億元聯合授信合約簽署，支應產能擴充並強化財務彈性，圖右為南茂董事長鄭世杰。（南茂提供） 中央社記者鍾榮峰傳真 115年12月30日 陳男向警方表示，死者小美是表妹的同學，2人常在住處附近的土地廟前遊玩，自己也因此才認識小美，案發當天晚上6點多，自己看完色情影片後，性欲難耐，便把歪腦筋動到小美身上，他前往小美家中，以去表妹家玩當藉口提出邀約，年幼的小美也不疑有他，便跟著陳男一同出門。 「清新活力・幸福鹽埔」2027鹽埔鄉跨年晚會，集結多組知名藝人及人氣歌手，結合精彩舞台演出、特色美食市集、好禮摸彩及跨年煙火，邀請民眾齊聚鹽埔，共度熱鬧歡樂的跨年夜。 2025年2月，日本大阪府八尾市一處空屋在點交時，屋主於壁櫥內發現一個沒有蓋子、大小約如衣物收納箱的金屬箱，內部被水泥填滿。大阪府警獲報趕抵現場，察覺箱內飄出微弱腐敗氣味，經掃描確認箱內有類似人影的輪廓，隨後發現一具全身木乃伊化、身高約1公尺的女童遺體，體內臟器疑似曾遭強烈外力撞擊而出血。",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
       "snippet_zh": ""
     },
     {
@@ -312,116 +164,11 @@
         "擴產與投資"
       ],
       "score": 4.41,
-      "summary": "",
-      "importance": 0,
+      "summary": "南茂 12/30 與合庫銀等 8 家金融機構簽訂 240 億元、7 年期聯貸,並超額募集完成。資金用於購置機台與廠房、擴充產能及營運週轉,公司同時布局矽光子;為前一日董事會通過聯貸案的後續。",
+      "importance": 3,
       "reason": "",
       "title_zh": "南茂獲240億元聯貸超額認購 擴充記憶體封測產能、佈局矽光子",
       "snippet_zh": "AI帶動記憶體封裝測試需求強勁成長，封測大廠南茂科技（8150）加速擴大投資佈局，今日宣佈與合作金庫銀行等八家金融機構完成總金額新臺幣240億元、為期7年的聯合授信合約簽署，資金將主要用於購置機臺設備、擴充產能、購置廠房及充實營運週轉金，強化財務彈性及長期成長動能。 南茂此次聯貸案獲銀行團熱烈響應，順利完成超額募集，由合作金庫銀行擔任主辦銀行兼管理銀行，臺灣銀行、彰化銀行、華南銀行及國泰世華銀行共同擔任主辦銀行，臺新銀行、臺北富邦銀行及元大銀行擔任參貸銀行。南茂董事長鄭世傑今日率領經營團隊，與合庫銀行董事長林衍茂及各銀行高層共同出席簽約儀式。 南茂指出，此次聯貸資金主要支應經濟部「歡迎臺商回臺投資行動方案」新投資案，透過擴充生產設備及廠房，滿足客戶日益成長的封測需求，並為未來營運及技術升級預作準備。 鄭世傑表示，南茂深耕半導體封裝測試領域近30年，持續投入技術研發及生產製造，提供客戶從晶圓凸塊製造，到記憶體IC、LCD驅動IC、邏輯及混合訊號IC等產品的一元化封裝測試服務。"
-    },
-    {
-      "id": "9162c80aeecc0bd7",
-      "title": "南茂簽240億元7年期聯貸 擴產卡位AI記憶體與矽光子",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5aajVtNy0zQnJJTlFpWVh6T2pnV2Z6X0FCVFY3TW4wbTR3NWlhTmNvSFFmanEyWUx6YVgzdmJsVWtLVzhRTEtpUUozZ2ZWS1MwczU2N2syUXpfam9TQnhTUzZ0cGNpemxGVjRyZGEzcWxWSTVVQ3AyaFF3?oc=5",
-      "source": "BigGo 財經",
-      "published": "2026-12-30T08:06:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "c9068f248028f13f",
-      "title": "南茂簽240億元聯貸案 擴產搶攻AI與矽光子商機",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9jM0hESjIwa2tSU1pQTXVFMFg1TUFFSHFNaFNodWRMaGZ0TDZBRVlmak5hOXhLNXRQVWdGbXg5dkphVldLSHZyQUV1TmxxZ3pVdUs5U091YW44TEVGUUNV0gFkQVVfeXFMTzI4a3diNVluMUotSE11TGp6TEh4aWUwRm5TbHdleUFPWk9oOW1KS2JQTlNHWkwzM1dCLVZmQndBV1k4RHI2bEdHN1pjUmZCT0s2UHJnQXlaZC05U0QzWkh6WC1jRg?oc=5",
-      "source": "自由財經",
-      "published": "2026-12-30T07:38:49+00:00",
-      "snippet": "〔記者林薏茹／台北報導〕封測廠南茂（8150）今（30）日宣布，因應AI帶動強勁的記憶體封測需求，及進一步佈局矽光子領域，已與合作金庫商業銀行等8家金融機構完成總額240億元、為期7年的聯合授信合約簽署，資金主要用於支應新投資案的機台設備購置及產能擴充，並涵蓋廠房購置及營運週轉金，以強化營運動能。 南茂指出，本次聯貸案獲銀行團熱烈響應，順利完成超額募集，由合作金庫商業銀行擔任主辦銀行兼管理銀行，臺灣銀行、彰化銀行、華南銀行及國泰世華銀行共同擔任主辦銀行，另有台新銀行、台北富邦銀行及元大銀行參貸。 請繼續往下閱讀... 南茂董事長鄭世杰表示，南茂深耕半導體封裝測試領域近30年，提供客戶從晶圓凸塊製造，到記憶體IC、LCD驅動IC及邏輯與混合訊號IC等產品的封裝及測試一元化服務，隨著AI帶動記憶體封裝測試需求強勁成長，此次聯貸資金到位，將為公司帶來更充裕的財務資源，以持續擴充產能，並投入前瞻技術。 鄭世杰指出，南茂也積極拓展邏輯與混合訊號產品組合，並布局光通訊及矽光子等領域，期望進一步帶動營收成長、優化獲利結構。",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.41,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": "〔記者林薏茹／臺北報導〕封測廠南茂（8150）今（30）日宣佈，因應AI帶動強勁的記憶體封測需求，及進一步佈局矽光子領域，已與合作金庫商業銀行等8家金融機構完成總額240億元、為期7年的聯合授信合約簽署，資金主要用於支應新投資案的機臺設備購置及產能擴充，並涵蓋廠房購置及營運週轉金，以強化營運動能。 南茂指出，本次聯貸案獲銀行團熱烈響應，順利完成超額募集，由合作金庫商業銀行擔任主辦銀行兼管理銀行，臺灣銀行、彰化銀行、華南銀行及國泰世華銀行共同擔任主辦銀行，另有臺新銀行、臺北富邦銀行及元大銀行參貸。 請繼續往下閱讀... 南茂董事長鄭世傑表示，南茂深耕半導體封裝測試領域近30年，提供客戶從晶圓凸塊製造，到記憶體IC、LCD驅動IC及邏輯與混合訊號IC等產品的封裝及測試一元化服務，隨著AI帶動記憶體封裝測試需求強勁成長，此次聯貸資金到位，將為公司帶來更充裕的財務資源，以持續擴充產能，並投入前瞻技術。 鄭世傑指出，南茂也積極拓展邏輯與混合訊號產品組合，並佈局光通訊及矽光子等領域，期望進一步帶動營收成長、優化獲利結構。"
-    },
-    {
-      "id": "9d841e1d20c1e947",
-      "title": "南茂7年240億元聯貸資金到位 AI記憶體封測擴產布局加速",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9LOGxqS0xtQVBHa3IzdUdlajdLQkpPQmRnTTJEWVIyM05FUUZwTlBvTktSUzBHOWVGRXFyQ3ZWNG1aVkZRM2RzbTVLMC1RdlhmcHJqV2dzS2ptV2F6aEN6U3puZFFka0Y3Z3dB?oc=5",
-      "source": "DIGITIMES",
-      "published": "2026-12-30T07:04:00+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "南茂7年240億元聯貸資金到位 AI記憶體封測擴產佈局加速",
-      "snippet_zh": ""
-    },
-    {
-      "id": "642e4023a93f6560",
-      "title": "南茂完成240億元聯貸，支應產能擴充需求 - 頭條新聞 - 新聞",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdGxXV19GYmFHLVg1VFBoZ3hxblo0UXl4MnNkRk5Wa3lidnRzalFnZjRGaVVXNEd2S1dCUkdnNzdnaFh0dnZ5RC1ENzZFZm5XTmlsZ3lUdnBhRHdWN3d3dFBCM2ZFd1BtbW40Si16RHpWSno3UV9HSDk5VmlEMk11XzFEanYxVUhvMjlFZkVmQV9wdw?oc=5",
-      "source": "MoneyDJ理財網",
-      "published": "2026-12-30T06:56:00+00:00",
-      "snippet": "MoneyDJ新聞 2026-12-30 14:56:50 王怡茹 發佈半導體封測廠南茂(8150)今(30)日宣布，與合作金庫銀行等8家金融機構完成總金額240億元、為期7年的聯合授信合約簽署，資金主要用於支應經濟部「歡迎臺商回臺投資行動方案」新投資案的設備購置及產能擴充需求，另將用於購置廠房及充實營運週轉金。 南茂董事長鄭世杰表示，隨AI帶動記憶體封測需求強勁，此次聯貸資金將有利公司持續擴充產能及投入新技術開發；除了既有記憶體及LCD驅動IC封測業務外，公司亦積極拓展邏輯與混合訊號IC產品線，並布局光通訊、矽光子等領域，期進一步帶動營收成長及優化獲利結構。 因應後續營運成長需求，南茂近期亦積極展開策略投資，昨日甫宣布將斥資2.278億元參與半導體設備技術服務廠捷創科技(7810)私募現金增資案，預計取得7.74%股權，雙方並簽訂長期服務合約，以強化測試設備維修量能、紓解設備工程人力缺口，並提升機台妥善率及稼動率。",
-      "edition": "zh-TW",
-      "entities": [
-        "南茂 (ChipMOS)"
-      ],
-      "categories": [
-        "擴產與投資"
-      ],
-      "score": 4.4,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
-      "snippet_zh": "MoneyDJ新聞 2026-12-30 14:56:50 王怡茹 發佈半導體封測廠南茂(8150)今(30)日宣佈，與合作金庫銀行等8家金融機構完成總金額240億元、為期7年的聯合授信合約簽署，資金主要用於支應經濟部「歡迎臺商回臺投資行動方案」新投資案的設備購置及產能擴充需求，另將用於購置廠房及充實營運週轉金。 南茂董事長鄭世傑表示，隨AI帶動記憶體封測需求強勁，此次聯貸資金將有利公司持續擴充產能及投入新技術開發；除了既有記憶體及LCD驅動IC封測業務外，公司亦積極拓展邏輯與混合訊號IC產品線，並佈局光通訊、矽光子等領域，期進一步帶動營收成長及優化獲利結構。 因應後續營運成長需求，南茂近期亦積極展開策略投資，昨日甫宣佈將斥資2.278億元參與半導體設備技術服務廠捷創科技(7810)私募現金增資案，預計取得7.74%股權，雙方並簽訂長期服務合約，以強化測試設備維修量能、紓解設備工程人力缺口，並提升機臺妥善率及稼動率。"
-    },
-    {
-      "id": "1f2d04c12c15b737",
-      "title": "【即時新聞】台積電獲大摩喊出3088元目標價，預期明年資本支出達850億美元！",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPS3I0R3ZsTnhFSEZWZmNHbHJTemRRUkNheG9GZ0UyT01yVEdiaXJGVWJIUVFfSTVqZWJCb25RZ25rd1djQ21Hamc2clEyb0twZjRlQklJOUV2enMxXzRZOFJ3MUpOYkJmSmlmeEdldUdIZjZrazdnUngtM1VGOVBYNFdiTDNPZW55c055MXJoSks?oc=5",
-      "source": "CMoney投資網誌",
-      "published": "2026-12-30T22:47:13+00:00",
-      "snippet": "",
-      "edition": "zh-TW",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "客戶與供應鏈"
-      ],
-      "score": 4.0,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "【即時新聞】臺積電獲大摩喊出3088元目標價，預期明年資本支出達850億美元！",
-      "snippet_zh": ""
     },
     {
       "id": "e10c09c0fdb7aeaa",
@@ -435,11 +182,12 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.99,
-      "summary": "",
-      "importance": 0,
+      "summary": "摩根士丹利預估台積電 2027 年資本支出指引為 800 億至 850 億美元,以中位數計年增約 30%,並認為晶圓代工需求仍將遠超過產能;與先前外資估計方向一致。",
+      "importance": 3,
       "reason": "",
       "title_zh": "臺積電 ADR 週三盤前漲逾 2% 大摩估 2027 年資本支出衝 850 億美元",
       "snippet_zh": "根據《Moomoo News》報導，晶圓代工龍頭臺灣積體電路製造公司（臺積電）ADR 週三美股盤前交易上漲超過 2%，價格達到 350 美元。 臺積電預計於 2027 年 1 月 14 日公佈 2026 年第四季財報，並同步發表 2027 年營運展望。投資銀行摩根士丹利在最新報告中預估，臺積電 2027 年資本支出——即公司用於興建新廠與採購先進設備的長期投資金額——指引區間將落在 800 億至 850 億美元之間。若以該區間中位數計算，相當於全年的資本投資金額將較前一年成長約 30%。 摩根士丹利分析，強勁的資本支出增長，意味著全球市場對臺積電晶圓代工訂單的需求，在 2027 年仍將遠超過其現有產能。產能供不應求的局面，也為該公司的獲利能力提供支撐。 在獲利指標方面，摩根士丹利預期臺積電可能將長期毛利率目標調高至 60% 以上，並將 60% 視為長期底部防線。該機構推估臺積電 2027 全年毛利率將維持在 66% 至 68% 之間，大致持平於 2026 年水準。"
@@ -456,12 +204,13 @@
         "產業綜合:溅射靶材"
       ],
       "categories": [
+        "技術與新產品",
         "原物料與價格",
         "客戶與供應鏈"
       ],
       "score": 3.91,
-      "summary": "",
-      "importance": 0,
+      "summary": "長橋的分析文章,討論 ITO 在顯示面板濺鍍靶材與太陽能透明電極的全球市場與中國國產替代;標題未提供數據或廠商消息。",
+      "importance": 2,
       "reason": "",
       "title_zh": "氧化銦錫（ITO）在顯示面板濺射靶材與光伏透明電極場景中的全球市場與國產替代分析｜長橋證券",
       "snippet_zh": ""
@@ -478,12 +227,13 @@
         "台積電 (TSMC)"
       ],
       "categories": [
+        "擴產與投資",
         "客戶與供應鏈"
       ],
       "score": 3.89,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
+      "summary": "報導指台積電 2027 年資本支出上看 800 億美元,Wedbush 認為高於市場預估,可支撐 2027 至 2028 年半導體需求。台積電持續在美國與台灣擴建晶圓廠,先進製程靶材需求可望跟著增加;實際數字待 1/14 法說會。",
+      "importance": 4,
+      "reason": "靶材需求:台積電明年資本支出傳上看 800 億美元",
       "title_zh": "臺積電資本支出料高於預期 Wedbush看好AI晶片需求可望延續至2028年",
       "snippet_zh": "AI重點 傳出臺積電2027年資本支出上看800億美元，顯示AI需求仍然強勁。 Wedbush認為該規模高於市場預估，有助支撐2027至2028年半導體需求。 臺積電ADR本季跌近25%，法說會將成檢視擴產與需求展望焦點。 臺積電傳出2027年資本支出上看800億美元，可見AI需求仍強勁。但出口管制和臺海疑慮壓抑股價，ADR第4季迄今跌約25%，1月14日法說會將是檢視擴產和需求展望的焦點。 臺積電（2330）為因應AI業者需求，將持續在美國和臺灣擴建晶圓廠，據報導2027年資本支出上看800億美元。如此一來，分析師勢得再度調高AI投資預測，華爾街在2026年已一再低估這波支出規模。 Wedbush分析師布萊森（Matt Bryson）和馬拓（Tuo Ma，音譯）指出，800億美元高於市場平均預估的743億美元，比2026年市場預估的577億美元增加38.6%。不過，臺積電尚未公佈2027年資本支出展望，財務長黃仁昭12月2日在電話會議上被問及時，也未透露數字。 兩位分析師認為，臺積電在先進晶片製造幾乎獨佔市場，又掌握廣泛客戶需求，但評估產業展望比半導體和硬體供應鏈其他業者更嚴謹。"
     },
@@ -502,31 +252,10 @@
         "營收與財報"
       ],
       "score": 3.86,
-      "summary": "",
-      "importance": 0,
+      "summary": "Pluang 指 Materion 調高 2026 年調整後獲利預測;該公司 11 月初第三季法說會已公布,屬舊訊整理。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "e6f9cbd6e29f275f",
-      "title": "TSMC reportedly plans record $80 billion capex for 2027, per Commercial Times",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rYUtNN1B4a096ZURNb2x4ajI0cEgzcjhjSElHN09aTkpoNkZHLVZmN0cxbWRYWVphcWliOUJndnFwbkdfLWduVUljeFBwa3JONmNSdlRhMUxBYnVoODNRNjJuTjhBUmlHY1FjajBB?oc=5",
-      "source": "Crypto Briefing",
-      "published": "2026-12-29T16:10:12+00:00",
-      "snippet": "TSMC reportedly plans record $80 billion capex for 2027, per Commercial Times Crypto market$1.80T−2.2%24h breadth53 up195 downBitcoin$47,797−2.8%Ethereum$1,537−2.9%Solana$59−2.1%XRP$0.747−3.2%BNB$454−2.2%Top gainersBANANA$3.93+49.6%STRK$0.063+13%GRASS$0.335+11.4%Top losersBTW$0.449−29.9%CTC$0.066−21.8%LIT$2.19−14%StocksNVDA$140−1.2%TSLA$384−0.4%AAPL$343−0.1%MSFT$462−0.4%COIN$96−1.7%",
-      "edition": "en",
-      "entities": [
-        "台積電 (TSMC)"
-      ],
-      "categories": [
-        "客戶與供應鏈"
-      ],
-      "score": 3.81,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "Materion 調高 2026 年調整後獲利預測……",
       "snippet_zh": ""
     },
     {
@@ -544,10 +273,10 @@
         "原物料與價格"
       ],
       "score": 3.3,
-      "summary": "",
-      "importance": 0,
+      "summary": "聯準會會議紀錄公布前,美債殖利率與美元堅挺,金價表現受壓;屬短線行情。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "黃金新聞:殖利率與美元堅挺,交易人等待聯準會會議紀錄,金價承壓",
       "snippet_zh": ""
     },
     {
@@ -565,10 +294,10 @@
         "原物料與價格"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "世界黃金協會預期 2027 年金價大致持穩,文章另介紹以退休帳戶投資黃金的方式;對金靶成本屬中性展望。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "世界黃金協會預期 2027 年金價持穩,投資人如何以 IRA 持有黃金",
       "snippet_zh": ""
     },
     {
@@ -583,11 +312,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "技術與新產品"
       ],
       "score": 3.29,
-      "summary": "",
-      "importance": 0,
+      "summary": "TradingView 上的 2027 年黃金技術分析教學文章,沒有新的市場資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -604,13 +334,14 @@
         "產業綜合:스퍼터링 타겟"
       ],
       "categories": [
+        "技術與新產品",
         "原物料與價格"
       ],
       "score": 3.19,
-      "summary": "",
-      "importance": 0,
+      "summary": "IndexBox 預測,先進半導體需求將帶動全球碳化鉭濺鍍靶材市場成長至 2035 年;標題未提供市場規模。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "先進半導體需求帶動,全球碳化鉭濺鍍靶材市場看升至 2035 年 - 新聞與統計",
       "snippet_zh": ""
     },
     {
@@ -628,8 +359,8 @@
         "原物料與價格"
       ],
       "score": 3.19,
-      "summary": "",
-      "importance": 0,
+      "summary": "以 FXStreet 數據換算的印度當地金價上漲,其餘為黃金的一般介紹;沒有新的市場資訊。",
+      "importance": 1,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -646,11 +377,12 @@
         "通富微電 (TFME)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.96,
-      "summary": "",
-      "importance": 0,
+      "summary": "通富微電公告以募集資金置換先前投入募投項目的自籌資金;屬擴產專案的資金作業程序。",
+      "importance": 2,
       "reason": "",
       "title_zh": "通富微電:關於使用募集資金置換預先已投入募投項目自籌資金的公告",
       "snippet_zh": ""
@@ -667,34 +399,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "JX 金屬 12/30 股價上漲 1.93%,收在 2,032.5 日圓,連兩日走高;僅為股價資訊。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "efbd98b07f617179",
-      "title": "[일본 증시] JX금속 1.93% 상승 마감, 2032.5엔 기록",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1OY3Z0eGhMMzc2cWxQX0VlblZCYV9YZ3l1dXp1TFZIQ0x3dTY5SW1WZUcxSDdzVHBjQUhIbjNCN3RmWnkxM1RiVkhpTQ?oc=5",
-      "source": "재경일보",
-      "published": "2026-12-30T10:10:07+00:00",
-      "snippet": "일본 도쿄 주식시장에서 JX금속은 전일 대비 1.93% 상승한 2,032.5엔에 거래를 마쳤다. 당일 닛케이평균주가가 0.50% 오르는 가운데 해당 종목의 주가도 견조한 흐름을 보였으며, 이날 거래량은 1,980만 4,500주로 집계됐다.",
-      "edition": "ko",
-      "entities": [
-        "JX金屬 (JX Advanced Metals)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.92,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "",
+      "title_zh": "JX 金屬續漲,收盤上漲 1.93% 至 2,032.5 日圓",
       "snippet_zh": ""
     },
     {
@@ -709,34 +421,14 @@
         "阿石創 (Acetron)"
       ],
       "categories": [
+        "併購與合作",
         "產業動態"
       ],
       "score": 2.92,
-      "summary": "",
-      "importance": 0,
+      "summary": "阿石創與福建理工大學合作,列入福建省工程碩博士聯合培養首批試點;有助靶材廠培養研發人才,短期對營運影響有限。",
+      "importance": 2,
       "reason": "",
       "title_zh": "阿石創攜手福建理工大學，共建“福建省工程碩博士聯合培養首批試點”",
-      "snippet_zh": ""
-    },
-    {
-      "id": "8cb0b7220021d0e7",
-      "title": "欧莱新材续聘文雅为董秘：全程跟进公司科创板上市系公司实控人之一_公司新闻",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5HeUVxT2I2LVB0WEltVzVONGI3NVI3UUZmZ0prWHFDRmVuZG9KWWp2cU82dHVJQXIxclFVUG5EMTdpZTBzcks1YjRFeXJMTXlvbFhsc19EOGt6dGhKa1JCaEF3?oc=5",
-      "source": "证券之星",
-      "published": "2026-12-30T07:02:39+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "歐萊新材"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.9,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "歐萊新材續聘文雅為董秘：全程跟進公司科創板上市系公司實控人之一_公司新聞",
       "snippet_zh": ""
     },
     {
@@ -751,13 +443,14 @@
         "Singulus Technologies"
       ],
       "categories": [
+        "客戶與供應鏈",
         "產業動態"
       ],
       "score": 2.88,
-      "summary": "",
-      "importance": 0,
+      "summary": "濺鍍設備商 Singulus 股價週二上漲 9.7% 至 58.80 歐元,受 SpaceX 逾 6,000 萬歐元太陽能電池產線訂單激勵,首批交貨預計 2027 年上半年;訂單先前已公布,本則以股價為主。",
+      "importance": 2,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "Singulus 因 SpaceX 訂單上漲,交貨時程才是真正考驗",
       "snippet_zh": ""
     },
     {
@@ -772,13 +465,14 @@
         "JX金屬 (JX Advanced Metals)"
       ],
       "categories": [
+        "擴產與投資",
         "產業動態"
       ],
       "score": 2.74,
-      "summary": "",
-      "importance": 0,
+      "summary": "這是 2022 年 10 月的舊聞,重新刊出:JX 金屬美國子公司在亞利桑那州 Mesa 動土興建新廠;該廠已於 2024 年 11 月啟用。",
+      "importance": 1,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "JX Nippon Mining & Metals USA 在 Mesa 動土興建新製造廠",
       "snippet_zh": ""
     },
     {
@@ -793,11 +487,12 @@
         "江豐電子 (KFMI)"
       ],
       "categories": [
+        "營收與財報",
         "產業動態"
       ],
       "score": 2.63,
-      "summary": "",
-      "importance": 0,
+      "summary": "廣發證券給予江豐電子買入評級,理由是超高純靶材居全球領先、精密零組件加速放量;屬券商觀點,未提供具體營運數字。",
+      "importance": 2,
       "reason": "",
       "title_zh": "超高純靶材全球領先，精密零部件加速放量，廣發證券：給予江豐電子“買入”評級",
       "snippet_zh": ""
@@ -814,13 +509,14 @@
         "行情綜合:Precious Metals"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "聯準會會議紀錄偏鷹派,金銀續跌,美股與原油也走低;貴金屬靶原料成本進一步下降。",
+      "importance": 3,
       "reason": "",
-      "title_zh": "",
+      "title_zh": "鷹派聯準會會議紀錄拖累美股,金銀續跌、原油重挫 – Kitco 收盤報告",
       "snippet_zh": ""
     },
     {
@@ -835,11 +531,12 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.49,
-      "summary": "",
-      "importance": 0,
+      "summary": "香港文匯報回顧今年金價大起大落,瑞銀樂觀預期明年可見 5,000 美元;屬行情展望。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
       "snippet_zh": ""
@@ -856,34 +553,14 @@
         "行情綜合:貴金屬"
       ],
       "categories": [
+        "原物料與價格",
         "產業動態"
       ],
       "score": 2.4,
-      "summary": "",
-      "importance": 0,
+      "summary": "個人市場短評,討論黃金轉弱、鉑金(白金)相對受青睞的現象;未提供產業面新資訊。",
+      "importance": 2,
       "reason": "",
       "title_zh": "",
-      "snippet_zh": ""
-    },
-    {
-      "id": "50768f4c0c540f57",
-      "title": "长电科技：公司高端先进封装平台XDFOI®系列工艺已导入生产并形成多路径方案",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9JZ0FULXRMQ25TdFFQY2hUTi1mVHV2WFNEZGdZMlQ4N2N2Z3JHZTRUWGEyLWM1V0pDeFNBSl9tVHl3RE9WSEIyQ2NYbw?oc=5",
-      "source": "新浪网",
-      "published": "2026-12-24T12:17:05+00:00",
-      "snippet": "",
-      "edition": "zh-CN",
-      "entities": [
-        "長電科技 (JCET)"
-      ],
-      "categories": [
-        "產業動態"
-      ],
-      "score": 2.08,
-      "summary": "",
-      "importance": 0,
-      "reason": "",
-      "title_zh": "長電科技：公司高端先進封裝平臺XDFOI®系列工藝已導入生產並形成多路徑方案",
       "snippet_zh": ""
     }
   ],
