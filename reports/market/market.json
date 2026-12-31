@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "prices": [
   {
    "id": "cu",
@@ -800,6 +800,12 @@
      "price": 5875,
      "source": "SMM",
      "url": "https://news.metal.com/newscontent/CIZSVXD4IGWHJPTCP6W3G4W64NFF6SLTTPWUJBI-molybdenum-oxide-tops-40-china-concentrates-hit-20-year-high-stocks-limit-uphas-the-year-end-rally-peaked"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 5885,
+     "source": "SMM",
+     "url": "https://news.metal.com/newscontent/HARXUTYH3S73EREE4JPHLKSV6F2IF65ZTFB7ULY-smm-molybdenum-weekly-review-2026-ends-wild-oxide-tops-41-china-ore-at-20-year-high-whos-squeezing"
     }
    ]
   },
@@ -845,6 +851,12 @@
      "price": 365000,
      "source": "SMM",
      "url": "https://news.metal.com/newscontent/CIZSVXD4IGWHJPTCP6W3G4W64NFF6SLTTPWUJBI-molybdenum-oxide-tops-40-china-concentrates-hit-20-year-high-stocks-limit-uphas-the-year-end-rally-peaked"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 370000,
+     "source": "SMM",
+     "url": "https://news.metal.com/newscontent/HARXUTYH3S73EREE4JPHLKSV6F2IF65ZTFB7ULY-smm-molybdenum-weekly-review-2026-ends-wild-oxide-tops-41-china-ore-at-20-year-high-whos-squeezing"
     }
    ]
   },
@@ -884,6 +896,12 @@
      "price": 38.1,
      "source": "SMM",
      "url": "https://news.metal.com/newscontent/CIZSVXD4IGWHJPTCP6W3G4W64NFF6SLTTPWUJBI-molybdenum-oxide-tops-40-china-concentrates-hit-20-year-high-stocks-limit-uphas-the-year-end-rally-peaked"
+    },
+    {
+     "date": "2026-12-31",
+     "price": 40.5,
+     "source": "SMM",
+     "url": "https://news.metal.com/newscontent/HARXUTYH3S73EREE4JPHLKSV6F2IF65ZTFB7ULY-smm-molybdenum-weekly-review-2026-ends-wild-oxide-tops-41-china-ore-at-20-year-high-whos-squeezing"
     }
    ]
   },
@@ -1083,6 +1101,14 @@
  ],
  "events": [
   {
+   "date": "2026-12-31",
+   "cat": "價格與供應",
+   "title": "鹿特丹氧化鉬突破每磅 40 美元,一週漲 2.4 美元",
+   "detail": "12/31 均價 40.50 美元;歐洲現貨短缺,智利停產與加拿大罷工影響供應。",
+   "source": "SMM",
+   "url": "https://news.metal.com/newscontent/HARXUTYH3S73EREE4JPHLKSV6F2IF65ZTFB7ULY-smm-molybdenum-weekly-review-2026-ends-wild-oxide-tops-41-china-ore-at-20-year-high-whos-squeezing"
+  },
+  {
    "date": "2026-12-30",
    "cat": "價格與供應",
    "title": "中國鉬精礦單日漲 310 元至 5,875 元/噸度,創 2005 年 5 月以來新高",
@@ -1097,6 +1123,30 @@
    "detail": "兩年內分批交付,金額為預估合約金額。",
    "source": "中央社(Yahoo 股市)",
    "url": "https://tw.stock.yahoo.com/news/sk%E6%B5%B7%E5%8A%9B%E5%A3%AB%E7%A0%B869%E5%84%84%E7%BE%8E%E5%85%83%E6%8E%A1%E8%B3%BC%E8%89%BE%E5%8F%B8%E6%91%A9%E7%88%BEduv%E8%A8%AD%E5%82%99-2%E5%B9%B4%E5%85%A7%E5%88%86%E6%89%B9%E4%BA%A4%E4%BB%98-105601349.html"
+  },
+  {
+   "date": "2026-12-30",
+   "cat": "政策",
+   "title": "美國對進口精煉銅課徵 15% 關稅,2027/1/1 生效,2028 年起升至 30%",
+   "detail": "包含銅合金;商務部未來幾週將再建議納入更多銅衍生品。",
+   "source": "SMM",
+   "url": "https://news.metal.com/newscontent/HX5QRNTP5YVXFGMV5ZCK7MQAZPJ3IREIWY4EVRQ-us-copper-cathode-tariffs-boost-metal-sentiment-platinum-and-palladium-surge-in-early-trading-smm-daily-review"
+  },
+  {
+   "date": "2026-12-30",
+   "cat": "價格與供應",
+   "title": "中國與歐洲鎢價走勢分歧,歐洲 APT 仍處高檔",
+   "detail": "12/3 鹿特丹 APT 均價每噸度 2,900 美元,較年初漲 190%;中國鎢精礦已較年內高點大幅回落。",
+   "source": "SMM",
+   "url": "https://news.metal.com/newscontent/3WJ5NXPH3ECS7A572B753DQV4P4DSJHFAAMZWDY-smm-2026-tungsten-from-record-highs-to-a-sharp-correction-in-china-will-europe-apt-premium-narrow-in-2027"
+  },
+  {
+   "date": "2026-12-30",
+   "cat": "政策",
+   "title": "美國新晶片管制生效在即,薄膜沉積設備也在限制範圍",
+   "detail": "MoneyDJ 稱 2027/1/2 自動生效(美聯社報導為 1/1);台灣業者須加強客戶與流向查核。",
+   "source": "MoneyDJ(Yahoo 股市)",
+   "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B62027%E5%B9%B4%E7%94%9F%E6%95%88-%E5%8F%B0%E5%BB%A0ai%E8%A8%82%E5%96%AE%E7%BA%8C%E5%A2%9E-%E6%9F%A5%E6%A0%B8%E6%88%90%E6%9C%AC%E8%88%87%E8%A8%AD%E5%82%99%E6%9C%8D%E5%8B%99%E6%94%B6%E5%85%A5%E6%89%BF%E5%A3%93-002600828.html"
   },
   {
    "date": "2026-12-28",
