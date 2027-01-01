@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T07:28:21.907821+08:00",
+  "generated": "2027-01-01T10:06:07.172316+08:00",
   "days": 7,
   "digest": {
     "overview": "2026 年最後一個交易日,金屬市場因美國宣布對進口精煉銅課徵關稅而全面走揚,銅靶與銅合金靶的原料成本面臨變數。12/31 結算價黃金漲 1.73% 至 3,595.3 美元,白銀漲 5.27% 至 42.72 美元,鉑金與鈀金分別大漲 6.57% 與 6.84%;不過金銀全年仍大幅下跌。擴產方面,南亞科再向應用材料採購約 30.69 億元設備,10 天內採購逼近 183 億元,2027 年 3,028 億元的資本支出預算開始落實。日月光投控也持續購置先進封裝檢測設備,並授權洽購南投土地。",
@@ -18,6 +18,27 @@
     "source": "claude"
   },
   "items": [
+    {
+      "id": "e0dcb0c40de95293",
+      "title": "Gold price will rise to $4,500/oz in 2027, silver will reach $56/oz as inflation cools and the Fed pauses – J.P. Morgan",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQjE3bXJ5R1hudE5sRll3cGMxNjBMOXRKZnJjWXM4anIwVzV4QWhua1oyRGZfVkQ1eGszcTVjUW1kcGFEZUloRU8teTRudWRkaHJMaFZEc2ZOejh3NVE0ai1YN1pnenJ3QldvZGVIOHIxX0JsS1c0ZDVXWWg1S1FyYnhTNXlFT0tGa2M2cjdKSDFyUnFpcGZ1cFF0WFJaSnpGUlFXZmpxWUhlZ1lJUTRWb3JIUmU2NEtpdVhSTHFB?oc=5",
+      "source": "Kitco",
+      "published": "2026-12-31T17:10:57+00:00",
+      "snippet": "",
+      "edition": "en",
+      "entities": [
+        "行情綜合:Precious Metals"
+      ],
+      "categories": [
+        "原物料與價格"
+      ],
+      "score": 3.25,
+      "summary": "",
+      "importance": 0,
+      "reason": "",
+      "title_zh": "",
+      "snippet_zh": ""
+    },
     {
       "id": "eaa0cdba235d3273",
       "title": "美光連8個交易日走跌，SK海力士10兆韓元設備投資引發記憶體供過於求警戒",
@@ -542,7 +563,5 @@
       "source": "Yahoo Finance",
       "change_pct": 6.84
     }
-  ],
-  "papers": [],
-  "research_days": 30
+  ]
 }
